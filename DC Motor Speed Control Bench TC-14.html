@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DC Motor Speed Control Bench TC-14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: task-card bench. Header, live simulation beside its controls, then record table, reference and quiz. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --panel-2:#f3f6f9; --ink:#15202b; --muted:#56626f; --line:#ccd4dc;
+  --accent:#1d4f91; --accent-soft:#dfe8f5; --on-accent:#ffffff; --hl:#e0a100;
+  --ok:#1d7f46; --ok-soft:#dff2e6; --mid:#a8670f; --mid-soft:#fbefd9; --bad:#b8322a; --bad-soft:#fbe6e3;
+  --steel:#9aa5b0; --steel-d:#5f6b77; --copper:#c46a2b; --carbon:#34363c; --alu:#cdd4db; --flux:#3b7dd8; --force:#c0392b;
+  --pa:#c0392b; --pb:#b98a00; --pc:#1d4f91;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --carbon:#202226; --alu:#8b97a3; --flux:#6aa6ff; --force:#ff7a6b;
+  --pa:#ff7a6b; --pb:#ffc93c; --pc:#7fb0ec;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --carbon:#202226; --alu:#8b97a3; --flux:#6aa6ff; --force:#ff7a6b;
+  --pa:#ff7a6b; --pb:#ffc93c; --pc:#7fb0ec;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;padding:20px 16px 48px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.15rem;font-weight:600;letter-spacing:.02em}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:68ch;color:var(--muted);margin-top:6px}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.grid2.wide{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media (max-width:960px){.grid2,.grid2.wide{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted)}
+.note{font-size:.8rem;color:var(--muted);font-style:italic}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:.74rem;padding:7px 10px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg button:disabled{opacity:.4;cursor:default}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center}
+.row .lab{font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.15}
+.row .lab small{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+@media (max-width:480px){.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.warn{background:transparent;border-color:var(--bad);color:var(--bad)}
+.btn.warn[aria-pressed="true"]{background:var(--bad);color:var(--panel)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn:disabled{opacity:.45;cursor:default}
+canvas{display:block;width:100%;max-width:100%}
+.ctrl{display:grid;grid-template-columns:130px minmax(0,1fr) 84px;align-items:center;gap:12px}
+.ctrl label{font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.15}
+.ctrl label span{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+.ctrl output{font-family:var(--f-mono);font-size:.9rem;text-align:right;font-variant-numeric:tabular-nums}
+.ctrl.off{opacity:.45}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:480px){.ctrl{grid-template-columns:92px minmax(0,1fr) 70px;gap:8px}}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0}
+.reads.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.reads div{background:var(--panel);padding:8px 10px;min-width:0}
+.reads dt{font-family:var(--f-mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.reads dd{margin:2px 0 0;font-family:var(--f-mono);font-size:.98rem;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.reads,.reads.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.explain{background:var(--accent-soft);border-radius:6px;padding:12px 14px;font-size:.93rem}
+.explain.bad{background:var(--bad-soft);color:var(--bad);font-weight:500}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border-radius:50%}
+.legend i.ln{height:3px;width:18px;border-radius:2px;vertical-align:middle}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.n{background:var(--panel-2);color:var(--muted)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:6px;max-height:420px}
+table.rec{border-collapse:collapse;width:100%;font-size:.86rem}
+table.rec th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-family:var(--f-mono);font-weight:600;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.rec td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}
+table.rec td.n{font-family:var(--f-mono);color:var(--muted)}
+table.rec td.empty{color:var(--muted);font-style:italic}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem}
+.checks li{display:flex;gap:10px;align-items:baseline}
+.checks li::before{content:"";flex:none;width:14px;height:14px;border:1.5px solid var(--muted);border-radius:3px;transform:translateY(2px)}
+.checks li.done{color:var(--ok)}
+.checks li.done::before{background:var(--ok);border-color:var(--ok)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:6px;align-content:start;font-size:.92rem}
+.fig{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:640px;height:auto}
+.fig text{font-family:var(--f-mono);font-size:12px;fill:var(--ink)}
+.fig text.cap{fill:var(--muted);font-size:11px}
+.info{display:grid;gap:10px;align-content:start}
+.info .nm{font-family:var(--f-display);font-size:1.6rem;font-weight:700;line-height:1.05}
+.info dl{margin:0;display:grid;gap:8px}
+.info dt{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.info dd{margin:0;font-size:.94rem}
+.q{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.q .opts{display:flex;flex-wrap:wrap;gap:6px}
+.q .opts button{font:inherit;font-size:.88rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer;text-align:left}
+.q .opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.q .opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.q .why{font-size:.88rem;color:var(--muted)}
+.qfoot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-family:var(--f-mono);font-size:.9rem;font-weight:600}
+</style>
+</head><body>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],TAU=Math.PI*2;
+function theme(){const s=getComputedStyle(document.documentElement),o={};
+  for(const k of['bg','panel','panel-2','ink','muted','line','accent','accent-soft','hl','ok','mid','bad','steel','steel-d','copper','carbon','alu','flux','force','pa','pb','pc'])
+    o[k.replace(/-(.)/g,(m,c)=>c.toUpperCase())]=s.getPropertyValue('--'+k).trim();
+  return o}
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return{g,w:r.width,h:r.height}}
+function seg(el,cb){el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cb(b.dataset.v)})}
+function setSeg(el,v){el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===String(v)?'true':'false'))}
+function arrow(g,x1,y1,x2,y2,col,lw){const a=Math.atan2(y2-y1,x2-x1),s=5+(lw||2)*1.6;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=lw||2;
+  g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+  g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-s*Math.cos(a-.45),y2-s*Math.sin(a-.45));g.lineTo(x2-s*Math.cos(a+.45),y2-s*Math.sin(a+.45));g.closePath();g.fill()}
+function quiz(el,qs){function build(){el.innerHTML='';let done=0,score=0;
+  const foot=document.createElement('div');foot.className='qfoot';
+  const sc=document.createElement('span'),rs=document.createElement('button');rs.type='button';rs.className='btn ghost sm';rs.textContent='Reset quiz';rs.onclick=build;
+  const show=()=>{sc.textContent='Score '+score+' / '+qs.length+(done===qs.length?(score===qs.length?' · all correct':' · read the explanations, then reset and retry'):'')};
+  qs.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+    d.innerHTML='<p><b>'+(i+1)+'.</b> '+q.q+'</p><div class="opts"></div><p class="why" hidden></p>';
+    const o=d.querySelector('.opts');
+    q.o.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+      b.onclick=()=>{if(d.dataset.done)return;d.dataset.done='1';done++;
+        if(j===q.a){score++;b.classList.add('right')}else{b.classList.add('wrong');o.children[q.a].classList.add('right')}
+        const w=d.querySelector('.why');w.hidden=false;w.textContent=q.why;show()};
+      o.appendChild(b)});
+    el.appendChild(d)});
+  foot.append(sc,rs);el.appendChild(foot);show()}
+  build()}
+function loop(fn){let last=performance.now();function f(t){const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);requestAnimationFrame(f)}requestAnimationFrame(f)}
+</script>
+<style>
+#ch{aspect-ratio:16/11}
+#ga{aspect-ratio:2/1;max-width:340px;margin:0 auto}
+</style>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Task Card TC-14 · Syllabus 4.2.3.1.P14 · ATA 24</p>
+  <h1>DC Motor Speed Control Bench</h1>
+  <p class="lede">Control the speed of a 28 V DC shunt motor three ways: armature resistance, field rheostat and armature voltage. Watch the speed-torque line move, take readings and compare the methods.</p>
+  <div class="badge-row"><span class="tag">B2 Avionics</span><span class="tag">Electrical Fundamental-II</span><span class="tag">6 hrs</span><span class="tag">Rated 28 V · 10 A · 1500 rpm</span></div>
+</header>
+
+<div class="grid2 wide">
+  <section class="panel">
+    <div class="phead"><h2>Speed-torque characteristic</h2><span class="hint">Dot = operating point, squares = recorded readings</span></div>
+    <canvas id="ch" role="img" aria-label="Graph of motor speed against load torque for the present settings"></canvas>
+    <div class="legend">
+      <span><i class="ln" style="background:var(--accent)"></i>Present settings</span>
+      <span><i class="ln" style="background:var(--muted)"></i>Rated settings (base line)</span>
+      <span><i class="ln" style="background:var(--bad)"></i>Overspeed limit 3000 rpm</span>
+    </div>
+    <dl class="reads">
+      <div><dt>Speed</dt><dd id="rN">0 rpm</dd></div>
+      <div><dt>Armature current</dt><dd id="rIa">0.0 A</dd></div>
+      <div><dt>Field current</dt><dd id="rIf">0.00 A</dd></div>
+      <div><dt>Back EMF</dt><dd id="rE">0.0 V</dd></div>
+      <div><dt>Loss in series resistor</dt><dd id="rL">0 W</dd></div>
+      <div><dt>Efficiency</dt><dd id="rEf">0 %</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel">
+    <div class="phead"><h2>Control panel</h2><span id="st" class="chip ok">Running</span></div>
+    <canvas id="ga" role="img" aria-label="Tachometer"></canvas>
+    <div class="row"><span class="lab">Method</span>
+      <div class="seg" id="sM"><button data-v="res" aria-pressed="true">Armature resistance</button><button data-v="fld" aria-pressed="false">Field rheostat</button><button data-v="volt" aria-pressed="false">Armature voltage</button><button data-v="free" aria-pressed="false">All</button></div></div>
+    <div class="ctrl" id="cRx"><label for="iRx">Series resistor<span>in the armature circuit</span></label><input type="range" id="iRx" min="0" max="5" step="0.1" value="0"><output id="oRx"></output></div>
+    <div class="ctrl" id="cRf"><label for="iRf">Field rheostat<span>in the shunt field circuit</span></label><input type="range" id="iRf" min="0" max="40" step="1" value="0"><output id="oRf"></output></div>
+    <div class="ctrl" id="cVa"><label for="iVa">Armature voltage<span>from a variable supply</span></label><input type="range" id="iVa" min="0" max="28" step="0.5" value="28"><output id="oVa"></output></div>
+    <div class="ctrl"><label for="iTL">Load torque<span>brake on the shaft</span></label><input type="range" id="iTL" min="0" max="2" step="0.05" value="1"><output id="oTL"></output></div>
+    <div class="tools"><button class="btn ghost" id="bRec" type="button">Record reading</button><button class="btn warn" id="bOpen" type="button" aria-pressed="false">Open the field circuit</button><button class="btn" id="bRst" type="button" hidden>Reset breaker</button></div>
+    <div class="explain" id="ex"></div>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="phead"><h2>Observation table</h2><button class="btn ghost sm" id="bClr" type="button">Clear table</button></div>
+  <p class="hint">Take at least five readings with each method at the same load torque, then compare how the speed changed and what it cost in current and losses.</p>
+  <div class="tablewrap"><table class="rec"><thead><tr><th>#</th><th>Method</th><th>Armature V</th><th>Series R</th><th>Field I</th><th>Load torque</th><th>Armature I</th><th>Speed</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<section class="panel">
+  <h2>The three methods compared</h2>
+  <div class="tablewrap"><table class="rec"><thead><tr><th>Method</th><th>Speed range</th><th>Effect on the characteristic</th><th>Cost</th><th>Typical use</th></tr></thead><tbody>
+    <tr><td><b>Armature resistance</b></td><td>Below base speed</td><td>Line gets steeper, speed drops sharply with load</td><td>I²R heat wasted in the resistor</td><td>Starting, short-time speed reduction</td></tr>
+    <tr><td><b>Field rheostat</b></td><td>Above base speed</td><td>Line moves up, weaker flux gives less torque per ampere</td><td>Small loss, but armature current rises and overspeed is possible</td><td>Fine speed trimming of shunt and compound motors</td></tr>
+    <tr><td><b>Armature voltage</b></td><td>Zero to base speed</td><td>Line shifts down parallel to itself</td><td>Needs a variable supply, losses are low</td><td>Ward-Leonard sets, electronic (PWM) motor controllers</td></tr>
+  </tbody></table></div>
+  <p class="note">Speed N = (V − Ia·R) ÷ (k·Φ). Lower the voltage across the armature and the speed falls. Weaken the flux Φ and the speed rises.</p>
+</section>
+
+<section class="panel"><h2>Check your understanding</h2><div id="quiz"></div></section>
+</div>
+
+<script>
+const K=.1528,RA=.4,T0=.08,NAME={res:'Armature resistance',fld:'Field rheostat',volt:'Armature voltage',free:'Combined'};
+const S={m:'res',Va:28,Rx:0,Rf:0,TL:1,open:false,trip:null,rpm:0,recs:[]};
+function calc(s,TL){const If=s.open?0:28/(28+s.Rf),kp=K*(s.open?.04:If),Va=s.trip?0:s.Va,R=RA+s.Rx;
+  let Ia=((TL===undefined?s.TL:TL)+T0)/kp,w=(Va-Ia*R)/kp,stall=false;
+  if(w<=0){w=0;Ia=Va/R;stall=Va>0}
+  const pin=Va*Ia+28*If;
+  return{If,kp,Ia,w,rpm:w*9.5493,E:kp*w,stall,loss:Ia*Ia*s.Rx,eff:w>0&&pin>0?s.TL*w/pin*100:0}}
+const ch=$('#ch'),ga=$('#ga');
+function drawChart(c){const {g,w,h}=fit(ch),T=theme();g.clearRect(0,0,w,h);
+  const L=52,Rm=14,Tp=12,B=40,pw=w-L-Rm,ph=h-Tp-B,TM=2.2,NM=4000,X=t=>L+t/TM*pw,Y=n=>Tp+ph-Math.min(n,NM)/NM*ph;
+  g.font='11px "JetBrains Mono",monospace';g.lineWidth=1;
+  g.textAlign='right';g.textBaseline='middle';
+  for(let n=0;n<=NM;n+=1000){g.strokeStyle=T.line;g.beginPath();g.moveTo(L,Y(n));g.lineTo(L+pw,Y(n));g.stroke();g.fillStyle=T.muted;g.fillText(n,L-6,Y(n))}
+  g.textAlign='center';g.textBaseline='top';
+  for(let t=0;t<=2;t+=.5){g.strokeStyle=T.line;g.beginPath();g.moveTo(X(t),Tp);g.lineTo(X(t),Tp+ph);g.stroke();g.fillStyle=T.muted;g.fillText(t.toFixed(1),X(t),Tp+ph+6)}
+  g.fillText('Load torque, N·m',L+pw/2,Tp+ph+22);
+  g.save();g.translate(12,Tp+ph/2);g.rotate(-Math.PI/2);g.fillText('Speed, rpm',0,-6);g.restore();
+  g.strokeStyle=T.bad;g.setLineDash([6,4]);g.beginPath();g.moveTo(L,Y(3000));g.lineTo(L+pw,Y(3000));g.stroke();g.setLineDash([]);
+  const line=(s,col,lw,dash)=>{g.strokeStyle=col;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();
+    for(let i=0;i<=44;i++){const t=i/44*TM,r=calc(s,t).rpm;i?g.lineTo(X(t),Y(r)):g.moveTo(X(t),Y(r))}g.stroke();g.setLineDash([])};
+  line({Va:28,Rx:0,Rf:0},T.muted,1.5,[4,4]);
+  if(!S.trip)line(S,T.accent,2.5);
+  g.fillStyle=T.hl;S.recs.forEach(r=>g.fillRect(X(r.TL)-4,Y(r.rpm)-4,8,8));
+  g.strokeStyle=T.muted;g.lineWidth=1;g.setLineDash([2,3]);g.beginPath();g.moveTo(X(S.TL),Tp);g.lineTo(X(S.TL),Tp+ph);g.stroke();g.setLineDash([]);
+  g.fillStyle=T.accent;g.strokeStyle=T.panel;g.lineWidth=2;g.beginPath();g.arc(X(S.TL),Y(S.rpm),7,0,TAU);g.fill();g.stroke()}
+function drawGauge(){const {g,w,h}=fit(ga),T=theme();g.clearRect(0,0,w,h);
+  const cx=w/2,cy=h*.84,r=Math.min(w/2,h)*.8,A=n=>Math.PI+Math.min(n,4000)/4000*Math.PI;
+  g.lineCap='butt';g.lineWidth=r*.12;g.strokeStyle=T.line;g.beginPath();g.arc(cx,cy,r,Math.PI,TAU);g.stroke();
+  g.strokeStyle=T.bad;g.beginPath();g.arc(cx,cy,r,A(3000),TAU);g.stroke();
+  g.font='10px "JetBrains Mono",monospace';g.fillStyle=T.muted;g.textAlign='center';g.textBaseline='middle';
+  for(let n=0;n<=4000;n+=1000){const a=A(n);g.fillText(n/1000,cx+Math.cos(a)*r*.74,cy+Math.sin(a)*r*.74)}
+  const a=A(S.rpm);g.strokeStyle=T.ink;g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*r*.88,cy+Math.sin(a)*r*.88);g.stroke();
+  g.fillStyle=T.ink;g.beginPath();g.arc(cx,cy,5,0,TAU);g.fill();
+  g.fillStyle=T.muted;g.fillText('rpm × 1000',cx,cy+h*.1)}
+function ui(c){
+  $('#oRx').textContent=S.Rx.toFixed(1)+' Ω';$('#oRf').textContent=S.Rf.toFixed(0)+' Ω';$('#oVa').textContent=S.Va.toFixed(1)+' V';$('#oTL').textContent=S.TL.toFixed(2)+' N·m';
+  $('#rN').textContent=Math.round(S.rpm)+' rpm';$('#rIa').textContent=c.Ia.toFixed(1)+' A';$('#rIf').textContent=c.If.toFixed(2)+' A';
+  $('#rE').textContent=c.E.toFixed(1)+' V';$('#rL').textContent=c.loss.toFixed(0)+' W';$('#rEf').textContent=c.eff.toFixed(0)+' %';
+  const st=$('#st'),ex=$('#ex');let cls='explain',t;
+  if(S.trip){st.textContent=S.trip+' trip';st.className='chip bad';cls='explain bad';
+    t=S.trip==='Overspeed'?'Overspeed trip. With little or no field flux the back EMF cannot build up, so the armature keeps accelerating. Never open the field circuit of a running shunt motor. Press Reset breaker to continue.'
+      :'Overcurrent trip. The weak field gives too little torque per ampere for this load, so the armature current went far above the 10 A rating. Press Reset breaker to continue.'}
+  else{
+    if(c.stall){st.textContent='Stalled';st.className='chip bad'}
+    else if(S.rpm>3000){st.textContent='Overspeed';st.className='chip bad'}
+    else if(c.Ia>12){st.textContent='Overloaded';st.className='chip mid'}
+    else{st.textContent='Running';st.className='chip ok'}
+    t={res:'Armature resistance control. The series resistor drops part of the supply, so less voltage reaches the armature and the speed falls below base speed. The line gets steeper and the resistor wastes power as heat.',
+       fld:'Field control. More rheostat resistance means less field current and weaker flux, so the armature must turn faster to build the same back EMF. Speed rises above base speed and armature current rises with it.',
+       volt:'Armature voltage control. Speed is almost proportional to the voltage applied to the armature while the field stays at full strength. The line moves down parallel to itself and little power is wasted.',
+       free:'All three controls are free. Combine them and see which one dominates.'}[S.m];
+    if(c.stall)t+=' The motor has stalled: the torque it can produce at this setting is less than the load.';
+    else if(S.rpm>3000)t+=' Speed is above the 3000 rpm limit. Add field current.';
+    else if(c.Ia>12)t+=' Armature current is above the 10 A rating.'}
+  ex.className=cls;ex.textContent=t;$('#bRst').hidden=!S.trip;$('#bOpen').setAttribute('aria-pressed',S.open?'true':'false')}
+function lock(){const m=S.m,en={Rx:m==='res'||m==='free',Rf:m==='fld'||m==='free',Va:m==='volt'||m==='free'};
+  if(!en.Rx)S.Rx=0;if(!en.Rf)S.Rf=0;if(!en.Va)S.Va=28;
+  for(const k of['Rx','Rf','Va']){$('#i'+k).disabled=!en[k];$('#i'+k).value=S[k];$('#c'+k).classList.toggle('off',!en[k])}}
+function table(){$('#tb').innerHTML=S.recs.length?S.recs.map((r,i)=>'<tr><td class="n">'+(i+1)+'</td><td>'+NAME[r.m]+'</td><td>'+r.Va.toFixed(1)+' V</td><td>'+r.Rx.toFixed(1)+' Ω</td><td>'+r.If.toFixed(2)+' A</td><td>'+r.TL.toFixed(2)+' N·m</td><td>'+r.Ia.toFixed(1)+' A</td><td><b>'+Math.round(r.rpm)+' rpm</b></td></tr>').join(''):'<tr><td class="empty" colspan="8">No readings yet.</td></tr>'}
+seg($('#sM'),v=>{S.m=v;lock()});
+for(const [id,k] of [['iRx','Rx'],['iRf','Rf'],['iVa','Va'],['iTL','TL']])$('#'+id).addEventListener('input',e=>{S[k]=+e.target.value});
+$('#bOpen').onclick=()=>{if(!S.trip)S.open=!S.open};
+$('#bRst').onclick=()=>{S.trip=null;S.open=false;S.Rf=0;$('#iRf').value=0;S.rpm=0};
+$('#bRec').onclick=()=>{if(S.trip)return;const c=calc(S);S.recs.push({m:S.m,Va:S.Va,Rx:S.Rx,If:c.If,TL:S.TL,Ia:c.Ia,rpm:c.rpm});table()};
+$('#bClr').onclick=()=>{S.recs=[];table()};
+quiz($('#quiz'),[
+ {q:'Resistance is added in series with the armature of a shunt motor on constant load. The speed:',o:['Increases','Decreases','Stays the same','Becomes zero at once'],a:1,why:'The resistor drops voltage, so less reaches the armature and the back EMF, and therefore the speed, is lower.'},
+ {q:'The field rheostat resistance of a shunt motor is increased. The speed:',o:['Increases','Decreases','Stays the same','Reverses'],a:0,why:'Less field current gives weaker flux. Speed is inversely proportional to flux, so it rises.'},
+ {q:'Field control gives speeds that are:',o:['Below base speed only','Above base speed','Exactly base speed','Zero to base speed'],a:1,why:'Flux can only be weakened from its rated value, which raises the speed above base speed.'},
+ {q:'The field circuit of a lightly loaded shunt motor opens while it is running. The motor:',o:['Stops safely','Runs at the same speed','Accelerates to a dangerous speed','Reverses'],a:2,why:'Only residual flux is left, so the motor races to try to build back EMF. This is why the field is never opened on a running shunt motor.'},
+ {q:'Which method wastes the least power over a wide speed range?',o:['Armature resistance control','Armature voltage control','A resistor across the armature','Brake loading'],a:1,why:'A variable armature voltage changes the speed without a dissipating resistor, which is why electronic controllers use it.'}
+]);
+lock();table();
+loop(dt=>{const c=calc(S);
+  if(!S.trip){if(c.Ia>25)S.trip='Overcurrent';}
+  const tgt=calc(S).rpm;S.rpm+=(tgt-S.rpm)*(1-Math.exp(-dt/.5));
+  if(!S.trip&&S.rpm>3600)S.trip='Overspeed';
+  const c2=calc(S);drawChart(c2);drawGauge();ui(c2)});
+</script>
+
+</body></html>

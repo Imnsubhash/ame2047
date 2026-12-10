@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 3.1: Electron Theory | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 3.1: Electron Theory</h1>
+  <p>DGCA AME Module 3 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m3-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=3" style="color:#fff">Module 3</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 46 old DGCA questions on Electron Theory, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "3.1-1", "name": "Atomic structure", "car": "CAR 66-3.1", "qs": [{"q": "A positive Ion is an Atom that has", "o": ["lost an Electron", "gained an Electron", "more Protons than Neutrons"], "a": 0, "l": "L1", "e": "A neutral atom has equal protons and electrons. Losing an electron leaves more positive protons than negative electrons, so the atom becomes a positive ion."}, {"q": "An atom contains", "o": ["molecules", "hydrogen", "electrons"], "a": 2, "l": "L1", "e": "An atom is made of a nucleus (protons and neutrons) surrounded by orbiting electrons. Molecules are made of atoms, not the other way round."}, {"q": "An Atom which has", "o": ["lost an Electron is said to be a positive Ion", "gained an Electron is said to be a positive Ion", "lost an Electron is said to be a negative Ion"], "a": 0, "l": "L1", "e": "Losing an electron leaves the atom with a net positive charge, so it is a positive ion. Gaining an electron would make it a negative ion."}, {"q": "An atom with a deficiency in electrons has", "o": ["high resistance", "low resistance", "high impendence"], "a": 0, "l": "L1", "e": "An atom that is short of electrons holds its remaining electrons tightly and has few free electrons to carry current, so the material shows high resistance."}, {"q": "If a conductor is connected between a positive and negative terminal an electron will travel", "o": ["slowly from atom to atom along the conductor", "at the speed of light from atom to atom", "at the speed of light from positive to negative"], "a": 0, "l": "L1", "e": "Each electron drifts only slowly from atom to atom (drift velocity is a few mm per second). It is the electrical effect (the energy) that travels at nearly the speed of light."}, {"q": "If electrons are added to an atom it becomes", "o": ["a positive ion", "a negative ion", "a neutral ion"], "a": 1, "l": "L1", "e": "Electrons carry negative charge. Adding electrons gives the atom more negative than positive charge, making it a negative ion."}, {"q": "The atomic number of an atom is determined by the number of", "o": ["protons", "electrons", "neutrons"], "a": 0, "l": "L1", "e": "The atomic number is the number of protons in the nucleus. It identifies the element; electrons can be gained or lost and neutron numbers vary between isotopes."}, {"q": "The mass of an atom is contained mainly in the", "o": ["electron", "nucleus", "proton"], "a": 1, "l": "L1", "e": "Protons and neutrons are each about 1,840 times heavier than an electron, and both are in the nucleus, so almost all the mass of an atom is in the nucleus."}, {"q": "The Particle to balance an electron in an atom is called", "o": ["a Proton", "an Ion", "a Photon"], "a": 0, "l": "L1", "e": "Each electron (-1 charge) is balanced by a proton (+1 charge). A neutral atom has equal numbers of protons and electrons."}, {"q": "What charge does the nucleus of an atom possess?", "o": ["Positive", "Negative", "Neutral"], "a": 0, "l": "L1", "e": "The nucleus holds positively charged protons and uncharged neutrons, so its overall charge is positive."}, {"q": "What effect do the electrons of one atom have upon the electrons of another atom?", "o": ["They repel each other", "They attract each other", "They have no effect on each other"], "a": 0, "l": "L1", "e": "All electrons carry a negative charge, and like charges repel, so electrons of one atom repel the electrons of another."}, {"q": "What is the maximum number of electrons in shell N of an atom?", "o": ["16", "32", "18"], "a": 1, "l": "L1", "e": "The maximum number of electrons in a shell is 2n². For the N shell (n = 4) this is 2 × 16 = 32."}, {"q": "What is the maximum number of Electrons in the M shell of an Atom?", "o": ["2", "8", "18"], "a": 2, "l": "L1", "e": "Using 2n², the M shell (n = 3) can hold 2 × 9 = 18 electrons. K holds 2 and L holds 8."}, {"q": "What is the maximum number of Electrons in the N shell of an Atom?", "o": ["8", "18", "32"], "a": 2, "l": "L1", "e": "Using 2n², the N shell (n = 4) can hold 2 × 16 = 32 electrons."}, {"q": "When an atom loses or gains an electron it is called", "o": ["a current", "an ion", "a molecule"], "a": 1, "l": "L1", "e": "An atom that has lost or gained one or more electrons is no longer neutral and is called an ion."}, {"q": "A material in which the Atoms tend to stay in their own orbit is called", "o": ["an insulator", "a conductor", "a semi-conductor"], "a": 0, "l": "L1", "e": "In an insulator the electrons are tightly bound to their own atoms and stay in their orbits, so there are almost no free electrons to carry current."}, {"q": "A neutron is a particle which is", "o": ["contained within the nucleus of most atoms", "orbits the nucleus of the atom", "contained in the nucleus of all atoms"], "a": 0, "l": "L1", "e": "Neutrons are found in the nucleus of most atoms, but not all: ordinary hydrogen has one proton and no neutron."}, {"q": "An element whose atoms have fewer than 4 electrons in their valency shell are", "o": ["good conductors", "good insulators", "semiconductors"], "a": 0, "l": "L1", "e": "Atoms with fewer than 4 valence electrons give them up easily, providing free electrons, so these elements are good conductors (e.g. copper with 1)."}, {"q": "An oxygen molecule is made up of", "o": ["two oxygen atoms sharing electrons", "two oxygen atoms sharing neutrons", "two oxygen atoms sharing protons"], "a": 0, "l": "L1", "e": "An oxygen molecule (O₂) is two oxygen atoms joined by a covalent bond, which means they share electrons."}, {"q": "The charge of an electron is", "o": ["positive", "negative", "neutral"], "a": 1, "l": "L1", "e": "The electron carries a negative charge (-1.6 × 10⁻¹⁹ C)."}, {"q": "The charge on a proton is", "o": ["neutral", "positive", "negative"], "a": 1, "l": "L1", "e": "The proton carries a positive charge equal in size to the electron's negative charge."}, {"q": "A good electrical conductor has an atomic structure in which", "o": ["the charge on the nucleus is zero", "the charge on the nucleus exceeds the total electron charge", "electrons are easily removed from the outer or orbit"], "a": 2, "l": "L1", "e": "Good conductors have loosely held outer (valence) electrons that are easily removed, giving many free electrons to carry current."}, {"q": "A Proton has the same", "o": ["charge as an electron but will opposite polarity", "mass as an electron", "charge and mass as a neutron"], "a": 0, "l": "L1", "e": "A proton has the same size of charge as an electron but opposite (positive) polarity. Its mass is about 1,840 times greater."}, {"q": "Ionisation current in liquids and gasses results from a flow of", "o": ["free electrons", "positive and negative Ions", "protons ferrying Neutrons"], "a": 1, "l": "L1", "e": "In liquids (electrolytes) and gases, current is carried by positive and negative ions moving in opposite directions, not just by free electrons."}]}, {"id": "3.1-2", "name": "Electron shells & valence", "car": "CAR 66-3.1", "qs": [{"q": "An atom with less than 4 electrons in its outer shell has", "o": ["low electrical resistance", "high electrical resistance", "no electrical resistance"], "a": 0, "l": "L1", "e": "With fewer than 4 outer electrons the atom releases electrons easily, giving many free electrons and therefore low resistance."}, {"q": "The valence electron is", "o": ["the electron in outer shell of atom", "the electron in inner shell of atom", "a positive electron"], "a": 0, "l": "L1", "e": "Valence electrons are those in the outermost shell. They take part in chemical bonding and electrical conduction."}, {"q": "Elements such as phosphorus with 5 electrons in their outer shell, when combined with pure silicon, is a", "o": ["donor", "acceptor", "isotopic"], "a": 0, "l": "L1", "e": "Phosphorus has 5 valence electrons. Four bond with silicon and the fifth becomes a free electron, so phosphorus is a donor impurity, making N-type material."}, {"q": "Germanium and silicon have how many electrons in their outer shell", "o": ["4", "2", "6"], "a": 0, "l": "L1", "e": "Silicon and germanium are tetravalent: they have 4 electrons in their outer shell, which is why they are semiconductors."}, {"q": "How many electrons would a conductor normally have in its outer shell?", "o": ["1 - 3", "4", "5 - 8"], "a": 0, "l": "L1", "e": "Conductors normally have 1 to 3 valence electrons, which are easily freed. Semiconductors have 4 and insulators 5 to 8."}, {"q": "The Electron Valence of an Element with 5 electrons is", "o": ["1", "3", "5"], "a": 1, "l": "L1", "e": "Valency is the number of electrons an atom must gain or lose to complete its outer shell of 8. With 5 valence electrons the atom needs 3 more, so its valency is 3."}, {"q": "The Electron Valence of an Element with four electrons is", "o": ["0", "2", "4"], "a": 2, "l": "L1", "e": "An element with 4 outer electrons (like silicon) can share all 4 in covalent bonds, so its valence is 4."}]}, {"id": "3.1-3", "name": "Molecules, elements & compounds", "car": "CAR 66-3.1", "qs": [{"q": "An atom is", "o": ["the smallest part of an element that retains its characteristics", "the smallest part of a compound that can exist independently", "the smallest particle of matter"], "a": 0, "l": "L1", "e": "An atom is the smallest part of an element that still has the chemical properties of that element."}, {"q": "The smallest Particle that a compound can be split and show the same properties as the whole is known as", "o": ["a Atom", "an Element", "a Molecule"], "a": 2, "l": "L1", "e": "A molecule is the smallest particle of a compound that still shows the properties of the compound. Splitting it further gives separate atoms of different elements."}, {"q": "The smallest Particle that an Element can exist freely is known as", "o": ["an Ion", "a Molecule", "a Atom"], "a": 1, "l": "L1", "e": "The smallest particle of an element that can exist freely on its own is a molecule (for example O₂ for oxygen). A single atom may not exist freely."}, {"q": "What is a molecule?", "o": ["The smallest part of a compound", "The smallest part of an electron", "The smallest part of an atom"], "a": 0, "l": "L1", "e": "A molecule is the smallest part of a compound (or element) that can exist on its own and keep its properties."}, {"q": "The unit which consists of two or more different types of Atoms is known as", "o": ["Particle of an element", "Molecule of a compound", "Molecule of an element"], "a": 1, "l": "L1", "e": "A molecule made of two or more different types of atoms is a molecule of a compound (for example H₂O)."}, {"q": "An element could be considered to be a conductor if it has", "o": ["a large number of electrons", "a large number of electrons in its outer orbit", "a small number of electrons in its outer orbit"], "a": 2, "l": "L1", "e": "A conductor has a small number (1 to 3) of electrons in its outer orbit. These are loosely held and become free electrons."}]}, {"id": "3.1-4", "name": "Ions & free electrons", "car": "CAR 66-3.1", "qs": [{"q": "An ion is", "o": ["a free- electron", "an atom with unbalanced charges", "a proton"], "a": 1, "l": "L1", "e": "An ion is an atom (or group of atoms) that has gained or lost electrons, so its charges are no longer balanced."}, {"q": "An Ion Is", "o": ["a free electron", "a charged atom", "a Proton"], "a": 1, "l": "L1", "e": "An ion is a charged atom: it has gained electrons (negative ion) or lost electrons (positive ion)."}, {"q": "If a free electron is given to another atom, that atom is a", "o": ["positive ion", "negative ion", "valency atom"], "a": 1, "l": "L1", "e": "The atom that receives the extra electron gains negative charge, so it becomes a negative ion."}, {"q": "Ion current is found in", "o": ["conductors and semi-conductors", "liquids and gasses", "semi-conductors"], "a": 1, "l": "L1", "e": "Ion current, the movement of positive and negative ions, occurs in liquids (electrolytes) and gases. In solid conductors current is carried by free electrons."}]}, {"id": "3.1-5", "name": "Conductors, insulators & semiconductors", "car": "CAR 66-3.1", "qs": [{"q": "A good electrical insulator is a material which", "o": ["has more protons than electrons", "has its electrons tightly bound to their parent atoms", "contains a large number of positive ions"], "a": 1, "l": "L1", "e": "An insulator has its electrons tightly bound to their parent atoms, so there are very few free electrons to carry current."}, {"q": "An example of a good electrical insulator is", "o": ["glass", "aluminium", "mercury"], "a": 0, "l": "L1", "e": "Glass has tightly bound electrons and very high resistance, so it is a good insulator. Aluminium and mercury are metals and conduct well."}, {"q": "A good Insulator will have", "o": ["One free electron in the outer shell", "a full complement of electrons in the outer shell", "an imbalance of protons and electrons"], "a": 1, "l": "L1", "e": "An insulator has a full (or nearly full) outer shell of 8 electrons, so its electrons are stable and not easily freed."}, {"q": "What semi-conductor material is used in memory circuits?", "o": ["Ferrite", "Permeomag", "Iron"], "a": 0, "l": "L1", "e": "Ferrite is used in magnetic core memory. Ferrite cores can be magnetised in one of two directions, storing a 1 or a 0."}, {"q": "A Semi-conductor will have", "o": ["eight electrons in the outer shell", "four electrons in the outer shell", "two electrons in the outer shell"], "a": 1, "l": "L1", "e": "Semiconductors such as silicon and germanium have four electrons in their outer (valence) shell."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m3-01";
+const QUIZ_TITLE = "DGCA Questions 3.1: Electron Theory";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m3_01_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m3_01_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

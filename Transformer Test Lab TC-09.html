@@ -1,0 +1,567 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head><body>
+<title>Transformer Test Lab TC-09</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: an electrical machines lab bench. Wiring and supply on the left, instruments on the right; results sheets and graphs below; procedure, quiz and theory last. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --panel-2:#f3f6f9; --ink:#15202b; --muted:#56626f; --line:#ccd4dc;
+  --accent:#1d4f91; --accent-soft:#dfe8f5; --on-accent:#ffffff; --hl:#e0a100;
+  --ok:#1d7f46; --ok-soft:#dff2e6; --mid:#a8670f; --mid-soft:#fbefd9; --bad:#b8322a; --bad-soft:#fbe6e3;
+  --wire:#3a4652; --core:#7a8794; --copper:#c46a2b; --vcol:#1f6fd1; --icol:#c0392b; --wcol:#7d3cb5;
+  --dial:#fbfaf6; --dial-ink:#1b1f24; --needle:#c0392b;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --wire:#c4ccd4; --core:#8f9caa; --copper:#d9803f; --vcol:#6aa6ff; --icol:#ff7a6b; --wcol:#c597f0;
+  --dial:#e9e6dc;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --wire:#c4ccd4; --core:#8f9caa; --copper:#d9803f; --vcol:#6aa6ff; --icol:#ff7a6b; --wcol:#c597f0;
+  --dial:#e9e6dc;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1260px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.1rem;font-weight:600;letter-spacing:.02em}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:68ch;color:var(--muted);margin:6px 0 0}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.gridRig{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:1000px){.grid2,.gridRig{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0;transition:box-shadow .3s}
+.panel.focus,.grp.focus{box-shadow:0 0 0 3px var(--hl)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted)}
+.note{font-size:.78rem;color:var(--muted);font-style:italic;margin:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:.76rem;padding:6px 10px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn.go{background:var(--ok);border-color:var(--ok);color:var(--panel)}
+.btn.stop{background:var(--bad);border-color:var(--bad);color:var(--panel)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.n{background:var(--panel-2);color:var(--muted)}
+.grp{border:1px solid var(--line);border-radius:6px;padding:12px;display:grid;gap:10px;background:var(--panel-2);min-width:0;transition:box-shadow .3s}
+.grp h3{font-family:var(--f-mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.tabs button{font-family:var(--f-display);font-size:1.05rem;font-weight:600;padding:9px 6px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer;line-height:1.15}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.tabs button:disabled{cursor:not-allowed}
+.tabs small{display:block;font-family:var(--f-body);font-weight:500;font-size:.7rem;opacity:.85}
+.sch{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.sch svg{display:block;width:100%;min-width:540px;height:auto}
+.sch text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.sch .w{stroke:var(--wire);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sch .bad{stroke:var(--bad);stroke-width:3}
+.sch .flow{stroke:var(--hl);stroke-width:4;stroke-dasharray:2 13;fill:none;stroke-linecap:round;animation:flow var(--dur,1s) linear infinite}
+@keyframes flow{to{stroke-dashoffset:-30}}
+.wire{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.wire .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.86rem}
+@media (max-width:560px){.wire{grid-template-columns:minmax(0,1fr)}}
+.sl{display:grid;grid-template-columns:110px minmax(0,1fr) 84px;gap:10px;align-items:center}
+.sl label{font-family:var(--f-display);font-weight:600;font-size:1rem}
+.sl label span{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+.sl output{font-family:var(--f-mono);font-size:.86rem;text-align:right;font-variant-numeric:tabular-nums}
+.fine{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:480px){.sl{grid-template-columns:84px minmax(0,1fr) 72px}}
+.loads{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.loads button{font-family:var(--f-mono);font-weight:600;font-size:.82rem;padding:9px 2px;border:0;border-right:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.loads button:last-child{border-right:0;color:var(--bad)}
+.loads button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.loads button:last-child[aria-pressed="true"]{background:var(--bad);color:var(--panel)}
+.loads small{display:block;font-weight:400;font-size:.64rem;opacity:.8}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.meter{background:#1e2a24;border-radius:6px;padding:8px 10px;min-width:0}
+.meter .l{font-family:var(--f-mono);font-size:.62rem;color:#86a894;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter .v{font-family:var(--f-mono);font-size:1.3rem;font-weight:600;color:#b8f5c8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter.off{opacity:.4}
+.meter.ovr .v{color:#ff9b8f}
+@media (max-width:560px){.meters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:center}
+.wm svg{width:100%;height:auto;display:block}
+@media (max-width:520px){.wm{grid-template-columns:minmax(0,1fr)}}
+.msgs{display:grid;gap:6px}
+.msg{font-size:.88rem;border-radius:6px;padding:9px 12px;background:var(--accent-soft)}
+.msg.warn{background:var(--mid-soft);color:var(--mid)}
+.msg.bad{background:var(--bad-soft);color:var(--bad);font-weight:500}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}
+canvas{display:block;width:100%;max-width:100%}
+#ph{aspect-ratio:16/9}
+#cEff,#cReg{aspect-ratio:16/9}
+.tablewrap{overflow:auto;max-height:320px;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-family:var(--f-mono);font-size:.78rem;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--panel-2);text-align:right;font-weight:600;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:7px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{text-align:right;padding:5px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.empty{padding:14px;text-align:center;color:var(--muted);font-family:var(--f-body)}
+.calc{background:var(--accent-soft);border-radius:6px;padding:10px 12px;font-family:var(--f-mono);font-size:.82rem;display:grid;gap:3px;overflow-x:auto}
+.ex{display:grid;gap:8px}
+.exr{display:grid;grid-template-columns:minmax(0,1.3fr) 100px 40px minmax(0,1.4fr);gap:8px;align-items:center;font-size:.88rem}
+.exr input{width:100%;font-family:var(--f-mono);font-size:.86rem;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink)}
+.exr .u{font-family:var(--f-mono);font-size:.76rem;color:var(--muted)}
+.exr .r{font-size:.78rem}.exr .r.ok{color:var(--ok)}.exr .r.bad{color:var(--bad)}
+@media (max-width:520px){.exr{grid-template-columns:minmax(0,1fr) 90px 34px}.exr .r{grid-column:1/-1}}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+ol.steps li{counter-increment:s}
+ol.steps button{width:100%;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:9px 10px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer}
+ol.steps button::before{content:counter(s);font-family:var(--f-mono);font-weight:600;font-size:.8rem;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--muted)}
+ol.steps button:hover{background:var(--panel-2)}
+ol.steps button[aria-current="step"]{background:var(--accent-soft);border-color:var(--accent)}
+ol.steps button[aria-current="step"]::before{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+ol.steps em{display:block;font-style:normal;font-size:.76rem;color:var(--accent);font-family:var(--f-mono);margin-top:2px}
+.q{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0;padding-bottom:0}
+.q p{margin:0;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{font:inherit;font-size:.86rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer}
+.opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.fb{font-size:.84rem;color:var(--muted);margin:0}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.safety{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 6px 6px 0;padding:12px 16px}
+.safety h3{color:var(--bad);margin-bottom:6px}
+.safety ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.92rem}
+.fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fx div{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.fx code{font-family:var(--f-mono);font-size:.86rem;font-weight:600;display:block}
+.fx span{font-size:.78rem;color:var(--muted)}
+@media (max-width:480px){.fx{grid-template-columns:minmax(0,1fr)}}
+.eqc svg{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion: reduce){.sch .flow{animation:none;stroke-dasharray:none;opacity:.35}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Task Card TC-09 · 4.2.3.1P Electrical Fundamental-II</div>
+    <h1>Transformer Test Lab</h1>
+    <p class="lede">Test a 1 kVA, 230/115 V single-phase transformer. Wire the instruments, raise the variac from zero, and carry out the no-load (open-circuit) test for core loss and the on-load test for regulation and efficiency. The calculations and graphs build from your own readings.</p>
+    <div class="badge-row"><span class="tag">cos φ0 = W0 / (V0 × I0)</span><span class="tag">Reg % = (V2NL − V2FL) / V2FL × 100</span><span class="tag">η = Output / (Output + losses)</span><span class="tag">η max when Cu loss = iron loss</span></div>
+  </header>
+
+  <section class="gridRig">
+    <div class="panel" id="pBench">
+      <div class="tabs" role="tablist" id="tabs"><button role="tab" data-m="nl" aria-selected="true">No-load test<small>LV supplied, HV open</small></button><button role="tab" data-m="ol" aria-selected="false">On-load test<small>HV supplied, load on LV</small></button></div>
+      <div class="sch" id="sch"></div>
+      <div class="grp" id="gWire">
+        <h3>Instrument connections <span style="text-transform:none;letter-spacing:0;font-weight:400">(change only with the supply off)</span></h3>
+        <div class="wire">
+          <div class="row"><span>Ammeter A1</span><div class="seg" data-w="am"><button data-v="s">Series</button><button data-v="p">Parallel</button></div></div>
+          <div class="row"><span>Voltmeter V1</span><div class="seg" data-w="vm"><button data-v="p">Parallel</button><button data-v="s">Series</button></div></div>
+          <div class="row"><span>Wattmeter current coil</span><div class="seg" data-w="cc"><button data-v="s">Series</button><button data-v="p">Parallel</button></div></div>
+          <div class="row"><span>Wattmeter voltage coil</span><div class="seg" data-w="pc"><button data-v="p">Parallel</button><button data-v="s">Series</button></div></div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox" id="tight" style="accent-color:var(--ok);width:16px;height:16px">All connections checked and tight</label>
+      </div>
+      <div class="grp" id="gRange">
+        <h3>Instrument selection</h3>
+        <div class="wire">
+          <div class="row"><span>Wattmeter type</span><div class="seg" id="wtSeg"><button data-v="lpf">LPF (pf 0.2)</button><button data-v="upf">UPF (pf 1)</button></div></div>
+          <div class="row"><span>Current range</span><div class="seg" id="irSeg"><button data-v="1">1 A</button><button data-v="5">5 A</button><button data-v="10">10 A</button></div></div>
+          <div class="row"><span>Voltage range</span><div class="seg" id="vrSeg"><button data-v="150">150 V</button><button data-v="300">300 V</button></div></div>
+        </div>
+      </div>
+      <div class="grp" id="gSup">
+        <h3>Supply</h3>
+        <div class="tools"><button class="btn go" id="mcbOn">Close MCB</button><button class="btn stop" id="mcbOff" disabled>Open MCB</button><span class="hint" id="mcbTxt">MCB open</span></div>
+        <div class="sl"><label for="sV">Variac<span>output volts</span></label><input type="range" id="sV" min="0" max="260" step="1" value="0"><output id="oV"></output></div>
+        <div class="fine"><button class="btn ghost sm" data-dv="-10">−10 V</button><button class="btn ghost sm" data-dv="-1">−1 V</button><button class="btn ghost sm" data-dv="1">+1 V</button><button class="btn ghost sm" data-dv="10">+10 V</button><button class="btn ghost sm" id="toRated">Set rated</button><button class="btn ghost sm" id="toZero">Zero</button></div>
+      </div>
+      <div class="grp" id="gLoad" hidden><h3>Resistive load bank on the LV (115 V) side</h3><div class="loads" id="loads"></div><p class="note">Rated secondary current 8.7 A. Per the task card, switch off before changing load.</p></div>
+    </div>
+
+    <div class="panel" id="pInst">
+      <div class="phead"><h2>Instruments</h2><div class="tools"><span class="chip n" id="modeChip">No-load test</span></div></div>
+      <div class="meters">
+        <div class="meter" id="mV1"><div class="l">V1 primary</div><div class="v">–</div></div>
+        <div class="meter" id="mI1"><div class="l">A1 primary</div><div class="v">–</div></div>
+        <div class="meter" id="mW1"><div class="l">W1 wattmeter</div><div class="v">–</div></div>
+        <div class="meter" id="mV2"><div class="l">V2 secondary</div><div class="v">–</div></div>
+        <div class="meter" id="mI2"><div class="l">A2 secondary</div><div class="v">–</div></div>
+        <div class="meter" id="mPF"><div class="l">pf = W/VA</div><div class="v">–</div></div>
+      </div>
+      <div class="wm">
+        <svg viewBox="0 0 220 140" id="wDial" role="img" aria-label="Analog wattmeter"></svg>
+        <div class="hint" id="wInfo"></div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="tools"><button class="btn" id="recBtn">Record reading</button><span class="hint" id="recHint"></span></div>
+      <h3>Phasor diagram</h3>
+      <canvas id="ph" aria-label="Phasor diagram of primary voltage and current"></canvas>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel" id="pNL">
+      <div class="phead"><h2>No-load test results</h2><span class="hint">Procedure steps 2–3</span></div>
+      <div class="tablewrap"><table><thead><tr><th>#</th><th>V0</th><th>I0</th><th>W0</th><th>V2 (HV)</th></tr></thead><tbody id="nlLog"></tbody></table></div>
+      <div class="ex" id="ex">
+        <div class="hint">Work these out from the reading you recorded at rated voltage, then check.</div>
+        <div class="exr"><label for="e1">cos φ0 = W0 / (V0 I0)</label><input id="e1" inputmode="decimal"><span class="u"></span><span class="r" id="r1"></span></div>
+        <div class="exr"><label for="e2">Iw = I0 cos φ0</label><input id="e2" inputmode="decimal"><span class="u">A</span><span class="r" id="r2"></span></div>
+        <div class="exr"><label for="e3">Iμ = I0 sin φ0</label><input id="e3" inputmode="decimal"><span class="u">A</span><span class="r" id="r3"></span></div>
+        <div class="exr"><label for="e4">Turns ratio V2 / V0</label><input id="e4" inputmode="decimal"><span class="u"></span><span class="r" id="r4"></span></div>
+        <div class="tools"><button class="btn sm" id="exChk">Check</button><button class="btn ghost sm" id="exShow">Show working</button></div>
+        <div class="calc" id="exWork" hidden></div>
+      </div>
+    </div>
+    <div class="panel" id="pOL">
+      <div class="phead"><h2>On-load test results</h2><span class="hint">Procedure steps 6–10</span></div>
+      <div class="tablewrap"><table><thead><tr><th>Load</th><th>V1</th><th>I1</th><th>W1</th><th>V2</th><th>I2</th><th>P2</th><th>η %</th><th>Reg %</th></tr></thead><tbody id="olLog"></tbody></table></div>
+      <div class="calc" id="olCalc"></div>
+      <div class="grid2" style="gap:12px">
+        <div><h3>Efficiency vs output</h3><canvas id="cEff" aria-label="Efficiency against output power"></canvas></div>
+        <div><h3>Regulation vs load</h3><canvas id="cReg" aria-label="Voltage regulation against load"></canvas></div>
+      </div>
+      <div class="tools"><button class="btn ghost sm" id="clrBtn">Clear all readings</button></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <div class="phead"><h2>Procedure</h2><span class="hint">Click a step to set up the bench for it</span></div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Quick check</h2><span class="score" id="score">0 / 7</span></div>
+      <div id="quiz" style="display:grid;gap:12px"></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>What each test measures</h2>
+      <div class="eqc">
+        <svg viewBox="0 0 520 170" role="img" aria-label="Approximate equivalent circuit of a transformer">
+          <path d="M20 40 H120 M20 140 H480 M300 40 H480" stroke="var(--wire)" stroke-width="2" fill="none"/>
+          <circle cx="20" cy="40" r="4" fill="var(--ink)"/><circle cx="20" cy="140" r="4" fill="var(--ink)"/><text x="6" y="95" font-family="var(--f-mono)" font-size="12" fill="var(--muted)">V1</text>
+          <path d="M120 40 h10 l5 -8 l10 16 l10 -16 l10 16 l10 -16 l5 8 h10" stroke="var(--icol)" stroke-width="2.4" fill="none"/><text x="140" y="24" font-family="var(--f-mono)" font-size="11" fill="var(--icol)">Req (Cu loss)</text>
+          <path d="M190 40 h10 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 h36" stroke="var(--icol)" stroke-width="2.4" fill="none"/><text x="240" y="24" font-family="var(--f-mono)" font-size="11" fill="var(--icol)">Xeq (leakage)</text>
+          <path d="M70 40 V60 M70 120 V140 M40 60 H100 M40 120 H100 M40 60 V68 M40 112 V120 M100 60 V70 M100 110 V120" stroke="var(--wire)" stroke-width="2" fill="none"/>
+          <path d="M40 68 l-6 4 l12 8 l-12 8 l12 8 l-12 8 l6 4" stroke="var(--vcol)" stroke-width="2.4" fill="none"/><text x="22" y="134" font-family="var(--f-mono)" font-size="11" fill="var(--vcol)">Rc</text>
+          <path d="M100 70 a6 6 0 0 1 0 10 a6 6 0 0 1 0 10 a6 6 0 0 1 0 10 a6 6 0 0 1 0 10" stroke="var(--vcol)" stroke-width="2.4" fill="none"/><text x="110" y="100" font-family="var(--f-mono)" font-size="11" fill="var(--vcol)">Xm</text>
+          <rect x="420" y="70" width="40" height="40" rx="4" fill="var(--panel-2)" stroke="var(--wire)" stroke-width="2"/><text x="440" y="95" text-anchor="middle" font-family="var(--f-mono)" font-size="11" fill="var(--ink)">Load</text><path d="M440 40 V70 M440 110 V140" stroke="var(--wire)" stroke-width="2"/>
+          <text x="490" y="95" font-family="var(--f-mono)" font-size="12" fill="var(--muted)">V2</text>
+          <text x="30" y="162" font-family="var(--f-mono)" font-size="10" fill="var(--vcol)">No-load test finds Rc, Xm (iron loss)</text><text x="270" y="162" font-family="var(--f-mono)" font-size="10" fill="var(--icol)">Load test shows Req, Xeq effects</text>
+        </svg>
+      </div>
+      <div class="fx">
+        <div><code>Iw = I0 cos φ0, Iμ = I0 sin φ0</code><span>Loss and magnetising parts of I0</span></div>
+        <div><code>Wi ≈ W0</code><span>Core loss: constant at rated voltage</span></div>
+        <div><code>Pcu = I² Req</code><span>Copper loss rises with load²</span></div>
+        <div><code>x(ηmax) = √(Wi / Pcu,FL)</code><span>Fraction of full load for max efficiency</span></div>
+      </div>
+      <p class="note">Why the LV side for the no-load test? Rated LV voltage (115 V) is lower and safer to apply and measure. The core flux is the same whichever winding is supplied at its rated voltage.</p>
+    </div>
+    <div class="panel">
+      <div class="safety"><h3>Safety precautions</h3><ul>
+        <li>Ensure all connections are tight before energising.</li>
+        <li>Wattmeter current coil must be in series and voltage coil in parallel.</li>
+        <li>Start with the variac at zero and increase gradually.</li>
+        <li>Do not exceed rated current on the load test.</li>
+        <li>Switch off before changing connections or load.</li>
+        <li>The open HV winding in the no-load test is live at 230 V: do not touch its terminals.</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function fit(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return d}
+
+/* ============ TRANSFORMER MODEL (LV-referred) ============ */
+const T={S:1000,VH:230,VL:115,a:2,Wi:12,I0:0.40,Req:0.396,Xeq:0.55};
+T.Gc=T.Wi/T.VL**2;T.Bm=Math.sqrt(T.I0**2-(T.Wi/T.VL)**2)/T.VL;
+const sat=v=>0.7+0.3*Math.pow(v,8);
+const cmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cdiv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+const S={mode:'nl',wire:{am:'s',vm:'p',cc:'s',pc:'p'},tight:false,wt:'lpf',ir:1,vr:150,mcb:false,V:0,load:0,trip:false,nl:[],ol:[],loadWarned:false,pVi:0};
+
+function solve(){
+  const V=S.mcb&&!S.trip?S.V:0,w=S.wire;
+  const out={V1:V,I1:0,W1:0,V2:0,I2:0,phI:0,I0c:[0,0],I2c:[0,0],short:false,starved:false};
+  if(!S.mcb)return out;
+  if(w.am==='p'||w.cc==='p'){out.short=true;return out}
+  if(w.vm==='s'||w.pc==='s'){out.starved=true;out.V1=w.vm==='s'?V:0;return out}
+  if(S.mode==='nl'){
+    const v=V/T.VL,I0=[T.Gc*V,-T.Bm*V*sat(v)];
+    Object.assign(out,{I1:Math.hypot(...I0),W1:V*I0[0],V2:V*T.a,phI:Math.atan2(I0[1],I0[0]),I0c:I0});
+  }else{
+    const V1p=V/T.a,v=V/T.VH,I0p=[T.Gc*V1p,-T.Bm*V1p*sat(v)];
+    let I2=[0,0],V2=V1p;
+    if(S.load>0){const RL=T.VL**2/(S.load*T.S);I2=cdiv([V1p,0],[RL+T.Req,T.Xeq]);V2=Math.hypot(...I2)*RL}
+    const I1p=[I2[0]+I0p[0],I2[1]+I0p[1]],I1=[I1p[0]/T.a,I1p[1]/T.a];
+    Object.assign(out,{I1:Math.hypot(...I1),W1:V*I1[0],V2,I2:Math.hypot(...I2),phI:Math.atan2(I1[1],I1[0]),I0c:[I0p[0]/T.a,I0p[1]/T.a],I2c:[I2[0]/T.a,I2[1]/T.a]});
+  }
+  return out;
+}
+const wFS=()=>S.vr*S.ir*(S.wt==='lpf'?0.2:1);
+const wRead=W=>{const fs=wFS(),div=fs/60,q=Math.round(W/(div/2))*(div/2);return{fs,div,read:q,ovr:W>fs*1.02}};
+
+/* ============ SCHEMATIC ============ */
+function meterSym(x,y,lab,col){return`<circle cx="${x}" cy="${y}" r="15" fill="var(--panel)" stroke="${col}" stroke-width="2.5"/><text x="${x}" y="${y+4}" text-anchor="middle" style="fill:${col};font-weight:700;font-size:12px">${lab}</text>`}
+function drawSch(r){
+  const w=S.wire,nl=S.mode==='nl',bad=c=>c?' bad':'';
+  let s=`<svg viewBox="0 0 560 250" role="img" aria-label="Test circuit">
+   <rect x="10" y="70" width="56" height="90" rx="6" fill="var(--panel)" stroke="var(--ink)"/><text x="38" y="102" text-anchor="middle" style="fill:var(--ink);font-weight:700">AC</text><text x="38" y="118" text-anchor="middle">230 V</text><text x="38" y="132" text-anchor="middle">50 Hz</text>
+   <rect x="74" y="58" width="24" height="24" rx="3" fill="${S.mcb?(S.trip?'var(--bad)':'var(--ok)'):'var(--panel)'}" stroke="var(--ink)"/><text x="86" y="52" text-anchor="middle">MCB</text>
+   <path class="w" d="M66 70 H74 M98 70 H120"/><path class="w" d="M66 160 H120"/>
+   <rect x="120" y="58" width="50" height="114" rx="6" fill="var(--panel)" stroke="var(--ink)"/><text x="145" y="112" text-anchor="middle" style="fill:var(--ink);font-weight:600">Variac</text><text x="145" y="128" text-anchor="middle">${S.V} V</text>
+   <path class="w" d="M170 70 H190"/><path class="w" d="M170 160 H420"/>`;
+  // wattmeter CC (series in top line) region 190-250, ammeter 270-300
+  if(w.cc==='s')s+=`<rect x="190" y="62" width="44" height="16" rx="3" fill="var(--panel)" stroke="var(--wcol)" stroke-width="2.5"/><text x="212" y="57" text-anchor="middle" style="fill:var(--wcol)">W: CC</text><path class="w" d="M234 70 H258"/>`;
+  else s+=`<path class="w" d="M190 70 H258"/><rect x="196" y="100" width="16" height="44" rx="3" fill="var(--panel)" stroke="var(--bad)" stroke-width="2.5"/><path class="w bad" d="M204 70 V100 M204 144 V160"/><text x="216" y="126" style="fill:var(--bad)">CC across supply!</text>`;
+  if(w.am==='s')s+=meterSym(273,70,'A1','var(--icol)')+`<path class="w" d="M288 70 H340"/>`;
+  else s+=`<path class="w" d="M258 70 H340"/>`+meterSym(290,115,'A1','var(--bad)')+`<path class="w bad" d="M290 70 V100 M290 130 V160"/>`;
+  // V and PC across primary at x 320/345
+  if(w.vm==='p')s+=meterSym(318,115,'V1','var(--vcol)')+`<path class="w" d="M318 70 V100 M318 130 V160"/>`;
+  else s+=`<text x="300" y="196" style="fill:var(--bad)">V1 in series: transformer starved</text>`;
+  if(w.pc==='p')s+=`<rect x="338" y="96" width="14" height="38" rx="3" fill="var(--panel)" stroke="var(--wcol)" stroke-width="2.5"/><path class="w" d="M345 70 V96 M345 134 V160"/><text x="356" y="118" style="fill:var(--wcol)">PC</text>`;
+  else s+=`<text x="300" y="212" style="fill:var(--bad)">W: PC in series</text>`;
+  // transformer
+  s+=`<path class="w" d="M340 70 H400 V88 M400 142 V160 M400 160 H420"/>
+   <rect x="412" y="74" width="10" height="84" fill="var(--core)"/><rect x="428" y="74" width="10" height="84" fill="var(--core)"/>
+   <path d="M400 88 ${[0,1,2,3,4].map(i=>`a7 6 0 0 1 0 12`).join(' ')}" stroke="var(--copper)" stroke-width="3" fill="none" transform="translate(4 0)"/>
+   <path d="M452 88 ${[0,1,2,3,4].map(i=>`a7 6 0 0 0 0 12`).join(' ')}" stroke="var(--copper)" stroke-width="3" fill="none" transform="translate(-4 0)"/>
+   <text x="402" y="68" text-anchor="end">${nl?'LV 115 V':'HV 230 V'}</text><text x="452" y="68">${nl?'HV 230 V':'LV 115 V'}</text>
+   <path class="w" d="M448 88 V70 H500 M448 142 V160 H500"/>`;
+  s+=meterSym(500,115,'V2','var(--vcol)')+`<path class="w" d="M500 70 V100 M500 130 V160"/>`;
+  if(!nl){s+=meterSym(470,70,'A2','var(--icol)');s+=`<rect x="520" y="90" width="30" height="50" rx="3" fill="${S.load>0?'var(--hl)':'var(--panel)'}" stroke="var(--ink)"/><text x="535" y="152" text-anchor="middle">load</text><path class="w" d="M500 70 H535 V90 M535 140 V160 H500"/>`}
+  else s+=`<text x="470" y="186" text-anchor="middle">HV open (voltmeter only)</text>`;
+  if(r&&r.I1>0.05&&!r.short&&!r.starved)s+=`<path class="flow" style="--dur:${clamp(1.6-r.I1/4,0.3,1.6)}s" d="M98 70 H400 V88 M400 142 V160 H66"/>`;
+  s+=`</svg>`;$('#sch').innerHTML=s;
+}
+
+/* ============ WATTMETER DIAL ============ */
+function drawDial(W,wr){
+  const fs=wr.fs,ang=v=>-60+120*clamp(v/fs,0,1.05),P=(r,a)=>[110+r*Math.sin(a*Math.PI/180),125-r*Math.cos(a*Math.PI/180)];
+  let s=`<rect x="4" y="4" width="212" height="132" rx="10" fill="var(--dial)" stroke="var(--ink)"/>`;
+  for(let i=0;i<=60;i++){const a=ang(fs*i/60),[x1,y1]=P(i%10?94:88,a),[x2,y2]=P(100,a);s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--dial-ink)" stroke-width="${i%10?0.8:1.6}"/>`;
+    if(i%10===0){const[tx,ty]=P(76,a);s+=`<text x="${tx.toFixed(1)}" y="${(ty+3).toFixed(1)}" text-anchor="middle" font-family="var(--f-mono)" font-size="9" fill="var(--dial-ink)">${+(fs*i/60).toFixed(1)}</text>`}}
+  const[nx,ny]=P(98,ang(W));
+  s+=`<text x="110" y="84" text-anchor="middle" font-family="var(--f-display)" font-size="14" font-weight="700" fill="var(--dial-ink)">WATTS · ${S.wt.toUpperCase()}</text>
+   <text x="110" y="100" text-anchor="middle" font-family="var(--f-mono)" font-size="9" fill="var(--dial-ink)">${S.vr} V × ${S.ir} A${S.wt==='lpf'?' × 0.2':''} = ${fs} W FS</text>
+   <line x1="110" y1="125" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--needle)" stroke-width="2.2"/><circle cx="110" cy="125" r="5" fill="var(--dial-ink)"/>`;
+  $('#wDial').innerHTML=s;
+  $('#wInfo').innerHTML=`Full scale <b>${fs} W</b>, 60 divisions of ${+(wr.div).toFixed(2)} W. Reading to half a division: <b>${wr.read.toFixed(2)} W</b> (±${(wr.div/2).toFixed(2)} W, ${W>0.5?((wr.div/2)/W*100).toFixed(1)+' % of reading':'–'}).`;
+}
+
+/* ============ PHASOR ============ */
+const ph=$('#ph');
+function drawPh(r){
+  const d=fit(ph),g=ph.getContext('2d'),W=ph.width,H=ph.height;g.clearRect(0,0,W,H);
+  const ox=40*d,oy=H*0.32,Lv=W*0.6;
+  const arrow=(x0,y0,x1,y1,col,lab,dash,dy=0)=>{g.strokeStyle=col;g.fillStyle=col;g.lineWidth=2.6*d;g.setLineDash(dash?[5*d,4*d]:[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);
+    const a=Math.atan2(y1-y0,x1-x0);g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-10*d*Math.cos(a-.4),y1-10*d*Math.sin(a-.4));g.lineTo(x1-10*d*Math.cos(a+.4),y1-10*d*Math.sin(a+.4));g.fill();
+    g.font=`600 ${11*d}px "JetBrains Mono",monospace`;g.textAlign='left';g.fillText(lab,x1+6*d,y1+(y1>y0?12*d:-4*d)+dy*d)};
+  if(!r||r.V1<1||r.short||r.starved){g.fillStyle=css('--muted');g.font=`${12*d}px "Barlow",sans-serif`;g.textAlign='center';g.fillText('Energise the transformer to see V and I phasors',W/2,H/2);return}
+  arrow(ox,oy,ox+Lv,oy,css('--vcol'),`V1 ${r.V1.toFixed(0)} V`);
+  const Imax=Math.max(r.I1,0.1),k=(H*0.55)/Imax,re=r.I1*Math.cos(r.phI),im=r.I1*Math.sin(r.phI);
+  if(S.mode==='nl'){const iw=r.I0c[0],iu=-r.I0c[1];
+    arrow(ox,oy,ox+iw*k,oy,css('--ok'),`Iw ${iw.toFixed(3)} A`,true);arrow(ox+iw*k,oy,ox+iw*k,oy+iu*k,css('--mid'),`Iμ ${iu.toFixed(3)} A`,true);
+    arrow(ox,oy,ox+re*k,oy-im*k,css('--icol'),`I0 ${r.I1.toFixed(3)} A`);
+    g.fillStyle=css('--muted');g.font=`${11*d}px "JetBrains Mono",monospace`;g.fillText(`φ0 = ${(-r.phI*180/Math.PI).toFixed(1)}° lag · cos φ0 = ${Math.cos(r.phI).toFixed(3)}`,ox,H-10*d);
+  }else{const i2=r.I2c,i0=r.I0c,k2=k;
+    arrow(ox,oy,ox+i2[0]*k2,oy-i2[1]*k2,css('--accent'),`I2' ${Math.hypot(...i2).toFixed(2)} A`,true,-16);
+    arrow(ox+i2[0]*k2,oy-i2[1]*k2,ox+(i2[0]+i0[0])*k2,oy-(i2[1]+i0[1])*k2,css('--mid'),`I0`,true);
+    arrow(ox,oy,ox+re*k,oy-im*k,css('--icol'),`I1 ${r.I1.toFixed(2)} A`,false,8);
+    g.fillStyle=css('--muted');g.font=`${11*d}px "JetBrains Mono",monospace`;g.fillText(`I1 = I2' + I0 · pf = ${Math.cos(r.phI).toFixed(3)} lag`,ox,H-10*d);
+  }
+}
+
+/* ============ CONTROLS ============ */
+let flash=null,flashT=0;const say=(k,t)=>{flash=[k,t];flashT=performance.now()};
+function setSegV(sel,v){$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)))}
+$$('[data-w]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(S.mcb){say('bad','Switch off (open the MCB) before changing connections.');refresh();return}S.wire[g.dataset.w]=b.dataset.v;refresh()}));
+$('#tight').onchange=e=>{S.tight=e.target.checked;refresh()};
+$$('#wtSeg button').forEach(b=>b.onclick=()=>{S.wt=b.dataset.v;refresh()});
+$$('#irSeg button').forEach(b=>b.onclick=()=>{S.ir=+b.dataset.v;refresh()});
+$$('#vrSeg button').forEach(b=>b.onclick=()=>{S.vr=+b.dataset.v;refresh()});
+$$('#tabs button').forEach(b=>b.onclick=()=>{if(S.mcb){say('bad','Switch off before rewiring for the other test.');refresh();return}S.mode=b.dataset.m;S.load=0;refresh()});
+$('#mcbOn').onclick=()=>{
+  if(!S.tight){say('bad','Check all connections are tight before energising.');$('#gWire').classList.add('focus');setTimeout(()=>$('#gWire').classList.remove('focus'),1500);refresh();return}
+  if(S.V>2){say('bad','Turn the variac to zero before closing the MCB. Always start at zero and increase gradually.');refresh();return}
+  S.mcb=true;S.trip=false;flash=null;refresh()};
+$('#mcbOff').onclick=()=>{clearInterval(rampT);S.mcb=false;S.trip=false;refresh()};
+const setV=v=>{const prev=S.V;S.V=clamp(Math.round(v),0,260);if(S.mcb&&S.V-prev>60)say('warn','Increase the voltage gradually, not in one big step.');refresh()};
+$('#sV').oninput=e=>setV(+e.target.value);
+$$('[data-dv]').forEach(b=>b.onclick=()=>setV(S.V+ +b.dataset.dv));
+let rampT=null;const ramp=target=>{clearInterval(rampT);rampT=setInterval(()=>{const d=target-S.V;if(Math.abs(d)<1){S.V=target;clearInterval(rampT);refresh();return}S.V=Math.round(S.V+Math.sign(d)*Math.min(Math.abs(d),6));refresh()},70)};
+$('#toRated').onclick=()=>ramp(S.mode==='nl'?T.VL:T.VH);$('#toZero').onclick=()=>ramp(0);
+const LOADS=[0,.25,.5,.75,1,1.25];
+$('#loads').innerHTML=LOADS.map(l=>`<button data-l="${l}">${l*100}%<small>${(l*8.7).toFixed(1)} A</small></button>`).join('');
+$$('#loads button').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(S.mcb&&!S.loadWarned){say('warn','Task card: switch off before changing load. (Allowed here for speed. On the bench, open the MCB first.)');S.loadWarned=true}
+  if(l>1)say('bad','125 % exceeds rated current. Do not exceed rated current on the load test.');S.load=l;refresh()});
+
+/* ============ MESSAGES ============ */
+let R={};
+function messages(r){const m=[];if(flash&&performance.now()-flashT<9000)m.push(flash);
+  if(S.trip)m.push(['bad','MCB tripped: short circuit. A current coil or ammeter was connected across the supply. Switch off, correct the wiring (current coils in SERIES), then reset.']);
+  if(!S.mcb){m.push(['info',S.mode==='nl'?'No-load test: supply on LV (115 V), HV open. Check the connections, then close the MCB with the variac at zero.':'On-load test: supply on HV (230 V), load on LV. Choose instrument ranges for full-load current (4.35 A primary).']);return m}
+  if(r.starved)m.push(['bad','A voltmeter or wattmeter voltage coil is in series. Its high resistance starves the transformer, so the readings are meaningless. Switch off and connect it in PARALLEL.']);
+  if(R.wOvr)m.push(['bad',`Wattmeter over-range (${R.W.toFixed(0)} W > ${wFS()} W full scale). ${S.wt==='lpf'?'An LPF wattmeter is for low power factor (no-load) only. Use a UPF wattmeter for the load test.':'Select a higher range.'}`]);
+  if(R.iOvr)m.push(['bad',`Current ${r.I1.toFixed(2)} A is above the ${S.ir} A range. Switch off and select a higher current range.`]);
+  if(R.vOvr)m.push(['bad',`Voltage above the ${S.vr} V range. Switch to the 300 V range.`]);
+  if(S.mode==='nl'&&S.V>T.VL*1.05)m.push(['warn','Above rated LV voltage: the core saturates and no-load current rises sharply. Bring it back to 115 V.']);
+  if(S.mode==='ol'&&S.V>T.VH*1.05)m.push(['warn','Above rated HV voltage.']);
+  if(S.mode==='nl'&&S.wt==='upf'&&S.V>100)m.push(['warn',`UPF wattmeter on the no-load test: the core loss uses only ${(R.W/wFS()*100).toFixed(0)} % of the scale, so reading error is large. Use the LPF wattmeter.`]);
+  if(S.mode==='ol'&&S.load>1)m.push(['bad','Overload: above rated secondary current.']);
+  if(!m.length){const rated=S.mode==='nl'?T.VL:T.VH;m.push(Math.abs(S.V-rated)<1.5?['ok',`At rated voltage (${rated} V). Readings are steady: record them.`]:['info',`Raise the variac gradually to rated ${S.mode==='nl'?'LV':'HV'} voltage (${rated} V).`])}
+  return m}
+
+/* ============ REFRESH ============ */
+function refresh(){
+  let r=solve();
+  if(r.short&&S.mcb&&S.V>2&&!S.trip){S.trip=true;say('bad','Bang! The MCB tripped the moment voltage was applied.');r=solve()}
+  if(S.trip)r={V1:0,I1:0,W1:0,V2:0,I2:0,phI:0,I0c:[0,0],I2c:[0,0]};
+  const wr=wRead(r.W1);R={W:r.W1,wOvr:wr.ovr,iOvr:r.I1>S.ir*1.02,vOvr:r.V1>S.vr*1.02||r.V2>(S.mode==='nl'?300:150)*1.02};
+  // tabs etc.
+  $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===S.mode));
+  $('#modeChip').textContent=S.mode==='nl'?'No-load test':'On-load test';
+  Object.entries(S.wire).forEach(([k,v])=>$$(`[data-w="${k}"] button`).forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===v);b.disabled=S.mcb}));
+  setSegV('#wtSeg',S.wt);setSegV('#irSeg',S.ir);setSegV('#vrSeg',S.vr);
+  $('#tight').checked=S.tight;$('#mcbOn').disabled=S.mcb;$('#mcbOff').disabled=!S.mcb;
+  $('#mcbTxt').textContent=S.trip?'MCB TRIPPED':S.mcb?'MCB closed: circuit live':'MCB open';
+  $('#sV').value=S.V;$('#oV').textContent=S.V+' V';$('#sV').max=S.mode==='nl'?140:260;
+  $('#gLoad').hidden=S.mode!=='ol';$$('#loads button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===S.load));
+  // meters
+  const put=(id,txt,off,ovr)=>{const e=$('#'+id);e.classList.toggle('off',!!off);e.classList.toggle('ovr',!!ovr);e.querySelector('.v').textContent=txt};
+  const live=S.mcb&&!S.trip;
+  put('mV1',live?r.V1.toFixed(1)+' V':'0 V',!live,R.vOvr&&r.V1>S.vr);
+  put('mI1',live?(R.iOvr?'OVR':r.I1.toFixed(3)+' A'):'0 A',!live,R.iOvr);
+  put('mW1',live?(wr.ovr?'OVR':wr.read.toFixed(2)+' W'):'0 W',!live,wr.ovr);
+  put('mV2',live?r.V2.toFixed(1)+' V':'0 V',!live);
+  put('mI2',S.mode==='ol'&&live?r.I2.toFixed(2)+' A':'–',S.mode!=='ol'||!live);
+  put('mPF',live&&r.I1>0.01?(Math.min(1,wr.read/(r.V1*r.I1))).toFixed(3):'–',!live);
+  $('#mV1 .l').textContent=S.mode==='nl'?'V0 (LV)':'V1 (HV)';$('#mI1 .l').textContent=S.mode==='nl'?'I0 (LV)':'I1 (HV)';$('#mW1 .l').textContent=S.mode==='nl'?'W0 core loss':'W1 input';$('#mV2 .l').textContent=S.mode==='nl'?'V2 (HV open)':'V2 (LV)';
+  drawDial(live?Math.min(r.W1,wr.fs*1.05):0,wr);drawSch(live?r:null);drawPh(live?r:null);
+  $('#msgs').innerHTML=messages(r).slice(0,3).map(([c,t])=>`<div class="msg ${c==='info'?'':c}">${t}</div>`).join('');
+  const canRec=live&&!r.starved&&!wr.ovr&&!R.iOvr&&r.V1>1;$('#recBtn').disabled=!canRec;
+  $('#recHint').textContent=canRec?'':'Energise with correct wiring and ranges to record.';
+  S.r=r;S.wr=wr;
+}
+
+/* ============ RECORDING ============ */
+$('#recBtn').onclick=()=>{const r=S.r,wr=S.wr;
+  if(S.mode==='nl'){S.nl.push({V:r.V1,I:+r.I1.toFixed(3),W:wr.read,V2:r.V2,wt:S.wt});say('ok','No-load reading recorded.')}
+  else{S.ol.push({load:S.load,V1:r.V1,I1:+r.I1.toFixed(3),W1:wr.read,V2:+r.V2.toFixed(1),I2:+r.I2.toFixed(2)});say('ok','Load reading recorded.')}
+  renderNL();renderOL();refresh()};
+$('#clrBtn').onclick=()=>{S.nl=[];S.ol=[];renderNL();renderOL()};
+const ratedNL=()=>[...S.nl].reverse().find(x=>Math.abs(x.V-T.VL)<2);
+function renderNL(){
+  $('#nlLog').innerHTML=S.nl.length?S.nl.map((x,i)=>`<tr><td>${i+1}${x.wt==='upf'?' (UPF)':''}</td><td>${x.V.toFixed(1)} V</td><td>${x.I.toFixed(3)} A</td><td>${x.W.toFixed(2)} W</td><td>${x.V2.toFixed(1)} V</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No readings yet. Do the no-load test at 115 V and record.</td></tr>';
+}
+function nlCalc(){const x=ratedNL();if(!x)return null;const c=x.W/(x.V*x.I),s=Math.sqrt(Math.max(0,1-c*c));return{x,c,Iw:x.I*c,Iu:x.I*s,ratio:x.V2/x.V,R0:x.V/(x.I*c),X0:x.V/(x.I*s)}}
+$('#exChk').onclick=()=>{const k=nlCalc();if(!k){['r1','r2','r3','r4'].forEach(id=>{$('#'+id).className='r bad';$('#'+id).textContent='Record a no-load reading at 115 V first.'});return}
+  const chk=(i,v,ans,tol)=>{const g=parseFloat($('#e'+i).value),ok=isFinite(g)&&Math.abs(g-ans)<=tol*Math.abs(ans)+1e-4,e=$('#r'+i);if(!$('#e'+i).value){e.textContent='';return}e.className='r '+(ok?'ok':'bad');e.textContent=(ok?'✓ ':'✗ ')+v};
+  chk(1,k.c.toFixed(3),k.c,0.04);chk(2,k.Iw.toFixed(3)+' A',k.Iw,0.05);chk(3,k.Iu.toFixed(3)+' A',k.Iu,0.04);chk(4,k.ratio.toFixed(2),k.ratio,0.02)};
+$('#exShow').onclick=()=>{const k=nlCalc(),w=$('#exWork');w.hidden=false;if(!k){w.textContent='Record a no-load reading at rated voltage (115 V) first.';return}
+  w.innerHTML=`<div>cos φ0 = W0 / (V0 × I0) = ${k.x.W.toFixed(2)} / (${k.x.V.toFixed(1)} × ${k.x.I.toFixed(3)}) = <b>${k.c.toFixed(3)}</b> → φ0 = ${(Math.acos(k.c)*180/Math.PI).toFixed(1)}°</div>
+   <div>Iw = I0 cos φ0 = ${k.x.I.toFixed(3)} × ${k.c.toFixed(3)} = <b>${k.Iw.toFixed(3)} A</b> (supplies core loss)</div>
+   <div>Iμ = I0 sin φ0 = ${k.x.I.toFixed(3)} × ${Math.sqrt(1-k.c*k.c).toFixed(3)} = <b>${k.Iu.toFixed(3)} A</b> (magnetises the core)</div>
+   <div>R0 = V0 / Iw = ${k.R0.toFixed(0)} Ω · X0 = V0 / Iμ = ${k.X0.toFixed(0)} Ω</div>
+   <div>Turns ratio = ${k.x.V2.toFixed(1)} / ${k.x.V.toFixed(1)} = <b>${k.ratio.toFixed(2)}</b> · I0 = ${(k.x.I/8.7*100).toFixed(1)} % of rated LV current</div>
+   ${k.x.wt==='upf'?'<div style="color:var(--bad)">This reading was taken with a UPF wattmeter: expect a large error in cos φ0.</div>':''}`};
+function renderOL(){
+  const nl0=[...S.ol].reverse().find(x=>x.load===0),Wi=(nlCalc()?.x.W)??T.Wi;
+  const rows=S.ol.map(x=>{const P2=x.V2*x.I2,eta=x.W1>0?P2/x.W1*100:0,reg=nl0&&x.load>0?(nl0.V2-x.V2)/x.V2*100:null;return{...x,P2,eta,reg}});
+  $('#olLog').innerHTML=rows.length?rows.map(x=>`<tr><td>${x.load*100}%</td><td>${x.V1.toFixed(0)}</td><td>${x.I1.toFixed(2)}</td><td>${x.W1.toFixed(0)}</td><td>${x.V2.toFixed(1)}</td><td>${x.I2.toFixed(2)}</td><td>${x.P2.toFixed(0)}</td><td>${x.load>0?x.eta.toFixed(1):'–'}</td><td>${x.reg===null?'–':x.reg.toFixed(2)}</td></tr>`).join(''):'<tr><td colspan="9" class="empty">No readings yet. Record no-load (V2NL) first, then each load step.</td></tr>';
+  const fl=[...rows].reverse().find(x=>x.load===1);
+  const pcu=fl?fl.W1-fl.P2-Wi:null;
+  $('#olCalc').innerHTML=fl&&nl0?`<div>Full load: η = P2 / W1 × 100 = ${fl.P2.toFixed(0)} / ${fl.W1.toFixed(0)} × 100 = <b>${fl.eta.toFixed(1)} %</b></div>
+     <div>Regulation = (V2NL − V2FL) / V2FL × 100 = (${nl0.V2.toFixed(1)} − ${fl.V2.toFixed(1)}) / ${fl.V2.toFixed(1)} × 100 = <b>${fl.reg.toFixed(2)} %</b></div>
+     <div>Cu loss at full load ≈ W1 − P2 − Wi = ${fl.W1.toFixed(0)} − ${fl.P2.toFixed(0)} − ${Wi.toFixed(1)} = ${pcu.toFixed(1)} W</div>
+     <div>Max efficiency where Cu loss = iron loss: x = √(Wi / Pcu,FL) = √(${Wi.toFixed(1)} / ${Math.max(pcu,1).toFixed(1)}) = <b>${Math.sqrt(Wi/Math.max(pcu,1)).toFixed(2)}</b> of full load (≈ ${(Math.sqrt(Wi/Math.max(pcu,1))*1000).toFixed(0)} W)</div>`
+    :`<div>Record the no-load secondary voltage (V2NL) and the 100 % load reading to see efficiency, regulation and the max-efficiency point.</div>`;
+  drawEff(rows,Wi);drawReg(rows);
+}
+function axes(g,d,W,H,l,b,t,r,xt,yt,X,Y,xl,yl){g.strokeStyle=css('--line');g.lineWidth=d;g.beginPath();xt.forEach(v=>{g.moveTo(X(v),t);g.lineTo(X(v),H-b)});yt.forEach(v=>{g.moveTo(l,Y(v));g.lineTo(W-r,Y(v))});g.stroke();
+  g.fillStyle=css('--muted');g.font=`${9.5*d}px "JetBrains Mono",monospace`;g.textAlign='center';xt.forEach(v=>g.fillText(xl(v),X(v),H-b+13*d));g.textAlign='right';yt.forEach(v=>g.fillText(yl(v),l-4*d,Y(v)+3*d))}
+function theory(x){if(x<=0)return{eta:0,reg:0,P2:0};const RL=T.VL**2/(x*T.S),I2=cdiv([T.VL,0],[RL+T.Req,T.Xeq]),i=Math.hypot(...I2),V2=i*RL,P2=V2*i,eta=P2/(P2+T.Wi+i*i*T.Req)*100;return{eta,reg:(T.VL-V2)/V2*100,P2}}
+function drawEff(rows,Wi){const c=$('#cEff'),d=fit(c),g=c.getContext('2d'),W=c.width,H=c.height,l=36*d,r=8*d,t=8*d,b=20*d;g.clearRect(0,0,W,H);
+  const X=p=>l+p/1300*(W-l-r),Y=e=>t+(100-clamp(e,80,100))/20*(H-t-b);axes(g,d,W,H,l,b,t,r,[0,400,800,1200],[80,85,90,95,100],X,Y,v=>v+'W',v=>v+'%');
+  g.strokeStyle=css('--line');g.lineWidth=1.5*d;g.setLineDash([4*d,3*d]);g.beginPath();for(let x=0.02;x<=1.25;x+=0.02){const th=theory(x);x<0.03?g.moveTo(X(th.P2),Y(th.eta)):g.lineTo(X(th.P2),Y(th.eta))}g.stroke();g.setLineDash([]);
+  const pts=rows.filter(x=>x.load>0).sort((a,b)=>a.P2-b.P2);g.strokeStyle=css('--accent');g.lineWidth=2.4*d;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(X(p.P2),Y(p.eta)):g.moveTo(X(p.P2),Y(p.eta)));g.stroke();
+  pts.forEach(p=>{g.fillStyle=css('--accent');g.beginPath();g.arc(X(p.P2),Y(p.eta),3.5*d,0,7);g.fill()});
+  const xm=Math.sqrt(T.Wi/(T.Req*8.7*8.7)),pm=theory(xm);g.fillStyle=css('--ok');g.beginPath();g.arc(X(pm.P2),Y(pm.eta),4*d,0,7);g.fill();g.font=`${9.5*d}px "JetBrains Mono",monospace`;g.textAlign='center';g.fillText('η max',X(pm.P2),Y(pm.eta)-7*d)}
+function drawReg(rows){const c=$('#cReg'),d=fit(c),g=c.getContext('2d'),W=c.width,H=c.height,l=36*d,r=8*d,t=8*d,b=20*d;g.clearRect(0,0,W,H);
+  const X=x=>l+x/1.25*(W-l-r),Y=v=>t+(5-clamp(v,0,5))/5*(H-t-b);axes(g,d,W,H,l,b,t,r,[0,.25,.5,.75,1,1.25],[0,1,2,3,4,5],X,Y,v=>v*100+'%',v=>v+'%');
+  g.strokeStyle=css('--line');g.lineWidth=1.5*d;g.setLineDash([4*d,3*d]);g.beginPath();for(let x=0;x<=1.25;x+=0.05){const th=theory(x);x===0?g.moveTo(X(0),Y(0)):g.lineTo(X(x),Y(th.reg))}g.stroke();g.setLineDash([]);
+  const pts=rows.filter(x=>x.reg!==null).sort((a,b)=>a.load-b.load);g.strokeStyle=css('--icol');g.lineWidth=2.4*d;g.beginPath();g.moveTo(X(0),Y(0));pts.forEach(p=>g.lineTo(X(p.load),Y(p.reg)));if(pts.length)g.stroke();
+  pts.forEach(p=>{g.fillStyle=css('--icol');g.beginPath();g.arc(X(p.load),Y(p.reg),3.5*d,0,7);g.fill()})}
+
+/* ============ PROCEDURE ============ */
+const focus=id=>{$$('.focus').forEach(e=>e.classList.remove('focus'));const e=$('#'+id);if(e){e.classList.add('focus');setTimeout(()=>e.classList.remove('focus'),2600);e.scrollIntoView({behavior:'smooth',block:'center'})}};
+const off=()=>{S.mcb=false;S.trip=false};
+const STEPS=[
+ ['No-load test: connect voltmeter, ammeter and LPF wattmeter on the LV side; leave HV side open (voltmeter only).','One connection has been made wrongly. Find and correct it.',()=>{off();S.mode='nl';S.V=0;S.wire={am:'s',vm:'p',cc:'p',pc:'p'};S.tight=false;S.wt='lpf';S.ir=1;S.vr=150;focus('gWire')}],
+ ['Increase variac to rated LV voltage; record V0, I0, W0 and secondary voltage.','Close the MCB at zero, then raise gradually to 115 V.',()=>{S.mode='nl';S.wire={am:'s',vm:'p',cc:'s',pc:'p'};S.tight=true;S.wt='lpf';S.ir=1;S.vr=150;if(!S.mcb){S.V=0}focus('gSup')}],
+ ['Calculate cos φ0, Iw and Iμ.','Use the no-load results panel.',()=>focus('pNL')],
+ ['Reduce variac to zero and switch off.','Variac to zero, MCB open.',()=>{S.V=0;off();focus('gSup')}],
+ ['On-load test: connect primary instruments (V, A, UPF wattmeter) and secondary instruments (V, A) with load bank.','Check the ranges: full-load primary current is 4.35 A.',()=>{off();S.mode='ol';S.V=0;S.load=0;S.wire={am:'s',vm:'p',cc:'s',pc:'p'};S.tight=true;S.wt='upf';S.ir=1;S.vr=300;focus('gRange')}],
+ ['Apply rated voltage at no load; record secondary voltage V2NL.','Raise to 230 V with 0 % load, then record.',()=>{S.mode='ol';S.load=0;focus('gSup')}],
+ ['Apply load in steps (25, 50, 75, 100 % of rated current); record V1, I1, W1, V2, I2 at each step.','Record at each step.',()=>{S.mode='ol';focus('gLoad')}],
+ ['Calculate output power, efficiency and regulation for each step.','Calculated in the on-load results table.',()=>focus('pOL')],
+ ['Remove load, reduce voltage and switch off.','Load 0 %, variac 0, MCB open.',()=>{S.load=0;S.V=0;off();focus('gSup')}],
+ ['Plot efficiency vs output and regulation vs load.','Graphs build from your readings; the dashed line is theory.',()=>focus('pOL')]
+];
+$('#steps').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><span>${s[0]}<em>${s[1]}</em></span></button></li>`).join('');
+$$('#steps button').forEach(b=>b.onclick=()=>{$$('#steps button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','step');STEPS[+b.dataset.i][2]();refresh()});
+
+/* ============ QUIZ ============ */
+const QZ=[
+ ['In the no-load test, the wattmeter reading mainly represents:',['Copper loss','Core (iron) loss','Output power','Load loss'],1,'With no load current, I²R loss is tiny, so W0 ≈ iron loss.'],
+ ['Why is an LPF wattmeter used for the no-load test?',['It is cheaper','The power factor is low (about 0.2–0.3), so a UPF meter would deflect only slightly and read inaccurately','It measures current','It is safer'],1,'An LPF meter gives full deflection at low pf.'],
+ ['V0 = 115 V, I0 = 0.40 A, W0 = 12 W. What is cos φ0?',['0.26','0.104','0.40','0.96'],0,'12 / (115 × 0.40) = 0.26.'],
+ ['Why is core loss constant at all loads?',['It depends on current','It depends on voltage and frequency, which stay constant','The core is cooled','It is zero'],1,'Flux, and therefore hysteresis and eddy loss, depends on V and f.'],
+ ['V2NL = 115 V and V2FL = 111.5 V. What is the regulation?',['3.0 %','3.14 %','3.5 %','0.97 %'],1,'(115 − 111.5) / 111.5 × 100 = 3.14 %.'],
+ ['Maximum efficiency occurs when:',['Load is 100 %','Copper loss equals iron loss','Iron loss is zero','pf is zero'],1,'For this transformer that is at about 63 % load.'],
+ ['What happens if a wattmeter current coil is connected in parallel with the supply?',['It reads low','It acts as a short circuit and the MCB trips or the coil burns out','It reads correctly','Nothing'],1,'Current coils have very low resistance and must be in series.']
+];
+let score=0,ans=0;
+$('#quiz').innerHTML=QZ.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><p class="fb" hidden></p></div>`).join('');
+$$('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.dataset.done)return;q.dataset.done=1;ans++;const d=QZ[+q.dataset.i],ok=+b.dataset.j===d[2];if(ok)score++;
+  b.classList.add(ok?'right':'wrong');q.querySelectorAll('button')[d[2]].classList.add('right');const fb=q.querySelector('.fb');fb.hidden=false;fb.textContent=(ok?'Correct. ':'Not quite. ')+d[3];
+  $('#score').textContent=`${score} / ${QZ.length}`+(ans===QZ.length?(score===QZ.length?' · Excellent':' · Review and retry'):'')}));
+
+/* ============ BOOT ============ */
+refresh();renderNL();renderOL();
+setInterval(()=>{if(flash&&performance.now()-flashT>9000){flash=null;refresh()}},1000);
+const redraw=()=>{refresh();renderOL()};
+new ResizeObserver(()=>{drawPh(S.mcb&&!S.trip?S.r:null);renderOL()}).observe(document.body);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+
+</body></html>

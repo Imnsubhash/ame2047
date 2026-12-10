@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AC Motor Workshop TC-13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: task-card bench. Header, live simulation beside its controls, then record table, reference and quiz. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --panel-2:#f3f6f9; --ink:#15202b; --muted:#56626f; --line:#ccd4dc;
+  --accent:#1d4f91; --accent-soft:#dfe8f5; --on-accent:#ffffff; --hl:#e0a100;
+  --ok:#1d7f46; --ok-soft:#dff2e6; --mid:#a8670f; --mid-soft:#fbefd9; --bad:#b8322a; --bad-soft:#fbe6e3;
+  --steel:#9aa5b0; --steel-d:#5f6b77; --copper:#c46a2b; --carbon:#34363c; --alu:#cdd4db; --flux:#3b7dd8; --force:#c0392b;
+  --pa:#c0392b; --pb:#b98a00; --pc:#1d4f91;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --carbon:#202226; --alu:#8b97a3; --flux:#6aa6ff; --force:#ff7a6b;
+  --pa:#ff7a6b; --pb:#ffc93c; --pc:#7fb0ec;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --carbon:#202226; --alu:#8b97a3; --flux:#6aa6ff; --force:#ff7a6b;
+  --pa:#ff7a6b; --pb:#ffc93c; --pc:#7fb0ec;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;padding:20px 16px 48px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.15rem;font-weight:600;letter-spacing:.02em}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:68ch;color:var(--muted);margin-top:6px}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.grid2.wide{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media (max-width:960px){.grid2,.grid2.wide{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted)}
+.note{font-size:.8rem;color:var(--muted);font-style:italic}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:.74rem;padding:7px 10px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg button:disabled{opacity:.4;cursor:default}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center}
+.row .lab{font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.15}
+.row .lab small{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+@media (max-width:480px){.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.warn{background:transparent;border-color:var(--bad);color:var(--bad)}
+.btn.warn[aria-pressed="true"]{background:var(--bad);color:var(--panel)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn:disabled{opacity:.45;cursor:default}
+canvas{display:block;width:100%;max-width:100%}
+.ctrl{display:grid;grid-template-columns:130px minmax(0,1fr) 84px;align-items:center;gap:12px}
+.ctrl label{font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.15}
+.ctrl label span{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+.ctrl output{font-family:var(--f-mono);font-size:.9rem;text-align:right;font-variant-numeric:tabular-nums}
+.ctrl.off{opacity:.45}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:480px){.ctrl{grid-template-columns:92px minmax(0,1fr) 70px;gap:8px}}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0}
+.reads.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.reads div{background:var(--panel);padding:8px 10px;min-width:0}
+.reads dt{font-family:var(--f-mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.reads dd{margin:2px 0 0;font-family:var(--f-mono);font-size:.98rem;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.reads,.reads.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.explain{background:var(--accent-soft);border-radius:6px;padding:12px 14px;font-size:.93rem}
+.explain.bad{background:var(--bad-soft);color:var(--bad);font-weight:500}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border-radius:50%}
+.legend i.ln{height:3px;width:18px;border-radius:2px;vertical-align:middle}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.n{background:var(--panel-2);color:var(--muted)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:6px;max-height:420px}
+table.rec{border-collapse:collapse;width:100%;font-size:.86rem}
+table.rec th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-family:var(--f-mono);font-weight:600;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.rec td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}
+table.rec td.n{font-family:var(--f-mono);color:var(--muted)}
+table.rec td.empty{color:var(--muted);font-style:italic}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem}
+.checks li{display:flex;gap:10px;align-items:baseline}
+.checks li::before{content:"";flex:none;width:14px;height:14px;border:1.5px solid var(--muted);border-radius:3px;transform:translateY(2px)}
+.checks li.done{color:var(--ok)}
+.checks li.done::before{background:var(--ok);border-color:var(--ok)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:6px;align-content:start;font-size:.92rem}
+.fig{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:640px;height:auto}
+.fig text{font-family:var(--f-mono);font-size:12px;fill:var(--ink)}
+.fig text.cap{fill:var(--muted);font-size:11px}
+.info{display:grid;gap:10px;align-content:start}
+.info .nm{font-family:var(--f-display);font-size:1.6rem;font-weight:700;line-height:1.05}
+.info dl{margin:0;display:grid;gap:8px}
+.info dt{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.info dd{margin:0;font-size:.94rem}
+.q{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.q .opts{display:flex;flex-wrap:wrap;gap:6px}
+.q .opts button{font:inherit;font-size:.88rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer;text-align:left}
+.q .opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.q .opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.q .why{font-size:.88rem;color:var(--muted)}
+.qfoot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-family:var(--f-mono);font-size:.9rem;font-weight:600}
+</style>
+</head><body>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],TAU=Math.PI*2;
+function theme(){const s=getComputedStyle(document.documentElement),o={};
+  for(const k of['bg','panel','panel-2','ink','muted','line','accent','accent-soft','hl','ok','mid','bad','steel','steel-d','copper','carbon','alu','flux','force','pa','pb','pc'])
+    o[k.replace(/-(.)/g,(m,c)=>c.toUpperCase())]=s.getPropertyValue('--'+k).trim();
+  return o}
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return{g,w:r.width,h:r.height}}
+function seg(el,cb){el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cb(b.dataset.v)})}
+function setSeg(el,v){el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===String(v)?'true':'false'))}
+function arrow(g,x1,y1,x2,y2,col,lw){const a=Math.atan2(y2-y1,x2-x1),s=5+(lw||2)*1.6;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=lw||2;
+  g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+  g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-s*Math.cos(a-.45),y2-s*Math.sin(a-.45));g.lineTo(x2-s*Math.cos(a+.45),y2-s*Math.sin(a+.45));g.closePath();g.fill()}
+function quiz(el,qs){function build(){el.innerHTML='';let done=0,score=0;
+  const foot=document.createElement('div');foot.className='qfoot';
+  const sc=document.createElement('span'),rs=document.createElement('button');rs.type='button';rs.className='btn ghost sm';rs.textContent='Reset quiz';rs.onclick=build;
+  const show=()=>{sc.textContent='Score '+score+' / '+qs.length+(done===qs.length?(score===qs.length?' · all correct':' · read the explanations, then reset and retry'):'')};
+  qs.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+    d.innerHTML='<p><b>'+(i+1)+'.</b> '+q.q+'</p><div class="opts"></div><p class="why" hidden></p>';
+    const o=d.querySelector('.opts');
+    q.o.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+      b.onclick=()=>{if(d.dataset.done)return;d.dataset.done='1';done++;
+        if(j===q.a){score++;b.classList.add('right')}else{b.classList.add('wrong');o.children[q.a].classList.add('right')}
+        const w=d.querySelector('.why');w.hidden=false;w.textContent=q.why;show()};
+      o.appendChild(b)});
+    el.appendChild(d)});
+  foot.append(sc,rs);el.appendChild(foot);show()}
+  build()}
+function loop(fn){let last=performance.now();function f(t){const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);requestAnimationFrame(f)}requestAnimationFrame(f)}
+</script>
+<style>
+#rf{aspect-ratio:1/1;max-width:440px;margin:0 auto}
+.fig .part{cursor:pointer}
+.fig .part:hover>*{filter:brightness(1.12)}
+.fig .part.sel>*{stroke:var(--accent);stroke-width:3}
+.fig .part.good>*{stroke:var(--ok);stroke-width:3.5}
+.fig .part.badc>*{stroke:var(--bad);stroke-width:3.5}
+.fig .bal{cursor:pointer}
+.fig .bal circle{fill:var(--panel);stroke:var(--ink);stroke-width:1.3}
+.fig .bal line{stroke:var(--ink);stroke-width:1}
+.fig .bal text{font-size:11px;font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.fig.nobal .bal{display:none}
+.findbox{border:1px dashed var(--accent);border-radius:6px;padding:12px;background:var(--accent-soft);display:grid;gap:6px}
+.findbox .prompt{font-family:var(--f-display);font-size:1.5rem;font-weight:700;line-height:1.1}
+.ipl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;font-size:.86rem}
+.ipl li{display:flex;gap:8px;cursor:pointer;padding:3px 4px;border-radius:4px}
+.ipl li:hover{background:var(--panel-2)}
+.ipl b{font-family:var(--f-mono);font-size:.78rem;min-width:22px;color:var(--muted)}
+</style>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Task Card TC-13 · Syllabus 4.2.3.1.P13 · ATA 24</p>
+  <h1>AC Motor Workshop</h1>
+  <p class="lede">See how three-phase currents make a rotating magnetic field, then identify every part of a squirrel-cage induction motor on the cut-section drawing and test yourself.</p>
+  <div class="badge-row"><span class="tag">B2 Avionics</span><span class="tag">Electrical Fundamental-II</span><span class="tag">4 hrs</span><span class="tag">115/200 V · 400 Hz · 3-phase</span></div>
+</header>
+
+<div class="grid2">
+  <section class="panel">
+    <div class="phead"><h2>Rotating magnetic field</h2><span class="hint">Slowed down, drawn as a 2-pole equivalent</span></div>
+    <canvas id="rf" role="img" aria-label="Stator with three phase windings, the rotating flux arrow and the rotor following it"></canvas>
+    <div class="legend">
+      <span><i style="background:var(--pa)"></i>Phase A</span><span><i style="background:var(--pb)"></i>Phase B</span><span><i style="background:var(--pc)"></i>Phase C</span>
+      <span><i class="ln" style="background:var(--flux)"></i>Resultant flux</span><span><i class="ln" style="background:var(--hl)"></i>Rotor mark</span>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="phead"><h2>Supply and load</h2><span id="st" class="chip ok">Running</span></div>
+    <div class="row"><span class="lab">Frequency</span><div class="seg" id="sF"><button data-v="50" aria-pressed="false">50 Hz ground</button><button data-v="400" aria-pressed="true">400 Hz aircraft</button></div></div>
+    <div class="row"><span class="lab">Poles</span><div class="seg" id="sP"><button data-v="2" aria-pressed="false">2</button><button data-v="4" aria-pressed="true">4</button><button data-v="6" aria-pressed="false">6</button><button data-v="8" aria-pressed="false">8</button></div></div>
+    <div class="row"><span class="lab">Phase sequence<small>supply leads</small></span><div class="seg" id="sQ"><button data-v="1" aria-pressed="true">A-B-C</button><button data-v="-1" aria-pressed="false">Two leads interchanged</button></div></div>
+    <div class="ctrl"><label for="iL">Shaft load<span>percent of full load</span></label><input type="range" id="iL" min="0" max="100" step="1" value="50"><output id="oL"></output></div>
+    <div class="tools"><button class="btn" id="bOn" type="button">Switch off</button><button class="btn warn" id="bOpen" type="button" aria-pressed="false">Open one phase</button><button class="btn ghost" id="bPause" type="button">Pause animation</button></div>
+    <dl class="reads c4">
+      <div><dt>Synchronous speed</dt><dd id="rNs"></dd></div>
+      <div><dt>Rotor speed</dt><dd id="rNr"></dd></div>
+      <div><dt>Slip</dt><dd id="rS"></dd></div>
+      <div><dt>Rotor frequency</dt><dd id="rFr"></dd></div>
+    </dl>
+    <div class="explain" id="ex"></div>
+    <p class="note">Synchronous speed Ns = 120 × f ÷ P. Slip s = (Ns − Nr) ÷ Ns. Rotor frequency = s × f.</p>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="phead"><h2>Parts identification</h2>
+    <div class="seg" id="sMode"><button data-v="explore" aria-pressed="true">Explore</button><button data-v="find" aria-pressed="false">Find the part</button></div></div>
+  <div class="grid2 wide">
+    <div class="fig" id="fig"></div>
+    <div class="info" id="info"></div>
+  </div>
+  <ul class="ipl" id="ipl"></ul>
+</section>
+
+<section class="panel">
+  <h2>Identify the type of AC motor</h2>
+  <div class="tablewrap"><table class="rec"><thead><tr><th>Type</th><th>How to recognise the rotor</th><th>Starting</th><th>Speed</th><th>Typical aircraft use</th></tr></thead><tbody>
+    <tr><td><b>3-phase squirrel-cage induction</b></td><td>Solid bars joined by two end rings, no brushes or slip rings</td><td>Self-starting on a rotating field</td><td>Slightly below synchronous</td><td>Fuel boost pumps, hydraulic pumps, fans</td></tr>
+    <tr><td><b>3-phase wound-rotor (slip-ring)</b></td><td>Insulated three-phase winding, three slip rings and brushes</td><td>External rotor resistance gives high starting torque</td><td>Adjustable below synchronous</td><td>Rare on aircraft, common in ground equipment</td></tr>
+    <tr><td><b>Single-phase capacitor-start</b></td><td>Squirrel cage, plus a start winding, capacitor and centrifugal switch on the stator</td><td>Capacitor shifts the start-winding current to make a rotating field</td><td>Slightly below synchronous</td><td>Small fans, blowers, instruments</td></tr>
+    <tr><td><b>Synchronous</b></td><td>DC-excited poles or permanent magnets, often a damper cage</td><td>Starts on the damper cage, then locks in</td><td>Exactly synchronous</td><td>Clocks, timing devices, constant-speed drives</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="panel"><h2>Check your understanding</h2><div id="quiz"></div></section>
+</div>
+
+<script>
+/* ---------- rotating field ---------- */
+const F={f:400,P:4,load:.5,seq:1,open:false,on:true,rf:0,te:0,tr:0,pause:false};
+const rfc=$('#rf');
+function slips(){const s=.005+.055*F.load;return{s,s2:Math.min(.25,3*s+.03)}}
+function step(dt){const {s,s2}=slips();let tgt=0;
+  if(F.on)tgt=F.open?(Math.abs(F.rf)>.2?Math.sign(F.rf)*(1-s2):0):F.seq*(1-s);
+  const mx=.7*dt;F.rf+=Math.max(-mx,Math.min(mx,tgt-F.rf));
+  if(F.pause)return;
+  const vis=TAU*.45*(2/F.P)*(F.f===400?1.7:1);
+  if(F.on)F.te+=vis*dt*F.seq;F.tr+=vis*F.rf*dt}
+function currents(){if(!F.on)return[0,0,0];const c=Math.cos(F.te);
+  return F.open?[c,-c,0]:[c,Math.cos(F.te-TAU/3),Math.cos(F.te+TAU/3)]}
+function drawField(){const {g,w,h}=fit(rfc),T=theme();g.clearRect(0,0,w,h);
+  const cx=w/2,cy=h/2,R=Math.min(w,h)*.41,ri=R*.7,rr=R*.5,I=currents(),col=[T.pa,T.pb,T.pc],nm=['A','B','C'];
+  g.fillStyle=T.steel;g.beginPath();g.arc(cx,cy,R,0,TAU);g.arc(cx,cy,ri,0,TAU,true);g.fill();
+  g.strokeStyle=T.steelD;g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,R,0,TAU);g.stroke();g.beginPath();g.arc(cx,cy,ri,0,TAU);g.stroke();
+  let fx=0,fy=0;g.textAlign='center';g.textBaseline='middle';
+  for(let k=0;k<3;k++){const ax=-Math.PI/2+k*TAU/3;fx+=I[k]*Math.cos(ax);fy+=I[k]*Math.sin(ax);
+    for(const sd of[1,-1]){const a=ax+sd*Math.PI/2,x=cx+Math.cos(a)*(R+ri)/2,y=cy+Math.sin(a)*(R+ri)/2,cr=R*.085;
+      g.globalAlpha=.3+.7*Math.abs(I[k]);g.fillStyle=col[k];g.beginPath();g.arc(x,y,cr,0,TAU);g.fill();g.globalAlpha=1;
+      if(Math.abs(I[k])>.08){g.strokeStyle=T.panel;g.fillStyle=T.panel;g.lineWidth=2.2;
+        if(sd*I[k]>0){g.beginPath();g.arc(x,y,cr*.3,0,TAU);g.fill()}
+        else{g.beginPath();g.moveTo(x-cr*.45,y-cr*.45);g.lineTo(x+cr*.45,y+cr*.45);g.moveTo(x+cr*.45,y-cr*.45);g.lineTo(x-cr*.45,y+cr*.45);g.stroke()}}
+      g.fillStyle=T.ink;g.font='600 '+Math.round(R*.1)+'px "JetBrains Mono",monospace';g.fillText(nm[k]+(sd>0?'':'′'),cx+Math.cos(a)*R*1.12,cy+Math.sin(a)*R*1.12)}}
+  g.fillStyle=T.panel2;g.strokeStyle=T.ink;g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,rr,0,TAU);g.fill();g.stroke();
+  g.save();g.translate(cx,cy);g.rotate(F.tr);
+  for(let i=0;i<14;i++){const a=i*TAU/14;g.fillStyle=T.alu;g.strokeStyle=T.steelD;g.lineWidth=1;g.beginPath();g.arc(Math.cos(a)*rr*.86,Math.sin(a)*rr*.86,rr*.07,0,TAU);g.fill();g.stroke()}
+  g.strokeStyle=T.hl;g.lineWidth=4;g.beginPath();g.moveTo(rr*.22,0);g.lineTo(rr*.7,0);g.stroke();g.restore();
+  g.fillStyle=T.steelD;g.beginPath();g.arc(cx,cy,rr*.16,0,TAU);g.fill();
+  const m=Math.hypot(fx,fy)/1.5;
+  if(m>.04){const L=rr*.95*m;arrow(g,cx-fx/1.5*rr*.95,cy-fy/1.5*rr*.95,cx+fx/1.5*rr*.95,cy+fy/1.5*rr*.95,T.flux,4);
+    g.font='700 '+Math.round(R*.1)+'px "Barlow Condensed",sans-serif';g.fillStyle=T.flux;
+    g.fillText('N',cx+fx/1.5*rr*1.13,cy+fy/1.5*rr*1.13);g.fillText('S',cx-fx/1.5*rr*1.13,cy-fy/1.5*rr*1.13)}
+}
+function uiField(){const Ns=120*F.f/F.P,Nr=Ns*Math.abs(F.rf),sl=F.on?(1-Math.abs(F.rf)*(Math.sign(F.rf)===F.seq||F.open?1:-1)):null,{s}=slips();
+  $('#oL').textContent=Math.round(F.load*100)+' %';
+  $('#rNs').textContent=Ns.toLocaleString('en-IN')+' rpm';$('#rNr').textContent=Math.round(Nr).toLocaleString('en-IN')+' rpm';
+  $('#rS').textContent=sl===null?'–':(sl*100).toFixed(1)+' %';$('#rFr').textContent=sl===null?'–':(sl*F.f).toFixed(1)+' Hz';
+  const st=$('#st'),ex=$('#ex');let c='ok',lab='Running',cls='explain',t;
+  const settled=Math.abs(Math.abs(F.rf)-(1-s))<.01&&Math.sign(F.rf)===F.seq;
+  if(!F.on){c='n';lab=Math.abs(F.rf)>.01?'Coasting':'Off';t='Supply is off. No stator current, so no field. Switch on to start the motor.'}
+  else if(F.open&&Math.abs(F.rf)<=.2){c='bad';lab='Will not start';cls='explain bad';t='One phase is open. The two remaining windings carry the same current, so the field only pulsates along one line and does not rotate. The motor hums, draws heavy current and will not start.'}
+  else if(F.open){c='bad';lab='Single-phasing';cls='explain bad';t='One phase opened while running. The rotor keeps turning on the pulsating field, but slip and current rise sharply and the windings overheat. Switch off and find the open phase.'}
+  else if(!settled&&Math.sign(F.rf)===-F.seq&&Math.abs(F.rf)>.02){c='mid';lab='Reversing';t='Two supply leads were interchanged, so the phase sequence and the field direction reversed. The rotor slows, stops and runs up the other way.'}
+  else if(!settled){c='mid';lab='Starting';t='The field is already at synchronous speed. It cuts the rotor bars, induces current in them and the rotor accelerates after the field.'}
+  else t='The flux arrow turns at synchronous speed. The rotor follows a little slower. That difference, the slip, is what keeps current flowing in the rotor bars. More load means more slip.';
+  st.className='chip '+c;st.textContent=lab;ex.className=cls;ex.textContent=t}
+seg($('#sF'),v=>F.f=+v);seg($('#sP'),v=>F.P=+v);seg($('#sQ'),v=>F.seq=+v);
+$('#iL').addEventListener('input',e=>F.load=e.target.value/100);
+$('#bOn').onclick=()=>{F.on=!F.on;$('#bOn').textContent=F.on?'Switch off':'Switch on'};
+$('#bOpen').onclick=()=>{F.open=!F.open;$('#bOpen').setAttribute('aria-pressed',F.open?'true':'false');$('#bOpen').textContent=F.open?'Reconnect the phase':'Open one phase'};
+$('#bPause').onclick=()=>{F.pause=!F.pause;$('#bPause').textContent=F.pause?'Resume animation':'Pause animation'};
+
+/* ---------- parts figure ---------- */
+let fins='';for(let x=186;x<=560;x+=22){if(x<322||x>420)fins+='<rect x="'+x+'" y="74" width="9" height="10"/>';fins+='<rect x="'+x+'" y="356" width="9" height="10"/>'}
+const lam='<rect x="250" y="Y" width="240" height="H" fill="url(#lam)" stroke="none"/>';
+const PARTS=[
+ {n:11,name:'Fan cover',bal:[722,118],to:[687,150],fn:'Guards the fan and guides cooling air along the frame fins.',mat:'Pressed sheet steel or moulded plastic with an inlet grille.',chk:'Dents that foul the fan, blocked grille, loose fixing screws.',
+  svg:'<path d="M582 78H676Q686 78 686 88V352Q686 362 676 362H582" fill="var(--panel)" fill-opacity=".4" stroke="var(--steel-d)" stroke-width="5"/><path d="M686 108V332" fill="none" stroke="var(--panel-2)" stroke-width="3" stroke-dasharray="6 8"/>'},
+ {n:1,name:'Frame (yoke) with cooling fins',bal:[200,40],to:[214,90],fn:'Holds the stator core, carries the end shields and passes heat to the cooling air.',mat:'Cast aluminium alloy on aircraft motors, cast iron on ground motors.',chk:'Cracks, damaged fins, corrosion, loose mounting feet, missing data plate.',
+  svg:'<g fill="var(--steel-d)" stroke="var(--carbon)" stroke-width="1"><rect x="172" y="84" width="410" height="16"/><rect x="172" y="340" width="410" height="16"/>'+fins+'</g>'},
+ {n:9,name:'End shields (end bells)',bal:[118,66],to:[160,112],fn:'Close both ends of the frame and hold the bearings so the rotor stays central in the air gap.',mat:'Cast aluminium alloy or cast iron, machined bearing housing.',chk:'Cracks, worn bearing housing, damaged spigot, loose through-bolts.',
+  svg:'<g fill="var(--alu)" stroke="var(--steel-d)" stroke-width="1.2"><rect x="152" y="92" width="20" height="98"/><rect x="152" y="250" width="20" height="98"/><rect x="140" y="182" width="44" height="8"/><rect x="140" y="250" width="44" height="8"/><rect x="562" y="92" width="20" height="98"/><rect x="562" y="250" width="20" height="98"/><rect x="550" y="182" width="44" height="8"/><rect x="550" y="250" width="44" height="8"/></g>'},
+ {n:2,name:'Stator core',bal:[468,40],to:[458,122],fn:'Carries the rotating magnetic flux and holds the stator winding in its slots.',mat:'Thin silicon-steel laminations, insulated from each other to cut eddy-current loss.',chk:'Rub marks from the rotor, burnt or loose laminations, blocked slots.',
+  svg:'<g fill="var(--steel)" stroke="var(--steel-d)" stroke-width="1.2"><rect x="250" y="100" width="240" height="50"/><rect x="250" y="290" width="240" height="50"/>'+lam.replace('Y',100).replace('H',50)+lam.replace('Y',290).replace('H',50)+'</g>'},
+ {n:3,name:'Stator winding',bal:[226,394],to:[226,318],fn:'Three phase windings set 120° apart. Supplied with three-phase AC, they produce the rotating magnetic field.',mat:'Enamelled copper wire, slot insulation, varnish impregnated. Star or delta connected.',chk:'Insulation resistance to frame, equal phase resistances, burnt or discoloured varnish.',
+  svg:'<g fill="var(--copper)" stroke="var(--carbon)" stroke-width="1"><rect x="204" y="106" width="46" height="46" rx="14"/><rect x="490" y="106" width="46" height="46" rx="14"/><rect x="204" y="288" width="46" height="46" rx="14"/><rect x="490" y="288" width="46" height="46" rx="14"/><rect x="250" y="150" width="240" height="8"/><rect x="250" y="282" width="240" height="8"/></g>'},
+ {n:4,name:'Rotor core',bal:[372,394],to:[372,250],fn:'Completes the magnetic circuit across the air gap and carries the rotor bars.',mat:'Silicon-steel laminations pressed on the shaft, slots usually skewed to reduce noise.',chk:'Rub marks, loose laminations, signs of overheating. The air gap must be even all round.',
+  svg:'<g fill="var(--steel)" stroke="var(--steel-d)" stroke-width="1.2"><rect x="250" y="168" width="240" height="104"/>'+lam.replace('Y',168).replace('H',104)+'</g>'},
+ {n:5,name:'Rotor bars',bal:[300,394],to:[300,268],fn:'Conductors in which the rotating field induces current. That current reacts with the field to produce torque.',mat:'Die-cast aluminium or copper bars, not insulated from the core.',chk:'Cracked or broken bars, which cause vibration, uneven torque and overheating.',
+  svg:'<g fill="var(--alu)" stroke="var(--steel-d)" stroke-width="1"><rect x="250" y="168" width="240" height="9"/><rect x="250" y="263" width="240" height="9"/></g>'},
+ {n:6,name:'End rings',bal:[512,394],to:[499,264],fn:'Short-circuit all the rotor bars at both ends to complete the squirrel cage.',mat:'Aluminium cast in one piece with the bars, often with small fan blades.',chk:'Cracks at the joint with the bars, heat discolouration.',
+  svg:'<g fill="var(--alu)" stroke="var(--steel-d)" stroke-width="1.2"><rect x="234" y="168" width="16" height="104"/><rect x="490" y="168" width="16" height="104"/></g>'},
+ {n:7,name:'Shaft',bal:[80,166],to:[92,210],fn:'Carries the rotor and transmits torque to the load through the key or spline at the drive end.',mat:'Hardened alloy steel, ground bearing seats.',chk:'Bent shaft, worn keyway or splines, scored bearing seats.',
+  svg:'<g stroke="var(--carbon)" stroke-width="1"><rect x="40" y="206" width="640" height="28" fill="var(--steel-d)"/><rect x="58" y="206" width="52" height="6" fill="var(--carbon)"/></g>'},
+ {n:8,name:'Bearings',bal:[116,292],to:[160,246],fn:'Support the rotor at both ends and let it turn freely with a very small air gap.',mat:'Sealed, grease-packed ball bearings.',chk:'Roughness or noise when spun, end play, grease leakage, overheating marks.',
+  svg:'<g fill="var(--panel)" stroke="var(--carbon)" stroke-width="1.2"><rect x="150" y="190" width="24" height="16"/><rect x="150" y="234" width="24" height="16"/><rect x="560" y="190" width="24" height="16"/><rect x="560" y="234" width="24" height="16"/><circle cx="162" cy="198" r="5.5" fill="var(--steel)"/><circle cx="162" cy="242" r="5.5" fill="var(--steel)"/><circle cx="572" cy="198" r="5.5" fill="var(--steel)"/><circle cx="572" cy="242" r="5.5" fill="var(--steel)"/></g>'},
+ {n:10,name:'Cooling fan',bal:[640,394],to:[626,300],fn:'Fixed to the non-drive end of the shaft. Blows air over the frame fins to remove heat.',mat:'Aluminium or moulded plastic, keyed or clamped to the shaft.',chk:'Cracked or missing blades, loose on the shaft, fouling the cover.',
+  svg:'<g fill="var(--hl)" stroke="var(--carbon)" stroke-width="1"><polygon points="606,206 606,120 640,134 640,206"/><polygon points="606,234 606,320 640,306 640,234"/><rect x="600" y="200" width="46" height="40" fill="var(--steel)"/></g>'},
+ {n:12,name:'Terminal box',bal:[296,30],to:[334,56],fn:'Brings out the stator winding ends for connection to the three-phase supply. On aircraft motors this is often a plug connector.',mat:'Cast or pressed box with an insulated terminal block or connector.',chk:'Loose or burnt terminals, damaged insulation, correct lead identification, seal condition.',
+  svg:'<g stroke="var(--carbon)" stroke-width="1.2"><rect x="330" y="44" width="90" height="40" rx="4" fill="var(--steel)"/><circle cx="352" cy="64" r="6" fill="var(--copper)"/><circle cx="375" cy="64" r="6" fill="var(--copper)"/><circle cx="398" cy="64" r="6" fill="var(--copper)"/></g>'}
+];
+const byN=n=>PARTS.find(p=>p.n===n),ORDER=PARTS.slice().sort((a,b)=>a.n-b.n);
+$('#fig').innerHTML='<svg viewBox="0 0 760 420" role="img" aria-label="Cut-section of a three-phase squirrel-cage induction motor with numbered parts"><defs><pattern id="lam" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M.5 0V6" stroke="var(--steel-d)" stroke-width="1" opacity=".55"/></pattern></defs>'
+ +'<line x1="20" y1="220" x2="740" y2="220" stroke="var(--muted)" stroke-width="1" stroke-dasharray="14 4 3 4"/>'
+ +PARTS.map(p=>'<g class="part" data-n="'+p.n+'" tabindex="0" role="button" aria-label="'+p.name+'">'+p.svg+'</g>').join('')
+ +PARTS.map(p=>'<g class="bal" data-n="'+p.n+'"><line x1="'+p.bal[0]+'" y1="'+p.bal[1]+'" x2="'+p.to[0]+'" y2="'+p.to[1]+'"/><circle cx="'+p.to[0]+'" cy="'+p.to[1]+'" r="2.5" style="fill:var(--ink)"/><circle cx="'+p.bal[0]+'" cy="'+p.bal[1]+'" r="12"/><text x="'+p.bal[0]+'" y="'+p.bal[1]+'">'+p.n+'</text></g>').join('')
+ +'<text class="cap" x="40" y="412">Drive end</text><text class="cap" x="600" y="412">Non-drive end</text><text class="cap" x="505" y="165">air gap</text></svg>';
+$('#ipl').innerHTML=ORDER.map(p=>'<li data-n="'+p.n+'"><b>'+p.n+'</b>'+p.name+'</li>').join('');
+const M={mode:'explore',sel:1,queue:[],score:0,tries:0,cur:null};
+function mark(cls,n){$$('#fig .part').forEach(e=>e.classList.remove('sel','good','badc'));if(n){const e=$('#fig .part[data-n="'+n+'"]');if(e)e.classList.add(cls)}}
+function showInfo(){const info=$('#info');
+  if(M.mode==='explore'){const p=byN(M.sel);mark('sel',p.n);
+    info.innerHTML='<p class="eyebrow">Item '+p.n+' of 12</p><p class="nm">'+p.name+'</p><dl><div><dt>Function</dt><dd>'+p.fn+'</dd></div><div><dt>Construction</dt><dd>'+p.mat+'</dd></div><div><dt>What to inspect</dt><dd>'+p.chk+'</dd></div></dl>'}
+  else if(M.cur){info.innerHTML='<div class="findbox"><p class="eyebrow">Click this part on the drawing</p><p class="prompt">'+M.cur.name+'</p><p class="hint" id="fb">'+(12-M.queue.length-1)+' of 12 found · '+M.score+' right first time</p></div><p class="note">Balloon numbers are hidden in this mode.</p>'}
+  else info.innerHTML='<div class="findbox"><p class="eyebrow">Finished</p><p class="prompt">'+M.score+' of 12 right first time</p><p class="hint">'+(M.score===12?'Every part identified without a miss.':'Go back to Explore for the parts you missed, then try again.')+'</p></div><div class="tools"><button class="btn" id="again" type="button">Try again</button></div>'}
+function startFind(){M.queue=ORDER.slice().sort(()=>Math.random()-.5);M.score=0;M.cur=M.queue.shift();M.tries=0;mark();showInfo()}
+function pick(n){if(M.mode==='explore'){M.sel=n;showInfo();return}
+  if(!M.cur)return;
+  if(n===M.cur.n){if(M.tries===0)M.score++;mark('good',n);M.cur=M.queue.shift()||null;M.tries=0;setTimeout(()=>{if(M.mode==='find'){mark();showInfo()}},600);if(!M.cur)showInfo()}
+  else{M.tries++;mark('badc',n);const fb=$('#fb');if(fb)fb.textContent='That is the '+byN(n).name.toLowerCase()+'. Try again.'}}
+$('#fig').addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t)pick(+t.dataset.n)});
+$('#fig').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const t=e.target.closest('[data-n]');if(t){e.preventDefault();pick(+t.dataset.n)}}});
+$('#ipl').addEventListener('click',e=>{const t=e.target.closest('li');if(t&&M.mode==='explore')pick(+t.dataset.n)});
+$('#info').addEventListener('click',e=>{if(e.target.id==='again')startFind()});
+seg($('#sMode'),v=>{M.mode=v;$('#fig').classList.toggle('nobal',v==='find');$('#ipl').hidden=v==='find';if(v==='find')startFind();else showInfo()});
+showInfo();
+
+quiz($('#quiz'),[
+ {q:'What is the synchronous speed of a 4-pole motor on a 400 Hz supply?',o:['1,500 rpm','6,000 rpm','12,000 rpm','24,000 rpm'],a:2,why:'Ns = 120 × f ÷ P = 120 × 400 ÷ 4 = 12,000 rpm. High frequency is why aircraft motors are small and fast.'},
+ {q:'The rotor of an induction motor on load runs:',o:['Exactly at synchronous speed','Slightly slower than synchronous speed','Faster than synchronous speed','At half synchronous speed'],a:1,why:'If the rotor reached synchronous speed the field would not cut the bars, no rotor current would flow and torque would fall to zero.'},
+ {q:'In a squirrel-cage rotor the bars are short-circuited by:',o:['Slip rings','A commutator','End rings','Brushes'],a:2,why:'The two end rings join all the bars into a closed cage, so no external connection is needed.'},
+ {q:'How is the direction of a three-phase induction motor reversed?',o:['Reverse all three leads','Interchange any two supply leads','Reduce the frequency','Reverse the rotor on the shaft'],a:1,why:'Interchanging two leads reverses the phase sequence, which reverses the rotating field.'},
+ {q:'The stator core is built from thin insulated laminations in order to:',o:['Reduce eddy-current loss','Increase the air gap','Reduce copper loss','Make the core lighter'],a:0,why:'Laminations break up the paths of eddy currents induced in the iron by the alternating flux.'}
+]);
+loop(dt=>{step(dt);drawField();uiField()});
+</script>
+
+</body></html>

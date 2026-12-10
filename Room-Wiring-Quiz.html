@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Wiring Quiz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: mode switch, one room picture, the question card under it, score, and the task-card table. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f3f5f9; --ink:#15213a; --muted:#5a6683; --line:#d0d7e4;
+  --navy:#1f3864; --on-navy:#ffffff; --amber:#f2a516; --wall:#f3ead8; --floor:#c9a978;
+  --ok:#1b7a49; --ok-bg:#e3f3ea; --bad:#b3261e; --bad-bg:#fbe7e5;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wall:#2e3342; --floor:#4a3f30; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wall:#2e3342; --floor:#4a3f30; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 48px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:16px}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:36px;line-height:1.1} h2{font-size:22px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.lede{color:var(--muted);margin:4px 0 0;max-width:62ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left;display:grid}
+.mode b{font-family:var(--display);font-size:21px}
+.mode span{font-size:13.5px;color:var(--muted)}
+.mode[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.mode[aria-pressed="true"] span{color:var(--on-navy);opacity:.8}
+.scene-wrap{overflow-x:auto}
+#room{width:100%;min-width:560px;height:auto;display:block;border-radius:12px}
+.flow{fill:none;stroke:#ffd166;stroke-width:5;stroke-linecap:round;stroke-dasharray:1.5 11;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-25}}
+.zap{animation:zap .3s steps(2) infinite}
+@keyframes zap{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.flow,.zap{animation:none}}
+.qcard{display:grid;gap:12px}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.qn{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.score{font-family:var(--display);font-size:20px;font-weight:700}
+.q{font-size:21px;font-weight:600;line-height:1.4;margin:0}
+.opts{display:grid;gap:8px}
+.opt{border:2px solid var(--line);background:var(--surface-2);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font-size:17px;font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.opt:disabled{cursor:default}
+.why{margin:0;font-size:17px;padding:12px 14px;border-radius:10px;background:var(--surface-2);border-left:6px solid var(--ok)}
+.why b{font-family:var(--display);font-size:19px;display:block}
+.btn{border:0;background:var(--navy);color:var(--on-navy);padding:12px 20px;border-radius:10px;cursor:pointer;font-weight:700;font-size:17px;justify-self:start}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line);display:block}
+.dots i.r{background:var(--ok)}.dots i.w{background:var(--bad)}.dots i.c{box-shadow:0 0 0 3px var(--navy)}
+.play{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pb{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700}
+.pb[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.lbl{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.say{margin:0;font-size:17px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--surface-2)}
+.say.ok{background:var(--ok-bg);color:var(--ok)}.say.bad{background:var(--bad-bg);color:var(--bad)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th{background:var(--surface-2);font-size:13.5px;font-weight:600;padding:8px 10px;border:1px solid var(--line);text-align:left}
+td{border:1px solid var(--line);padding:8px 10px}
+td:first-child{font-weight:600}
+td.m{font-family:var(--mono)}
+.s-ok{color:var(--ok);font-weight:700}
+.pend{color:var(--muted);font-style:italic}
+</style>
+
+<!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Room Wiring Quiz</h1>
+    <p class="lede">A room like yours: a distribution board with an MCB and fuse, a wall switch, a ceiling bulb, and a socket. Guess what happens, then watch the room show you.</p>
+  </header>
+
+  <div class="modes" id="modes">
+    <button class="mode" data-m="q" aria-pressed="true"><b>Predict and See</b><span>10 “what happens if…?” questions</span></button>
+    <button class="mode" data-m="p" aria-pressed="false"><b>Free play</b><span>switch things on and off yourself</span></button>
+  </div>
+
+  <div class="panel">
+    <div class="scene-wrap"><svg id="room" viewBox="0 0 800 440" role="img" aria-label="Room with distribution board, switch, bulb and socket"></svg></div>
+
+    <div class="qcard" id="quiz">
+      <div class="qtop"><span class="qn" id="qn"></span><span class="score" id="score"></span></div>
+      <div class="dots" id="dots"></div>
+      <p class="q" id="q"></p>
+      <div class="opts" id="opts"></div>
+      <div class="why" id="why" hidden></div>
+      <button class="btn" id="next" hidden>Next question</button>
+    </div>
+
+    <div id="playbox" hidden style="display:grid;gap:10px">
+      <div class="play"><span class="lbl">Distribution board</span><button class="pb" id="p-mcb">MCB</button><button class="pb" id="p-fuse">Fuse</button></div>
+      <div class="play"><span class="lbl">Wall</span><button class="pb" id="p-sw">Light switch</button></div>
+      <div class="play"><span class="lbl">Socket</span><span class="play" id="p-app"></span></div>
+      <p class="say" id="p-say"></p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Component check and operation</h2>
+    <div class="tbl"><table><thead><tr><th>Component</th><th>Rating</th><th>Check performed</th><th>Observation</th><th>Status</th></tr></thead><tbody id="tbl"></tbody></table></div>
+    <span style="font-size:14px;color:var(--muted)">Rows fill in as you answer the matching questions.</span>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const D='font-family="Barlow Condensed, sans-serif" font-weight="700"',M='font-family="IBM Plex Mono, monospace"';
+const APPS={none:{n:'',w:0},fan:{n:'Fan',w:60},heater:{n:'Heater',w:2000},iron:{n:'Iron',w:1000}};
+const BASE={mcb:true,trip:false,fuse:true,sw:false,app:'fan',neutralSw:false,ironFault:false,earth:true,shock:null,meter:null,clamp:null,click:false};
+let S={...BASE};
+
+/* ---------- room picture ---------- */
+function draw(){
+  const live=S.mcb&&!S.trip, feed=live&&S.fuse, coil=feed&&S.sw, bulb=coil;
+  const holderLive=bulb||(S.neutralSw&&feed);
+  const app=APPS[S.app], appOn=live&&app.w>0&&!S.trip;
+  let s=`<rect x="0" y="0" width="800" height="440" fill="var(--wall)"/><rect x="0" y="400" width="800" height="40" fill="var(--floor)"/><rect x="0" y="0" width="800" height="14" fill="#d8cdb8"/>`;
+  // concealed wiring (dashed when idle, glowing when current flows)
+  const W={sw:'M190 150 L380 150 L380 210',coil:'M380 290 L380 330 L170 330 L170 300',lamp:'M120 250 L120 230 L260 230 L260 30 L560 30 L560 74',sock:'M190 180 L640 180 L640 318'};
+  const w=(d,on)=>`<path d="${d}" fill="none" stroke="${on?'#e0a100':'#b9ae95'}" stroke-width="${on?4:3}" stroke-dasharray="${on?'0':'7 6'}" opacity="${on?1:.7}"/>`+(on?`<path class="flow" d="${d}"/>`:'');
+  s+=w(W.sw,coil)+w(W.coil,coil)+w(W.lamp,bulb)+w(W.sock,appOn);
+  s+=`<text x="300" y="172" ${M} font-size="11" fill="var(--muted)">wires hidden in the wall</text>`;
+  // distribution board
+  s+=`<rect x="30" y="40" width="170" height="160" rx="8" fill="#8f98a6"/><rect x="40" y="62" width="150" height="128" rx="5" fill="#dfe3e9"/><text x="115" y="56" text-anchor="middle" ${D} font-size="14" fill="#fff">DISTRIBUTION BOARD</text>`;
+  const on=S.mcb&&!S.trip;
+  s+=`<rect x="56" y="76" width="50" height="96" rx="5" fill="#f8f8f6" stroke="#9aa1ab"/><rect x="70" y="98" width="22" height="46" rx="4" fill="#3b4250"/><rect x="73" y="${on?100:120}" width="16" height="22" rx="3" fill="${on?'#1b8a52':'#d2402f'}"/>
+    <text x="81" y="92" text-anchor="middle" ${D} font-size="12" fill="#333">MCB 6A</text><text x="81" y="164" text-anchor="middle" ${D} font-size="12" fill="${S.trip?'#d2402f':on?'#1b8a52':'#555'}">${S.trip?'TRIPPED':on?'ON':'OFF'}</text>`;
+  s+=`<rect x="122" y="90" width="54" height="56" rx="5" fill="#f2efe6" stroke="#b9ae8f"/>${S.fuse?'<path d="M130 118 L168 118" stroke="#8a6d10" stroke-width="2.5"/>':'<path d="M130 118 L144 118 M154 118 L168 118" stroke="#8a6d10" stroke-width="2.5"/><circle cx="149" cy="118" r="5" fill="#3a2a1a" opacity=".6"/>'}
+    <text x="149" y="162" text-anchor="middle" ${D} font-size="12" fill="${S.fuse?'#333':'#d2402f'}">${S.fuse?'FUSE 5A':'BLOWN'}</text>`;
+  // contactor
+  s+=`<rect x="60" y="250" width="120" height="70" rx="8" fill="#4a5262"/><rect x="74" y="258" width="92" height="22" rx="3" fill="#20242c"/><rect x="82" y="${coil?262:270}" width="76" height="6" rx="2" fill="#e8c840"/>
+    <rect x="74" y="288" width="92" height="24" rx="3" fill="${coil?'#e08b4d':'#8a5a3a'}"/><text x="120" y="305" text-anchor="middle" ${D} font-size="12" fill="#fff">COIL</text>
+    <text x="120" y="340" text-anchor="middle" ${D} font-size="14" fill="var(--ink)">Contactor (helper switch)</text>${S.click?`<text x="200" y="268" ${D} font-size="20" fill="var(--amber)">CLICK!</text>`:''}`;
+  // wall switch
+  s+=`<rect x="340" y="210" width="80" height="80" rx="8" fill="#fbfbf8" stroke="#aaa" stroke-width="2"/><rect x="362" y="222" width="36" height="56" rx="4" fill="#ecece6" stroke="#bbb"/>
+    <rect x="365" y="${S.sw?225:251}" width="30" height="24" rx="3" fill="${S.sw?'#1b8a52':'#cfcfc8'}"/><text x="380" y="${S.sw?242:268}" text-anchor="middle" ${D} font-size="11" fill="${S.sw?'#fff':'#555'}">${S.sw?'ON':'OFF'}</text>
+    <text x="380" y="308" text-anchor="middle" ${D} font-size="14" fill="var(--ink)">Light switch</text>${S.neutralSw?`<text x="380" y="324" text-anchor="middle" ${D} font-size="13" fill="var(--bad)">wired in NEUTRAL (wrong)</text>`:''}`;
+  // ceiling bulb
+  s+=`<rect x="545" y="14" width="30" height="10" rx="3" fill="#bbb"/><path d="M560 24 L560 74" stroke="#666" stroke-width="2"/><rect x="550" y="74" width="20" height="16" rx="3" fill="${holderLive&&!bulb?'#e0442f':'#9aa1ab'}"/>
+    ${bulb?'<circle cx="560" cy="115" r="70" fill="#ffd34d" opacity=".3"/><circle cx="560" cy="115" r="40" fill="#ffe680" opacity=".5"/>':''}<circle cx="560" cy="115" r="26" fill="${bulb?'#ffe680':'#fbfbf8'}" stroke="#9aa1ab" stroke-width="2"/>
+    <path d="M547 120 q4 -14 8 0 q4 -14 8 0 q4 -14 8 0" fill="none" stroke="${bulb?'#a8641a':'#999'}" stroke-width="2"/><text x="600" y="120" ${D} font-size="14" fill="var(--ink)">60 W bulb</text>`;
+  // socket + appliance
+  s+=`<rect x="618" y="318" width="44" height="44" rx="6" fill="#fbfbf8" stroke="#aaa" stroke-width="2"/><rect x="636" y="324" width="8" height="12" rx="2" fill="#333"/><circle cx="630" cy="350" r="4" fill="#333"/><circle cx="650" cy="350" r="4" fill="#333"/><text x="640" y="378" text-anchor="middle" ${D} font-size="13" fill="var(--ink)">Socket</text>`;
+  if(app.w){const ax=700;s+=`<path d="M662 342 Q690 342 ${ax} 360" stroke="#333" stroke-width="3" fill="none"/>`;
+    if(S.app==='fan'){const spin=appOn?`<animateTransform attributeName="transform" type="rotate" from="0 ${ax+40} 330" to="360 ${ax+40} 330" dur=".4s" repeatCount="indefinite"/>`:'';
+      s+=`<path d="M${ax+40} 345 L${ax+40} 398 M${ax+20} 398 L${ax+60} 398" stroke="#555" stroke-width="5"/><circle cx="${ax+40}" cy="330" r="26" fill="none" stroke="#777" stroke-width="2"/><g>${spin}<path d="M${ax+40} 330 L${ax+40} 308 M${ax+40} 330 L${ax+59} 341 M${ax+40} 330 L${ax+21} 341" stroke="#2f6fd2" stroke-width="7" stroke-linecap="round"/></g>`}
+    if(S.app==='heater')s+=`<rect x="${ax+8}" y="340" width="68" height="58" rx="6" fill="#8a94a1"/>${[0,1,2].map(i=>`<rect x="${ax+16}" y="${348+i*15}" width="52" height="7" rx="3" fill="${appOn?'#ff6a3a':'#5a6270'}"/>`).join('')}`;
+    if(S.app==='iron')s+=`<path d="M${ax+6} 396 L${ax+80} 396 Q${ax+76} 360 ${ax+40} 360 L${ax+20} 360 Q${ax+6} 372 ${ax+6} 396 Z" fill="${S.ironFault&&!S.earth&&live?'#e0442f':'#9aa1ab'}" stroke="#555" stroke-width="2"/><rect x="${ax+30}" y="346" width="34" height="12" rx="5" fill="#3b4250"/>`;
+    s+=`<text x="${ax+42}" y="${S.app==='fan'?296:334}" text-anchor="middle" ${D} font-size="13" fill="var(--ink)">${app.n} ${app.w} W</text>`}
+  // earth wire marker
+  if(!S.earth)s+=`<text x="640" y="300" text-anchor="middle" ${D} font-size="13" fill="var(--bad)">no earth wire!</text>`;
+  // shock
+  if(S.shock){const [x,y]=S.shock;s+=`<g class="zap"><path d="M${x-30} ${y-20} l12 10 l-8 4 l14 12" stroke="#e0442f" stroke-width="4" fill="none"/><path d="M${x+30} ${y-20} l-12 10 l8 4 l-14 12" stroke="#e0442f" stroke-width="4" fill="none"/></g><text x="${x}" y="${y-30}" text-anchor="middle" ${D} font-size="20" fill="var(--bad)">SHOCK!</text>`}
+  // meter / clamp callouts
+  const call=(x,y,txt,col)=>`<rect x="${x-62}" y="${y-18}" width="124" height="34" rx="8" fill="${col||'#2b3140'}"/><text x="${x}" y="${y+5}" text-anchor="middle" ${M} font-size="15" font-weight="700" fill="#fff">${txt}</text>`;
+  if(S.meter)s+=call(S.meter[0],S.meter[1],S.meter[2],'#b07a00');
+  if(S.clamp)s+=call(S.clamp[0],S.clamp[1],S.clamp[2],'#2f6fd2');
+  $('#room').innerHTML=s;
+}
+
+/* ---------- questions ---------- */
+const Q=[
+ {set:{mcb:false,sw:false},q:'The MCB is OFF. You press the light switch ON. What happens?',
+  o:['The bulb lights up','Nothing happens'],a:1,after:{sw:true},
+  why:'<b>The MCB is the main door.</b>When it is OFF, no electricity enters the room’s wiring at all. The switch has nothing to switch.'},
+ {set:{mcb:true,sw:false},q:'Now the MCB is ON. You press the light switch ON. What happens?',
+  o:['The bulb lights up','The MCB trips','The fuse blows'],a:0,after:{sw:true,click:true},row:['cont','Closes when coil ON'],
+  why:'<b>The switch works the contactor.</b>A small current goes to the contactor’s coil. It clicks shut and connects the bulb. A small switch controls a bigger load.'},
+ {set:{mcb:true,sw:true},q:'The 60 W bulb is glowing on 230 V. How much current flows in its wire?',
+  o:['26 A','2.6 A','0.26 A'],a:2,after:{clamp:[560,170,'0.26 A']},row:['bulb','Glows; 0.26 A'],
+  why:'<b>Current = Power ÷ Voltage.</b>60 W ÷ 230 V = 0.26 A. A small bulb needs only a small current.'},
+ {set:{mcb:true,sw:false},q:'The light switch is OFF. Is there electricity at the socket?',
+  o:['Yes, 230 V','No, 0 V'],a:0,after:{meter:[640,280,'230 V AC']},row:['sock','230 V AC'],
+  why:'<b>The socket has its own branch.</b>It is fed straight from the MCB, not through the light switch. The fan keeps running whatever the light switch does.'},
+ {set:{mcb:false,sw:false},q:'Supply OFF. A multimeter across the light switch reads what when the switch is OFF?',
+  o:['0 Ω (connected)','OL (open, no connection)'],a:1,after:{meter:[380,190,'OFF: OL']},row:['sw','ON 0 Ω; OFF open'],
+  why:'<b>A switch is a gap.</b>OFF opens the gap, so the meter reads OL. Turned ON it reads about 0 Ω. Always test with the supply OFF.'},
+ {set:{mcb:false,sw:false},q:'Supply OFF. What should a GOOD fuse read on the multimeter?',
+  o:['About 0 Ω (continuity)','OL (open)'],a:0,after:{meter:[149,220,'0.1 Ω']},row:['fuse','0.1 Ω'],
+  why:'<b>A good fuse is a thin, unbroken wire.</b>So it reads almost 0 Ω. A blown fuse reads OL because its wire has melted.'},
+ {set:{mcb:true,sw:true,fuse:true},q:'The lighting fuse blows. What happens to the fan in the socket?',
+  o:['The fan stops too','The fan keeps running'],a:1,after:{fuse:false},
+  why:'<b>The fuse guards only the lighting branch.</b>The bulb goes out, but the socket is on a different branch, so the fan keeps running.'},
+ {set:{mcb:true,sw:true,fuse:true,app:'fan'},q:'You unplug the fan and plug in a 2000 W heater. 2000 ÷ 230 = 8.7 A. The MCB is 6 A. What happens?',
+  o:['The heater works fine','The MCB trips','The bulb fuse blows'],a:1,after:{app:'heater',trip:true},row:['mcb','Trips and resets'],
+  why:'<b>Overload!</b>8.7 A is more than the 6 A MCB can carry, so it trips to stop the wires overheating. Unplug the heater, then push the MCB back ON to reset it.'},
+ {set:{mcb:true,sw:false,neutralSw:true,app:'fan'},q:'A careless electrician put the light switch in the NEUTRAL wire. The switch is OFF and the bulb is off. Is the bulb holder safe to touch?',
+  o:['Yes, the bulb is off','No, it is still live'],a:1,after:{shock:[560,82]},
+  why:'<b>Always switch the PHASE wire.</b>With the switch in neutral, phase still reaches the bulb holder. It looks off but is live at 230 V. Changing the bulb gives a shock.'},
+ {set:{mcb:true,sw:false,app:'iron',ironFault:true,earth:false},q:'The iron’s live wire is touching its metal body and there is NO earth wire. What happens when you touch the iron?',
+  o:['Nothing, the MCB protects you','You get a shock'],a:1,after:{shock:[742,352]},
+  why:'<b>The earth wire saves lives.</b>With an earth wire, the fault current would rush down it and trip the MCB at once. Without it, the metal body stays live and your body becomes the path.'}];
+let qi=0,score=0,answers=[],qStart=Date.now();const res={};
+/* Save the finished quiz to My activity when the reader is signed in (sign-in comes from /p2047.js). */
+function saveScore(){if(!(window.p2047&&window.p2047.user()))return;
+  fetch('/api/activity/quiz',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},
+    body:JSON.stringify({quiz:'room-wiring',quizTitle:'Room Wiring Quiz',path:location.pathname,chapter:'',score,total:Q.length,
+      answered:answers.filter(a=>a!==undefined).length,durationS:Math.min(86400,Math.round((Date.now()-qStart)/1000))})}).catch(()=>{})}
+function show(){
+  const x=Q[qi];S={...BASE,...x.set};draw();
+  $('#qn').textContent=`Question ${qi+1} of ${Q.length}`;$('#score').textContent=`Score ${score}/${answers.length}`;
+  $('#dots').innerHTML=Q.map((_,i)=>`<i class="${answers[i]===true?'r':answers[i]===false?'w':''}${i===qi?' c':''}"></i>`).join('');
+  $('#q').textContent=x.q;$('#opts').innerHTML=x.o.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join('');
+  $('#why').hidden=true;$('#next').hidden=true;
+}
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const x=Q[qi],i=+b.dataset.i,ok=i===x.a;
+  answers[qi]=ok;if(ok)score++;
+  document.querySelectorAll('#opts .opt').forEach((o,k)=>{o.disabled=true;if(k===x.a)o.classList.add('right');else if(k===i)o.classList.add('wrong')});
+  setTimeout(()=>{S={...S,...x.after};draw();if(S.click)setTimeout(()=>{S.click=false;draw()},900)},350);
+  if(x.row){res[x.row[0]]=x.row[1];table()}
+  $('#why').innerHTML=(ok?'':'<span style="color:var(--bad);font-weight:700">Not quite. </span>')+x.why;$('#why').style.borderLeftColor=ok?'var(--ok)':'var(--bad)';$('#why').hidden=false;
+  $('#next').hidden=false;$('#next').textContent=qi<Q.length-1?'Next question':'See my score';
+  $('#score').textContent=`Score ${score}/${answers.length}`;$('#dots').innerHTML=Q.map((_,k)=>`<i class="${answers[k]===true?'r':answers[k]===false?'w':''}${k===qi?' c':''}"></i>`).join('')});
+$('#next').onclick=()=>{if(qi<Q.length-1){qi++;show();return}
+  saveScore();S={...BASE,sw:true};draw();$('#q').textContent=`Finished! You got ${score} out of ${Q.length}. ${score>=8?'Excellent, you think like an electrician.':score>=5?'Good. Try again to get them all.':'Try again: watch the room after each answer.'}`;
+  $('#opts').innerHTML='<button class="opt" id="again">Start again</button>';$('#why').hidden=true;$('#next').hidden=true;
+  $('#again').onclick=()=>{qi=0;score=0;answers=[];qStart=Date.now();show()}};
+
+/* ---------- table ---------- */
+const ROWS=[['fuse','Fuse','5 A','Continuity'],['sw','Switch (SPST)','6 A','ON / OFF continuity'],['mcb','MCB','6 A','Manual trip & reset'],['sock','Socket','5 A','Supply at terminals'],['bulb','Bulb','60 W','Glow & current'],['cont','Contactor','230 V coil','Coil ON / NO contact']];
+function table(){$('#tbl').innerHTML=ROWS.map(([id,n,r,c])=>`<tr><td>${n}</td><td>${r}</td><td>${c}</td><td class="${res[id]?'m':'pend'}">${res[id]||'answer its question'}</td><td class="${res[id]?'s-ok':''}">${res[id]?'OK':''}</td></tr>`).join('')}
+
+/* ---------- free play ---------- */
+let overT=null;
+function psay(t,c){const m=$('#p-say');m.textContent=t;m.className='say'+(c?' '+c:'')}
+function pRender(){
+  $('#p-mcb').textContent=S.trip?'MCB: tripped (tap to reset)':S.mcb?'MCB: ON':'MCB: OFF';$('#p-mcb').setAttribute('aria-pressed',S.mcb&&!S.trip);
+  $('#p-fuse').textContent=S.fuse?'Fuse: OK (tap to blow)':'Fuse: blown (tap to replace)';$('#p-fuse').setAttribute('aria-pressed',S.fuse);
+  $('#p-sw').textContent=S.sw?'Light switch: ON':'Light switch: OFF';$('#p-sw').setAttribute('aria-pressed',S.sw);
+  $('#p-app').innerHTML=Object.entries(APPS).map(([k,a])=>`<button class="pb" data-a="${k}" aria-pressed="${S.app===k}">${a.w?`${a.n} ${a.w} W`:'Unplug'}</button>`).join('');
+  draw();
+  const live=S.mcb&&!S.trip,amps=(live&&S.fuse&&S.sw?0.3:0)+(live?APPS[S.app].w/230:0);
+  if(amps>6&&!overT){psay(`${amps.toFixed(1)} A is flowing: more than the 6 A MCB. It is heating up…`,'bad');
+    overT=setTimeout(()=>{overT=null;const l=S.mcb&&!S.trip,a=(l&&S.fuse&&S.sw?0.3:0)+(l?APPS[S.app].w/230:0);if(a>6){S.trip=true;pRender();psay('MCB TRIPPED! Too much current. Unplug the heater, then reset the MCB.','bad')}},1600)}
+}
+$('#p-mcb').onclick=()=>{if(S.trip){if(APPS[S.app].w/230>6){psay('It trips again at once: the heater is still plugged in.','bad');return}S.trip=false;S.mcb=true;psay('MCB reset: power is back.','ok')}else{S.mcb=!S.mcb;psay(S.mcb?'MCB ON: power enters the room.':'MCB OFF: the whole room is dead.')}pRender()};
+$('#p-fuse').onclick=()=>{S.fuse=!S.fuse;psay(S.fuse?'New fuse fitted.':'Fuse blown: the light goes out, but the socket still works.',S.fuse?'ok':'bad');pRender()};
+$('#p-sw').onclick=()=>{S.sw=!S.sw;const ok=S.mcb&&!S.trip&&S.fuse;if(S.sw&&ok){S.click=true;setTimeout(()=>{S.click=false;draw()},900)}
+  psay(S.sw?(ok?'Click! The contactor closes and the bulb lights.':'Nothing happens: '+(!S.mcb||S.trip?'the MCB is OFF.':'the fuse is blown.')):'Light off.');pRender()};
+$('#p-app').addEventListener('click',e=>{const b=e.target.closest('.pb');if(!b)return;S.app=b.dataset.a;const a=APPS[S.app];psay(a.w?`${a.n} plugged in: ${a.w} W ÷ 230 V = ${(a.w/230).toFixed(2)} A.`:'Socket empty.');pRender()});
+
+/* ---------- modes ---------- */
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;
+  document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const q=b.dataset.m==='q';$('#quiz').hidden=!q;$('#playbox').hidden=q;
+  if(q)show();else{S={...BASE};pRender();psay('Tap the buttons. Try the heater to trip the MCB, or blow the fuse and watch the fan.')}});
+
+table();show();
+})();
+</script>
+
+</body>
+</html>

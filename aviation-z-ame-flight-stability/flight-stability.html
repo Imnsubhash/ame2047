@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flight Stability — Interactive Experience</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@200;400;600;800&family=Share+Tech+Mono&family=Teko:wght@300;400;600;700&display=swap');
+
+:root {
+  --sky: #0a1628;
+  --horizon: #0e2240;
+  --cloud: #c8dff7;
+  --accent: #00d4ff;
+  --gold: #ffc847;
+  --green: #00ffaa;
+  --red: #ff4455;
+  --panel: rgba(6,18,38,0.92);
+  --border: rgba(0,212,255,0.18);
+  --text: #cde8ff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--sky);}
+body{font-family:'Exo 2',sans-serif;color:var(--text);cursor:default;}
+
+/* ─── SKY BG ─── */
+#skybg{
+  position:fixed;inset:0;z-index:0;
+  background:linear-gradient(180deg,#04080f 0%,#0a1628 40%,#0e2545 70%,#162d50 100%);
+  overflow:hidden;
+}
+.cloud-layer{
+  position:absolute;width:200%;height:100%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='200'%3E%3Cellipse cx='100' cy='100' rx='120' ry='40' fill='rgba(255,255,255,0.015)'/%3E%3Cellipse cx='350' cy='80' rx='90' ry='30' fill='rgba(255,255,255,0.01)'/%3E%3Cellipse cx='600' cy='120' rx='150' ry='45' fill='rgba(255,255,255,0.012)'/%3E%3C/svg%3E") repeat-x center;
+  animation:cloudDrift 40s linear infinite;
+}
+.cloud-layer:nth-child(2){animation-duration:60s;animation-direction:reverse;opacity:0.6;top:30%;}
+@keyframes cloudDrift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* grid lines */
+.grid-line{position:absolute;left:0;right:0;height:1px;background:rgba(0,212,255,0.04);}
+
+/* ─── INTRO ─── */
+#intro{
+  position:fixed;inset:0;z-index:200;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#04080f;
+  transition:opacity 1.2s ease;
+}
+.intro-badge{
+  font-family:'Share Tech Mono';font-size:11px;letter-spacing:6px;
+  color:var(--accent);margin-bottom:16px;
+  opacity:0;animation:riseUp .8s .3s forwards;
+}
+.intro-title{
+  font-family:'Teko',sans-serif;font-size:clamp(48px,9vw,110px);font-weight:700;
+  line-height:.9;text-align:center;color:#fff;
+  text-shadow:0 0 80px rgba(0,212,255,0.25);
+  opacity:0;animation:riseUp .8s .7s forwards;
+}
+.intro-title span{color:var(--accent);}
+.intro-sub{
+  font-size:clamp(13px,1.8vw,18px);color:#6a8fab;letter-spacing:3px;
+  margin-top:18px;font-family:'Share Tech Mono';
+  opacity:0;animation:riseUp .8s 1.1s forwards;
+}
+.intro-plane{
+  margin-bottom:24px;
+  opacity:0;animation:planeEntry 1.2s .0s forwards;
+}
+.intro-plane svg{filter:drop-shadow(0 0 20px rgba(0,212,255,0.5));}
+@keyframes planeEntry{
+  from{transform:translateX(-150px) translateY(30px) rotate(-8deg);opacity:0;}
+  to{transform:translateX(0) translateY(0) rotate(0deg);opacity:1;}
+}
+.chapter-dots{
+  display:flex;gap:8px;margin-top:28px;
+  opacity:0;animation:riseUp .8s 1.5s forwards;
+}
+.chapter-dots span{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(0,212,255,0.3);
+}
+#beginBtn{
+  margin-top:36px;padding:14px 52px;
+  font-family:'Teko',sans-serif;font-size:22px;letter-spacing:4px;
+  background:transparent;border:2px solid var(--accent);color:var(--accent);
+  cursor:pointer;transition:all .3s;
+  opacity:0;animation:riseUp .8s 1.9s forwards;
+  position:relative;overflow:hidden;
+}
+#beginBtn::after{
+  content:'';position:absolute;inset:0;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;z-index:-1;
+}
+#beginBtn:hover::after{transform:scaleX(1);}
+#beginBtn:hover{color:#04080f;}
+
+@keyframes riseUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ─── GAME SHELL ─── */
+#game{
+  position:fixed;inset:0;z-index:100;
+  display:none;flex-direction:column;
+}
+
+/* TOP NAV */
+#topnav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 20px;
+  background:rgba(4,8,15,0.95);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.nav-logo{
+  font-family:'Teko',sans-serif;font-size:22px;font-weight:600;
+  color:var(--accent);letter-spacing:2px;
+}
+.nav-logo span{color:var(--gold);}
+.topic-tabs{display:flex;gap:4px;}
+.tab{
+  padding:5px 14px;font-family:'Share Tech Mono';font-size:10px;
+  letter-spacing:1px;border:1px solid transparent;border-radius:3px;
+  cursor:pointer;transition:all .25s;color:#445a70;
+}
+.tab.active{border-color:var(--accent);color:var(--accent);background:rgba(0,212,255,0.06);}
+.nav-info{font-family:'Share Tech Mono';font-size:11px;color:#334;text-align:right;}
+
+/* ─── MAIN CONTENT AREA ─── */
+#mainArea{
+  flex:1;display:flex;overflow:hidden;
+}
+
+/* VISUALIZER */
+#vizPane{
+  flex:1;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+#vizCanvas{width:100%;height:100%;}
+
+/* info card floating */
+#infoCard{
+  position:absolute;top:16px;left:16px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:8px;padding:14px 18px;
+  max-width:300px;
+  backdrop-filter:blur(10px);
+  transition:opacity .5s,transform .5s;
+}
+#infoCard h3{
+  font-family:'Teko',sans-serif;font-size:22px;color:var(--gold);
+  letter-spacing:1px;margin-bottom:6px;
+}
+#infoCard p{
+  font-size:13px;line-height:1.6;color:#8ab0cc;
+}
+#infoCard .key-term{
+  margin-top:10px;padding:6px 10px;
+  background:rgba(0,212,255,0.06);
+  border-left:3px solid var(--accent);
+  font-family:'Share Tech Mono';font-size:11px;color:var(--accent);
+  border-radius:0 4px 4px 0;
+}
+
+/* RIGHT PANEL */
+#rightPanel{
+  width:290px;
+  background:rgba(4,8,15,0.9);
+  border-left:1px solid var(--border);
+  display:flex;flex-direction:column;
+  padding:14px;gap:12px;
+  overflow-y:auto;
+  flex-shrink:0;
+}
+.rp-section{
+  background:rgba(10,22,40,0.8);
+  border:1px solid var(--border);
+  border-radius:8px;padding:12px;
+}
+.rp-title{
+  font-family:'Share Tech Mono';font-size:9px;
+  letter-spacing:3px;color:#334;margin-bottom:10px;
+}
+
+/* AXIS INDICATOR */
+.axis-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.axis-item{
+  text-align:center;padding:8px 4px;
+  border-radius:6px;border:1px solid;
+  transition:all .5s;
+}
+.axis-item.roll {border-color:rgba(0,255,170,0.3);background:rgba(0,255,170,0.04);}
+.axis-item.pitch{border-color:rgba(0,212,255,0.3);background:rgba(0,212,255,0.04);}
+.axis-item.yaw  {border-color:rgba(255,200,71,0.3);background:rgba(255,200,71,0.04);}
+.axis-item.active{transform:scale(1.06);filter:brightness(1.4);animation:axisPulse 1s infinite alternate;}
+@keyframes axisPulse{from{box-shadow:0 0 0 transparent}to{box-shadow:0 0 12px currentColor}}
+.axis-icon{font-size:22px;display:block;margin-bottom:4px;}
+.axis-label{font-family:'Share Tech Mono';font-size:9px;color:#556;letter-spacing:1px;}
+.axis-val{font-family:'Teko';font-size:14px;font-weight:600;}
+.axis-item.roll .axis-val{color:var(--green);}
+.axis-item.pitch .axis-val{color:var(--accent);}
+.axis-item.yaw .axis-val{color:var(--gold);}
+
+/* STABILITY METER */
+.stability-meter{margin-top:4px;}
+.sm-label{display:flex;justify-content:space-between;font-family:'Share Tech Mono';font-size:10px;color:#556;margin-bottom:5px;}
+.sm-bar-wrap{height:12px;background:rgba(0,0,0,0.4);border-radius:6px;overflow:hidden;border:1px solid var(--border);}
+.sm-bar{height:100%;border-radius:6px;transition:width 1.2s ease,background 1s;}
+.sm-value{font-family:'Teko';font-size:18px;font-weight:600;text-align:center;margin-top:4px;transition:color 1s;}
+
+/* CONTROL SURFACES */
+.surfaces-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.surf-item{
+  padding:8px;border-radius:5px;
+  border:1px solid rgba(255,255,255,0.06);
+  font-family:'Share Tech Mono';font-size:10px;
+  display:flex;flex-direction:column;gap:3px;
+  transition:all .5s;
+}
+.surf-item.active{border-color:var(--accent);background:rgba(0,212,255,0.07);animation:blink .8s infinite alternate;}
+@keyframes blink{from{opacity:.7}to{opacity:1}}
+.surf-name{color:#445a70;font-size:9px;letter-spacing:1px;}
+.surf-state{font-size:11px;}
+.surf-state.ok{color:var(--green);}
+.surf-state.active-s{color:var(--accent);}
+.surf-state.warn{color:var(--gold);}
+
+/* FORMULA BOX */
+.formula-box{
+  background:rgba(0,0,0,0.3);
+  border-radius:5px;padding:10px;
+  font-family:'Share Tech Mono';font-size:11px;
+  color:var(--accent);line-height:1.7;
+  border-left:3px solid var(--accent);
+}
+
+/* ─── BOTTOM NARRATION ─── */
+#narrationBar{
+  background:rgba(4,8,15,0.97);
+  border-top:1px solid var(--border);
+  padding:10px 20px;
+  display:flex;flex-direction:column;gap:4px;
+  flex-shrink:0;
+  min-height:70px;
+}
+#narLabel{font-family:'Share Tech Mono';font-size:9px;color:#223;letter-spacing:3px;}
+#narText{font-family:'Share Tech Mono';font-size:12px;color:var(--green);line-height:1.5;min-height:30px;}
+.nar-highlight{color:var(--gold);}
+
+/* ─── CONTROLS ─── */
+#controls{
+  display:flex;align-items:center;gap:16px;
+  padding:10px 20px;
+  background:rgba(4,8,15,0.97);
+  border-top:1px solid rgba(0,212,255,0.08);
+  flex-shrink:0;
+}
+.progress-wrap{flex:1;height:3px;background:rgba(255,255,255,0.05);border-radius:2px;overflow:hidden;}
+#progFill{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:2px;transition:width .5s;}
+#chInfo{font-family:'Share Tech Mono';font-size:10px;color:#334;white-space:nowrap;}
+#prevBtn,#nextBtn{
+  padding:9px 24px;font-family:'Teko',sans-serif;font-size:16px;letter-spacing:2px;
+  background:transparent;border:1px solid;cursor:pointer;transition:all .25s;
+}
+#prevBtn{border-color:#223;color:#334;}
+#prevBtn:hover{border-color:var(--accent);color:var(--accent);}
+#nextBtn{border-color:var(--accent);color:var(--accent);}
+#nextBtn:hover{background:var(--accent);color:#04080f;}
+#nextBtn:disabled{opacity:.3;cursor:default;}
+
+/* ─── END SCREEN ─── */
+#endScreen{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(4,8,15,0.97);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:20px;
+}
+#endScreen h2{font-family:'Teko';font-size:clamp(36px,7vw,80px);color:var(--green);letter-spacing:2px;animation:riseUp .8s forwards;}
+#endScreen p{font-size:16px;color:#6a8fab;max-width:560px;line-height:1.7;animation:riseUp .8s .4s forwards;opacity:0;}
+.end-cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;animation:riseUp .8s .8s forwards;opacity:0;}
+.end-card{
+  background:rgba(0,212,255,0.04);border:1px solid var(--accent);
+  border-radius:8px;padding:16px 22px;text-align:center;
+}
+.end-card .ev{font-family:'Teko';font-size:32px;color:var(--accent);}
+.end-card .el{font-family:'Share Tech Mono';font-size:10px;color:#445;letter-spacing:2px;margin-top:2px;}
+#restartBtn{
+  padding:12px 40px;font-family:'Teko';font-size:20px;letter-spacing:3px;
+  background:transparent;border:2px solid var(--green);color:var(--green);
+  cursor:pointer;transition:all .3s;animation:riseUp .8s 1.2s forwards;opacity:0;
+}
+#restartBtn:hover{background:var(--green);color:#04080f;}
+
+/* ─── CANVAS SVG STYLES ─── */
+</style>
+<!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head>
+<body>
+
+<div id="skybg">
+  <div class="cloud-layer"></div>
+  <div class="cloud-layer"></div>
+  <!-- subtle grid -->
+  <div class="grid-line" style="top:25%"></div>
+  <div class="grid-line" style="top:50%"></div>
+  <div class="grid-line" style="top:75%"></div>
+</div>
+
+<!-- ══ INTRO ══ -->
+<div id="intro">
+  <div class="intro-plane">
+    <svg width="120" height="60" viewBox="0 0 120 60">
+      <!-- Simple side-profile plane -->
+      <path d="M10,30 Q30,28 60,30 Q80,25 110,22 L115,24 Q95,27 78,32 L110,38 L105,40 L70,34 Q60,36 40,38 L20,42 L15,40 Z" fill="rgba(0,212,255,0.9)"/>
+      <path d="M40,30 Q42,20 55,18 L65,22 Q55,24 45,30Z" fill="rgba(0,212,255,0.7)"/>
+      <path d="M75,32 Q78,38 85,40 L90,38 Q82,36 78,32Z" fill="rgba(0,212,255,0.6)"/>
+    </svg>
+  </div>
+  <div class="intro-badge">MODULE 08 · BASIC AERODYNAMICS</div>
+  <div class="intro-title">FLIGHT<br><span>STABILITY</span></div>
+  <div class="intro-sub">AXES · STABILITY · CONTROL SURFACES · OSCILLATIONS</div>
+  <div class="chapter-dots">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <button id="beginBtn" onclick="startGame()">▶ LAUNCH MODULE</button>
+</div>
+
+<!-- ══ GAME ══ -->
+<div id="game">
+  <div id="topnav">
+    <div class="nav-logo">AERO<span>SIM</span></div>
+    <div class="topic-tabs">
+      <div class="tab active" id="tab0">AXES</div>
+      <div class="tab" id="tab1">STATIC</div>
+      <div class="tab" id="tab2">DYNAMIC</div>
+      <div class="tab" id="tab3">LONGITUDINAL</div>
+      <div class="tab" id="tab4">LATERAL</div>
+      <div class="tab" id="tab5">DIRECTIONAL</div>
+    </div>
+    <div class="nav-info" id="navInfo">CHAPTER 1 / 9</div>
+  </div>
+
+  <div id="mainArea">
+    <!-- VISUALIZER -->
+    <div id="vizPane">
+      <svg id="vizCanvas" viewBox="0 0 700 420" preserveAspectRatio="xMidYMid meet">
+        <!-- Background layers -->
+        <defs>
+          <radialGradient id="skyGrad" cx="50%" cy="40%">
+            <stop offset="0%" stop-color="#0e2545"/>
+            <stop offset="100%" stop-color="#04080f"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="softglow">
+            <feGaussianBlur stdDeviation="6" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <linearGradient id="horizGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0e2545"/>
+            <stop offset="100%" stop-color="#162d50"/>
+          </linearGradient>
+          <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6Z" fill="#00d4ff"/>
+          </marker>
+          <marker id="arrowGold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6Z" fill="#ffc847"/>
+          </marker>
+          <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6Z" fill="#00ffaa"/>
+          </marker>
+          <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6Z" fill="#ff4455"/>
+          </marker>
+        </defs>
+
+        <rect width="700" height="420" fill="url(#skyGrad)"/>
+        <!-- horizon line subtle -->
+        <line x1="0" y1="280" x2="700" y2="280" stroke="rgba(0,212,255,0.06)" stroke-width="1"/>
+
+        <!-- SCENE GROUP — swapped per chapter -->
+        <g id="scene"></g>
+      </svg>
+
+      <!-- Floating info card -->
+      <div id="infoCard">
+        <h3 id="cardTitle">THREE AXES</h3>
+        <p id="cardDesc">An aircraft rotates about three imaginary axes that intersect at its center of gravity.</p>
+        <div class="key-term" id="cardTerm">AXIS = imaginary line through CG</div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div id="rightPanel">
+
+      <!-- Axes indicator -->
+      <div class="rp-section">
+        <div class="rp-title">AIRCRAFT AXES</div>
+        <div class="axis-grid">
+          <div class="axis-item roll" id="ax-roll">
+            <span class="axis-icon">🔄</span>
+            <div class="axis-label">LONGITUDINAL</div>
+            <div class="axis-val" id="ax-roll-val">ROLL</div>
+          </div>
+          <div class="axis-item pitch" id="ax-pitch">
+            <span class="axis-icon">⬆️</span>
+            <div class="axis-label">LATERAL</div>
+            <div class="axis-val" id="ax-pitch-val">PITCH</div>
+          </div>
+          <div class="axis-item yaw" id="ax-yaw">
+            <span class="axis-icon">↩️</span>
+            <div class="axis-label">VERTICAL</div>
+            <div class="axis-val" id="ax-yaw-val">YAW</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stability meter -->
+      <div class="rp-section">
+        <div class="rp-title">STABILITY STATE</div>
+        <div class="stability-meter">
+          <div class="sm-label"><span>NEGATIVE</span><span>NEUTRAL</span><span>POSITIVE</span></div>
+          <div class="sm-bar-wrap"><div class="sm-bar" id="stabBar" style="width:80%;background:linear-gradient(90deg,#00ffaa,#00d4ff)"></div></div>
+          <div class="sm-value" id="stabVal" style="color:var(--green)">POSITIVE STATIC</div>
+        </div>
+      </div>
+
+      <!-- Control surfaces -->
+      <div class="rp-section">
+        <div class="rp-title">CONTROL SURFACES</div>
+        <div class="surfaces-grid">
+          <div class="surf-item" id="surf-aileron">
+            <div class="surf-name">AILERONS</div>
+            <div class="surf-state ok" id="ss-aileron">NEUTRAL</div>
+          </div>
+          <div class="surf-item" id="surf-elevator">
+            <div class="surf-name">ELEVATOR</div>
+            <div class="surf-state ok" id="ss-elevator">NEUTRAL</div>
+          </div>
+          <div class="surf-item" id="surf-rudder">
+            <div class="surf-name">RUDDER</div>
+            <div class="surf-state ok" id="ss-rudder">NEUTRAL</div>
+          </div>
+          <div class="surf-item" id="surf-stabilizer">
+            <div class="surf-name">H-STABILIZER</div>
+            <div class="surf-state ok" id="ss-stab">BALANCED</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formula/fact -->
+      <div class="rp-section">
+        <div class="rp-title">KEY PRINCIPLE</div>
+        <div class="formula-box" id="formulaBox">
+          Roll → Ailerons (trailing edge of wings)<br>
+          Pitch → Elevator (horizontal tail)<br>
+          Yaw → Rudder (vertical tail)
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NARRATION BAR -->
+  <div id="narrationBar">
+    <div id="narLabel">◈ INSTRUCTOR NARRATION</div>
+    <div id="narText">Welcome to Module 08 — Flight Stability and Control.</div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div id="controls">
+    <div id="chInfo">CH 1 / 9</div>
+    <div class="progress-wrap"><div id="progFill" style="width:11%"></div></div>
+    <button id="prevBtn" onclick="prevChapter()">◀ PREV</button>
+    <button id="nextBtn" onclick="nextChapter()">NEXT ▶</button>
+  </div>
+</div>
+
+<!-- ══ END SCREEN ══ -->
+<div id="endScreen">
+  <h2>MODULE COMPLETE ✓</h2>
+  <p>You have mastered the fundamentals of aircraft flight stability — from the three axes of rotation through static, dynamic, longitudinal, lateral, and directional stability, all the way to Dutch Roll.</p>
+  <div class="end-cards">
+    <div class="end-card"><div class="ev">3</div><div class="el">AXES OF ROTATION</div></div>
+    <div class="end-card"><div class="ev">3</div><div class="el">STABILITY TYPES</div></div>
+    <div class="end-card"><div class="ev">4</div><div class="el">LATERAL FACTORS</div></div>
+    <div class="end-card"><div class="ev">9</div><div class="el">CONCEPTS MASTERED</div></div>
+  </div>
+  <button id="restartBtn" onclick="restart()">↺ RESTART MODULE</button>
+</div>
+
+<script>
+// ── AUDIO ──
+function beep(f=660,d=.25,t='sine'){
+  try{
+    const c=new(window.AudioContext||window.webkitAudioContext)();
+    const o=c.createOscillator(),g=c.createGain();
+    o.connect(g);g.connect(c.destination);
+    o.type=t;o.frequency.value=f;
+    g.gain.setValueAtTime(.2,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);
+    o.start();o.stop(c.currentTime+d);
+  }catch(e){}
+}
+function chime(){[440,554,659,880].forEach((f,i)=>setTimeout(()=>beep(f,.35),i*130));}
+function click(){beep(880,.08,'square');}
+function warn(){beep(400,.4,'sawtooth');setTimeout(()=>beep(300,.4,'sawtooth'),450);}
+
+function speak(txt,rate=.88,pitch=1){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.rate=rate;u.pitch=pitch;u.volume=.9;
+  const voices=window.speechSynthesis.getVoices();
+  const v=voices.find(v=>v.lang==='en-GB')||voices.find(v=>v.lang.startsWith('en'))||voices[0];
+  if(v)u.voice=v;
+  window.speechSynthesis.speak(u);
+}
+window.addEventListener('load',()=>{if(window.speechSynthesis){window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();}});
+
+// ── CHAPTERS ──
+const chapters=[
+  {
+    tabGroup:0,
+    cardTitle:"THREE AXES",
+    cardDesc:"An aircraft rotates about three imaginary axes — all intersecting at the center of gravity. Each axis controls a different type of motion.",
+    cardTerm:"All three axes pass through the Center of Gravity (CG)",
+    narration:"Every time an aircraft changes attitude, it rotates about one or more of three axes. The longitudinal axis runs nose to tail — controlling ROLL. The lateral axis runs wingtip to wingtip — controlling PITCH. The vertical axis runs top to bottom — controlling YAW.",
+    speak:"An aircraft has three axes of rotation, all passing through its center of gravity. Roll about the longitudinal axis. Pitch about the lateral axis. Yaw about the vertical axis.",
+    stab:{val:"AXES OF MOTION",pct:50,col:"var(--accent)"},
+    axes:{roll:false,pitch:false,yaw:false},
+    surfaces:{aileron:"ROLL",elevator:"PITCH",rudder:"YAW",stab:"BALANCED"},
+    formula:"Roll → Ailerons (trailing edge of wings)\nPitch → Elevator (horizontal tail)\nYaw → Rudder (vertical tail)",
+    scene:"axes",
+  },
+  {
+    tabGroup:1,
+    cardTitle:"STATIC STABILITY",
+    cardDesc:"Static stability is the aircraft's initial tendency after being disturbed. Positive: returns to equilibrium. Neutral: stays displaced. Negative: moves further away.",
+    cardTerm:"Positive Static = ball in a bowl | Negative = ball on a hill",
+    narration:"Static stability is the aircraft's first reaction when disturbed. Think of a ball in a bowl — that's positive static stability. Positive means it returns. Neutral means it stays. Negative means it continues away from equilibrium.",
+    speak:"Static stability is the initial tendency of an aircraft after being disturbed. Positive static stability means it returns to equilibrium. Neutral means it stays displaced. Negative means it continues away.",
+    stab:{val:"POSITIVE STATIC",pct:85,col:"var(--green)"},
+    axes:{roll:true,pitch:true,yaw:true},
+    surfaces:{aileron:"NEUTRAL",elevator:"NEUTRAL",rudder:"NEUTRAL",stab:"BALANCED"},
+    formula:"Positive: returns to original state\nNeutral: remains displaced\nNegative: continues diverging",
+    scene:"static",
+  },
+  {
+    tabGroup:2,
+    cardTitle:"DYNAMIC STABILITY",
+    cardDesc:"Dynamic stability describes what happens OVER TIME after a disturbance. An aircraft can be statically stable but dynamically unstable — oscillating with increasing amplitude.",
+    cardTerm:"Positive Dynamic = damped oscillations that die out",
+    narration:"Dynamic stability is different from static stability. It describes the aircraft's behavior over time. Positive dynamic means oscillations decrease. Neutral dynamic means they continue at the same level. Negative dynamic means they increase — potentially catastrophic.",
+    speak:"Dynamic stability describes the aircraft's motion over time. Positive dynamic stability means oscillations are damped and die out. Negative dynamic means they grow — which is dangerous.",
+    stab:{val:"POSITIVE DYNAMIC",pct:75,col:"var(--accent)"},
+    axes:{roll:false,pitch:true,yaw:false},
+    surfaces:{aileron:"NEUTRAL",elevator:"ACTIVE",rudder:"NEUTRAL",stab:"ADJUSTING"},
+    formula:"Damped oscillation → Positive Dynamic\nUndamped oscillation → Neutral Dynamic\nDivergent oscillation → NEGATIVE (Dangerous)",
+    scene:"dynamic",
+  },
+  {
+    tabGroup:3,
+    cardTitle:"LONGITUDINAL STABILITY (PITCH)",
+    cardDesc:"Stability about the lateral axis. The nose moves up and down. Depends on: wing location vs CG, horizontal tail position, and tail area size.",
+    cardTerm:"CG forward of Center of Lift = nose-heavy = stable",
+    narration:"Longitudinal stability controls pitch — the nose moving up or down. Most aircraft are designed so the wing's center of lift is aft of the CG. This makes the aircraft nose-heavy, requiring a downward force on the horizontal stabilizer to keep it balanced.",
+    speak:"Longitudinal stability is about pitch. The aircraft is designed to be nose heavy, with the center of lift behind the center of gravity. The horizontal stabilizer provides a downward force to keep the nose from dropping.",
+    stab:{val:"LONGITUDINALLY STABLE",pct:80,col:"var(--green)"},
+    axes:{roll:false,pitch:true,yaw:false},
+    surfaces:{aileron:"NEUTRAL",elevator:"ACTIVE",rudder:"NEUTRAL",stab:"DOWNFORCE"},
+    formula:"Static Longitudinal Stability requires:\n1. Wing position relative to CG\n2. Horizontal tail position\n3. Size of tail surface",
+    scene:"longitudinal",
+    activeAxis:"pitch",
+  },
+  {
+    tabGroup:3,
+    cardTitle:"SPEED & DOWNWASH EFFECT",
+    cardDesc:"At low speed: reduced downwash → less tail force → nose pitches down. At high speed: more downwash → greater tail force. Aircraft self-corrects speed changes.",
+    cardTerm:"Downwash from wings strikes horizontal stabilizer tail",
+    narration:"Here's how speed affects pitch stability. At low speed, the wing produces less downwash, which reduces the downward force on the tail, causing the nose to pitch down. This increases speed. At high speed the opposite happens — the nose rises and speed reduces. The aircraft is self-correcting.",
+    speak:"Speed changes affect downwash on the horizontal stabilizer. At low speed, less downwash means the nose pitches down, increasing airspeed. At high speed, more downwash pushes the nose up, reducing speed. A naturally stable cycle.",
+    stab:{val:"SELF-CORRECTING",pct:88,col:"var(--green)"},
+    axes:{roll:false,pitch:true,yaw:false},
+    surfaces:{aileron:"NEUTRAL",elevator:"ACTIVE",rudder:"NEUTRAL",stab:"VARIES"},
+    formula:"Low speed → less downwash → nose down → ↑speed\nHigh speed → more downwash → nose up → ↓speed\n→ Natural speed stability",
+    scene:"downwash",
+    activeAxis:"pitch",
+  },
+  {
+    tabGroup:4,
+    cardTitle:"LATERAL STABILITY (ROLL)",
+    cardDesc:"Stability about the longitudinal axis. Four main factors: dihedral, sweepback, keel effect, and weight distribution.",
+    cardTerm:"Dihedral = wings angled upward 1–3° from horizontal",
+    narration:"Lateral stability prevents one wing from dropping uncontrollably. The most powerful tool is dihedral — wings angled slightly upward. When a gust drops one wing, the lowered wing meets the air at a greater angle of attack, creating more lift, which restores the aircraft to level flight.",
+    speak:"Lateral stability is about roll. Dihedral is the most common method — wings angled slightly upward. If one wing drops, it produces more lift and rises back up. Sweepback, keel effect, and weight distribution also contribute.",
+    stab:{val:"LATERALLY STABLE",pct:78,col:"var(--accent)"},
+    axes:{roll:true,pitch:false,yaw:false},
+    surfaces:{aileron:"ACTIVE",elevator:"NEUTRAL",rudder:"NEUTRAL",stab:"BALANCED"},
+    formula:"Dihedral: wings 1-3° above horizontal\nSweepback: leading edge angles backward\nKeel Effect: fuselage acts like pendulum\nWeight Distribution: CG below lift",
+    scene:"lateral",
+    activeAxis:"roll",
+  },
+  {
+    tabGroup:4,
+    cardTitle:"SWEEPBACK & KEEL EFFECT",
+    cardDesc:"Sweepback increases lift when the aircraft slips — the low wing presents its leading edge more perpendicular to the airflow. The keel effect uses fuselage area to return the plane to level.",
+    cardTerm:"Sweepback + Keel = passive roll stability",
+    narration:"Sweepback adds to lateral stability beyond dihedral. When a swept-wing aircraft drops a wing, the low wing's leading edge becomes more perpendicular to the airflow, generating more lift and restoring level flight. The keel effect works like a pendulum — the fuselage below the CG acts as a righting force.",
+    speak:"Sweepback makes the low wing generate more lift when the aircraft slips sideways. The keel effect means the fuselage and vertical surfaces below the center of gravity act like a pendulum, always pulling the aircraft back to level.",
+    stab:{val:"PASSIVELY STABLE",pct:72,col:"var(--accent)"},
+    axes:{roll:true,pitch:false,yaw:false},
+    surfaces:{aileron:"NEUTRAL",elevator:"NEUTRAL",rudder:"NEUTRAL",stab:"BALANCED"},
+    formula:"Sweepback: low wing → ⊥ to airflow → more lift → rises\nKeel: fuselage area behind CG acts like\na weather vane pointing into wind",
+    scene:"sweepback",
+    activeAxis:"roll",
+  },
+  {
+    tabGroup:5,
+    cardTitle:"DIRECTIONAL STABILITY (YAW)",
+    cardDesc:"Stability about the vertical axis. The vertical fin acts like a weather vane — always pointing the aircraft's nose into the relative wind. Area aft of CG is critical.",
+    cardTerm:"Vertical fin = arrow feathers pointing into wind",
+    narration:"Directional stability controls yaw — the nose swinging left or right. The vertical fin behind the CG acts exactly like the feathers of an arrow or a weather vane. A sideways gust creates pressure on the fin, which turns the aircraft back into the wind. The farther aft and larger the fin, the more stable.",
+    speak:"Directional stability is about yaw. The vertical fin acts like a weather vane. Any sideways disturbance creates pressure on the fin, which turns the aircraft back into the relative wind. This is why most aircraft naturally point into the wind.",
+    stab:{val:"DIRECTIONALLY STABLE",pct:82,col:"var(--green)"},
+    axes:{roll:false,pitch:false,yaw:true},
+    surfaces:{aileron:"NEUTRAL",elevator:"NEUTRAL",rudder:"ACTIVE",stab:"BALANCED"},
+    formula:"Vertical fin area AFT of CG provides\ndirectional stability like a weather vane.\nMore fin area → more directional stability",
+    scene:"directional",
+    activeAxis:"yaw",
+  },
+  {
+    tabGroup:5,
+    cardTitle:"DUTCH ROLL",
+    cardDesc:"A coupled lateral-directional oscillation where roll and yaw occur simultaneously but out of phase. Usually dynamically stable but uncomfortable and unsafe.",
+    cardTerm:"Dutch Roll = figure-eight motion on the horizon",
+    narration:"Dutch roll is a fascinating and dangerous phenomenon. The aircraft simultaneously rolls and yaws, out of phase with each other, tracing a figure-eight pattern on the horizon. Most modern aircraft have yaw dampers to suppress Dutch roll. It's dynamically stable but pilots find it disorienting and unsafe.",
+    speak:"Dutch roll is a coupled oscillation where the aircraft rolls and yaws simultaneously, out of phase. The nose traces a figure eight on the horizon. Modern aircraft use yaw dampers to suppress this. It's technically stable but highly uncomfortable and unsafe.",
+    stab:{val:"DUTCH ROLL",pct:30,col:"var(--gold)"},
+    axes:{roll:true,pitch:false,yaw:true},
+    surfaces:{aileron:"OSCILLATING",elevator:"NEUTRAL",rudder:"DAMPING",stab:"BALANCED"},
+    formula:"Dutch Roll = Roll + Yaw (out of phase)\nNose traces figure-8 on horizon\nFix: Yaw damper / gyro-stabilized system",
+    scene:"dutch",
+    activeAxis:"both",
+  },
+];
+
+let ch=0;
+const TOTAL=chapters.length;
+
+// ── SCENE RENDERERS ──
+function drawScene(name,anim){
+  const s=document.getElementById('scene');
+  s.innerHTML='';
+  const scenes={axes,static_stab,dynamic_stab,longitudinal,downwash,lateral,sweepback,directional,dutch};
+  const fn={axes,static_stab,dynamic_stab,longitudinal,downwash,lateral,sweepback,directional,dutch}[name]||axes;
+  fn(s);
+}
+
+// helpers
+function plane(s,cx,cy,scale=1,rot=0,col='#00d4ff'){
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('transform',`translate(${cx},${cy}) rotate(${rot}) scale(${scale})`);
+  g.innerHTML=`
+    <ellipse cx="0" cy="0" rx="60" ry="10" fill="${col}" opacity=".85" filter="url(#glow)"/>
+    <polygon points="-10,-10 20,-10 25,0 20,10 -10,10" fill="${col}" opacity=".7"/>
+    <line x1="-5" y1="0" x2="-5" y2="-30" stroke="${col}" stroke-width="3" opacity=".8"/>
+    <line x1="-5" y1="0" x2="-5" y2="30" stroke="${col}" stroke-width="3" opacity=".8"/>
+    <polygon points="60,0 40,-6 40,6" fill="${col}" opacity=".6"/>
+    <circle cx="0" cy="0" r="5" fill="rgba(255,200,71,.9)" filter="url(#glow)"/>
+  `;
+  s.appendChild(g);
+  return g;
+}
+
+function arrow(s,x1,y1,x2,y2,col,label='',marker='arrowBlue'){
+  const colMap={'#00d4ff':'arrowBlue','#ffc847':'arrowGold','#00ffaa':'arrowGreen','#ff4455':'arrowRed'};
+  const mk=colMap[col]||marker;
+  const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+  line.setAttribute('x1',x1);line.setAttribute('y1',y1);line.setAttribute('x2',x2);line.setAttribute('y2',y2);
+  line.setAttribute('stroke',col);line.setAttribute('stroke-width','2.5');
+  line.setAttribute('marker-end',`url(#${mk})`);
+  line.setAttribute('opacity','.85');
+  s.appendChild(line);
+  if(label){
+    const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x',(x1+x2)/2+6);t.setAttribute('y',(y1+y2)/2-6);
+    t.setAttribute('fill',col);t.setAttribute('font-size','11');
+    t.setAttribute('font-family',"'Share Tech Mono'");t.textContent=label;
+    s.appendChild(t);
+  }
+}
+
+function label(s,x,y,txt,col='#6a8fab',size=12){
+  const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+  t.setAttribute('x',x);t.setAttribute('y',y);
+  t.setAttribute('fill',col);t.setAttribute('font-size',size);
+  t.setAttribute('font-family',"'Share Tech Mono'");t.setAttribute('text-anchor','middle');
+  t.textContent=txt;s.appendChild(t);
+}
+
+function circle(s,x,y,r,fill,stroke=null){
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',r);
+  c.setAttribute('fill',fill);
+  if(stroke){c.setAttribute('stroke',stroke);c.setAttribute('stroke-width','2');}
+  s.appendChild(c);return c;
+}
+
+function arcArrow(s,cx,cy,r,startDeg,endDeg,col,label=''){
+  const toRad=d=>d*Math.PI/180;
+  const x1=cx+r*Math.cos(toRad(startDeg)), y1=cy+r*Math.sin(toRad(startDeg));
+  const x2=cx+r*Math.cos(toRad(endDeg)), y2=cy+r*Math.sin(toRad(endDeg));
+  const lf=Math.abs(endDeg-startDeg)>180?1:0;
+  const colMap={'#00d4ff':'arrowBlue','#ffc847':'arrowGold','#00ffaa':'arrowGreen','#ff4455':'arrowRed'};
+  const mk=colMap[col]||'arrowBlue';
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',`M${x1},${y1} A${r},${r} 0 ${lf},1 ${x2},${y2}`);
+  path.setAttribute('fill','none');path.setAttribute('stroke',col);
+  path.setAttribute('stroke-width','2.5');path.setAttribute('marker-end',`url(#${mk})`);
+  path.setAttribute('opacity','.8');
+  s.appendChild(path);
+  if(label){
+    const lx=cx+r*Math.cos(toRad((startDeg+endDeg)/2));
+    const ly=cy+r*Math.sin(toRad((startDeg+endDeg)/2));
+    const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x',lx);t.setAttribute('y',ly-10);t.setAttribute('fill',col);
+    t.setAttribute('font-size','10');t.setAttribute('font-family',"'Share Tech Mono'");t.setAttribute('text-anchor','middle');
+    t.textContent=label;s.appendChild(t);
+  }
+}
+
+function rect(s,x,y,w,h,fill,stroke=null,rx=4){
+  const r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);
+  r.setAttribute('fill',fill);r.setAttribute('rx',rx);
+  if(stroke){r.setAttribute('stroke',stroke);r.setAttribute('stroke-width','1.5');}
+  s.appendChild(r);return r;
+}
+
+// ── SCENE FUNCTIONS ──
+function axes(s){
+  // Show plane from 3/4 angle with axes
+  label(s,350,30,'THE THREE AXES OF AN AIRCRAFT','#00d4ff',14);
+  // Plane body (top-down ish)
+  plane(s,350,200,1.4,0,'#00d4ff');
+  // Longitudinal axis (nose to tail) - green
+  arrow(s,160,200,540,200,'#00ffaa','');
+  label(s,220,185,'LONGITUDINAL AXIS','#00ffaa',10);
+  label(s,220,195,'(ROLL)','#00ffaa',9);
+  // Lateral axis (wingtip to wingtip) - gold
+  arrow(s,350,90,350,310,'#ffc847','');
+  label(s,390,130,'LATERAL AXIS','#ffc847',10);
+  label(s,390,142,'(PITCH)','#ffc847',9);
+  // Vertical axis (up-down, shown as dot indicator) - accent
+  circle(s,350,200,22,'none','#00d4ff');
+  label(s,350,200,'⊙','#00d4ff',18);
+  label(s,430,175,'VERTICAL AXIS','#00d4ff',10);
+  label(s,430,187,'(YAW)','#00d4ff',9);
+  // Control surfaces indicators
+  label(s,555,200,'AILERONS → ROLL','#00ffaa',10);
+  label(s,350,365,'ELEVATOR → PITCH','#ffc847',10);
+  label(s,90,200,'RUDDER → YAW','#00d4ff',10);
+  // CG dot
+  circle(s,350,200,6,'#ffc847');
+  label(s,372,196,'CG','#ffc847',10);
+}
+
+function static_stab(s){
+  label(s,350,30,'THREE TYPES OF STATIC STABILITY','#00d4ff',14);
+  // Three bowls / surfaces
+  const types=[
+    {x:120,col:'#00ffaa',lbl:'POSITIVE STATIC',shape:'bowl',ball:{y:310}},
+    {x:350,col:'#ffc847',lbl:'NEUTRAL STATIC',shape:'flat',ball:{y:295}},
+    {x:580,col:'#ff4455',lbl:'NEGATIVE STATIC',shape:'hill',ball:{y:310}},
+  ];
+  types.forEach(({x,col,lbl,shape,ball})=>{
+    if(shape==='bowl'){
+      const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d',`M${x-80},290 Q${x},370 ${x+80},290`);
+      path.setAttribute('fill','none');path.setAttribute('stroke',col);path.setAttribute('stroke-width','3');path.setAttribute('opacity','.7');
+      s.appendChild(path);
+      // ball in bowl
+      circle(s,x,305,12,col);
+      // return arrow
+      arrow(s,x+20,310,x+5,312,col);
+      arrow(s,x-20,310,x-5,312,col);
+    } else if(shape==='flat'){
+      const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1',x-80);line.setAttribute('y1',295);
+      line.setAttribute('x2',x+80);line.setAttribute('y2',295);
+      line.setAttribute('stroke',col);line.setAttribute('stroke-width','3');line.setAttribute('opacity','.7');
+      s.appendChild(line);
+      circle(s,x,282,12,col);
+      arrow(s,x+35,280,x+55,280,col);
+    } else {
+      const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d',`M${x-80},330 Q${x},250 ${x+80},330`);
+      path.setAttribute('fill','none');path.setAttribute('stroke',col);path.setAttribute('stroke-width','3');path.setAttribute('opacity','.7');
+      s.appendChild(path);
+      circle(s,x-35,308,12,col);
+      arrow(s,x-20,316,x-5,322,col);
+    }
+    label(s,x,390,lbl,col,10);
+  });
+  // Applied force arrows
+  [120,350,580].forEach(x=>{arrow(s,x,200,x,245,'#ff8800','FORCE');});
+  label(s,350,220,'← DISTURBING FORCE APPLIED →','#ff8800',11);
+}
+
+function dynamic_stab(s){
+  label(s,350,28,'DYNAMIC STABILITY — OVER TIME','#00d4ff',14);
+  // Oscillation graphs
+  const graphs=[
+    {y:130,col:'#00ffaa',lbl:'POSITIVE DYNAMIC (DAMPED)',pts:[0,0,30,-40,60,25,90,-16,120,10,150,-5,180,2,220,0]},
+    {y:240,col:'#ffc847',lbl:'NEUTRAL DYNAMIC (UNDAMPED)',pts:[0,0,30,-40,60,40,90,-40,120,40,150,-40,180,40,220,-40]},
+    {y:350,col:'#ff4455',lbl:'NEGATIVE DYNAMIC (DIVERGENT)',pts:[0,0,25,-20,50,30,75,-45,100,60,130,-80,160,100,200,-120]},
+  ];
+  graphs.forEach(({y,col,lbl,pts})=>{
+    // Time axis
+    const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1','80');line.setAttribute('y1',y);
+    line.setAttribute('x2','680');line.setAttribute('y2',y);
+    line.setAttribute('stroke','rgba(255,255,255,.1)');line.setAttribute('stroke-width','1');
+    s.appendChild(line);
+    // Wave
+    let d=`M${80},${y}`;
+    for(let i=0;i<pts.length-1;i+=2) d+=` L${80+pts[i]},${y+pts[i+1]}`;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d',d);p.setAttribute('fill','none');
+    p.setAttribute('stroke',col);p.setAttribute('stroke-width','2.5');p.setAttribute('opacity','.9');
+    s.appendChild(p);
+    label(s,420,y-6,lbl,col,10);
+  });
+  label(s,640,390,'TIME →','#334',10);
+  label(s,350,410,'Damped oscillations die out — Undamped continue — Divergent grow dangerous','#445',10);
+}
+
+function longitudinal(s){
+  label(s,350,28,'LONGITUDINAL STABILITY (PITCH)','#00d4ff',14);
+  // plane side view
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.innerHTML=`
+    <!-- fuselage -->
+    <rect x="180" y="195" width="280" height="22" rx="8" fill="#00d4ff" opacity=".7" filter="url(#glow)"/>
+    <!-- wing -->
+    <polygon points="280,195 380,195 370,175 270,175" fill="#00d4ff" opacity=".55"/>
+    <!-- tail h -->
+    <polygon points="420,195 470,195 465,183 425,183" fill="#00d4ff" opacity=".55"/>
+    <!-- tail v -->
+    <polygon points="440,195 455,195 458,160 440,175" fill="#00d4ff" opacity=".45"/>
+    <!-- nose -->
+    <polygon points="180,200 180,210 140,206" fill="#00d4ff" opacity=".7"/>
+  `;
+  s.appendChild(g);
+  // CG marker
+  circle(s,310,200,7,'#ffc847');
+  label(s,310,188,'CG','#ffc847',10);
+  // CL marker
+  circle(s,340,185,5,'#00ffaa');
+  label(s,340,175,'CL','#00ffaa',10);
+  // Forces
+  arrow(s,340,170,340,110,'#00ffaa','LIFT (CL)');
+  arrow(s,310,220,310,290,'#ff4455','WEIGHT (CG)');
+  // Tail downforce
+  arrow(s,445,210,445,260,'#ffc847','TAIL DOWNFORCE');
+  // Axis line
+  const ax=document.createElementNS('http://www.w3.org/2000/svg','line');
+  ax.setAttribute('x1','100');ax.setAttribute('y1','206');ax.setAttribute('x2','600');ax.setAttribute('y2','206');
+  ax.setAttribute('stroke','rgba(255,200,71,.25)');ax.setAttribute('stroke-width','1');ax.setAttribute('stroke-dasharray','8,5');
+  s.appendChild(ax);
+  label(s,350,380,'CG forward of CL = nose heavy = nose-down tendency = STABLE pitch','#6a8fab',11);
+  label(s,350,395,'Horizontal stabilizer provides downforce to balance','#6a8fab',10);
+}
+
+function downwash(s){
+  label(s,350,28,'SPEED & DOWNWASH EFFECT ON PITCH','#00d4ff',14);
+  // two aircraft scenarios
+  [
+    {x:175,y:160,spd:'LOW SPEED',col:'#ff4455',dw:'REDUCED\nDOWNWASH',nose:'NOSE PITCHES DOWN ↙'},
+    {x:530,y:160,spd:'HIGH SPEED',col:'#00ffaa',dw:'INCREASED\nDOWNWASH',nose:'NOSE PITCHES UP ↗'},
+  ].forEach(({x,y,spd,col,dw,nose})=>{
+    // mini plane
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.innerHTML=`
+      <rect x="${x-70}" y="${y}" width="130" height="12" rx="5" fill="${col}" opacity=".7"/>
+      <polygon points="${x-20},${y} ${x+30},${y} ${x+25},${y-14} ${x-15},${y-14}" fill="${col}" opacity=".5"/>
+      <polygon points="${x+35},${y} ${x+70},${y} ${x+65},${y-10} ${x+38},${y-10}" fill="${col}" opacity=".45"/>
+    `;
+    s.appendChild(g);
+    label(s,x,y-30,spd,col,12);
+    // downwash arrow
+    arrow(s,x+30,y+15,x+30,y+70,col,dw.split('\n')[0]);
+    label(s,x+70,y+55,dw.split('\n')[1],col,9);
+    label(s,x,y+110,nose,'#8ab0cc',10);
+  });
+  // Cycle arrows
+  label(s,350,270,'THE SELF-CORRECTING CYCLE','#ffc847',12);
+  label(s,350,288,'Low speed → nose down → speed increases → more downwash → nose up → speed reduces','#6a8fab',10);
+  label(s,350,303,'— NATURALLY STABLE —','#00ffaa',11);
+}
+
+function lateral(s){
+  label(s,350,28,'LATERAL STABILITY (ROLL) — DIHEDRAL','#00d4ff',14);
+  // Front-view of aircraft showing dihedral
+  // normal
+  label(s,200,70,'NORMAL','#8ab0cc',11);
+  const g1=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g1.innerHTML=`
+    <line x1="80" y1="200" x2="200" y2="175" stroke="#00d4ff" stroke-width="4" opacity=".8"/>
+    <line x1="200" y1="175" x2="320" y2="200" stroke="#00d4ff" stroke-width="4" opacity=".8"/>
+    <circle cx="200" cy="180" r="8" fill="#ffc847"/>
+    <line x1="200" y1="175" x2="200" y2="145" stroke="#00d4ff" stroke-width="2" opacity=".5"/>
+  `;
+  s.appendChild(g1);
+  label(s,200,215,'DIHEDRAL ANGLE','#00ffaa',9);
+  // dihedral angle marker
+  arcArrow(s,200,200,25,270,315,'#00ffaa','~2°');
+  // disturbed scenario
+  label(s,500,70,'DISTURBED','#ff4455',11);
+  const g2=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g2.innerHTML=`
+    <line x1="360" y1="220" x2="490" y2="165" stroke="#ff4455" stroke-width="4" opacity=".8"/>
+    <line x1="490" y1="165" x2="630" y2="210" stroke="#00d4ff" stroke-width="4" opacity=".6"/>
+    <circle cx="490" cy="170" r="8" fill="#ffc847"/>
+  `;
+  s.appendChild(g2);
+  arrow(s,380,215,368,226,'#ff4455','');
+  label(s,375,235,'GUST DROPS\nLEFT WING','#ff4455',9);
+  arrow(s,380,290,490,270,'#00ffaa','');
+  label(s,350,310,'Low wing → greater AoA → more lift → RISES','#00ffaa',10);
+  arrow(s,630,200,620,188,'#00ffaa','');
+  label(s,635,185,'MORE LIFT','#00ffaa',9);
+  label(s,350,390,'Dihedral gives the lower wing more angle of attack, generating more lift and rolling back to level','#6a8fab',10);
+}
+
+function sweepback(s){
+  label(s,350,28,'SWEEPBACK & KEEL EFFECT','#00d4ff',14);
+  // Top-down view showing swept wings
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.innerHTML=`
+    <!-- fuselage -->
+    <rect x="330" y="100" width="40" height="200" rx="15" fill="#00d4ff" opacity=".6"/>
+    <!-- swept left wing -->
+    <polygon points="330,180 200,300 195,285 320,170" fill="#00d4ff" opacity=".45"/>
+    <!-- swept right wing -->
+    <polygon points="370,180 500,300 505,285 380,170" fill="#00d4ff" opacity=".45"/>
+    <!-- nose -->
+    <polygon points="330,100 370,100 350,60" fill="#00d4ff" opacity=".7"/>
+  `;
+  s.appendChild(g);
+  // Relative wind arrow
+  arrow(s,350,60,350,20,'#ffc847','REL. WIND');
+  // Slip direction
+  arrow(s,350,200,280,200,'#ff4455','SLIP (disturbed)');
+  // Low wing perpendicular
+  const la=document.createElementNS('http://www.w3.org/2000/svg','line');
+  la.setAttribute('x1','200');la.setAttribute('y1','300');la.setAttribute('x2','240');la.setAttribute('y2','240');
+  la.setAttribute('stroke','#00ffaa');la.setAttribute('stroke-width','2');la.setAttribute('stroke-dasharray','5,4');la.setAttribute('opacity','.8');
+  s.appendChild(la);
+  label(s,185,315,'Low (left) wing','#00ffaa',9);
+  label(s,165,328,'presents ⊥ to airflow','#00ffaa',9);
+  label(s,165,340,'→ MORE LIFT → RISES','#00ffaa',9);
+  // Keel box
+  rect(s,490,200,180,100,'rgba(255,200,71,0.06)','rgba(255,200,71,0.3)',6);
+  label(s,580,220,'KEEL EFFECT','#ffc847',11);
+  label(s,580,240,'Fuselage area ABOVE CG','#8ab0cc',9);
+  label(s,580,255,'acts like pendulum,','#8ab0cc',9);
+  label(s,580,270,'rolling aircraft level','#8ab0cc',9);
+  label(s,580,285,'when slipping','#8ab0cc',9);
+  // pendulum illustration
+  circle(s,580,310,10,'#ffc847');
+  const pline=document.createElementNS('http://www.w3.org/2000/svg','line');
+  pline.setAttribute('x1','580');pline.setAttribute('y1','300');pline.setAttribute('x2','580');pline.setAttribute('y2','265');
+  pline.setAttribute('stroke','rgba(255,200,71,.6)');pline.setAttribute('stroke-width','2');
+  s.appendChild(pline);
+  label(s,350,400,'Sweepback and keel effect both provide passive lateral stability without pilot input','#6a8fab',10);
+}
+
+function directional(s){
+  label(s,350,28,'DIRECTIONAL STABILITY — VERTICAL FIN','#00d4ff',14);
+  // Top-down view of aircraft
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.innerHTML=`
+    <rect x="310" y="120" width="80" height="200" rx="20" fill="#00d4ff" opacity=".6"/>
+    <polygon points="310,270 200,320 205,340 310,310" fill="#00d4ff" opacity=".45"/>
+    <polygon points="390,270 500,320 495,340 390,310" fill="#00d4ff" opacity=".45"/>
+    <polygon points="310,120 390,120 350,70" fill="#00d4ff" opacity=".7"/>
+    <!-- Vertical fin (large, aft) -->
+    <ellipse cx="350" cy="315" rx="20" ry="30" fill="#ffc847" opacity=".6" filter="url(#glow)"/>
+  `;
+  s.appendChild(g);
+  label(s,350,360,'VERTICAL FIN','#ffc847',10);
+  // Normal wind
+  arrow(s,350,60,350,110,'#00ffaa','NORMAL WIND');
+  // Gust from side
+  arrow(s,100,200,180,220,'#ff4455','SIDE GUST');
+  // Yaw disturbance
+  arcArrow(s,350,200,100,260,300,'#ff4455','YAW');
+  // Fin restoring
+  arcArrow(s,350,200,130,300,265,'#00ffaa','RESTORING');
+  // Weather vane comparison
+  rect(s,490,100,180,120,'rgba(0,212,255,0.04)','rgba(0,212,255,0.2)',6);
+  label(s,580,120,'LIKE A WEATHER VANE','#00d4ff',10);
+  // Simple vane drawing
+  const wv=document.createElementNS('http://www.w3.org/2000/svg','g');
+  wv.innerHTML=`
+    <circle cx="580" cy="175" r="4" fill="#00d4ff"/>
+    <line x1="580" y1="175" x2="620" y2="155" stroke="#00d4ff" stroke-width="2" opacity=".7"/>
+    <polygon points="620,155 612,162 625,165" fill="#00d4ff" opacity=".8"/>
+    <line x1="580" y1="175" x2="540" y2="195" stroke="#00d4ff" stroke-width="3" opacity=".7"/>
+    <polygon points="540,195 548,187 536,183" fill="#00d4ff" opacity=".8"/>
+  `;
+  s.appendChild(wv);
+  label(s,580,212,'Arrow head = aircraft nose','#8ab0cc',9);
+  label(s,580,224,'Fin/feathers keep it into wind','#8ab0cc',9);
+  label(s,350,395,'Vertical fin area AFT of CG — the larger and farther back, the more stable the yaw','#6a8fab',10);
+}
+
+function dutch(s){
+  label(s,350,28,'DUTCH ROLL — COUPLED OSCILLATION','#ffc847',14);
+  // Horizon line
+  const hl=document.createElementNS('http://www.w3.org/2000/svg','line');
+  hl.setAttribute('x1','50');hl.setAttribute('y1','200');hl.setAttribute('x2','650');hl.setAttribute('y2','200');
+  hl.setAttribute('stroke','rgba(255,255,255,.15)');hl.setAttribute('stroke-width','1.5');hl.setAttribute('stroke-dasharray','12,6');
+  s.appendChild(hl);
+  label(s,350,195,'HORIZON','#334',9);
+  // Figure-8 nose trace
+  const fig8=document.createElementNS('http://www.w3.org/2000/svg','path');
+  fig8.setAttribute('d','M350,200 C380,160 420,200 350,200 C280,200 320,240 350,200');
+  fig8.setAttribute('fill','none');fig8.setAttribute('stroke','#ff4455');
+  fig8.setAttribute('stroke-width','2.5');fig8.setAttribute('stroke-dasharray','6,4');fig8.setAttribute('opacity','.8');
+  s.appendChild(fig8);
+  label(s,350,160,'NOSE TRACES FIGURE-8','#ff4455',10);
+  // Roll oscillation
+  const pts=[[100,200],[160,140],[220,200],[280,145],[340,200]];
+  let rollD=`M${pts[0][0]},${pts[0][1]}`;
+  pts.forEach(([x,y],i)=>{if(i)rollD+=` Q${(x+pts[i-1][0])/2},${y} ${x},${y}`;});
+  const rollPath=document.createElementNS('http://www.w3.org/2000/svg','path');
+  rollPath.setAttribute('d',rollD);rollPath.setAttribute('fill','none');
+  rollPath.setAttribute('stroke','#00ffaa');rollPath.setAttribute('stroke-width','2');rollPath.setAttribute('opacity','.7');
+  s.appendChild(rollPath);
+  label(s,220,125,'ROLL OSCILLATION','#00ffaa',9);
+  // Yaw oscillation (offset)
+  const pts2=[[100,200],[160,250],[220,200],[280,255],[340,200]];
+  let yawD=`M${pts2[0][0]},${pts2[0][1]}`;
+  pts2.forEach(([x,y],i)=>{if(i)yawD+=` Q${(x+pts2[i-1][0])/2},${y} ${x},${y}`;});
+  const yawPath=document.createElementNS('http://www.w3.org/2000/svg','path');
+  yawPath.setAttribute('d',yawD);yawPath.setAttribute('fill','none');
+  yawPath.setAttribute('stroke','#ffc847');yawPath.setAttribute('stroke-width','2');yawPath.setAttribute('opacity','.7');
+  s.appendChild(yawPath);
+  label(s,220,275,'YAW OSCILLATION','#ffc847',9);
+  // Phase offset label
+  label(s,220,300,'← OUT OF PHASE →','#ff4455',10);
+  // Yaw damper box
+  rect(s,400,280,250,100,'rgba(0,255,170,0.04)','rgba(0,255,170,0.25)',6);
+  label(s,525,305,'YAW DAMPER','#00ffaa',12);
+  label(s,525,325,'Gyro-stabilized system','#8ab0cc',10);
+  label(s,525,340,'automatically counters','#8ab0cc',10);
+  label(s,525,355,'Dutch roll oscillations','#8ab0cc',10);
+  label(s,350,395,'Dutch roll: dynamically stable but highly uncomfortable — suppressed by yaw damper','#6a8fab',10);
+  // Danger warning
+  const warn=document.createElementNS('http://www.w3.org/2000/svg','text');
+  warn.setAttribute('x','530');warn.setAttribute('y','245');
+  warn.setAttribute('fill','#ff4455');warn.setAttribute('font-size','28');warn.setAttribute('text-anchor','middle');
+  warn.setAttribute('filter','url(#softglow)');warn.textContent='⚠';
+  s.appendChild(warn);
+}
+
+// scene name map
+const sceneMap={
+  axes:'axes',
+  static:'static_stab',
+  dynamic:'dynamic_stab',
+  longitudinal:'longitudinal',
+  downwash:'downwash',
+  lateral:'lateral',
+  sweepback:'sweepback',
+  directional:'directional',
+  dutch:'dutch',
+};
+const sceneFns={axes,static_stab,dynamic_stab,longitudinal,downwash,lateral,sweepback,directional,dutch};
+
+// ── RENDER ──
+function render(idx){
+  const c=chapters[idx];
+  const s=document.getElementById('scene');
+  s.innerHTML='';
+  const fnName=sceneMap[c.scene]||'axes';
+  const fn=sceneFns[fnName];
+  if(fn) fn(s);
+
+  // Card
+  document.getElementById('cardTitle').textContent=c.cardTitle;
+  document.getElementById('cardDesc').textContent=c.cardDesc;
+  document.getElementById('cardTerm').textContent=c.cardTerm;
+
+  // Narration
+  document.getElementById('narText').textContent=c.narration;
+
+  // Stability meter
+  document.getElementById('stabBar').style.width=c.stab.pct+'%';
+  document.getElementById('stabBar').style.background=`linear-gradient(90deg,${c.stab.col},${c.stab.col}99)`;
+  document.getElementById('stabVal').textContent=c.stab.val;
+  document.getElementById('stabVal').style.color=c.stab.col;
+
+  // Axes
+  ['roll','pitch','yaw'].forEach(a=>{
+    const el=document.getElementById('ax-'+a);
+    el.classList.toggle('active',c.axes[a]||c.activeAxis===a||c.activeAxis==='both');
+  });
+
+  // Control surfaces
+  Object.entries(c.surfaces).forEach(([key,val])=>{
+    const keyMap={aileron:'aileron',elevator:'elevator',rudder:'rudder',stab:'stabilizer'};
+    const el=document.getElementById('ss-'+keyMap[key]);
+    if(!el) return;
+    el.textContent=val;
+    el.className='surf-state '+(val==='NEUTRAL'||val==='BALANCED'?'ok':val==='ACTIVE'||val==='OSCILLATING'||val==='DAMPING'?'active-s':'warn');
+    document.getElementById('surf-'+keyMap[key]).classList.toggle('active',val!=='NEUTRAL'&&val!=='BALANCED');
+  });
+
+  // Formula
+  document.getElementById('formulaBox').innerHTML=c.formula.replace(/\n/g,'<br>');
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.remove('active'));
+  document.getElementById('tab'+c.tabGroup).classList.add('active');
+
+  // Progress
+  const pct=Math.round(((idx+1)/TOTAL)*100);
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('chInfo').textContent=`CH ${idx+1} / ${TOTAL}`;
+  document.getElementById('navInfo').textContent=`CHAPTER ${idx+1} / ${TOTAL}`;
+
+  // Buttons
+  document.getElementById('prevBtn').style.opacity=idx===0?.3:1;
+  document.getElementById('nextBtn').disabled=idx>=TOTAL-1;
+  document.getElementById('nextBtn').textContent=idx>=TOTAL-1?'— COMPLETE —':'NEXT ▶';
+
+  // Sound & speech
+  click();
+  setTimeout(()=>speak(c.speak),500);
+}
+
+function startGame(){
+  if(window.speechSynthesis){window.speechSynthesis.getVoices();}
+  document.getElementById('intro').style.opacity='0';
+  setTimeout(()=>{
+    document.getElementById('intro').style.display='none';
+    document.getElementById('game').style.display='flex';
+    render(0);
+  },1200);
+}
+
+function nextChapter(){
+  if(ch>=TOTAL-1){
+    // show end
+    document.getElementById('endScreen').style.display='flex';
+    chime();
+    speak("Congratulations. You have completed Module 08: Flight Stability and Control. You now understand the three axes, static and dynamic stability, longitudinal, lateral, and directional stability, and the Dutch roll phenomenon.");
+    return;
+  }
+  ch++;render(ch);
+}
+
+function prevChapter(){
+  if(ch<=0)return;
+  ch--;render(ch);
+}
+
+function restart(){
+  ch=0;
+  document.getElementById('endScreen').style.display='none';
+  render(ch);
+}
+</script>
+</body>
+</html>

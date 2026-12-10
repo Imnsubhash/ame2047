@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCAS MASTER — Aircraft Maintenance Training</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600;700;800;900&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg:     #040d1a;
+  --gold:   #ffc200;
+  --cyan:   #00e5ff;
+  --green:  #00ff88;
+  --red:    #ff3b5c;
+  --orange: #ff7b1e;
+  --purple: #b44fff;
+  --panel:  rgba(4,15,35,0.97);
+  --card:   rgba(6,20,45,0.85);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Exo 2',sans-serif;overflow:hidden;height:100vh;width:100vw;}
+
+/* BG */
+#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 25% 30%,#071a3a 0%,#020810 100%);overflow:hidden;}
+.radar-ring{position:absolute;border-radius:50%;border:1px solid rgba(0,229,255,0.06);animation:radarExpand 4s linear infinite;}
+@keyframes radarExpand{from{transform:translate(-50%,-50%) scale(0.2);opacity:0.6}to{transform:translate(-50%,-50%) scale(4);opacity:0}}
+.star-bg{position:absolute;border-radius:50%;background:white;animation:twinkle 3s infinite alternate;}
+@keyframes twinkle{from{opacity:.03}to{opacity:.35}}
+
+/* INTRO */
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#020810 0%,#071a3a 100%);text-align:center;padding:20px;transition:opacity 0.8s;}
+.intro-icon{font-size:80px;animation:pulse 1.8s infinite alternate;filter:drop-shadow(0 0 30px rgba(0,229,255,0.8));margin-bottom:10px;}
+@keyframes pulse{from{transform:scale(1) rotate(-3deg);}to{transform:scale(1.1) rotate(3deg);}}
+.intro-badge{font-family:'Orbitron',sans-serif;font-size:clamp(9px,1.2vw,12px);color:var(--cyan);letter-spacing:6px;margin-bottom:8px;opacity:0;animation:popIn 0.6s 0.4s forwards;}
+.intro-title{font-family:'Orbitron',sans-serif;font-size:clamp(44px,8vw,108px);line-height:0.9;background:linear-gradient(135deg,#00e5ff,#ffc200,#ff3b5c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 40px rgba(0,229,255,0.4));opacity:0;animation:popIn 0.7s 0.8s forwards;}
+.intro-sub{font-family:'Orbitron',sans-serif;font-size:clamp(14px,2.2vw,28px);color:var(--gold);letter-spacing:4px;margin-top:8px;opacity:0;animation:popIn 0.6s 1.2s forwards;}
+.intro-tagline{font-size:clamp(10px,1.4vw,14px);color:#6af;margin-top:12px;letter-spacing:2px;opacity:0;animation:popIn 0.6s 1.6s forwards;}
+.intro-chips{display:flex;gap:10px;margin-top:16px;justify-content:center;flex-wrap:wrap;opacity:0;animation:popIn 0.6s 2s forwards;}
+.chip{background:rgba(0,229,255,0.08);border:1.5px solid rgba(0,229,255,0.35);border-radius:10px;padding:6px 12px;font-size:11px;color:var(--cyan);font-weight:700;letter-spacing:1px;}
+#startBtn{margin-top:28px;padding:16px 56px;background:linear-gradient(135deg,var(--cyan),var(--gold));border:none;border-radius:50px;color:#020810;font-family:'Orbitron',sans-serif;font-size:18px;letter-spacing:3px;cursor:pointer;box-shadow:0 8px 40px rgba(0,229,255,0.5);opacity:0;animation:popIn 0.7s 2.4s forwards;transition:transform 0.2s,box-shadow 0.2s;}
+#startBtn:hover{transform:scale(1.07);box-shadow:0 12px 60px rgba(0,229,255,0.7);}
+@keyframes popIn{from{opacity:0;transform:scale(0.85) translateY(12px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+/* GAME */
+#game{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;}
+
+/* TOPBAR */
+#topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:rgba(2,8,22,0.98);border-bottom:2px solid rgba(0,229,255,0.15);gap:10px;flex-wrap:wrap;z-index:10;}
+.hero-id{font-family:'Orbitron',sans-serif;font-size:clamp(11px,1.6vw,17px);color:var(--cyan);text-shadow:0 0 15px rgba(0,229,255,0.6);white-space:nowrap;}
+.badges{display:flex;gap:6px;flex-wrap:wrap;}
+.badge{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;border:1.5px solid;letter-spacing:1px;transition:all 0.5s;font-family:'Share Tech Mono',monospace;}
+.badge.cyan{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,0.07);}
+.badge.gold{border-color:var(--gold);color:var(--gold);background:rgba(255,194,0,0.07);}
+.badge.green{border-color:var(--green);color:var(--green);background:rgba(0,255,136,0.07);}
+.badge.red{border-color:var(--red);color:var(--red);background:rgba(255,59,92,0.07);}
+.xp-bar-wrap{flex:1;max-width:200px;display:flex;align-items:center;gap:8px;}
+.xp-track{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,0.05);overflow:hidden;border:1px solid rgba(0,229,255,0.12);}
+#xpFill{height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--gold));border-radius:4px;transition:width 1s ease;}
+.xp-label{font-size:9px;color:#445;white-space:nowrap;font-weight:700;font-family:'Share Tech Mono',monospace;}
+
+/* MAIN */
+#main{flex:1;display:flex;overflow:hidden;position:relative;}
+
+/* CANVAS AREA */
+#flowArea{flex:1;position:relative;overflow:hidden;}
+#flowCanvas{position:absolute;inset:0;width:100%;height:100%;}
+#animLayer{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden;}
+.float-coin{position:absolute;font-size:26px;animation:coinFloat 1.4s ease-out forwards;pointer-events:none;z-index:20;}
+@keyframes coinFloat{0%{transform:translateY(0) scale(1);opacity:1;}100%{transform:translateY(-90px) scale(1.5);opacity:0;}}
+
+/* BURST */
+#chapterBurst{position:absolute;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity 0.3s;}
+.burst-text{font-family:'Orbitron',sans-serif;font-size:clamp(32px,6vw,80px);color:var(--cyan);text-shadow:0 0 60px rgba(0,229,255,0.9),0 0 120px rgba(255,194,0,0.4);text-align:center;}
+#chapterBurst.active{opacity:1;}
+#chapterBurst.active .burst-text{animation:burstAnim 0.7s ease-out forwards;}
+@keyframes burstAnim{0%{transform:scale(0.3) rotate(-10deg);opacity:0;}50%{transform:scale(1.2) rotate(2deg);opacity:1;}100%{transform:scale(1) rotate(0);opacity:1;}}
+
+/* SPEECH */
+#speechBubble{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(2,10,28,0.97);border:2px solid var(--cyan);border-radius:14px;padding:10px 22px;font-size:11px;font-weight:700;color:var(--cyan);max-width:520px;text-align:center;opacity:0;transition:opacity 0.4s;z-index:12;pointer-events:none;line-height:1.5;letter-spacing:0.5px;font-family:'Share Tech Mono',monospace;}
+#speechBubble.show{opacity:1;}
+#speechBubble::after{content:'▼';position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);color:var(--cyan);font-size:13px;}
+
+/* SIDE PANEL */
+#sidePanel{width:290px;background:rgba(3,10,26,0.98);border-left:2px solid rgba(0,229,255,0.1);display:flex;flex-direction:column;padding:12px;gap:8px;overflow-y:auto;}
+.panel-card{background:var(--card);border:1.5px solid rgba(0,229,255,0.09);border-radius:12px;padding:10px 12px;}
+.panel-card h4{font-size:9px;font-weight:800;color:#334;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;font-family:'Share Tech Mono',monospace;}
+.stat-row{margin-bottom:7px;}
+.stat-label{display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:#88a;margin-bottom:3px;}
+.stat-track{height:10px;background:rgba(0,5,20,0.8);border-radius:5px;overflow:hidden;border:1px solid rgba(255,255,255,0.04);position:relative;}
+.stat-fill{height:100%;border-radius:5px;transition:width 1.4s cubic-bezier(0.22,1,0.36,1);position:relative;}
+.stat-fill::after{content:'';position:absolute;right:0;top:0;bottom:0;width:4px;background:rgba(255,255,255,0.5);border-radius:2px;animation:shimmer 1.5s infinite;}
+@keyframes shimmer{50%{opacity:0;}}
+.s-cyan  {background:linear-gradient(90deg,#004466,var(--cyan));}
+.s-gold  {background:linear-gradient(90deg,#664400,var(--gold));}
+.s-green {background:linear-gradient(90deg,#004422,var(--green));}
+.s-red   {background:linear-gradient(90deg,#660022,var(--red));}
+.s-purple{background:linear-gradient(90deg,#440088,var(--purple));}
+
+.quote-card{background:var(--card);border:1.5px solid rgba(255,194,0,0.15);border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:10px 12px;font-size:10px;font-weight:700;color:var(--gold);line-height:1.6;font-style:italic;}
+.quote-card span{color:#445;display:block;margin-top:4px;font-size:9px;font-style:normal;}
+
+.ach-card{background:rgba(255,194,0,0.03);border:2px solid rgba(255,194,0,0.2);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;opacity:0;transition:opacity 0.8s,transform 0.8s;transform:translateY(8px);}
+.ach-card.show{opacity:1;transform:translateY(0);}
+.ach-icon{font-size:26px;}
+.ach-title{font-family:'Orbitron',sans-serif;font-size:10px;color:var(--gold);}
+.ach-desc{font-size:9px;color:#668;margin-top:2px;font-weight:700;}
+
+.fact-list{font-size:10px;color:#778;line-height:1.9;font-weight:700;}
+.fact-list div{border-bottom:1px solid rgba(255,255,255,0.03);padding:1px 0;}
+
+/* STORY BAR */
+#storyBar{background:rgba(2,7,20,0.99);border-top:2px solid rgba(0,229,255,0.12);padding:10px 18px;min-height:72px;display:flex;flex-direction:column;gap:4px;}
+#storyLabel{font-size:9px;font-weight:800;color:#334;letter-spacing:2px;font-family:'Share Tech Mono',monospace;}
+#storyText{font-size:12px;font-weight:700;color:#00ff88;line-height:1.5;min-height:32px;}
+#storyText .h{color:var(--gold);font-family:'Orbitron',sans-serif;}
+#storyText .n{color:var(--cyan);}
+#storyText .r{color:var(--red);}
+#storyText .g{color:var(--green);}
+
+/* CONTROLS */
+#controls{display:flex;align-items:center;gap:14px;padding:8px 18px;background:rgba(2,7,20,0.99);border-top:1px solid rgba(0,229,255,0.06);}
+.prog-track{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,0.04);overflow:hidden;}
+#progFill{height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--gold));border-radius:3px;transition:width 0.6s;}
+#chapNum{font-size:10px;font-weight:800;color:#334;white-space:nowrap;font-family:'Share Tech Mono',monospace;}
+#nextBtn{padding:10px 28px;background:linear-gradient(135deg,var(--cyan),var(--gold));border:none;border-radius:30px;color:#020810;font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:2px;cursor:pointer;box-shadow:0 4px 20px rgba(0,229,255,0.4);transition:transform 0.15s,box-shadow 0.15s;}
+#nextBtn:hover:not(:disabled){transform:scale(1.06);box-shadow:0 6px 30px rgba(0,229,255,0.6);}
+#nextBtn:disabled{opacity:0.3;cursor:default;transform:none;}
+
+/* STARS */
+#starBar{position:fixed;top:12px;right:16px;z-index:999;display:flex;gap:3px;}
+.star-i{font-size:18px;color:#223;transition:color 0.5s,text-shadow 0.5s,transform 0.3s;}
+.star-i.lit{color:var(--gold);text-shadow:0 0 12px rgba(255,194,0,0.9);}
+.star-i.pop{animation:starPop 0.4s ease-out;}
+@keyframes starPop{50%{transform:scale(1.6);}}
+
+/* ALERT */
+#alertBanner{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%) scale(0.7);font-family:'Orbitron',sans-serif;font-size:clamp(20px,4vw,52px);color:var(--gold);text-shadow:0 0 40px rgba(255,194,0,0.9);text-align:center;opacity:0;transition:opacity 0.3s,transform 0.3s;pointer-events:none;z-index:14;}
+#alertBanner.pop{opacity:1;transform:translate(-50%,-50%) scale(1);}
+
+/* FLASH */
+#screenFlash{position:absolute;inset:0;pointer-events:none;z-index:13;border:0px solid transparent;transition:border 0.2s,box-shadow 0.2s;}
+#screenFlash.flash{border:6px solid var(--cyan);box-shadow:inset 0 0 80px rgba(0,229,255,0.18);animation:flashAnim 0.5s forwards;}
+@keyframes flashAnim{0%{border-width:6px;box-shadow:inset 0 0 100px rgba(0,229,255,0.3);}100%{border-width:0;box-shadow:none;}}
+
+/* PARTICLES */
+#particles{position:absolute;inset:0;pointer-events:none;z-index:2;}
+
+/* SUCCESS */
+#successOverlay{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at center,#06183a 0%,#020810 100%);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;}
+#successOverlay h2{font-family:'Orbitron',sans-serif;font-size:clamp(30px,5.5vw,72px);background:linear-gradient(135deg,var(--cyan),var(--gold),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 40px rgba(0,229,255,0.5));animation:popIn 1s forwards;}
+.epitaph{font-size:clamp(12px,1.7vw,17px);color:#8af;margin-top:16px;max-width:640px;line-height:1.7;font-weight:700;animation:popIn 0.8s 0.5s both;}
+.fin-grid{margin-top:24px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:popIn 0.8s 1s both;}
+.fin-box{text-align:center;background:rgba(0,229,255,0.05);border:2px solid rgba(0,229,255,0.3);border-radius:14px;padding:12px 16px;min-width:100px;}
+.fin-box .fv{font-family:'Orbitron',sans-serif;font-size:clamp(20px,3vw,30px);color:var(--cyan);display:block;}
+.fin-box .fl{font-size:9px;font-weight:800;color:#445;letter-spacing:1px;margin-top:4px;display:block;}
+.fin-quote{margin-top:20px;font-size:12px;font-weight:700;color:var(--purple);max-width:580px;border:1.5px solid rgba(180,79,255,0.3);padding:14px 20px;border-radius:12px;animation:popIn 0.8s 1.5s both;line-height:1.6;font-family:'Share Tech Mono',monospace;}
+
+/* SCROLLBAR */
+#sidePanel::-webkit-scrollbar{width:4px;}
+#sidePanel::-webkit-scrollbar-thumb{background:rgba(0,229,255,0.2);border-radius:2px;}
+</style>
+<!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head>
+<body>
+<div id="bg"></div>
+
+<div id="starBar">
+  <div class="star-i" id="s1">★</div>
+  <div class="star-i" id="s2">★</div>
+  <div class="star-i" id="s3">★</div>
+  <div class="star-i" id="s4">★</div>
+  <div class="star-i" id="s5">★</div>
+</div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-icon">📡</div>
+  <div class="intro-badge">AME TRAINING MODULE · AVIONICS SERIES · LEVEL 5</div>
+  <div class="intro-title">TCAS<br>MASTER</div>
+  <div class="intro-sub">TRAFFIC COLLISION AVOIDANCE</div>
+  <div class="intro-tagline">13 CHAPTERS · DEEP DIVE · FROM BASICS TO MAINTENANCE · EXAM READY</div>
+  <div class="intro-chips">
+    <div class="chip">📡 TRANSPONDERS</div>
+    <div class="chip">⚡ FREQUENCIES</div>
+    <div class="chip">🔧 MAINTENANCE</div>
+    <div class="chip">✈️ RA / TA LOGIC</div>
+    <div class="chip">📋 REGULATIONS</div>
+  </div>
+  <button id="startBtn" onclick="startGame()">▶ BEGIN TRAINING</button>
+</div>
+
+<!-- GAME -->
+<div id="game">
+  <div id="topbar">
+    <div class="hero-id">📡 TCAS · AME TRAINING SYSTEM</div>
+    <div class="badges">
+      <div class="badge cyan" id="badge-ch">CH 1 · INTRO</div>
+      <div class="badge gold" id="badge-sys">SYSTEM: OFFLINE</div>
+      <div class="badge green" id="badge-ra">RA: LOCKED</div>
+      <div class="badge red"  id="badge-maint">MAINT: STANDBY</div>
+    </div>
+    <div class="xp-bar-wrap">
+      <div class="xp-label" id="chapDisp">CH 1/13</div>
+      <div class="xp-track"><div id="xpFill"></div></div>
+    </div>
+  </div>
+
+  <div id="main">
+    <div id="flowArea">
+      <canvas id="particles"></canvas>
+      <svg id="flowCanvas" viewBox="0 0 640 490" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="softglow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <marker id="arrowCyan" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#00e5ff" opacity="0.8"/>
+          </marker>
+          <marker id="arrowGold" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#ffc200" opacity="0.8"/>
+          </marker>
+          <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#00ff88" opacity="0.8"/>
+          </marker>
+          <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#ff3b5c" opacity="0.8"/>
+          </marker>
+        </defs>
+        <line x1="0" y1="0" x2="640" y2="0" stroke="rgba(0,229,255,0.03)" stroke-width="1"/>
+        <line x1="0" y1="122" x2="640" y2="122" stroke="rgba(0,229,255,0.03)" stroke-width="1"/>
+        <line x1="0" y1="244" x2="640" y2="244" stroke="rgba(0,229,255,0.03)" stroke-width="1"/>
+        <line x1="0" y1="366" x2="640" y2="366" stroke="rgba(0,229,255,0.03)" stroke-width="1"/>
+        <rect id="fc-titlebg" x="10" y="10" width="310" height="34" rx="8" fill="rgba(0,10,30,0.9)" stroke="rgba(0,229,255,0.2)" stroke-width="1.5"/>
+        <text id="fc-title" x="20" y="32" font-family="'Orbitron',sans-serif" font-size="13" fill="#00e5ff" letter-spacing="0.5">CH 1: WHAT IS TCAS?</text>
+        <g id="fcNodes"></g>
+        <g id="fcArrows"></g>
+        <g id="heroGroup" transform="translate(60,60)">
+          <circle id="heroRing" r="18" fill="none" stroke="rgba(0,229,255,0.35)" stroke-width="1.5" style="animation:heroPulse 1.5s infinite alternate"/>
+          <text id="heroEmoji" x="-12" y="12" font-size="24" style="animation:heroFloat 2s infinite alternate">📡</text>
+        </g>
+        <style>
+          @keyframes heroPulse{from{r:18;opacity:0.5}to{r:26;opacity:0.15}}
+          @keyframes heroFloat{from{transform:translateY(0) rotate(-4deg);}to{transform:translateY(-6px) rotate(4deg);}}
+        </style>
+      </svg>
+      <div id="screenFlash"></div>
+      <div id="chapterBurst"><div class="burst-text" id="burstTxt"></div></div>
+      <div id="alertBanner"></div>
+      <div id="animLayer"></div>
+      <div id="speechBubble"></div>
+    </div>
+
+    <div id="sidePanel">
+      <div class="panel-card">
+        <h4>▸ SYSTEM KNOWLEDGE STATS</h4>
+        <div class="stat-row">
+          <div class="stat-label"><span>📡 THEORY</span><span id="v-theory">0%</span></div>
+          <div class="stat-track"><div class="stat-fill s-cyan" id="b-theory" style="width:0%"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-label"><span>⚡ FREQUENCIES</span><span id="v-freq">0%</span></div>
+          <div class="stat-track"><div class="stat-fill s-gold" id="b-freq" style="width:0%"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-label"><span>🔧 MAINTENANCE</span><span id="v-maint">0%</span></div>
+          <div class="stat-track"><div class="stat-fill s-green" id="b-maint" style="width:0%"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-label"><span>⚠️ ALERTS</span><span id="v-alert">0%</span></div>
+          <div class="stat-track"><div class="stat-fill s-red" id="b-alert" style="width:0%"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-label"><span>📋 REGS</span><span id="v-regs">0%</span></div>
+          <div class="stat-track"><div class="stat-fill s-purple" id="b-regs" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="quote-card" id="techQuote">"System initializing..."<span>— TCAS MASTER</span></div>
+
+      <div class="panel-card">
+        <h4>▸ 🔎 KEY FACTS</h4>
+        <div class="fact-list" id="factBox">Loading data...</div>
+      </div>
+
+      <div class="ach-card" id="achBox">
+        <div class="ach-icon" id="achIcon">🏆</div>
+        <div>
+          <div class="ach-title" id="achTitle">ACHIEVEMENT!</div>
+          <div class="ach-desc" id="achDesc">...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="storyBar">
+    <div id="storyLabel">▸ CHAPTER BRIEF</div>
+    <div id="storyText">Initializing TCAS training...</div>
+  </div>
+
+  <div id="controls">
+    <div id="chapNum">CHAPTER 1 OF 13</div>
+    <div class="prog-track"><div id="progFill"></div></div>
+    <button id="nextBtn" onclick="nextChapter()">NEXT ▶</button>
+  </div>
+</div>
+
+<div id="successOverlay">
+  <h2>🎓 TCAS CERTIFIED! 🎓</h2>
+  <div class="epitaph">
+    You have completed all 13 chapters of TCAS Master Training.<br>
+    From basic transponder modes to full maintenance certification.<br>
+    You are now exam-ready for your AME written test! ✈️📡🔧
+  </div>
+  <div class="fin-grid">
+    <div class="fin-box"><span class="fv">1030</span><span class="fl">MHz INTERROGATE</span></div>
+    <div class="fin-box"><span class="fv">1090</span><span class="fl">MHz REPLY</span></div>
+    <div class="fin-box"><span class="fv">±2700</span><span class="fl">FT RA RANGE</span></div>
+    <div class="fin-box"><span class="fv">35nm</span><span class="fl">TCAS RANGE</span></div>
+    <div class="fin-box"><span class="fv">13</span><span class="fl">CHAPTERS DONE</span></div>
+  </div>
+  <div class="fin-quote">
+    "TCAS II v7.1 is mandatory on all aircraft with MTOW &gt;5700 kg or &gt;19 pax seats.<br>
+    TCAS interrogates at 1030 MHz · Transponders reply at 1090 MHz.<br>
+    NEVER maneuver opposite to an RA. The sky is yours — safely." 📡
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────
+// CHAPTER DATA
+// ─────────────────────────────────────────────────────────
+const chapters = [
+// CH 1
+{
+  eraText:'CH 1: WHAT IS TCAS?',
+  burstText:'📡 TCAS!',
+  story:`<span class='h'>TCAS</span> = <span class='n'>Traffic Collision Avoidance System</span>. It is an <span class='g'>airborne system</span> that operates independently of ATC ground radar. It detects nearby aircraft equipped with transponders and issues <span class='r'>Traffic Advisories (TA)</span> and <span class='r'>Resolution Advisories (RA)</span> to prevent mid-air collisions.`,
+  narration:'Welcome! TCAS is your last line of defence against mid-air collision. Let the mission begin.',
+  speak:'Welcome to TCAS Master Training. TCAS stands for Traffic Collision Avoidance System.',
+  quote:'TCAS is the safety net that catches what ATC and pilots miss.',
+  facts:'📡 Operates independently of ATC\n✈️ Works aircraft-to-aircraft\n⚡ Uses SSR transponder signals\n🔒 Mandatory on large transport aircraft\n📋 ICAO Annex 10 & Annex 2 governed',
+  stats:{theory:20,freq:5,maint:5,alert:15,regs:10},
+  stars:1, coins:['📡','✈️','📡'],
+  alert:true, alertText:'TCAS ONLINE!',
+  ach:{icon:'📡',title:'RADAR ROOKIE',desc:'You know what TCAS stands for!'},
+  badgeChanges:{'ch':'CH 1 · INTRO','sys':'SYSTEM: ONLINE'},
+  landing:false
+},
+// CH 2
+{
+  eraText:'CH 2: TRANSPONDER MODES A, C & S',
+  burstText:'MODE S!',
+  story:`<span class='h'>Mode A</span> — 4-digit octal squawk code (identity only). <span class='h'>Mode C</span> — adds pressure altitude. <span class='h'>Mode S</span> — selective addressing with unique 24-bit ICAO address (hex), data link, supports TCAS II. <span class='n'>TCAS REQUIRES at minimum Mode C</span> for intruder. For full RA: <span class='g'>Mode S mandatory</span> on own aircraft.`,
+  narration:'Mode A gives identity. Mode C adds altitude. Mode S gives everything — address, data, and collision avoidance.',
+  speak:'Transponder modes. Mode Alpha gives identity. Mode Charlie adds altitude. Mode Sierra enables TCAS Resolution Advisories.',
+  quote:'Without Mode S, TCAS can only warn — not coordinate the escape manoeuvre.',
+  facts:'📡 Mode A: 4096 squawk codes\n📏 Mode C: 100ft altitude steps\n🔑 Mode S: 24-bit ICAO address\n🔗 Mode S supports data link\n⚡ Mode S replies at 1090 MHz\n🛡️ Mode S needed for coordinated RA',
+  stats:{theory:35,freq:20,maint:8,alert:20,regs:15},
+  stars:2, coins:['🅰️','🅲','🅢'],
+  alert:false, alertText:'',
+  ach:{icon:'🔑',title:'MODE MASTER',desc:'A, C, S — you know them all!'},
+  badgeChanges:{'ch':'CH 2 · MODES','sys':'TRANSPONDER: ACTIVE'},
+  landing:false
+},
+// CH 3
+{
+  eraText:'CH 3: FREQUENCIES — 1030 & 1090 MHz',
+  burstText:'1030/1090!',
+  story:`TCAS interrogates at <span class='h'>1030 MHz</span> (L-band). Transponders reply at <span class='h'>1090 MHz</span> (L-band). Both are <span class='n'>L-band UHF frequencies</span>. TCAS uses <span class='g'>directional antennas</span> (top + bottom) for bearing. The 60 MHz split prevents self-interference. <span class='r'>EXAM TIP: 1030 = interrogate OUT, 1090 = reply IN.</span>`,
+  narration:'One zero three zero goes out. One zero nine zero comes back. Sixty megahertz apart. Never confuse them in the exam.',
+  speak:'Critical frequencies. TCAS interrogates at one thousand and thirty megahertz. Transponders reply at one thousand and ninety megahertz. Both L-band.',
+  quote:'1030 out, 1090 in — the heartbeat of TCAS.',
+  facts:'📡 1030 MHz = TCAS interrogation\n📥 1090 MHz = transponder reply\n📶 L-band (UHF 960–1215 MHz)\n🎯 Directional antenna: bearing\n🔁 60 MHz separation = no self-jam\n⚡ ATC also uses 1030/1090 MHz\n🛡️ TCAS & ATC share frequencies',
+  stats:{theory:42,freq:70,maint:10,alert:22,regs:18},
+  stars:2, coins:['⚡','📡','⚡'],
+  alert:true, alertText:'1030 MHz OUT!\n1090 MHz IN!',
+  ach:{icon:'⚡',title:'FREQUENCY LOCKED',desc:'1030 and 1090 MHz memorised!'},
+  badgeChanges:{'ch':'CH 3 · FREQ','sys':'FREQ: 1030/1090'},
+  landing:false
+},
+// CH 4
+{
+  eraText:'CH 4: TCAS TYPES — I, II & III',
+  burstText:'TCAS II!',
+  story:`<span class='h'>TCAS I</span> — TA only, no RA, small GA aircraft. <span class='h'>TCAS II</span> — TA + vertical RA, <span class='g'>mandatory on large transport category</span>. Versions: 6.04 → 7.0 → <span class='n'>7.1 (current)</span>. <span class='h'>TCAS III</span> — was to add horizontal RA, <span class='r'>never implemented</span> due to coordination complexity. TCAS II v7.1 is the world standard.`,
+  narration:'TCAS One warns. TCAS Two commands. TCAS Three was never born. Know version 7.1 for your exam.',
+  speak:'TCAS types. Type One gives traffic advisories only. Type Two adds resolution advisories — climb or descend. Type Three was never certified.',
+  quote:'TCAS II v7.1 — the standard that has saved thousands of lives.',
+  facts:'🟡 TCAS I: TA only, GA aircraft\n🟢 TCAS II: TA + vertical RA\n📋 TCAS II v7.1: current standard\n❌ TCAS III: horizontal RA — shelved\n✈️ Mandatory: MTOW >5700 kg\n📋 Or: >19 passenger seats\n📈 v7.0→v7.1: fewer unnecessary RAs',
+  stats:{theory:55,freq:72,maint:15,alert:35,regs:30},
+  stars:3, coins:['1️⃣','2️⃣','3️⃣'],
+  alert:false, alertText:'',
+  ach:{icon:'2️⃣',title:'TCAS II EXPERT',desc:'Types I, II, III classified!'},
+  badgeChanges:{'ch':'CH 4 · TYPES','sys':'TCAS II v7.1'},
+  landing:false
+},
+// CH 5
+{
+  eraText:'CH 5: SYSTEM ARCHITECTURE & LRUs',
+  burstText:'HARDWARE!',
+  story:`TCAS hardware: <span class='h'>TCAS Computer Unit (TCU)</span> — brain of the system. <span class='h'>Mode S Transponder</span> — the radio. <span class='h'>Top & Bottom Directional Antennas</span> — bearing determination. <span class='h'>TCAS Display / VSI / ND</span> — pilot interface. <span class='h'>Aural Annunciator</span> — voice warnings. All are Line Replaceable Units <span class='n'>(LRUs)</span>.`,
+  narration:'The TCAS Computer Unit is the brain. The transponder is the voice. Antennas are the ears. Know each LRU for the ramp.',
+  speak:'TCAS architecture. The TCAS Computer Unit, the Mode S transponder, directional antennas top and bottom, the display, and the aural annunciator.',
+  quote:'Know every LRU — when the system fails, you need to know which box to pull.',
+  facts:'🧠 TCU: threat detection & RA logic\n📡 Mode S Xpdr: radio interface\n🔼🔽 2 antennas: bearing & range\n🖥️ Display: VSI or ND overlay\n🔊 Aural: synthetic voice callouts\n🔧 All units are LRUs (line replaceable)\n⚡ TCU powered by 28V DC or 115V AC',
+  stats:{theory:65,freq:75,maint:40,alert:40,regs:33},
+  stars:3, coins:['🧠','📡','🔧'],
+  alert:false, alertText:'',
+  ach:{icon:'🔧',title:'LRU TECHNICIAN',desc:'Architecture fully mapped!'},
+  badgeChanges:{'ch':'CH 5 · HARDWARE','sys':'LRUs: IDENTIFIED'},
+  landing:false
+},
+// CH 6
+{
+  eraText:'CH 6: HOW TCAS WORKS — INTERROGATION CYCLE',
+  burstText:'INTERROGATE!',
+  story:`TCAS continuously interrogates at <span class='h'>1030 MHz</span>. Nearby transponders reply at <span class='n'>1090 MHz</span>. From reply: <span class='g'>Range</span> (time-of-flight × c/2), <span class='g'>Bearing</span> (directional antenna phase), <span class='g'>Altitude</span> (Mode C/S reply), <span class='g'>Range rate</span> (Δrange/time). TCAS then computes <span class='r'>τ (tau) = time to CPA</span> — Closest Point of Approach.`,
+  narration:'TCAS fires a question at 1030. The intruder answers at 1090. From that answer, TCAS knows exactly where they are and how fast they are closing.',
+  speak:'The interrogation cycle. TCAS sends at 1030 megahertz. The reply at 1090 gives range by time of flight, bearing by antenna phase, and altitude from Mode Charlie.',
+  quote:'Tau — time to closest point of approach — is the heartbeat of every TCAS decision.',
+  facts:'⏱️ τ (tau) = range ÷ range-rate\n📏 Range: time of flight × c ÷ 2\n🧭 Bearing: antenna phase difference\n📐 Alt: Mode C or S reply\n🔁 Interrogation rate: up to 1/sec\n⚡ Speed of light: 3×10⁸ m/s\n🎯 CPA: Closest Point of Approach',
+  stats:{theory:72,freq:78,maint:42,alert:55,regs:35},
+  stars:3, coins:['📡','⏱️','📡'],
+  alert:true, alertText:'τ = RANGE ÷ RATE',
+  ach:{icon:'⏱️',title:'TAU CALCULATED',desc:'Interrogation cycle mastered!'},
+  badgeChanges:{'ch':'CH 6 · LOGIC','ra':'RA: COMPUTING'},
+  landing:false
+},
+// CH 7
+{
+  eraText:'CH 7: TRAFFIC ADVISORIES (TA)',
+  burstText:'TRAFFIC!',
+  story:`A <span class='h'>TA — Traffic Advisory</span> is triggered when τ (tau) &lt; <span class='n'>40 seconds</span> (approx). Display: <span class='g'>AMBER/YELLOW circle</span> on ND or VSI. Aural: <span class='r'>"TRAFFIC, TRAFFIC"</span>. Pilot action: <span class='n'>visual acquisition only</span> — <span class='r'>DO NOT manoeuvre on TA alone</span>. TCAS I provides TA only. TA gives pilot time to look for traffic visually.`,
+  narration:'TRAFFIC, TRAFFIC. Amber circle. Look outside. Do NOT manoeuvre yet. A TA is a heads-up, not a command.',
+  speak:'Traffic Advisory. Tau less than 40 seconds. Amber circle on display. Aural callout: Traffic, Traffic. Look outside — do not manoeuvre on a TA alone.',
+  quote:'"TRAFFIC TRAFFIC" — the amber warning that says: look, but do not yet act.',
+  facts:'🟡 TA trigger: τ < ~40 seconds\n📺 Display: amber/yellow filled circle\n🔊 Aural: "TRAFFIC TRAFFIC"\n👁️ Pilot: visual search only\n❌ No manoeuvre on TA alone\n📏 Typical TA range: ~6nm\n⚡ TCAS I = TA only (no RA)',
+  stats:{theory:78,freq:80,maint:44,alert:70,regs:38},
+  stars:4, coins:['🟡','⚠️','🟡'],
+  alert:false, alertText:'',
+  ach:{icon:'🟡',title:'TA AWARE',desc:'Traffic Advisory rules locked in!'},
+  badgeChanges:{'ch':'CH 7 · TA','ra':'RA: ARMED'},
+  landing:false
+},
+// CH 8
+{
+  eraText:'CH 8: RESOLUTION ADVISORIES (RA)',
+  burstText:'CLIMB! CLIMB!',
+  story:`An <span class='h'>RA — Resolution Advisory</span> triggers when τ &lt; <span class='n'>25–35 seconds</span>. Display: <span class='r'>RED square</span> on VSI with green arc (fly-to zone). Aurals: <span class='r'>"CLIMB CLIMB", "DESCEND DESCEND", "ADJUST VERTICAL SPEED"</span>. Pilot: <span class='g'>MUST follow immediately</span>. TCAS II coordinates RAs between aircraft via Mode S data link — one climbs, one descends.`,
+  narration:'Red square. The command has been issued. Climb Climb, or Descend Descend. This is not a suggestion. Follow the RA immediately and completely.',
+  speak:'Resolution Advisory. Red square on display. Tau less than 35 seconds. Callouts: Climb Climb, or Descend Descend. Pilots must comply immediately.',
+  quote:'"CLIMB CLIMB NOW" — when TCAS speaks, the pilot obeys. No debate at 35 seconds.',
+  facts:'🔴 RA trigger: τ < ~25–35 sec\n📺 Display: red square + green arc\n🔊 "CLIMB CLIMB / DESCEND DESCEND"\n🔊 "ADJUST VERTICAL SPEED"\n🔊 "CLIMB NOW / DESCEND NOW"\n🔗 Coordination via Mode S link\n✅ Pilot MUST comply with RA\n📋 ATC instruction overridden by RA',
+  stats:{theory:83,freq:82,maint:46,alert:88,regs:42},
+  stars:4, coins:['🔴','⬆️','⬇️'],
+  alert:true, alertText:'FOLLOW THE RA!',
+  ach:{icon:'🔴',title:'RA COMMANDER',desc:'Resolution Advisory protocol mastered!'},
+  badgeChanges:{'ch':'CH 8 · RA','ra':'RA: ACTIVE'},
+  landing:false
+},
+// CH 9
+{
+  eraText:'CH 9: TCAS OPERATING MODES',
+  burstText:'STANDBY!',
+  story:`Three operating modes: <span class='h'>STANDBY</span> — system powered, no interrogation (used on ground). <span class='h'>TA ONLY</span> — TAs issued, RAs inhibited (used in terminal area by some ops). <span class='h'>TA/RA</span> — full operation, both TAs and RAs issued. <span class='n'>Default airborne = TA/RA.</span> <span class='r'>RAs are inhibited below 1000 ft AGL</span> to prevent terrain confusion.`,
+  narration:'Standby on the ground. TA only near busy terminals. Full TA/RA in cruise. Know when each mode is used — it\'s a classic exam trap.',
+  speak:'TCAS operating modes. Standby — no interrogation. T A Only — traffic advisories, no resolution advisories. T A slash R A — full operation, the normal airborne mode.',
+  quote:'RA inhibit below 1000 ft AGL — TCAS knows when not to command a descent near the ground.',
+  facts:'⏸️ STANDBY: no interrogation\n🟡 TA ONLY: TA issued, RA inhibited\n🟢 TA/RA: full normal operation\n⬇️ RA inhibited: <1000 ft AGL\n⬇️ "DESC" RA inhibited <1450 ft AGL\n⬆️ "CLB" RA inhibited <1000 ft AGL\n🔊 "RA INHIBITED" aural advisory\n📋 Mode selected by flight crew',
+  stats:{theory:87,freq:83,maint:50,alert:90,regs:50},
+  stars:4, coins:['⏸️','🟡','🟢'],
+  alert:false, alertText:'',
+  ach:{icon:'🎚️',title:'MODE SELECTOR',desc:'All three TCAS modes understood!'},
+  badgeChanges:{'ch':'CH 9 · MODES','ra':'RA: INHIBIT RULES'},
+  landing:false
+},
+// CH 10
+{
+  eraText:'CH 10: MAINTENANCE — LRU TESTING & BITE',
+  burstText:'BITE TEST!',
+  story:`TCAS maintenance uses <span class='h'>BITE — Built-In Test Equipment</span>. Power-on BITE runs automatically at startup. Manual BITE: initiated from control panel. Tests: <span class='n'>transponder, CPU, memory, antennas, display</span>. Antenna VSWR check critical — <span class='r'>damaged coax = blind sector</span>. TCU replacement: <span class='g'>cold soak test, re-pairing with transponder</span>.`,
+  narration:'BITE is your first tool. Power-on self test, then manual BITE. Check every fault code. Antenna VSWR failure means a blind sector — a dangerous miss.',
+  speak:'Maintenance. Built-In Test Equipment — BITE. Power-on test runs automatically. Manual BITE from the control panel. Always check antenna VSWR. A damaged coaxial cable creates a blind sector.',
+  quote:'A blind sector is an invisible threat. Always verify antenna VSWR before release.',
+  facts:'🔧 BITE: Built-In Test Equipment\n⚡ Power-on BITE: auto at startup\n🖥️ Manual BITE: from CDU or panel\n📡 Antenna VSWR: check each sector\n🔌 Coax check: no kinks, no damage\n🧠 TCU swap: cold soak then re-pair\n📋 Fault codes logged to FDR/CMC\n⚠️ TCAS fault = MEL check required',
+  stats:{theory:88,freq:84,maint:72,alert:91,regs:55},
+  stars:4, coins:['🔧','💻','🔧'],
+  alert:false, alertText:'',
+  ach:{icon:'🔧',title:'BITE EXPERT',desc:'TCAS maintenance fundamentals done!'},
+  badgeChanges:{'ch':'CH 10 · BITE','maint':'MAINT: ACTIVE'},
+  landing:false
+},
+// CH 11
+{
+  eraText:'CH 11: TROUBLESHOOTING & COMMON FAULTS',
+  burstText:'FAULT FOUND!',
+  story:`Common TCAS faults: <span class='r'>NO BEARING</span> — antenna fault or coax damage. <span class='r'>TCAS FAIL</span> — TCU failed, check power and data bus. <span class='r'>XPDR FAIL</span> — transponder fault, check 1090 MHz path. <span class='r'>RA INHIBIT stuck</span> — check radio altimeter input. <span class='n'>Altitude disagree</span> — ADC/transponder mismatch. <span class='g'>Always consult AMM & MEL before dispatch.</span>`,
+  narration:'No bearing means a blind antenna. TCAS FAIL means check power and the ARINC bus. XPDR FAIL means your 1090 path is broken. Always consult the AMM.',
+  speak:'Troubleshooting. No bearing — antenna or coaxial fault. TCAS fail — check power and data bus. Transponder fail — check the 1090 megahertz transmit path. Altitude disagree — check the air data computer.',
+  quote:'The AMM is your Bible. Fault code first, chapter second, MEL third.',
+  facts:'📡 NO BEARING: antenna or coax\n💥 TCAS FAIL: power / ARINC 429 bus\n📻 XPDR FAIL: 1090 MHz path\n⬇️ RA INHIB: radio altimeter input\n📊 ALT DISAGREE: ADC vs xpdr\n📋 Always check: AMM, MEL, CMC\n🔌 ARINC 429: data bus standard\n🔌 ARINC 717: FDR interface',
+  stats:{theory:90,freq:85,maint:88,alert:92,regs:60},
+  stars:5, coins:['🔍','⚠️','🔧'],
+  alert:true, alertText:'CHECK THE AMM!',
+  ach:{icon:'🔍',title:'FAULT HUNTER',desc:'Troubleshooting tree mastered!'},
+  badgeChanges:{'ch':'CH 11 · FAULTS','maint':'MAINT: EXPERT'},
+  landing:false
+},
+// CH 12
+{
+  eraText:'CH 12: REGULATIONS & COMPLIANCE',
+  burstText:'MANDATORY!',
+  story:`<span class='h'>ICAO Annex 10</span> — defines TCAS equipment standards. <span class='h'>ICAO Annex 2</span> — pilot must follow RA. <span class='h'>FAR 91.221</span> — US mandate. <span class='h'>EU-OPS / EASA IR-OPS CAT.IDE.A</span> — European mandate. <span class='n'>Mandatory for: MTOW &gt; 5700 kg OR &gt; 19 seats</span>. TCAS II v7.1 mandatory since 2017 globally. <span class='r'>Failure = aircraft on ground (AOG)</span>.`,
+  narration:'Regulations. ICAO Annex 10 for equipment. Annex 2 for pilot compliance. EASA and FAA both mandate TCAS II version 7.1. Non-compliance means Aircraft on Ground.',
+  speak:'Regulations. ICAO Annex 10 defines the standard. Annex 2 says pilots must follow the resolution advisory. TCAS Two version 7.1 is mandatory since 2017.',
+  quote:'When TCAS II gives an RA, the pilot follows. This is ICAO Annex 2 law.',
+  facts:'📋 ICAO Annex 10: equipment std\n✈️ ICAO Annex 2: pilot must follow RA\n🇺🇸 FAR 91.221: US TCAS mandate\n🇪🇺 EASA IR-OPS: EU mandate\n⚖️ Threshold: >5700 kg OR >19 seats\n📅 TCAS II v7.1: mandatory from 2017\n🔴 TCAS fail = MEL or AOG\n📝 Airworthiness Directive: AD-TCAS',
+  stats:{theory:93,freq:87,maint:90,alert:93,regs:92},
+  stars:5, coins:['📋','⚖️','📋'],
+  alert:false, alertText:'',
+  ach:{icon:'⚖️',title:'COMPLIANCE OFFICER',desc:'All TCAS regulations memorised!'},
+  badgeChanges:{'ch':'CH 12 · REGS','sys':'CERTIFIED: EASA/FAA'},
+  landing:false
+},
+// CH 13
+{
+  eraText:'CH 13: EXAM MASTER — TOTAL RECALL',
+  burstText:'EXAM READY!',
+  story:`<span class='h'>FINAL REVIEW:</span> <span class='n'>1030 MHz</span> interrogate · <span class='n'>1090 MHz</span> reply · <span class='g'>TCAS II v7.1</span> = world std · <span class='r'>RA: follow immediately</span> · <span class='r'>TA: look, don't manoeuvre</span> · Ant VSWR critical · Mode S = 24-bit address · τ = range/rate · RA inhibit &lt;1000 ft · BITE = first test · AMM before dispatch · ICAO Annex 10 & 2. <span class='h'>YOU ARE EXAM READY! 🎓</span>`,
+  narration:'Final chapter. Every key fact, every frequency, every regulation. You know TCAS from antenna to annex. Go ace that exam.',
+  speak:'Final chapter. You have mastered TCAS. 1030 megahertz out, 1090 in. TCAS Two version 7.1. Follow the resolution advisory immediately. You are exam ready.',
+  quote:'The sky is safer because technicians like you keep TCAS airworthy.',
+  facts:'⚡ 1030 MHz OUT · 1090 MHz IN\n📋 TCAS II v7.1 = current mandatory\n🔴 RA = follow immediately\n🟡 TA = look only, no manoeuvre\n📡 Mode S = 24-bit ICAO address\n⏱️ τ (tau) = range ÷ range-rate\n🔧 BITE first, AMM second, MEL third\n✈️ Mandatory: >5700kg OR >19 seats\n⬇️ RA inhibited below 1000 ft AGL\n📋 ICAO Annex 10 + Annex 2',
+  stats:{theory:100,freq:100,maint:100,alert:100,regs:100},
+  stars:5, coins:['🎓','🏆','🎓'],
+  alert:true, alertText:'EXAM READY! 🎓',
+  ach:{icon:'🎓',title:'TCAS CERTIFIED',desc:'All 13 chapters complete — exam ready!'},
+  badgeChanges:{'ch':'CH 13 · FINAL','sys':'STATUS: CERTIFIED','ra':'RA: MASTERED','maint':'MAINT: CERTIFIED'},
+  landing:true
+}
+];
+
+// ─────────────────────────────────────────────────────────
+// FLOWCHART LAYOUTS per chapter
+// ─────────────────────────────────────────────────────────
+const flowLayouts = [
+// CH1
+{pal:'cyan',anim:'radar_sweep',nodes:[
+  {x:240,y:30,w:160,h:36,label:'AIR TRAFFIC\nCOLLISION RISK',type:'start',color:'#ff3b5c'},
+  {x:240,y:105,w:160,h:36,label:'ATC RADAR\n(GROUND)',type:'box',color:'#ffc200'},
+  {x:60,y:105,w:140,h:36,label:'TCAS\n(AIRBORNE)',type:'box',color:'#00e5ff'},
+  {x:60,y:185,w:140,h:36,label:'OPERATES\nINDEPENDENTLY',type:'box',color:'#00ff88'},
+  {x:240,y:185,w:160,h:36,label:'ISSUES TA & RA\nTO PILOT',type:'box',color:'#00ff88'},
+  {x:150,y:265,w:160,h:36,label:'LAST DEFENCE\nAGAINST COLLISION',type:'end',color:'#ffc200'},
+],edges:[
+  {from:0,to:1},{from:0,to:2},{from:2,to:3},{from:1,to:4},{from:3,to:5},{from:4,to:5}
+],heroPos:{x:60,y:265}},
+
+// CH2
+{pal:'gold',anim:'modes_flash',nodes:[
+  {x:240,y:25,w:160,h:36,label:'TRANSPONDER\nMODES',type:'start',color:'#ffc200'},
+  {x:40,y:105,w:130,h:36,label:'MODE A\nIDENTITY ONLY',type:'box',color:'#3ae0ff'},
+  {x:200,y:105,w:130,h:36,label:'MODE C\nIDENT + ALT',type:'box',color:'#00ff88'},
+  {x:370,y:105,w:130,h:36,label:'MODE S\n24-BIT ICAO ADDR',type:'box',color:'#b44fff'},
+  {x:200,y:185,w:130,h:36,label:'4096\nSQUAWK CODES',type:'box',color:'#ffc200'},
+  {x:370,y:185,w:130,h:36,label:'DATA LINK\n+ TCAS II RA',type:'box',color:'#b44fff'},
+  {x:200,y:265,w:200,h:36,label:'MODE S REQUIRED\nFOR COORDINATED RA',type:'end',color:'#ff3b5c'},
+],edges:[
+  {from:0,to:1},{from:0,to:2},{from:0,to:3},{from:1,to:4},{from:3,to:5},{from:4,to:6},{from:5,to:6}
+],heroPos:{x:370,y:265}},
+
+// CH3
+{pal:'cyan',anim:'freq_pulse',nodes:[
+  {x:220,y:25,w:200,h:36,label:'L-BAND FREQUENCIES\n960-1215 MHz',type:'start',color:'#ffc200'},
+  {x:60,y:110,w:180,h:40,label:'1030 MHz\nTCAS INTERROGATES OUT',type:'box',color:'#ff3b5c'},
+  {x:360,y:110,w:180,h:40,label:'1090 MHz\nXPDR REPLIES IN',type:'box',color:'#00ff88'},
+  {x:60,y:195,w:180,h:36,label:'DIRECTIONAL ANTENNA\nBEARING DETERMINATION',type:'box',color:'#00e5ff'},
+  {x:360,y:195,w:180,h:36,label:'60 MHz SEPARATION\nNO SELF-INTERFERENCE',type:'box',color:'#ffc200'},
+  {x:180,y:280,w:280,h:36,label:'ATC ALSO USES 1030/1090 MHz\n(SSR INTERROGATION)',type:'end',color:'#b44fff'},
+],edges:[
+  {from:0,to:1},{from:0,to:2},{from:1,to:3},{from:2,to:4},{from:3,to:5},{from:4,to:5}
+],heroPos:{x:220,y:280}},
+
+// CH4
+{pal:'gold',anim:'type_reveal',nodes:[
+  {x:220,y:25,w:200,h:36,label:'TCAS TYPES',type:'start',color:'#ffc200'},
+  {x:30,y:110,w:150,h:40,label:'TCAS I\nTA ONLY\nGA AIRCRAFT',type:'box',color:'#ffc200'},
+  {x:225,y:110,w:160,h:40,label:'TCAS II\nTA + VERTICAL RA\nMANDATORY',type:'box',color:'#00ff88'},
+  {x:430,y:110,w:150,h:40,label:'TCAS III\nHORIZONTAL RA\nNEVER BUILT',type:'box',color:'#ff3b5c'},
+  {x:225,y:195,w:160,h:36,label:'v6.04 → v7.0\n→ v7.1 (CURRENT)',type:'box',color:'#00e5ff'},
+  {x:225,y:275,w:200,h:36,label:'TCAS II v7.1\nGLOBAL STANDARD',type:'end',color:'#ffc200'},
+],edges:[
+  {from:0,to:1},{from:0,to:2},{from:0,to:3},{from:2,to:4},{from:4,to:5}
+],heroPos:{x:30,y:275}},
+
+// CH5
+{pal:'cyan',anim:'lru_reveal',nodes:[
+  {x:230,y:25,w:180,h:36,label:'TCAS SYSTEM\nARCHITECTURE',type:'start',color:'#ffc200'},
+  {x:80,y:105,w:140,h:36,label:'TCU\n(BRAIN)',type:'box',color:'#00e5ff'},
+  {x:250,y:105,w:140,h:36,label:'MODE S\nTRANSPONDER',type:'box',color:'#00ff88'},
+  {x:420,y:105,w:140,h:36,label:'TOP + BOTTOM\nANTENNAS',type:'box',color:'#b44fff'},
+  {x:80,y:190,w:140,h:36,label:'VSI / ND\nDISPLAY',type:'box',color:'#ffc200'},
+  {x:250,y:190,w:140,h:36,label:'AURAL\nANNUNCIATOR',type:'box',color:'#ff3b5c'},
+  {x:420,y:190,w:140,h:36,label:'ALL ARE\nLRUs',type:'box',color:'#00ff88'},
+  {x:210,y:275,w:220,h:36,label:'28V DC or 115V AC\nPOWER INPUT TO TCU',type:'end',color:'#00e5ff'},
+],edges:[
+  {from:0,to:1},{from:0,to:2},{from:0,to:3},{from:1,to:4},{from:2,to:5},{from:3,to:6},{from:4,to:7},{from:5,to:7},{from:6,to:7}
+],heroPos:{x:80,y:275}},
+
+// CH6
+{pal:'cyan',anim:'radar_sweep',nodes:[
+  {x:220,y:25,w:200,h:36,label:'INTERROGATION CYCLE\n1030 MHz OUT',type:'start',color:'#00e5ff'},
+  {x:220,y:105,w:200,h:36,label:'INTRUDER REPLIES\n1090 MHz',type:'box',color:'#ffc200'},
+  {x:30,y:185,w:150,h:40,label:'RANGE\nTIME OF FLIGHT',type:'box',color:'#00ff88'},
+  {x:210,y:185,w:150,h:40,label:'BEARING\nANTENNA PHASE',type:'box',color:'#00e5ff'},
+  {x:390,y:185,w:150,h:40,label:'ALTITUDE\nMODE C/S REPLY',type:'box',color:'#b44fff'},
+  {x:180,y:275,w:280,h:36,label:'τ = RANGE ÷ RANGE-RATE\nTIME TO CPA',type:'end',color:'#ff3b5c'},
+],edges:[
+  {from:0,to:1},{from:1,to:2},{from:1,to:3},{from:1,to:4},{from:2,to:5},{from:3,to:5},{from:4,to:5}
+],heroPos:{x:30,y:275}},
+
+// CH7
+{pal:'gold',anim:'ta_alert',nodes:[
+  {x:210,y:25,w:220,h:36,label:'TRAFFIC ADVISORY (TA)\nτ < ~40 SECONDS',type:'start',color:'#ffc200'},
+  {x:210,y:105,w:220,h:36,label:'AMBER CIRCLE\nON ND / VSI',type:'box',color:'#ffc200'},
+  {x:210,y:185,w:220,h:36,label:'AURAL: "TRAFFIC TRAFFIC"',type:'box',color:'#ff3b5c'},
+  {x:60,y:265,w:180,h:36,label:'PILOT:\nVISUAL SEARCH',type:'box',color:'#00ff88'},
+  {x:370,y:265,w:180,h:36,label:'DO NOT\nMANOEUVRE YET',type:'box',color:'#ff3b5c'},
+  {x:210,y:345,w:220,h:36,label:'TCAS I = TA ONLY\nNO RA ISSUED',type:'end',color:'#00e5ff'},
+],edges:[
+  {from:0,to:1},{from:1,to:2},{from:2,to:3},{from:2,to:4},{from:3,to:5},{from:4,to:5}
+],heroPos:{x:60,y:345}},
+
+// CH8
+{pal:'red',anim:'ra_command',nodes:[
+  {x:200,y:25,w:240,h:36,label:'RESOLUTION ADVISORY (RA)\nτ < 25-35 SECONDS',type:'start',color:'#ff3b5c'},
+  {x:200,y:105,w:240,h:36,label:'RED SQUARE + GREEN ARC\nON VSI DISPLAY',type:'box',color:'#ff3b5c'},
+  {x:60,y:185,w:160,h:40,label:'"CLIMB CLIMB"\nOR\n"DESCEND DESCEND"',type:'box',color:'#ff3b5c'},
+  {x:380,y:185,w:160,h:40,label:'MODE S DATA LINK\nCOORDINATES WITH\nINTRUDER TCAS',type:'box',color:'#00e5ff'},
+  {x:200,y:285,w:240,h:36,label:'PILOT MUST COMPLY\nIMMEDIATELY',type:'box',color:'#00ff88'},
+  {x:200,y:365,w:240,h:36,label:'RA OVERRIDES\nATC CLEARANCE',type:'end',color:'#ffc200'},
+],edges:[
+  {from:0,to:1},{from:1,to:2},{from:1,to:3},{from:2,to:4},{from:3,to:4},{from:4,to:5}
+],heroPos:{x:380,y:365}},
+
+// CH9
+{pal:'cyan',anim:'mode_select',nodes:[
+  {x:220,y:25,w:200,h:36,label:'TCAS OPERATING\nMODES',type:'start',color:'#ffc200'},
+  {x:40,y:105,w:150,h:40,label:'STANDBY\nNO INTERROGATION\n(GROUND)',type:'box',color:'#ff3b5c'},
+  {x:220,y:105,w:150,h:40,label:'TA ONLY\nNO RA ISSUED\nTERMINAL',type:'box',color:'#ffc200'},
+  {x:400,y:105,w:150,h:40,label:'TA/RA\nFULL OPERATION\nNORMAL',type:'box',color:'#00ff88'},
+  {x:220,y:205,w:200,h:36,label:'RA INHIBIT\nBELOW 1000 FT AGL',type:'diamond',color:'#ff3b5c'},
+  {x:220,y:290,w:200,h:36,label:'"RA INHIBITED"\nAURAL ADVISORY',type:'end',color:'#00e5ff'},
+],edges:[
+  {from:0,to:1},{from:0,to:2},{from:0,to:3},{from:3,to:4},{from:4,to:5}
+],heroPos:{x:40,y:290}},
+
+// CH10
+{pal:'green',anim:'bite_test',nodes:[
+  {x:210,y:25,w:220,h:36,label:'TCAS MAINTENANCE\nBITE SYSTEM',type:'start',color:'#00ff88'},
+  {x:60,y:110,w:180,h:36,label:'POWER-ON BITE\nAUTO AT STARTUP',type:'box',color:'#00e5ff'},
+  {x:370,y:110,w:180,h:36,label:'MANUAL BITE\nFROM CDU/PANEL',type:'box',color:'#ffc200'},
+  {x:210,y:195,w:220,h:36,label:'ANTENNA VSWR CHECK\nEACH SECTOR',type:'diamond',color:'#ff3b5c'},
+  {x:60,y:280,w:180,h:36,label:'PASS\nSYSTEM OK',type:'box',color:'#00ff88'},
+  {x:370,y:280,w:180,h:36,label:'FAIL\nBLIND SECTOR\nAMM REQUIRED',type:'box',color:'#ff3b5c'},
+  {x:210,y:370,w:220,h:36,label:'TCU SWAP:\nCOLD SOAK + RE-PAIR',type:'end',color:'#b44fff'},
+],edges:[
+  {from:0,to:1},{from:0,to:2},{from:1,to:3},{from:2,to:3},{from:3,to:4},{from:3,to:5},{from:4,to:6},{from:5,to:6}
+],heroPos:{x:60,y:370}},
+
+// CH11
+{pal:'red',anim:'fault_hunt',nodes:[
+  {x:210,y:25,w:220,h:36,label:'TCAS FAULT\nCODE RECEIVED',type:'start',color:'#ff3b5c'},
+  {x:60,y:110,w:160,h:40,label:'"NO BEARING"\nANTENNA/COAX\nFAULT',type:'box',color:'#ff3b5c'},
+  {x:260,y:110,w:160,h:40,label:'"TCAS FAIL"\nPOWER OR\nARINC 429 BUS',type:'box',color:'#ffc200'},
+  {x:460,y:110,w:140,h:40,label:'"XPDR FAIL"\n1090 MHz\nPATH',type:'box',color:'#b44fff'},
+  {x:160,y:210,w:160,h:36,label:'"ALT DISAGREE"\nADC vs XPDR\nMISMATCH',type:'box',color:'#00e5ff'},
+  {x:360,y:210,w:160,h:36,label:'"RA INHIB"\nRADIO ALTIMETER\nINPUT',type:'box',color:'#00ff88'},
+  {x:210,y:310,w:220,h:36,label:'CONSULT AMM\nCHECK MEL\nLOG CMC',type:'end',color:'#ffc200'},
+],edges:[
+  {from:0,to:1},{from:0,to:2},{from:0,to:3},{from:0,to:4},{from:0,to:5},{from:1,to:6},{from:2,to:6},{from:3,to:6},{from:4,to:6},{from:5,to:6}
+],heroPos:{x:460,y:310}},
+
+// CH12
+{pal:'gold',anim:'regs_flash',nodes:[
+  {x:210,y:25,w:220,h:36,label:'TCAS REGULATIONS\nGLOBAL STANDARDS',type:'start',color:'#ffc200'},
+  {x:40,y:110,w:160,h:40,label:'ICAO ANNEX 10\nEQUIPMENT STD',type:'box',color:'#00e5ff'},
+  {x:230,y:110,w:160,h:40,label:'ICAO ANNEX 2\nPILOT MUST\nFOLLOW RA',type:'box',color:'#ff3b5c'},
+  {x:420,y:110,w:160,h:40,label:'FAR 91.221 (US)\nEASA IR-OPS (EU)',type:'box',color:'#00ff88'},
+  {x:130,y:210,w:200,h:36,label:'MANDATORY:\n>5700 KG OR >19 SEATS',type:'diamond',color:'#ffc200'},
+  {x:380,y:210,w:180,h:36,label:'TCAS II v7.1\nMAND. FROM 2017',type:'box',color:'#b44fff'},
+  {x:210,y:305,w:220,h:36,label:'TCAS FAIL =\nMEL OR AOG',type:'end',color:'#ff3b5c'},
+],edges:[
+  {from:0,to:1},{from:0,to:2},{from:0,to:3},{from:1,to:4},{from:2,to:4},{from:3,to:5},{from:4,to:6},{from:5,to:6}
+],heroPos:{x:420,y:305}},
+
+// CH13
+{pal:'gold',anim:'fireworks',nodes:[
+  {x:190,y:20,w:260,h:36,label:'TCAS MASTER — EXAM RECALL',type:'start',color:'#ffc200'},
+  {x:30,y:100,w:160,h:36,label:'1030 MHz OUT\n1090 MHz IN',type:'box',color:'#00e5ff'},
+  {x:220,y:100,w:160,h:36,label:'τ = RANGE\n÷ RATE → CPA',type:'box',color:'#00ff88'},
+  {x:410,y:100,w:160,h:36,label:'MODE S\n24-BIT ADDR',type:'box',color:'#b44fff'},
+  {x:30,y:190,w:160,h:36,label:'TA: AMBER\nLOOK ONLY',type:'box',color:'#ffc200'},
+  {x:220,y:190,w:160,h:36,label:'RA: RED SQ\nFOLLOW NOW',type:'box',color:'#ff3b5c'},
+  {x:410,y:190,w:160,h:36,label:'RA INHIB\n<1000 FT AGL',type:'box',color:'#ff3b5c'},
+  {x:30,y:280,w:160,h:36,label:'BITE FIRST\nAMM SECOND',type:'box',color:'#00ff88'},
+  {x:220,y:280,w:160,h:36,label:'ICAO ANN 10+2\nEASA / FAA',type:'box',color:'#00e5ff'},
+  {x:410,y:280,w:160,h:36,label:'TCAS II v7.1\nGLOBAL STD',type:'box',color:'#ffc200'},
+  {x:190,y:375,w:260,h:36,label:'🎓 EXAM READY — YOU GOT THIS!',type:'end',color:'#00ff88'},
+],edges:[
+  {from:0,to:1},{from:0,to:2},{from:0,to:3},{from:1,to:4},{from:2,to:5},{from:3,to:6},{from:4,to:10},{from:5,to:10},{from:6,to:10},{from:7,to:10},{from:8,to:10},{from:9,to:10},{from:0,to:7},{from:0,to:8},{from:0,to:9}
+],heroPos:{x:300,y:375}},
+];
+
+// ─────────────────────────────────────────────────────────
+// ENGINE
+// ─────────────────────────────────────────────────────────
+let chapter = 0;
+const totalChapters = chapters.length;
+const palMap = {
+  cyan:  {stroke:'#00e5ff',arrow:'url(#arrowCyan)',bg:'rgba(0,40,80,0.5)'},
+  gold:  {stroke:'#ffc200',arrow:'url(#arrowGold)',bg:'rgba(40,30,0,0.5)'},
+  green: {stroke:'#00ff88',arrow:'url(#arrowGreen)',bg:'rgba(0,40,20,0.5)'},
+  red:   {stroke:'#ff3b5c',arrow:'url(#arrowRed)',bg:'rgba(50,0,15,0.5)'},
+};
+
+// BG init
+(function initBG(){
+  const bg = document.getElementById('bg');
+  for(let i=0;i<6;i++){
+    const r = document.createElement('div');
+    r.className='radar-ring';
+    r.style.cssText=`left:50%;top:50%;width:${120+i*80}px;height:${120+i*80}px;animation-delay:${i*0.7}s;animation-duration:${3+i*0.5}s`;
+    bg.appendChild(r);
+  }
+  for(let i=0;i<60;i++){
+    const s = document.createElement('div');
+    s.className='star-bg';
+    const sz=Math.random()*2+0.5;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;
+    bg.appendChild(s);
+  }
+})();
+
+// PARTICLE CANVAS
+const pCanvas = document.getElementById('particles');
+const pCtx = pCanvas.getContext('2d');
+let particles2d = [];
+function resizeCanvas(){
+  pCanvas.width = pCanvas.offsetWidth;
+  pCanvas.height = pCanvas.offsetHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+
+function spawnParticles(x,y,color,n){
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2, s=1+Math.random()*3;
+    particles2d.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,color,r:2+Math.random()*3});
+  }
+}
+(function loop(){
+  requestAnimationFrame(loop);
+  pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+  particles2d=particles2d.filter(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.05; p.life-=0.025;
+    if(p.life<=0) return false;
+    pCtx.globalAlpha=p.life;
+    pCtx.fillStyle=p.color;
+    pCtx.beginPath();
+    pCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    pCtx.fill();
+    return true;
+  });
+  pCtx.globalAlpha=1;
+})();
+
+function spawnCoin(emoji){
+  const area=document.getElementById('animLayer');
+  const d=document.createElement('div');
+  d.className='float-coin'; d.textContent=emoji;
+  d.style.left=Math.random()*80+10+'%';
+  d.style.top=Math.random()*60+20+'%';
+  area.appendChild(d);
+  setTimeout(()=>d.remove(),1500);
+}
+
+function showBurst(txt){
+  const b=document.getElementById('chapterBurst');
+  const t=document.getElementById('burstTxt');
+  t.textContent=txt;
+  b.classList.remove('active');
+  void b.offsetWidth;
+  b.classList.add('active');
+  setTimeout(()=>b.classList.remove('active'),2200);
+}
+
+function showSpeech(txt,dur=5500){
+  const s=document.getElementById('speechBubble');
+  s.textContent=txt;
+  s.classList.add('show');
+  setTimeout(()=>s.classList.remove('show'),dur);
+}
+
+function showAlert(txt){
+  const a=document.getElementById('alertBanner');
+  a.innerHTML=txt.replace('\n','<br>');
+  a.classList.remove('pop');
+  void a.offsetWidth;
+  a.classList.add('pop');
+  setTimeout(()=>a.classList.remove('pop'),2500);
+  const f=document.getElementById('screenFlash');
+  f.classList.remove('flash');
+  void f.offsetWidth;
+  f.classList.add('flash');
+}
+
+function setStats(s){
+  ['theory','freq','maint','alert','regs'].forEach(k=>{
+    const v=s[k]||0;
+    document.getElementById('b-'+k).style.width=v+'%';
+    document.getElementById('v-'+k).textContent=v+'%';
+  });
+}
+
+function setStars(n){
+  for(let i=1;i<=5;i++){
+    const el=document.getElementById('s'+i);
+    if(i<=n){
+      if(!el.classList.contains('lit')){
+        el.classList.add('lit','pop');
+        setTimeout(()=>el.classList.remove('pop'),400);
+      }
+    } else { el.classList.remove('lit'); }
+  }
+}
+
+// SOUNDS
+const AC = typeof AudioContext!=='undefined'?new AudioContext():null;
+function beep(freq=440,dur=0.1,type='sine',vol=0.18){
+  if(!AC) return;
+  const o=AC.createOscillator(), g=AC.createGain();
+  o.connect(g); g.connect(AC.destination);
+  o.type=type; o.frequency.setValueAtTime(freq,AC.currentTime);
+  g.gain.setValueAtTime(vol,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+dur);
+  o.start(); o.stop(AC.currentTime+dur);
+}
+function chime(){beep(880,0.12,'sine');setTimeout(()=>beep(1320,0.12,'sine'),130);}
+function epic(){beep(440,0.1,'square',0.12);setTimeout(()=>beep(660,0.15,'square',0.12),120);}
+function winSound(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,0.2,'sine',0.2),i*160));}
+
+function speak(txt,rate=0.92,pitch=1){
+  if(!window.speechSynthesis||!txt) return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.rate=rate; u.pitch=pitch; u.volume=0.88;
+  window.speechSynthesis.speak(u);
+}
+
+// FLOWCHART RENDER
+function renderFlowchart(idx){
+  const layout = flowLayouts[idx];
+  if(!layout) return;
+  const pal = palMap[layout.pal]||palMap.cyan;
+  const nodesG = document.getElementById('fcNodes');
+  const arrowsG = document.getElementById('fcArrows');
+  nodesG.innerHTML=''; arrowsG.innerHTML='';
+
+  // Edges first
+  layout.edges.forEach((e,i)=>{
+    const nA=layout.nodes[e.from], nB=layout.nodes[e.to];
+    if(!nA||!nB) return;
+    const x1=nA.x+nA.w/2, y1=nA.y+nA.h;
+    const x2=nB.x+nB.w/2, y2=nB.y;
+    const mx=(x1+x2)/2, my=(y1+y2)/2;
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    const stroke=nA.color||pal.stroke;
+    const arrowId=stroke==='#ff3b5c'?'url(#arrowRed)':stroke==='#00ff88'?'url(#arrowGreen)':stroke==='#ffc200'?'url(#arrowGold)':'url(#arrowCyan)';
+    path.setAttribute('d',`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
+    path.setAttribute('fill','none');
+    path.setAttribute('stroke',stroke);
+    path.setAttribute('stroke-width','1.8');
+    path.setAttribute('marker-end',arrowId);
+    path.setAttribute('stroke-dasharray','5 3');
+    path.style.opacity='0';
+    path.style.transition=`opacity 0.4s ${i*0.07+0.2}s`;
+    arrowsG.appendChild(path);
+    setTimeout(()=>{path.style.opacity='0.7';},50);
+  });
+
+  // Nodes
+  layout.nodes.forEach((node,i)=>{
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.style.opacity='0';
+    g.style.transition=`opacity 0.5s ${i*0.1}s,transform 0.5s ${i*0.1}s`;
+    g.style.transform='translateY(6px)';
+    const sc=node.color||pal.stroke;
+
+    if(node.type==='diamond'){
+      const cx=node.x+node.w/2, cy=node.y+node.h/2;
+      const hw=node.w/2, hh=node.h/2+4;
+      const poly=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+      poly.setAttribute('points',`${cx},${cy-hh} ${cx+hw},${cy} ${cx},${cy+hh} ${cx-hw},${cy}`);
+      poly.setAttribute('fill','rgba(2,10,30,0.85)');
+      poly.setAttribute('stroke',sc); poly.setAttribute('stroke-width','2');
+      poly.setAttribute('filter','url(#softglow)');
+      g.appendChild(poly);
+    } else {
+      const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
+      rect.setAttribute('x',node.x); rect.setAttribute('y',node.y);
+      rect.setAttribute('width',node.w); rect.setAttribute('height',node.h);
+      rect.setAttribute('rx',node.type==='start'||node.type==='end'?'20':'10');
+      rect.setAttribute('fill','rgba(2,10,30,0.85)');
+      rect.setAttribute('stroke',sc); rect.setAttribute('stroke-width',node.type==='start'||node.type==='end'?'2.5':'1.8');
+      rect.setAttribute('filter','url(#softglow)');
+      g.appendChild(rect);
+    }
+
+    const lines=node.label.split('\n');
+    const cy=node.y+node.h/2;
+    const lh=12;
+    const startY=cy-((lines.length-1)*lh)/2;
+    lines.forEach((line,li)=>{
+      const text=document.createElementNS('http://www.w3.org/2000/svg','text');
+      text.setAttribute('x',node.x+node.w/2);
+      text.setAttribute('y',startY+li*lh+4);
+      text.setAttribute('text-anchor','middle');
+      text.setAttribute('font-family',"'Exo 2',sans-serif");
+      text.setAttribute('font-size',lines.length>2?'8.5':'9.5');
+      text.setAttribute('font-weight','800');
+      text.setAttribute('fill',sc);
+      text.textContent=line;
+      g.appendChild(text);
+    });
+
+    nodesG.appendChild(g);
+    setTimeout(()=>{g.style.opacity='1';g.style.transform='translateY(0)';},i*100+30);
+  });
+
+  const heroG=document.getElementById('heroGroup');
+  const hp=layout.heroPos;
+  heroG.setAttribute('transform',`translate(${hp.x},${hp.y})`);
+  document.getElementById('fc-title').textContent=chapters[idx].eraText;
+}
+
+// ANIMATIONS per chapter
+function runChapterAnimation(animType,coins){
+  const area=document.getElementById('flowArea');
+  const rect=area.getBoundingClientRect();
+  coins.forEach((c,i)=>setTimeout(()=>{spawnCoin(c);beep(660+i*80,0.1);},i*170));
+  spawnParticles(rect.width*0.45,rect.height*0.45,'#00e5ff',10);
+
+  if(animType==='radar_sweep'){
+    for(let i=0;i<5;i++) setTimeout(()=>{spawnCoin('📡');spawnParticles(rect.width*(0.2+Math.random()*0.6),rect.height*0.4,'#00e5ff',6);},i*130);
+  }
+  if(animType==='freq_pulse'){
+    for(let i=0;i<6;i++) setTimeout(()=>{spawnCoin(['⚡','📡','⚡'][i%3]);spawnParticles(rect.width*(0.3+Math.random()*0.4),rect.height*0.35,'#ffc200',5);},i*140);
+  }
+  if(animType==='modes_flash'){
+    ['🅰️','🅲','🅢','🔑'].forEach((e,i)=>setTimeout(()=>spawnCoin(e),i*200));
+  }
+  if(animType==='type_reveal'){
+    ['1️⃣','2️⃣','❌','✅'].forEach((e,i)=>setTimeout(()=>spawnCoin(e),i*200));
+  }
+  if(animType==='lru_reveal'){
+    ['🧠','📡','🔧','🖥️'].forEach((e,i)=>setTimeout(()=>spawnCoin(e),i*180));
+  }
+  if(animType==='ta_alert'){
+    for(let i=0;i<5;i++) setTimeout(()=>{spawnCoin('🟡');spawnParticles(rect.width*(0.2+Math.random()*0.6),rect.height*0.4,'#ffc200',6);},i*150);
+  }
+  if(animType==='ra_command'){
+    for(let i=0;i<5;i++) setTimeout(()=>{spawnCoin(['🔴','⬆️','⬇️'][i%3]);spawnParticles(rect.width*(0.2+Math.random()*0.6),rect.height*0.4,'#ff3b5c',8);},i*130);
+    epic();
+  }
+  if(animType==='mode_select'){
+    ['⏸️','🟡','🟢','✅'].forEach((e,i)=>setTimeout(()=>spawnCoin(e),i*200));
+  }
+  if(animType==='bite_test'){
+    ['🔧','💻','✅','🔌'].forEach((e,i)=>setTimeout(()=>{spawnCoin(e);spawnParticles(rect.width*(0.3+Math.random()*0.4),rect.height*0.4,'#00ff88',5);},i*180));
+  }
+  if(animType==='fault_hunt'){
+    ['🔍','⚠️','🔧','📋'].forEach((e,i)=>setTimeout(()=>spawnCoin(e),i*190));
+  }
+  if(animType==='regs_flash'){
+    ['📋','⚖️','🌍','✅'].forEach((e,i)=>setTimeout(()=>spawnCoin(e),i*200));
+  }
+  if(animType==='fireworks'){
+    for(let i=0;i<5;i++) setTimeout(()=>{
+      spawnParticles(rect.width*(0.2+Math.random()*0.6),rect.height*(0.2+Math.random()*0.4),'#ffc200',14);
+      spawnParticles(rect.width*(0.2+Math.random()*0.6),rect.height*(0.2+Math.random()*0.4),'#00e5ff',12);
+      spawnCoin(['🎓','🏆','🎉','⭐','📡'][i]);
+    },i*280);
+    winSound();
+  }
+}
+
+function renderChapter(idx){
+  const c=chapters[idx];
+  if(!c) return;
+  const pct=(idx/(totalChapters-1))*100;
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('xpFill').style.width=pct+'%';
+  document.getElementById('chapNum').textContent=`CHAPTER ${idx+1} OF ${totalChapters}`;
+  document.getElementById('chapDisp').textContent=`CH ${idx+1}/${totalChapters}`;
+  const nb=document.getElementById('nextBtn');
+  if(idx>=totalChapters-1){nb.textContent='— COMPLETE —';nb.disabled=true;}
+  else{nb.textContent='NEXT ▶';nb.disabled=false;}
+  document.getElementById('storyText').innerHTML=c.story;
+  setStats(c.stats); setStars(c.stars);
+  document.getElementById('techQuote').innerHTML=`"${c.quote}"<span>— TCAS MASTER MODULE</span>`;
+  document.getElementById('factBox').innerHTML=c.facts.split('\n').map(l=>`<div>${l}</div>`).join('');
+  const ach=document.getElementById('achBox');
+  document.getElementById('achIcon').textContent=c.ach.icon;
+  document.getElementById('achTitle').textContent=c.ach.title;
+  document.getElementById('achDesc').textContent=c.ach.desc;
+  ach.classList.remove('show');
+  setTimeout(()=>{ach.classList.add('show');chime();},900);
+  Object.entries(c.badgeChanges).forEach(([k,v])=>{const el=document.getElementById('badge-'+k);if(el)el.textContent=v;});
+  renderFlowchart(idx);
+  setTimeout(()=>showBurst(c.burstText),200);
+  setTimeout(()=>runChapterAnimation(flowLayouts[idx].anim,c.coins),400);
+  if(c.alert) setTimeout(()=>{showAlert(c.alertText);epic();},900);
+  showSpeech(c.narration,6500);
+  setTimeout(()=>speak(c.speak),1100);
+  if(c.landing) setTimeout(()=>{
+    const so=document.getElementById('successOverlay');
+    so.style.display='flex';
+    winSound();
+    setTimeout(()=>speak('Congratulations! You have completed TCAS Master Training. You are now exam ready. The sky is safer because of technicians like you.',0.9,1),800);
+  },4500);
+}
+
+function startGame(){
+  if(window.speechSynthesis) window.speechSynthesis.getVoices();
+  document.getElementById('intro').style.opacity='0';
+  setTimeout(()=>{
+    document.getElementById('intro').style.display='none';
+    document.getElementById('game').style.display='flex';
+    resizeCanvas();
+    renderChapter(0);
+  },900);
+}
+
+function nextChapter(){
+  if(chapter>=totalChapters-1) return;
+  chapter++;
+  renderChapter(chapter);
+}
+
+window.addEventListener('load',()=>{
+  if(window.speechSynthesis){
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
+  }
+});
+</script>
+</body>
+</html>

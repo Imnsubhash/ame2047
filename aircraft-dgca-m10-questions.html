@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DGCA Questions Topic-wise: Module 10 Aviation Legislation | AME2047</title>
+<meta name="description" content="Old DGCA AME Module 10 questions sorted into the 9 Module 10 sub-topics, topic-wise and keyword-wise.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#071b29; --navy-mid:#0b2a3e; --navy-light:#102f52;
+    --accent:#4da6ff; --accent-gold:#f0b429; --accent-saffron:#ff9933; --accent-green:#138808;
+    --white:#ffffff; --text:#e8eef5; --text-muted:#8ba8c4; --panel:rgba(255,255,255,.035);
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Rajdhani',sans-serif; background:var(--navy); color:var(--text); overflow-x:hidden; padding-top:46px; padding-bottom:54px; }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--accent-gold); outline-offset:3px; border-radius:4px; }
+
+  .topbar { position:fixed; top:0; left:0; right:0; z-index:9999; background:linear-gradient(90deg,#0c2f45,#071428); border-bottom:1px solid #1c3d5a; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:'Cinzel',serif; font-weight:900; font-size:19px; letter-spacing:2px; background:linear-gradient(90deg,var(--accent-saffron),var(--white),var(--accent-green)); -webkit-background-clip:text; background-clip:text; color:transparent; text-decoration:none; }
+  .topbar-icons { display:flex; align-items:center; gap:14px; color:#1c3d5a; }
+
+  .crumbs { max-width:980px; margin:0 auto; padding:22px 24px 0; font-size:13px; letter-spacing:.5px; color:var(--text-muted); }
+  .crumbs a { color:var(--text-muted); text-decoration:none; }
+  .crumbs a:hover { color:var(--accent); }
+  .crumbs .sep { margin:0 8px; opacity:.5; }
+  .crumbs .here { color:var(--accent-gold); font-weight:600; }
+
+  .hero { max-width:980px; margin:0 auto; padding:34px 24px 0; text-align:center; }
+  .num { font-family:'Cinzel',serif; font-size:13px; letter-spacing:3px; color:var(--accent); margin-bottom:8px; }
+  .eyebrow { font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); }
+  .hero h1 { font-family:'Cinzel',serif; font-weight:900; color:var(--white); font-size:clamp(26px,4.6vw,42px); line-height:1.15; letter-spacing:1px; margin-top:6px; text-wrap:balance; }
+  .hero .lede { margin:14px auto 0; max-width:680px; font-size:16px; color:var(--text-muted); }
+  .tricolour { width:120px; height:3px; margin:20px auto 0; border-radius:2px; background:linear-gradient(90deg,var(--accent-saffron) 33%,var(--white) 33% 66%,var(--accent-green) 66%); }
+
+  .wrap { max-width:980px; margin:36px auto 0; padding:0 24px; display:flex; flex-direction:column; gap:22px; }
+  .card { background:var(--panel); border:1px solid rgba(77,166,255,.18); border-radius:18px; padding:28px 28px 24px; position:relative; overflow:hidden; }
+  .card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg,var(--accent-saffron),var(--white),var(--accent-green)); }
+  .card-head { margin-bottom:16px; display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .card-head h2 { font-family:'Cinzel',serif; font-size:14px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); font-weight:700; }
+  .count { font-size:13px; color:var(--accent-gold); font-weight:600; letter-spacing:.5px; }
+
+  .sub-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; list-style:none; }
+  .sub-link { display:flex; flex-direction:column; gap:6px; height:100%; text-decoration:none; padding:16px 18px; border-radius:14px; background:rgba(77,166,255,.08); border:1px solid rgba(77,166,255,.24); transition:transform .2s ease, border-color .2s ease; }
+  .sub-link:hover { transform:translateY(-2px); border-color:var(--accent-gold); }
+  .sub-no { font-family:'Cinzel',serif; font-size:11px; letter-spacing:2px; color:var(--accent); }
+  .sub-name { font-size:19px; font-weight:700; color:var(--text); line-height:1.2; }
+  .sub-meta { font-size:13px; color:var(--text-muted); }
+
+  .tools { display:flex; flex-direction:column; gap:12px; }
+  .search { width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(77,166,255,.3); background:rgba(0,0,0,.25); color:var(--text); font:inherit; font-size:16px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { font:inherit; font-size:13.5px; font-weight:600; padding:5px 11px; border-radius:999px; border:1px solid rgba(77,166,255,.3); background:rgba(77,166,255,.08); color:var(--text); cursor:pointer; }
+  .chip[aria-pressed="true"] { background:var(--accent-gold); color:#1a1200; border-color:var(--accent-gold); }
+  .chip small { opacity:.7; margin-left:3px; }
+  .toc { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:15px; }
+  .toc a { color:var(--accent); text-decoration:none; }
+  .toc a:hover { text-decoration:underline; }
+  .status { font-size:13.5px; color:var(--text-muted); }
+
+  .topic h2 { font-family:'Cinzel',serif; font-size:18px; color:var(--white); letter-spacing:1px; text-transform:none; }
+  .qs { list-style:none; display:flex; flex-direction:column; gap:12px; counter-reset:q; }
+  .q { padding:14px 16px; border-radius:12px; background:rgba(0,0,0,.18); border:1px solid rgba(255,255,255,.06); }
+  .q[hidden] { display:none; }
+  .q-text { font-size:17px; font-weight:600; color:var(--white); line-height:1.35; }
+  .q-text .qn { color:var(--accent-gold); margin-right:6px; }
+  .opts { list-style:none; margin:8px 0 0; display:grid; gap:4px; }
+  .opts li { font-size:16px; color:var(--text); padding-left:28px; position:relative; }
+  .opts li span { position:absolute; left:0; width:22px; color:var(--accent); font-weight:700; }
+  .meta { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12.5px; color:var(--text-muted); }
+  .tag { padding:2px 8px; border-radius:999px; background:rgba(240,180,41,.12); color:var(--accent-gold); }
+  .fig { padding:2px 8px; border-radius:999px; background:rgba(255,153,51,.14); color:var(--accent-saffron); }
+  .src { margin-left:auto; }
+
+  .pager { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .pager a { text-decoration:none; color:var(--accent); font-weight:600; font-size:16px; }
+  .pager a:hover { color:var(--accent-gold); }
+  .note { font-size:14.5px; color:var(--text-muted); line-height:1.5; }
+
+  .passion-footer { position:fixed; bottom:0; left:0; right:0; background:var(--navy-light); padding:12px 16px; text-align:center; font-size:12.5px; color:#d3deea; border-top:1px solid rgba(255,255,255,.08); z-index:9998; }
+  .passion-footer a { color:#6dc5ff; text-decoration:none; }
+  .passion-footer .sep { color:rgba(255,255,255,.25); }
+
+  @media (max-width:600px) { .topbar { padding:10px 14px; } .card { padding:20px 18px; } .src { margin-left:0; } }
+</style>
+</head>
+<body>
+
+<script src="shared-header.js" data-variant="minimal"></script>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="index.html">Home</a><span class="sep">›</span>
+  <a href="index.html">Civil Aviation</a><span class="sep">›</span>
+  <a href="aircraft-maintenance-engineering.html">Aircraft Maintenance Engineering</a><span class="sep">›</span>
+  <a href="aircraft-maintenance-module.html?m=10">Module 10</a><span class="sep">›</span>
+  <span class="here">DGCA Questions Topic-wise</span>
+</nav>
+<section class="hero">
+  <div class="num">Module 10</div>
+  <div class="eyebrow">DGCA AME Module 10 · Aviation Legislation</div>
+  <h1>DGCA Questions Topic-wise</h1>
+  <p class="lede">1203 old DGCA AME Module 10 questions, sorted into the 9 Module 10 sub-topics, then by topic and keyword.</p>
+  <div class="tricolour"></div>
+</section>
+<main class="wrap">
+  <article class="card">
+    <div class="card-head"><h2>Choose a sub-module</h2><span class="count">1203 questions</span></div>
+    <ul class="sub-list">
+      <li><a class="sub-link" href="aircraft-dgca-m10-01-regulatory-framework.html"><span class="sub-no">SUB-MODULE 10.1</span><span class="sub-name">Regulatory Framework</span><span class="sub-meta">85 questions · ICAO and the Chicago Convention, Registration and nationality marks, Aircraft Act and Aircraft Rules 1937, DGCA, CARs and other publications</span></a></li>
+      <li><a class="sub-link" href="aircraft-dgca-m10-02-car-66-certifying-staff.html"><span class="sub-no">SUB-MODULE 10.2</span><span class="sub-name">CAR-66 Certifying Staff</span><span class="sub-meta">35 questions · AME licence, categories and privileges</span></a></li>
+      <li><a class="sub-link" href="aircraft-dgca-m10-03-car-145-approved-maintenance-organisations.html"><span class="sub-no">SUB-MODULE 10.3</span><span class="sub-name">CAR-145 Approved Maintenance Organisations</span><span class="sub-meta">170 questions · Certifying staff, authorisation and CRS, Quality system, findings and human factors, Approval, MOE, personnel and facilities</span></a></li>
+      <li><a class="sub-link" href="aircraft-dgca-m10-04-aircraft-operations.html"><span class="sub-no">SUB-MODULE 10.4</span><span class="sub-name">Aircraft Operations</span><span class="sub-meta">88 questions · AOP and CAP 3100 certification, Fuelling, Operations, ETOPS and equipment</span></a></li>
+      <li><a class="sub-link" href="aircraft-dgca-m10-05-aircraft-certification.html"><span class="sub-no">SUB-MODULE 10.5</span><span class="sub-name">Aircraft Certification</span><span class="sub-meta">158 questions · Type certificates, changes and design organisations, C of A, permit to fly and noise certificate, Production, parts, ITSO and release documents, CAR-21 forms, fees and general</span></a></li>
+      <li><a class="sub-link" href="aircraft-dgca-m10-06-car-m-continuing-airworthiness.html"><span class="sub-no">SUB-MODULE 10.6</span><span class="sub-name">CAR-M Continuing Airworthiness</span><span class="sub-meta">208 questions · Airworthiness review and ARC, CAMO, CAME and maintenance programme, Records, technical log and responsibilities, Components, maintenance and findings</span></a></li>
+      <li><a class="sub-link" href="aircraft-dgca-m10-07-national-and-international-requirements.html"><span class="sub-no">SUB-MODULE 10.7</span><span class="sub-name">National and International Requirements</span><span class="sub-meta">370 questions · MEL, MMEL, CCL and ECL, Defects, reliability and alert values, Recorders, instruments and radio equipment, Maintenance, ADs, modifications and test flights</span></a></li>
+      <li><a class="sub-link" href="aircraft-dgca-m10-08-safety-management-system.html"><span class="sub-no">SUB-MODULE 10.8</span><span class="sub-name">Safety Management System</span><span class="sub-meta">56 questions · Hazards, risk and findings, Safety policy, accountabilities and implementation, SMS and SSP general</span></a></li>
+      <li><a class="sub-link" href="aircraft-dgca-m10-09-fuel-tank-safety.html"><span class="sub-no">SUB-MODULE 10.9</span><span class="sub-name">Fuel Tank Safety</span><span class="sub-meta">33 questions · Fuel tank safety and CDCCL</span></a></li>
+    </ul>
+  </article>
+  <article class="card">
+    <div class="card-head"><h2>About these questions</h2></div>
+    <p class="note">Collected from these question papers, with repeated questions shown once:</p>
+    <ul class="note" style="margin:8px 0 0 20px"><li>Module 10 question banks with answer keys (NJ question bank, ALL series CAR questions, John Khan and other institute banks)</li><li>CAR-21, CAR-M, CAR-145, CAR Section 2 Series C and SMS question sets from the Drive folder</li><li>Recall papers from DGCA AME Module 10 / Paper I exams (2017 and 2018 sessions, Dec 2018 handwritten recall), answers checked</li><li>Paper I previous-question notes (2011 to 2016 sessions), answers checked against the current CARs</li><li>Module 10 complete question bank with marked answers (B1 compilation, 2024 to 2026 papers), every key checked against the latest CARs, Dec 2026</li></ul>
+    <p class="note" style="margin-top:10px">Each sub-module opens as a practice quiz: pick an answer to see the correct one and an explanation. Questions on old rules that no longer apply (such as the old CAR Series L licensing categories), and questions with no correct option, are left out. Answers follow the current Indian CARs.</p>
+  </article>
+</main>
+
+<footer class="passion-footer">
+  <span>© 2026 <a href="index.html">AME2047</a></span>
+  <span class="sep">|</span>
+  <a href="aircraft-maintenance-module.html?m=10">Back to Module 10</a>
+  <span class="sep">|</span>
+  <a href="index.html">Site Map</a>
+</footer>
+
+</body>
+</html>

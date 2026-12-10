@@ -1,0 +1,324 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head><body>
+<title>Magnetizing Bench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one big instruction strip, a hands-on scene with tools under it, strength card, then the table. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f3f5f9; --ink:#15213a; --muted:#5a6683; --line:#d0d7e4;
+  --navy:#1f3864; --on-navy:#ffffff; --wire:#33405c; --amber:#f2a516; --copper:#c8743a; --north:#d2402f; --south:#2f6fd2; --steel:#9aa3ae;
+  --ok:#1b7a49; --ok-bg:#e3f3ea; --bad:#b3261e; --bad-bg:#fbe7e5; --tray:#d9d2c0;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --copper:#e08b4d; --steel:#8a94a1; --tray:#3a3f4c;
+  --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --copper:#e08b4d; --steel:#8a94a1; --tray:#3a3f4c;
+  --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:grid;gap:16px}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:36px;line-height:1.1} h2{font-size:22px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.lede{color:var(--muted);margin:4px 0 0;max-width:64ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px;min-width:0}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.steps{grid-template-columns:1fr 1fr}}
+.st{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.st i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);font-family:var(--display);font-weight:700;color:var(--ink);flex:none}
+.st.now{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy);color:var(--ink);font-weight:600}
+.st.now i{background:var(--navy);color:var(--on-navy)}
+.st.done i{background:var(--ok);color:#fff}
+.instr{font-size:20px;font-weight:600;line-height:1.4;padding:14px 16px;border-radius:10px;background:var(--surface-2);border-left:6px solid var(--navy);margin:0}
+.instr small{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:4px}
+
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start}
+@media (max-width:820px){.bench{grid-template-columns:minmax(0,1fr)}}
+.scene-wrap{overflow-x:auto}
+#scene{width:100%;min-width:600px;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--surface-2);border-radius:10px}
+#scene [data-drag]{cursor:grab}
+#scene.hammer, #scene.hammer [data-drag="bar"]{cursor:crosshair}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tool{border:2px solid var(--line);background:var(--surface);padding:9px 16px;border-radius:9px;cursor:pointer;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none}
+.tool[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.tool.hold.down{background:var(--ok);border-color:var(--ok);color:#fff}
+.tool:disabled{opacity:.4;cursor:not-allowed}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:8px 14px;cursor:pointer;font-weight:700}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--copper);color:#fff}
+.say{margin:0;font-size:16px;font-weight:600;padding:10px 12px;border-radius:8px;background:var(--surface-2);min-height:2.6em}
+.say.ok{background:var(--ok-bg);color:var(--ok)}.say.bad{background:var(--bad-bg);color:var(--bad)}
+
+.side{display:grid;gap:12px}
+@media (max-width:820px){.side{grid-template-columns:1fr 1fr}}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface-2);display:grid;gap:6px}
+.cap{font-size:13px;color:var(--muted);font-weight:600}
+.big{font-family:var(--mono);font-size:34px;font-weight:600;line-height:1.1}
+.sbar{height:16px;border-radius:8px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.sbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--south),var(--north))}
+.hot{height:10px;border-radius:5px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.hot i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2c14e,#e0442f)}
+
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th{background:var(--surface-2);font-size:13.5px;font-weight:600;padding:8px 10px;border:1px solid var(--line);text-align:left}
+td{border:1px solid var(--line);padding:8px 10px;font-variant-numeric:tabular-nums}
+td:first-child{font-weight:600}
+td.m{font-family:var(--mono)}
+.empty{color:var(--muted);font-style:italic}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Magnetizing Bench</h1>
+    <p class="lede">A steel bar is full of tiny magnets (the little arrows). Line them up and the bar becomes a magnet. Mix them up and it stops being one. Everything here can be dragged or tapped.</p>
+  </header>
+
+  <div class="panel">
+    <div class="steps" id="steps">
+      <div class="st"><i>1</i>Test the plain bar</div><div class="st"><i>2</i>Magnetize (DC)</div><div class="st"><i>3</i>Hammer it</div><div class="st"><i>4</i>Demagnetize (AC)</div>
+    </div>
+    <p class="instr" id="instr"></p>
+  </div>
+
+  <div class="panel">
+    <div class="bench">
+      <div style="display:grid;gap:12px;min-width:0">
+        <div class="scene-wrap"><svg id="scene" viewBox="0 0 800 400" role="img" aria-label="Steel bar, coil, pins and compass"></svg></div>
+        <div class="tools">
+          <div class="seg" id="mode" aria-label="Coil supply"><button data-m="dc" aria-pressed="true">DC</button><button data-m="ac">AC</button></div>
+          <button class="tool hold" id="sw">Hold to switch ON</button>
+          <button class="tool" id="hammer" aria-pressed="false">Hammer</button>
+          <button class="tool" id="reset">Start again</button>
+        </div>
+        <p class="say" id="say"></p>
+      </div>
+      <div class="side">
+        <div class="card"><span class="cap">Magnet strength</span><div class="sbar"><i id="sb"></i></div><span class="cap" id="sb-t">0 % lined up</span></div>
+        <div class="card"><span class="cap">Pins on the bar</span><div class="big" id="pc">0</div></div>
+        <div class="card"><span class="cap" id="tm-t">Coil · off</span><div class="hot"><i id="hot"></i></div><span class="cap">Coil temperature</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Magnetic strength at each stage</h2>
+    <div class="tbl"><table><thead><tr><th>Stage</th><th>Method</th><th>Pins attracted</th><th>Remarks</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="cap" style="margin:0">A row is added each time you touch the bar to the pins. Safety: change DC/AC only with the switch off, do not overheat the coil, keep magnets away from watches and phones.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const BW=240,BH=44,NDOM=45,MAXP=14;
+const COIL={x1:430,x2:710,cy:180,r:42};const CCX=(COIL.x1+COIL.x2)/2;
+const TRAY={x:30,y:330,w:240,h:50};
+let bar={x:60,y:150}, M=0, mode='dc', swOn=false, acOn=false, hamMode=false, hits=0, simT=0, temp=0;
+let flags={mag:false,ham:false,demag:false,poles:false}, rows={}, touching=false, attached=0;
+let acPhase=0,acSign=1,lastF=0,wasInAC=false, step=0, comp={x:720,y:330,a:-90};
+
+/* tiny magnets: fixed order, first k are lined up */
+const order=[...Array(NDOM).keys()].sort(()=>Math.random()-.5);
+const spread=[...Array(NDOM).keys()].map(i=>i*2.39996%(2*Math.PI));
+const dom=spread.map(a=>({a}));
+const pins=[];
+
+/* ---------- scene ---------- */
+const sc=$('#scene');
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||sc).appendChild(e);return e}
+function coilD(){let d='';const n=14,w=(COIL.x2-COIL.x1)/n;for(let i=0;i<n;i++){const x=COIL.x1+i*w;d+=`M${x} ${COIL.cy-COIL.r} C ${x+w*.9} ${COIL.cy-COIL.r}, ${x+w*.9} ${COIL.cy+COIL.r}, ${x+w*.5} ${COIL.cy+COIL.r} `}return d}
+let gBar,gDoms,gPoles,gComp,coilWire,coilFlow,coilBack,coilLbl,hamG;
+function build(){
+  sc.innerHTML='';
+  el('rect',{x:TRAY.x,y:TRAY.y,width:TRAY.w,height:TRAY.h,rx:8,fill:'var(--tray)'});
+  el('text',{x:TRAY.x+TRAY.w/2,y:TRAY.y+TRAY.h+16,'text-anchor':'middle','font-size':13,fill:'var(--muted)','font-family':'IBM Plex Sans, sans-serif'}).textContent='pins';
+  coilBack=el('ellipse',{cx:COIL.x1,cy:COIL.cy,rx:12,ry:COIL.r,fill:'none',stroke:'var(--copper)','stroke-width':3,opacity:.5});
+  const pg=el('g',{});
+  for(let i=0;i<MAXP+6;i++){const g=el('g',{},pg);el('line',{x1:-10,y1:0,x2:10,y2:0,stroke:'var(--ink)','stroke-width':1.6},g);el('circle',{cx:-10,cy:0,r:2.4,fill:'var(--ink)'},g);
+    const hx=TRAY.x+20+Math.random()*(TRAY.w-40),hy=TRAY.y+12+Math.random()*26,hr=Math.random()*180;pins.push({g,hx,hy,hr,x:hx,y:hy,r:hr})}
+  gBar=el('g',{'data-drag':'bar'});
+  el('rect',{width:BW,height:BH,rx:6,fill:'var(--steel)'},gBar);el('rect',{width:BW,height:9,rx:5,fill:'#fff',opacity:.18},gBar);
+  gDoms=el('g',{},gBar);gPoles=el('g',{},gBar);
+  el('text',{x:BW/2,y:BH+18,'text-anchor':'middle','font-size':12.5,fill:'var(--muted)','font-family':'IBM Plex Sans, sans-serif'},gBar).textContent='steel bar · drag me';
+  coilWire=el('path',{d:coilD(),fill:'none',stroke:'var(--copper)','stroke-width':4});
+  coilFlow=el('path',{d:coilD(),fill:'none',stroke:'#ffd166','stroke-width':3.5,'stroke-linecap':'round','stroke-dasharray':'1.5 10',opacity:0});
+  coilLbl=el('text',{x:CCX,y:COIL.cy-COIL.r-14,'text-anchor':'middle','font-size':14,'font-weight':600,fill:'var(--ink)','font-family':'IBM Plex Mono, monospace'});
+  el('path',{d:`M${COIL.x1} ${COIL.cy+COIL.r} L${COIL.x1} 268 L${COIL.x2} 268 L${COIL.x2} ${COIL.cy+COIL.r}`,fill:'none',stroke:'var(--wire)','stroke-width':3});
+  hamG=el('g',{opacity:0});el('rect',{x:-26,y:-58,width:52,height:20,rx:3,fill:'#555c66'},hamG);el('rect',{x:-4,y:-100,width:8,height:44,rx:3,fill:'#a0703f'},hamG);
+  gComp=el('g',{'data-drag':'comp'});
+  el('circle',{r:28,fill:'var(--surface)',stroke:'var(--wire)','stroke-width':2.5},gComp);
+  el('text',{y:-15,'text-anchor':'middle','font-size':10,fill:'var(--muted)','font-family':'IBM Plex Sans, sans-serif'},gComp).textContent='N';
+  const nd=el('g',{id:'needle'},gComp);el('path',{d:'M0 -4 L21 0 L0 4 Z',fill:'var(--north)'},nd);el('path',{d:'M0 -4 L-21 0 L0 4 Z',fill:'#8a8f98'},nd);el('circle',{r:3,fill:'var(--wire)'},gComp);
+  el('text',{y:44,'text-anchor':'middle','font-size':12.5,fill:'var(--muted)','font-family':'IBM Plex Sans, sans-serif'},gComp).textContent='compass · drag me';
+}
+
+/* ---------- physics helpers ---------- */
+const inCoil=()=>{const cx=bar.x+BW/2,cy=bar.y+BH/2;return Math.abs(cy-COIL.cy)<20&&cx>COIL.x1-20&&cx<COIL.x2+20};
+function field(){const cx=bar.x+BW/2,cy=bar.y+BH/2;if(Math.abs(cy-COIL.cy)>30)return 0;return Math.max(0,1-Math.abs(cx-CCX)/(BW/2+(COIL.x2-COIL.x1)/2-40))}
+const pinCount=()=>Math.abs(M)<.08?0:Math.round(MAXP*Math.abs(M));
+function stageName(){return flags.demag?'Demagnetized':flags.ham?'After hammering':flags.mag?'Magnetized':'Before magnetizing'}
+
+/* ---------- dragging ---------- */
+let drag=null;
+function P(e){const r=sc.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*800,y:(e.clientY-r.top)/r.height*400}}
+sc.addEventListener('pointerdown',e=>{
+  const t=e.target.closest('[data-drag]');if(!t)return;const p=P(e);
+  if(t.dataset.drag==='bar'&&hamMode){hit(p);return}
+  drag={k:t.dataset.drag,dx:p.x-(t.dataset.drag==='bar'?bar.x:comp.x),dy:p.y-(t.dataset.drag==='bar'?bar.y:comp.y)};sc.setPointerCapture(e.pointerId);
+});
+sc.addEventListener('pointermove',e=>{if(!drag)return;const p=P(e);
+  if(drag.k==='bar'){bar.x=Math.max(0,Math.min(800-BW,p.x-drag.dx));bar.y=Math.max(20,Math.min(TRAY.y-BH+14,p.y-drag.dy))}
+  else{comp.x=Math.max(30,Math.min(770,p.x-drag.dx));comp.y=Math.max(30,Math.min(370,p.y-drag.dy))}});
+sc.addEventListener('pointerup',()=>{if(drag&&drag.k==='bar'){const cx=bar.x+BW/2,cy=bar.y+BH/2;
+  if(Math.abs(cy-COIL.cy)<55&&Math.abs(cx-CCX)<90&&!(mode==='ac'&&acOn)){bar.x=CCX-BW/2;bar.y=COIL.cy-BH/2}}drag=null});
+
+/* ---------- hammer ---------- */
+function hit(p){
+  if(inCoil()){say('Take the bar out of the coil before hammering.','bad');return}
+  hits++;hamG.setAttribute('transform',`translate(${p.x} ${bar.y})`);hamG.setAttribute('opacity',1);
+  hamG.animate([{transform:`translate(${p.x}px,${bar.y-40}px)`},{transform:`translate(${p.x}px,${bar.y}px)`}],{duration:120});
+  setTimeout(()=>hamG.setAttribute('opacity',0),180);
+  dom.forEach(d=>d.wob=.8);
+  if(Math.abs(M)>.05){M=Math.sign(M)*Math.max(0,Math.abs(M)-(16/45)/20);if(flags.mag)flags.ham=true}
+  attached=0;
+  say(`Blow ${hits}. ${Math.abs(M)>.05?'Some tiny magnets were knocked out of line.':'Nothing lined up to knock over.'}${hits>=20&&step===2?' That is 20 blows: now test with the pins.':''}`);
+}
+$('#hammer').onclick=()=>{hamMode=!hamMode;$('#hammer').setAttribute('aria-pressed',hamMode);sc.classList.toggle('hammer',hamMode);
+  say(hamMode?'Hammer ready: tap the bar to strike it. Press Hammer again to put it down.':'Hammer put down. You can drag the bar again.')};
+
+/* ---------- switch ---------- */
+const sw=$('#sw');
+function setSwitchLabel(){sw.textContent=mode==='dc'?(swOn?'ON · release to stop':'Hold to switch ON'):(acOn?'AC ON · tap to switch off':'Switch AC ON');sw.classList.toggle('down',mode==='dc'?swOn:acOn)}
+sw.addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='dc'){swOn=true;if(!inCoil())say('The coil is on, but the bar is not inside it. Drag the bar into the coil.','bad')}else{acOn=!acOn;if(acOn&&!inCoil())say('AC is on. Put the bar in the coil, then drag it out slowly.');}setSwitchLabel()});
+const swOff=()=>{if(mode==='dc'&&swOn){swOn=false;setSwitchLabel();if(inCoil()&&M>.05)say(`Switched off after ${Math.round(simT)} s. ${M>.95?'All tiny magnets are lined up! Now touch the pins.':'Only some are lined up. Hold longer for a stronger magnet.'}`,M>.95?'ok':'')}};
+sw.addEventListener('pointerup',swOff);sw.addEventListener('pointerleave',swOff);
+sw.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(mode==='dc'){if(!swOn){swOn=true;setSwitchLabel()}}else if(!e.repeat){acOn=!acOn;setSwitchLabel()}}});
+sw.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')swOff()});
+$('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(swOn||acOn){say('Switch the supply off before changing between DC and AC.','bad');return}
+  mode=b.dataset.m;$('#mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));setSwitchLabel()});
+
+/* ---------- main loop ---------- */
+let last=performance.now();
+function loop(t){
+  const dt=Math.min(.05,(t-last)/1000);last=t;
+  const f=field(),cx=bar.x+BW/2;
+  // DC magnetizing: 1 real second = 6 seconds on the bench
+  if(mode==='dc'&&swOn){const sdt=dt*6;temp=Math.min(70,temp+sdt);
+    if(inCoil()){simT+=sdt;M=Math.min(1,M+sdt/30);attached=0;if(M>.95&&!flags.mag){flags.mag=true}}}
+  else temp=Math.max(0,temp-dt*8);
+  if(mode==='dc'&&!swOn)simT=inCoil()?simT:0;
+  // AC: field flips; the bar keeps whatever strength it had at the last flip
+  if(mode==='ac'&&acOn){acPhase+=dt;temp=Math.min(70,temp+dt*2);
+    if(acPhase>.16){acPhase=0;acSign=-acSign;if(f>0.01){lastF=f;M=acSign*f;attached=0}}
+    if(f>0.3)wasInAC=true;
+    if(wasInAC&&f<=0.01){wasInAC=false;flags.demag=true;
+      const slow=Math.abs(M)<.08;if(slow)M=0;
+      say(slow?'Pulled out slowly: the flips got weaker and weaker, leaving the tiny magnets jumbled. Now test with the pins.':`Pulled out too fast: ${Math.round(Math.abs(M)*100)} % is still lined up. Put it back in and pull out more slowly.`,slow?'ok':'bad');
+      if(slow)flags.slow=true;}}
+  // pins
+  const touch=bar.y+BH>TRAY.y-6&&bar.x<TRAY.x+TRAY.w&&bar.x+BW>TRAY.x;
+  if(touch&&!touching){attached=pinCount();record();
+    say(attached?`${attached} pins jumped onto the bar!`:'No pins moved. The bar is not magnetic.',attached?'ok':'')}
+  touching=touch;
+  if(attached>pinCount())attached=pinCount();
+  pins.forEach((p,i)=>{let tx=p.hx,ty=p.hy,tr=p.hr;
+    if(i<attached){const end=i%2?bar.x+6:bar.x+BW-6,k=Math.floor(i/2);tx=end+(i%2?-1:1)*(4+(k%2)*6);ty=bar.y+BH+6+k*5;tr=90+(k%3-1)*20}
+    p.x+=(tx-p.x)*Math.min(1,dt*10);p.y+=(ty-p.y)*Math.min(1,dt*10);p.r+=(tr-p.r)*Math.min(1,dt*10);
+    p.g.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.r.toFixed(1)})`)});
+  $('#pc').textContent=attached;
+  // tiny magnets
+  const k=Math.round(Math.abs(M)*NDOM),dir=M>=0?0:Math.PI;
+  let s='';const cw=BW/15,ch=BH/3;
+  order.forEach((idx,j)=>{const d=dom[idx],tgt=j<k?dir:spread[idx];let diff=((tgt-d.a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+    d.a+=diff*Math.min(1,dt*7)+(d.wob||0)*(Math.random()-.5);d.wob=(d.wob||0)*.88;});
+  dom.forEach((d,i)=>{const x=cw*(i%15+.5),y=ch*(Math.floor(i/15)+.5);
+    s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(d.a*180/Math.PI).toFixed(1)})"><line x1="-6" y1="0" x2="3" y2="0" stroke="var(--south)" stroke-width="2.6" stroke-linecap="round"/><path d="M1.5 -4 L8 0 L1.5 4 Z" fill="var(--north)"/></g>`});
+  gDoms.innerHTML=s;
+  gBar.setAttribute('transform',`translate(${bar.x.toFixed(1)} ${bar.y.toFixed(1)})`);
+  // poles
+  const showP=flags.poles&&Math.abs(M)>.15,L=M>0?'S':'N',R=M>0?'N':'S',col=p=>p==='N'?'var(--north)':'var(--south)';
+  gPoles.innerHTML=showP?`<text x="-14" y="${BH/2+9}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="26" fill="${col(L)}">${L}</text><text x="${BW+14}" y="${BH/2+9}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="26" fill="${col(R)}">${R}</text>`:'';
+  // compass: field from the two ends + earth (north = up)
+  const pN={x:bar.x+BW,y:bar.y+BH/2},pS={x:bar.x,y:bar.y+BH/2};let bx=0,by=-.12;
+  for(const [p,q] of [[pN,M],[pS,-M]]){const dx=comp.x-p.x,dy=comp.y-p.y,r=Math.max(20,Math.hypot(dx,dy));bx+=q*2500*dx/r**3;by+=q*2500*dy/r**3}
+  const want=Math.atan2(by,bx)*180/Math.PI;let da=((want-comp.a+540)%360)-180;comp.a+=da*Math.min(1,dt*6);
+  gComp.setAttribute('transform',`translate(${comp.x.toFixed(1)} ${comp.y.toFixed(1)})`);$('#needle').setAttribute('transform',`rotate(${comp.a.toFixed(1)})`);
+  if(Math.abs(M)>.5&&(Math.hypot(comp.x-pN.x,comp.y-pN.y)<80||Math.hypot(comp.x-pS.x,comp.y-pS.y)<80)&&!flags.poles){flags.poles=true;render();
+    say('The compass red tip (N) points away from the bar’s N end and towards its S end. Poles are now marked.','ok')}
+  // coil look
+  const on=(mode==='dc'&&swOn)||(mode==='ac'&&acOn);
+  coilFlow.setAttribute('opacity',on?1:0);coilFlow.style.strokeDashoffset=((t/1000)*(mode==='dc'?-40:(acSign>0?-40:40))).toFixed(1);
+  coilWire.setAttribute('stroke',temp>45?'#e0442f':'var(--copper)');
+  coilLbl.textContent=`Coil · ${mode==='dc'?'2 A DC':'AC'} · ${on?'ON':'off'}${mode==='dc'&&simT>0?` · ${Math.round(simT)} s`:''}`;
+  $('#tm-t').textContent=`Coil · ${mode.toUpperCase()} · ${on?'ON':'off'}`;$('#hot').style.width=(temp/70*100).toFixed(0)+'%';
+  if(temp>45&&swOn&&!loop.hotSaid){loop.hotSaid=true;say('The coil is getting hot! Release the switch. 30 s is enough.','bad')}if(temp<30)loop.hotSaid=false;
+  const m=Math.abs(M);$('#sb').style.width=(m*100).toFixed(0)+'%';$('#sb-t').textContent=Math.round(m*100)+' % of tiny magnets lined up';
+  updateSteps();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- steps, table ---------- */
+const INSTR=[
+ ['Drag the steel bar down onto the pins.','Does a plain steel bar pick up any pins?'],
+ ['Drag the bar into the coil. Then press and HOLD “Hold to switch ON”.','Keep holding until the timer reaches 30 s and every tiny magnet points the same way. Then touch the pins and drag the compass near each end.'],
+ ['Press “Hammer”, then tap the bar 20 times.','Each blow shakes the tiny magnets. Then put the hammer down and touch the pins again.'],
+ ['Choose AC, put the bar in the coil, switch AC on, then drag the bar OUT slowly.','Pull slowly all the way out, then touch the pins. Try pulling fast once to see what happens.']];
+function updateSteps(){
+  const st=rows['Demagnetized']&&flags.slow?4:rows['After hammering']?3:rows['Magnetized']?2:rows['Before magnetizing']?1:0;
+  if(st!==step){step=st;}
+  document.querySelectorAll('.st').forEach((e,i)=>{e.classList.toggle('done',i<step);e.classList.toggle('now',i===step)});
+  const txt=step>=4?['All four stages done!','Look at the table: 0 → 14 → 9 → 0 pins. Press “Start again” to try once more.']:INSTR[step];
+  const h=`${txt[0]}<small>${txt[1]}</small>`;if($('#instr').innerHTML!==h)$('#instr').innerHTML=h;
+}
+const METHOD={'Before magnetizing':'Bar held near pins','Magnetized':null,'After hammering':null,'Demagnetized':null};
+function record(){
+  const n=stageName(),p=pinCount();
+  const method=n==='Magnetized'?`Solenoid, 2 A DC, ${Math.round(simT)||30} s`:n==='After hammering'?`${hits} hammer blows`:n==='Demagnetized'?`AC coil, bar withdrawn ${flags.slow&&p===0?'slowly':'too fast'}`:'Bar held near pins';
+  rows[n]={method,p};render();
+}
+function render(){
+  const ORDER=['Before magnetizing','Magnetized','After hammering','Demagnetized'];
+  const rem=n=>n==='Before magnetizing'?(rows[n].p?'Some magnetism':'No magnetism'):n==='Magnetized'?(flags.poles?'Poles marked N / S':'Magnetized'):n==='After hammering'?'Magnetism reduced':(rows[n].p===0?'Fully demagnetized':'Some magnetism left');
+  const ks=ORDER.filter(n=>rows[n]);
+  $('#rows').innerHTML=ks.length?ks.map(n=>`<tr><td>${n}</td><td>${rows[n].method}</td><td class="m">${rows[n].p}</td><td>${rem(n)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Touch the bar to the pins to add the first row.</td></tr>';
+}
+function say(t,c){const m=$('#say');m.textContent=t;m.className='say'+(c?' '+c:'')}
+$('#reset').onclick=()=>{bar={x:60,y:150};M=0;swOn=false;acOn=false;hits=0;simT=0;temp=0;flags={mag:false,ham:false,demag:false,poles:false};rows={};attached=0;wasInAC=false;comp={x:720,y:330,a:-90};
+  mode='dc';$('#mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='dc'));hamMode=false;$('#hammer').setAttribute('aria-pressed',false);sc.classList.remove('hammer');
+  setSwitchLabel();render();say('Fresh, unmagnetized bar. Start with step 1.')};
+
+build();setSwitchLabel();render();say('Fresh, unmagnetized bar. Start with step 1.');requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>

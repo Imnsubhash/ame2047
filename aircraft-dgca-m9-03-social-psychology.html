@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 9.3: Social Psychology | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 9.3: Social Psychology</h1>
+  <p>DGCA AME Module 9 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m9-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=9" style="color:#fff">Module 9</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 59 old DGCA questions on Social Psychology, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "9.3-1", "name": "Motivation", "car": "CAR 66-9.3", "qs": [{"q": "According to Maslow, safety needs (protection from potentially dangerous objects or situations)", "o": ["Is the most primal need of humans", "Is second only to physiological needs (food drink, oxygen etc.)", "Is the last need of human after all other needs have been satisfied"], "a": 1, "l": "L1", "e": "In Maslow's hierarchy, safety needs come next after the physiological needs (food, drink, oxygen)."}, {"q": "A person can be said to be motivated if", "o": ["They are taking action to achieve something", "They cut corners to get the job done quickly", "They are on a productivity bonus"], "a": 0, "l": "L1", "e": "A motivated person is taking action to achieve something."}, {"q": "As per Maslow's hierarchy of needs, the physiological needs are", "o": ["Food", "Drink", "Exploration", "Both (a) and (b)"], "a": 3, "l": "L2", "e": "Physiological needs (Maslow) are basic body needs such as food and drink."}, {"q": "Highly motivated people tend to show the following characteristics", "o": ["Willingness to accept responsibility", "Willingness to accommodate change", "Unstinting co-operation in overcoming problems", "All of the above"], "a": 3, "l": "L2", "e": "Highly motivated people accept responsibility, accommodate change and co-operate in overcoming problems."}, {"q": "In an organization which practices human factors there is", "o": ["A no blame culture", "No blame unless there is a deliberate violation", "Punishment for all violations"], "a": 1, "l": "L1", "e": "A just culture does not blame honest errors but does not tolerate deliberate violations."}, {"q": "In Maslow's pyramid, what comes after meeting the physiological needs?", "o": ["Self esteem", "Love and belongingness", "Safety and security"], "a": 2, "l": "L2", "e": "In Maslow's hierarchy, safety and security needs come after physiological needs."}, {"q": "Mark the correct statement regarding the Hawthorne effect", "o": ["It is also known as the observer effect", "You perform better if you know that you are being observed", "Fear of being punished or losing the job improves your performance", "Both (a) and (b) are correct"], "a": 3, "l": "L2", "e": "The Hawthorne (observer) effect: people perform better when they know they are being observed."}, {"q": "Motivation, culture, management, supervision and leadership come under which working environment?", "o": ["Social environment", "Task", "Physical environment"], "a": 0, "l": "L2", "e": "Motivation, culture, management, supervision and leadership form the social environment."}, {"q": "Motivation is", "o": ["The thing that drives someone to do something", "A reward or punishment designed to reduce errors", "A reward or punishment designed to increase work rate"], "a": 0, "l": "L1", "e": "Motivation is what drives a person to act or behave in a certain way."}, {"q": "Positive reinforcement is", "o": ["No recognition for work", "Modifying behaviour and performance through rewards", "Use of penalties and punishments"], "a": 1, "l": "L2", "e": "Positive reinforcement changes behaviour through rewards."}, {"q": "In Maslow's hierarchy of needs, the cognitive needs are", "o": ["Knowledge and understanding", "Curiosity", "Exploration", "All of the above"], "a": 3, "l": "L2", "e": "In Maslow's extended hierarchy, cognitive needs are knowledge and understanding, curiosity and exploration."}, {"q": "Select the correct statement", "o": ["Immediate reward will have a positive effect", "Delayed punishment will have a positive effect", "Immediate punishment will have a negative effect"], "a": 0, "l": "L2", "e": "Immediate reward is the most effective way of reinforcing behaviour."}, {"q": "The difference between what a person 'can' do and what he 'will' do is largely determined by his", "o": ["Physical and mental health", "Motivation", "Education and training"], "a": 1, "l": "L1", "e": "Motivation decides the difference between what a person can do and what they will do."}, {"q": "The symptoms of demotivation are very similar to", "o": ["Stress", "Tiredness", "Mental illness", "Not similar"], "a": 0, "l": "L1", "e": "The symptoms of demotivation are very similar to those of stress."}, {"q": "Which is more effective in aircraft maintenance?", "o": ["Internal motivation", "External carrot", "External stick"], "a": 0, "l": "L2", "e": "Internal motivation is more effective and lasting than external reward or punishment."}]}, {"id": "9.3-2", "name": "Peer pressure and culture", "car": "CAR 66-9.3", "qs": [{"q": "A person with low self-esteem is", "o": ["More likely to conform to peer pressure", "Less likely to conform to peer pressure", "Conformity to peer pressure is not affected by level of self-esteem"], "a": 0, "l": "L1", "e": "People with low self-esteem are more likely to conform to peer pressure."}, {"q": "A regular behavior of an individual is known as", "o": ["The norm", "Habit", "Culture"], "a": 1, "l": "L1", "e": "A regular behaviour of an individual is a habit; a norm is the group's unwritten rule."}, {"q": "In aviation, which culture is mostly followed?", "o": ["Open culture", "Secret culture", "One-sided culture"], "a": 0, "l": "L2", "e": "Aviation favours an open (reporting) culture where errors and hazards are reported freely."}, {"q": "______ is as relevant to organizational performance as personality is to human behaviour", "o": ["Corporate culture", "Safety culture", "Social culture", "Organizational culture"], "a": 0, "l": "L2", "e": "ICAO: corporate culture is as relevant to organisational performance as personality is to human behaviour."}, {"q": "\"Near enough is good enough\" is an example of", "o": ["Shortcuts", "Unsafe culture", "Norms", "All of the above"], "a": 3, "l": "L2", "e": "\"Near enough is good enough\" reflects shortcuts, unsafe norms and a poor safety culture."}, {"q": "Organizational culture (whether good or bad) is best described as", "o": ["\"the way we do things around here\"", "Written procedures", "Team resource management"], "a": 0, "l": "L1", "e": "Organisational culture is \"the way we do things around here\"."}, {"q": "Peer pressure is", "o": ["Typified by the expression \"the way we do it around here\"", "The perceived pressure to carry out a task in the same way your colleagues would", "The perceived pressure to conform to what you believe your colleagues expect of you"], "a": 2, "l": "L1", "e": "Peer pressure is the perceived pressure to conform to what you believe colleagues expect of you."}, {"q": "Every organisation employing AMEs will have different \"ways of doing things\". This is called the", "o": ["Safety culture", "Organisation's culture", "Technical culture"], "a": 1, "l": "L2", "e": "Each organisation's own \"way of doing things\" is its organisational culture."}, {"q": "\"Safety saves, make it a habit\"", "o": ["This statement promotes safety culture", "It may discourage routine violations", "Both (a) and (b) are correct"], "a": 2, "l": "L2", "e": "Safety slogans promote safety culture and can discourage routine violations."}, {"q": "The desire of an individual to 'conform' to a group by allowing one's opinions, attitudes and actions to be affected by prevailing conditions is known as", "o": ["Culture issues", "Esteem needs", "Peer pressure"], "a": 2, "l": "L1", "e": "Peer pressure is the desire to conform, letting the group affect one's opinions and actions."}, {"q": "What is peer group pressure?", "o": ["The influence the House of Lords have over the House of commons", "Our behavior influenced by our friends and colleagues", "The influence an individual has over a group of people"], "a": 1, "l": "L1", "e": "Peer pressure is our behaviour being influenced by friends and colleagues."}, {"q": "Which creates a positive environment?", "o": ["Open culture", "Secret culture"], "a": 0, "l": "L2", "e": "An open culture creates a positive environment."}, {"q": "Which of the following defines a peer pressure situation?", "o": ["Your girlfriend telling you to go out with her", "Your supervising manager pressuring you to complete the current task on time", "Your colleagues pressuring you to work faster so they can go home"], "a": 2, "l": "L1", "e": "Peer pressure comes from colleagues (peers), not from managers or partners."}, {"q": "Which of the following statements best defines peer pressure?", "o": ["Your girlfriend wants to go to a dance, but you have to do overtime", "Your manager is telling you to hurry up and get a job finished", "Your colleagues are telling you to hurry up as when you finish your job, you can all go home"], "a": 2, "l": "L2", "e": "Peer pressure comes from colleagues (peers) wanting you to hurry so everyone can go home."}]}, {"id": "9.3-3", "name": "Teams, groups and leadership", "car": "CAR 66-9.3", "qs": [{"q": "Collective mental programming which distinguishes one human group from another is", "o": ["Personality traits", "Culture", "Attitude", "All"], "a": 1, "l": "L2", "e": "Culture is the collective mental programming that distinguishes one human group from another."}, {"q": "A good leader in the maintenance engineering environment needs to possess a number of qualities, including", "o": ["Motivating the team", "Maintaining the group", "Both (a) and (b), plus fulfilling a management role"], "a": 2, "l": "L2", "e": "A good leader motivates the team, maintains the group and also fulfils the management role."}, {"q": "A good team is one where every member has", "o": ["An opinion", "An input", "A job"], "a": 1, "l": "L1", "e": "In a good team every member has an input."}, {"q": "A good team working can", "o": ["Improve performance", "Improve effectiveness", "Improve cleanliness", "All"], "a": 3, "l": "L2", "e": "Good teamwork improves performance, effectiveness and the general working standard."}, {"q": "An effective group work is when", "o": ["Everyone discusses ideas and opinions", "Everyone has a job to do", "Everyone contributes in some way"], "a": 2, "l": "L1", "e": "Effective group work is when everyone contributes in some way."}, {"q": "Diffusion of responsibility may occur", "o": ["To an individual working alone", "To an individual working as a member of a team", "With certain people whether they are working in a team or alone"], "a": 1, "l": "L1", "e": "Diffusion of responsibility happens in groups: each member assumes someone else will act."}, {"q": "In aircraft maintenance, responsibility should be spread across all who play a part, from the accountable manager who sets policy, through management who set procedures, to", "o": ["Supervisors", "Teams of engineers", "Individuals within those teams", "All of the above"], "a": 3, "l": "L2", "e": "Responsibility runs from the accountable manager through managers and supervisors to teams and individuals."}, {"q": "Group polarisation can result in", "o": ["A group making a more cautious or extreme decision", "A group making a better decision than the individual", "Members of the group not talking to one another"], "a": 0, "l": "L1", "e": "Group polarisation pushes a group to a more extreme (risky or cautious) decision than individuals would make."}, {"q": "In a discussion, the person who is most likely to be agreed with is", "o": ["The person with the highest status", "The most argumentative person", "The person who repeats the point most times"], "a": 0, "l": "L1", "e": "In group discussion people tend to defer to the person with the highest status, which can suppress better ideas."}, {"q": "It is generally true that group decisions are ______ than the average individual decision within a group", "o": ["More prone to error", "Worse", "Better"], "a": 2, "l": "L2", "e": "Group decisions are generally better than the average individual decision in the group."}, {"q": "Mark the correct statement", "o": ["Negative transfer is using skills and knowledge gained in one situation in another situation", "Learning is an external process and training is the control of the process", "An attitude is a predisposition to respond in a certain way"], "a": 2, "l": "L2", "e": "An attitude is a predisposition to respond in a certain way. Learning is an internal process, and negative transfer is when old habits interfere with a new task."}, {"q": "Operational personnel should", "o": ["Argue with their team", "Not accept any common authority", "Have coordination"], "a": 2, "l": "L2", "e": "Operational personnel should work in coordination as a team."}, {"q": "Organized and co-ordinated pattern of psychomotor, social, linguistic and intellectual activity is", "o": ["Skill", "Art", "Attitude", "Knowledge"], "a": 0, "l": "L2", "e": "A skill is an organised, coordinated pattern of psychomotor, social, linguistic and intellectual activity."}, {"q": "Resource Management training programmes specially tailored to Air Traffic Management (ATM) are available under the name", "o": ["Team Resource Management", "Training Resource Management", "Term Resource Management"], "a": 0, "l": "L2", "e": "Resource management training for ATM is called Team Resource Management (TRM)."}, {"q": "'Risky shift' is", "o": ["The tendency for a group of workers to arrive at a course of action which is riskier than that which any individual member might pursue", "The probability of being assigned to a work task which involves some element of risk or physical danger", "The name given to an inadequate shift handover"], "a": 0, "l": "L1", "e": "Risky shift: a group settles on a riskier course of action than any individual member would."}, {"q": "Working as part of a team has potential benefits, including", "o": ["Individuals can share resources", "They can discuss problems", "They can check each other", "All of the above"], "a": 3, "l": "L2", "e": "Teams can share resources, discuss problems and check each other's work."}]}, {"id": "9.3-4", "name": "Responsibility and professionalism", "car": "CAR 66-9.3", "qs": [{"q": "A company's safety policy should be defined in", "o": ["The Maintenance Organization Exposition", "The Maintenance Schedule", "In CAP 716"], "a": 0, "l": "L1", "e": "The company safety policy is set out in the Maintenance Organisation Exposition (MOE)."}, {"q": "An aircraft engineer who has 'responsibility'", "o": ["Must be licensed on the particular type of aircraft", "Is in a management position within their company hierarchy", "Is liable to be called to account as being in charge or control of, or answerable for, something"], "a": 2, "l": "L1", "e": "Responsibility means being liable to be called to account as in charge or control of, or answerable for, something."}, {"q": "A process aimed at developing specific skills, knowledge or attributes for a job or a task is", "o": ["Training", "Education", "Skill"], "a": 0, "l": "L2", "e": "Training develops specific skills, knowledge or attributes for a job or task; education is broader."}, {"q": "By providing good training we can", "o": ["Improve productivity", "Improve worker satisfaction", "Both"], "a": 2, "l": "L2", "e": "Good training improves both productivity and worker satisfaction."}, {"q": "Good aircraft maintenance supervisory judgment is usually based upon", "o": ["Knowledge and experience and reference to course notes", "The evidence available and forceful management ability", "Knowledge and experience and reference to approved data"], "a": 2, "l": "L1", "e": "Supervisory judgement should rest on knowledge, experience and reference to approved data."}, {"q": "It is important to recognize that engineers are typically highly ______ in their outlook", "o": ["Confident and sure", "Complacent and overconfident", "Powerful and professional", "Professional and pragmatic"], "a": 3, "l": "L2", "e": "Engineers are typically highly professional and pragmatic in their outlook."}, {"q": "Responsibility for maintaining currency (keeping knowledge up to date) lies with the", "o": ["Individual aircraft maintenance engineer", "Maintenance organisation", "Both (a) and (b) are correct"], "a": 2, "l": "L2", "e": "Keeping knowledge current is the shared responsibility of the engineer and the organisation."}, {"q": "Organisations will have their own company", "o": ["Philosophy, policies and procedures", "Selection and training criteria", "Quality assurance methods", "All the above"], "a": 3, "l": "L2", "e": "An organisation's culture shows in its philosophy, policies, procedures, selection and training, and quality assurance."}, {"q": "The ideal behavior of a professional aircraft engineer is", "o": ["Goal directed rather than person directed", "Both person and goal directed", "Neither person or goal directed"], "a": 1, "l": "L2", "e": "A professional engineer's behaviour should be both goal directed and person directed."}, {"q": "To ensure that a technician remains reasonably current on the aircraft types to which they hold authorizations, they are required that", "o": ["They are involved in at least 6 months of actual aircraft maintenance experience in any 2 year period only", "They have appropriate continuation/refresher training only", "They are involved in at least 6 months of actual aircraft maintenance experience in any 2 year period and they have appropriate continuation/refresher training"], "a": 2, "l": "L1", "e": "Currency needs at least 6 months of actual maintenance experience in any 2 years plus continuation training."}, {"q": "To maintain his currency, an engineer must keep abreast of information relating to", "o": ["New aircraft types", "New tools and maintenance practices", "Modifications to current aircraft", "All of the above"], "a": 3, "l": "L2", "e": "Keeping current means following new aircraft types, new tools and practices, and modifications to current aircraft."}, {"q": "Where are the responsibilities of Licensed Aircraft Engineers laid down?", "o": ["The Air Navigation Order", "CAP 715", "AWN 3"], "a": 2, "l": "L1", "e": "In the UK, AWN 3 sets out the responsibilities of licensed aircraft engineers."}, {"q": "Whose responsibility is it that an engineer remains current on new technology and procedures?", "o": ["The engineer's", "The organization's", "The CAA's"], "a": 0, "l": "L1", "e": "Engineers are responsible for keeping themselves current on new technology and procedures."}, {"q": "Whose responsibility is it to minimise human factors incidents in your company?", "o": ["The accountable manager's", "The Manager's", "Everyone's"], "a": 2, "l": "L2", "e": "Minimising human factors incidents is everyone's responsibility."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m9-03";
+const QUIZ_TITLE = "DGCA Questions 9.3: Social Psychology";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m9_03_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m9_03_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

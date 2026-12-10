@@ -1,0 +1,586 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head><body>
+<title>TRU Test Bench TC-10</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: avionics workshop bench. Inside-the-TRU diagram and waveform lab on top, functional test bench with instruments in the middle, log sheet and procedure below. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --panel-2:#f3f6f9; --ink:#15202b; --muted:#56626f; --line:#ccd4dc;
+  --accent:#1d4f91; --accent-soft:#dfe8f5; --on-accent:#ffffff; --hl:#e0a100;
+  --ok:#1d7f46; --ok-soft:#dff2e6; --mid:#a8670f; --mid-soft:#fbefd9; --bad:#b8322a; --bad-soft:#fbe6e3;
+  --pa:#c0392b; --pb:#c98a00; --pc:#1f6fd1; --dc:#1d7f46;
+  --box:#46586b; --wire:#3a4652; --steel:#9aa5b0; --steel-d:#5f6b77; --copper:#c46a2b;
+  --scope-bg:#06120f; --scope-grid:rgba(150,220,190,.15); --scope-axis:rgba(150,220,190,.38); --scope-text:#b6e4d1; --tr:#3fe0f0;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --pa:#ff7a6b; --pb:#f2c14e; --pc:#6aa6ff; --dc:#5fd08f;
+  --box:#5d7187; --wire:#c4ccd4; --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --pa:#ff7a6b; --pb:#f2c14e; --pc:#6aa6ff; --dc:#5fd08f;
+  --box:#5d7187; --wire:#c4ccd4; --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1260px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.1rem;font-weight:600;letter-spacing:.02em}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:68ch;color:var(--muted);margin:6px 0 0}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.gridRig{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:1000px){.grid2,.gridRig{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0;transition:box-shadow .3s}
+.panel.focus,.grp.focus{box-shadow:0 0 0 3px var(--hl)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted)}
+.note{font-size:.78rem;color:var(--muted);font-style:italic;margin:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:.76rem;padding:6px 10px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn.go{background:var(--ok);border-color:var(--ok);color:var(--panel)}
+.btn.stop{background:var(--bad);border-color:var(--bad);color:var(--panel)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select{font-family:var(--f-mono);font-size:.84rem;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.n{background:var(--panel-2);color:var(--muted)}
+.grp{border:1px solid var(--line);border-radius:6px;padding:12px;display:grid;gap:10px;background:var(--panel-2);min-width:0;transition:box-shadow .3s}
+.grp h3{font-family:var(--f-mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sl{display:grid;grid-template-columns:110px minmax(0,1fr) 84px;gap:10px;align-items:center}
+.sl label{font-family:var(--f-display);font-weight:600;font-size:1rem}
+.sl label span{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+.sl output{font-family:var(--f-mono);font-size:.86rem;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.sl{grid-template-columns:84px minmax(0,1fr) 72px}}
+.explain{background:var(--accent-soft);border-radius:6px;padding:12px 14px;font-size:.92rem}
+
+/* diagram */
+.diag{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.diag svg{display:block;width:100%;min-width:560px;height:auto}
+.diag .blk{cursor:pointer}
+.diag .blk rect{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.diag .blk:hover rect{stroke:var(--accent);stroke-width:2}
+.diag .blk.sel rect{stroke:var(--accent);stroke-width:3}
+.diag text{font-family:var(--f-mono);font-size:10px;fill:var(--muted)}
+.diag .blk text.t{font-family:var(--f-display);font-size:14px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.diag .blk text.s{text-anchor:middle;font-size:9px}
+.diag .fl{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 11;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+canvas{display:block;width:100%;max-width:100%}
+#wv{aspect-ratio:16/10}
+.reads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0}
+.reads div{background:var(--panel);padding:8px 10px;min-width:0}
+.reads dt{font-family:var(--f-mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.reads dd{margin:2px 0 0;font-family:var(--f-mono);font-size:.98rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:520px){.reads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* bench */
+.bench{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.bench svg{display:block;width:100%;min-width:520px;height:auto}
+.bench text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.bench text.t{font-family:var(--f-display);font-size:15px;font-weight:700;fill:var(--panel)}
+.bench .w{stroke:var(--wire);stroke-width:2.5;fill:none;stroke-linecap:round}
+.bench .flow{stroke:var(--hl);stroke-width:4;stroke-dasharray:2 14;fill:none;stroke-linecap:round;animation:flow2 var(--dur,1s) linear infinite}
+@keyframes flow2{to{stroke-dashoffset:-32}}
+.check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.check label{display:flex;gap:8px;align-items:flex-start;font-size:.87rem;cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--ok);width:16px;height:16px;flex:none}
+@media (max-width:560px){.check{grid-template-columns:minmax(0,1fr)}}
+.loads{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.loads button{font-family:var(--f-mono);font-weight:600;font-size:.82rem;padding:9px 2px;border:0;border-right:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.loads button:last-child{border-right:0;color:var(--bad)}
+.loads button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.loads button:last-child[aria-pressed="true"]{background:var(--bad);color:var(--panel)}
+.loads small{display:block;font-weight:400;font-size:.64rem;opacity:.8}
+.meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.meter{background:#1e2a24;border-radius:6px;padding:8px 10px;min-width:0}
+.meter .l{font-family:var(--f-mono);font-size:.62rem;color:#86a894;letter-spacing:.06em;text-transform:uppercase}
+.meter .v{font-family:var(--f-mono);font-size:1.25rem;font-weight:600;color:#b8f5c8;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter.big .v{font-size:1.6rem}
+.meter.wide{grid-column:span 2}
+@media (max-width:560px){.meters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lights{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-family:var(--f-mono);font-size:.74rem;font-weight:600;color:var(--muted)}
+.lamp{display:inline-flex;align-items:center;gap:6px}
+.lamp i{width:14px;height:14px;border-radius:50%;background:var(--line);display:inline-block;border:1px solid rgba(0,0,0,.2)}
+.lamp.on.r i{background:#ff3b30;box-shadow:0 0 10px #ff3b30}
+.lamp.on.a i{background:#ffb020;box-shadow:0 0 10px #ffb020}
+.lamp.on.g i{background:#34c759;box-shadow:0 0 10px #34c759}
+.temp{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:.84rem}
+.temp .bar{height:12px;border-radius:6px;background:var(--panel-2);border:1px solid var(--line);overflow:hidden;position:relative}
+.temp .bar i{position:absolute;inset:0 auto 0 0;background:var(--ok);transition:width .3s,background .3s}
+.temp .bar b{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--bad)}
+.temp output{font-family:var(--f-mono);text-align:right}
+#cro{aspect-ratio:10/6;border-radius:6px}
+.crobox{background:#0b1a16;border-radius:10px;padding:10px;display:grid;gap:8px}
+.crobox .seg button{background:#16241f;color:#9fb0a8;border-color:#2a3a33}
+.crobox .seg button[aria-pressed="true"]{background:#b6e4d1;color:#0b1a16}
+.crobox .seg{border-color:#2a3a33}
+.crobox .hint{color:#9fb0a8}
+.msgs{display:grid;gap:6px}
+.msg{font-size:.88rem;border-radius:6px;padding:9px 12px;background:var(--accent-soft)}
+.msg.warn{background:var(--mid-soft);color:var(--mid)}
+.msg.bad{background:var(--bad-soft);color:var(--bad);font-weight:500}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}
+
+/* log */
+.tablewrap{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-family:var(--f-mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--panel-2);text-align:right;font-weight:600;font-size:.64rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td.ok{color:var(--ok)} td.bad{color:var(--bad)}
+.empty{padding:16px;text-align:center;color:var(--muted);font-family:var(--f-body)}
+#vi{aspect-ratio:16/8}
+.calc{background:var(--accent-soft);border-radius:6px;padding:10px 12px;font-family:var(--f-mono);font-size:.84rem;display:grid;gap:3px;overflow-x:auto}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+ol.steps li{counter-increment:s}
+ol.steps button{width:100%;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:9px 10px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer}
+ol.steps button::before{content:counter(s);font-family:var(--f-mono);font-weight:600;font-size:.8rem;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--muted)}
+ol.steps button:hover{background:var(--panel-2)}
+ol.steps button[aria-current="step"]{background:var(--accent-soft);border-color:var(--accent)}
+ol.steps button[aria-current="step"]::before{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+ol.steps em{display:block;font-style:normal;font-size:.76rem;color:var(--accent);font-family:var(--f-mono);margin-top:2px}
+
+/* connector + IR */
+.conn{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center}
+.conn svg{width:200px;height:auto;display:block}
+.conn .pin{cursor:pointer}
+.conn .pin:hover circle{stroke:var(--accent);stroke-width:3}
+@media (max-width:520px){.conn{grid-template-columns:minmax(0,1fr)}}
+.irres{font-family:var(--f-mono);font-size:1.4rem;font-weight:600;background:#1e2a24;color:#b8f5c8;border-radius:6px;padding:8px 14px;text-align:right}
+.q{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0;padding-bottom:0}
+.q p{margin:0;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{font:inherit;font-size:.86rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer}
+.opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.fb{font-size:.84rem;color:var(--muted);margin:0}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.safety{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 6px 6px 0;padding:12px 16px}
+.safety h3{color:var(--bad);margin-bottom:6px}
+.safety ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.92rem}
+@media (prefers-reduced-motion: reduce){.diag .fl,.bench .flow{animation:none;stroke-dasharray:none;opacity:.35}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Task Card TC-10 · 4.2.3.1P Electrical Fundamental-II</div>
+    <h1>TRU Test Bench</h1>
+    <p class="lede">See how a Transformer Rectifier Unit turns 115/200 V, 3-phase, 400 Hz AC into 28 V DC, compare 6-pulse and 12-pulse rectification, then carry out a full functional check: input, no-load output, ripple on the CRO, load steps, regulation and the TRU FAIL indication.</p>
+    <div class="badge-row"><span class="tag">115/200 V 3φ 400 Hz → 28 V DC</span><span class="tag">12-pulse ripple at 4.8 kHz</span><span class="tag">Unregulated: V falls with load</span><span class="tag">Regulation % = (VNL − VFL) / VFL × 100</span></div>
+  </header>
+
+  <!-- inside the TRU -->
+  <section class="grid2">
+    <div class="panel">
+      <div class="phead"><h2>Inside the TRU</h2><span class="hint">Click a block</span></div>
+      <div class="diag">
+<svg viewBox="0 0 600 300" role="img" aria-label="Block diagram of a 12-pulse transformer rectifier unit">
+  <rect x="96" y="20" width="474" height="250" rx="12" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 4"/><text x="104" y="36">TRU case (bonded)</text>
+  <path class="fl" stroke="var(--pa)" d="M20 110 H120"/><path class="fl" stroke="var(--pb)" d="M20 130 H120"/><path class="fl" stroke="var(--pc)" d="M20 150 H120"/>
+  <text x="8" y="100">A B C</text><text x="8" y="170">N</text><line x1="20" y1="170" x2="120" y2="170" stroke="var(--wire)" stroke-width="2"/>
+  <text x="8" y="195">115/200 V</text><text x="8" y="208">3φ 400 Hz</text>
+  <path class="fl" stroke="var(--pb)" d="M215 95 H260"/><path class="fl" stroke="var(--pb)" d="M215 185 H260"/>
+  <path class="fl" stroke="var(--dc)" d="M350 95 H380 V130"/><path class="fl" stroke="var(--dc)" d="M350 185 H380 V160"/>
+  <path class="fl" stroke="var(--dc)" d="M440 145 H462"/><path class="fl" stroke="var(--dc)" d="M540 145 H590"/>
+  <text x="548" y="132">+28 V</text><text x="552" y="170">−</text>
+  <path d="M60 150 V240 H120" stroke="var(--wire)" stroke-width="2" fill="none"/>
+  <g class="blk" data-b="xfmr"><rect x="120" y="70" width="95" height="140" rx="6"/><text class="t" x="167" y="92">Transformer</text><text class="s" x="167" y="110">star primary</text>
+    <circle cx="150" cy="140" r="14" fill="none" stroke="var(--copper)" stroke-width="3"/><circle cx="182" cy="140" r="14" fill="none" stroke="var(--copper)" stroke-width="3"/>
+    <text class="s" x="167" y="176">Y and Δ</text><text class="s" x="167" y="188">secondaries</text><text class="s" x="167" y="200">30° apart</text></g>
+  <g class="blk" data-b="b1"><rect x="260" y="70" width="90" height="50" rx="6"/><text class="t" x="305" y="92">Bridge 1</text><text class="s" x="305" y="108">6 diodes · Y</text></g>
+  <g class="blk" data-b="b2"><rect x="260" y="160" width="90" height="50" rx="6"/><text class="t" x="305" y="182">Bridge 2</text><text class="s" x="305" y="198">6 diodes · Δ</text></g>
+  <g class="blk" data-b="ipt"><rect x="380" y="120" width="60" height="50" rx="6"/><text class="t" x="410" y="142">IPT</text><text class="s" x="410" y="158">combine</text></g>
+  <g class="blk" data-b="filt"><rect x="462" y="115" width="78" height="60" rx="6"/><text class="t" x="501" y="137">Filter</text><text class="s" x="501" y="153">L + C</text><text class="s" x="501" y="165">ripple ↓</text></g>
+  <g class="blk" data-b="fan"><rect x="120" y="225" width="95" height="36" rx="6"/><text class="t" x="167" y="248">Cooling fan</text></g>
+  <g class="blk" data-b="ovht"><rect x="260" y="225" width="90" height="36" rx="6"/><text class="t" x="305" y="248">OVHT sensor</text></g>
+  <g class="blk" data-b="fail"><rect x="380" y="225" width="80" height="36" rx="6"/><text class="t" x="420" y="248">TRU FAIL</text></g>
+  <g class="blk" data-b="rcd"><rect x="470" y="225" width="90" height="36" rx="6"/><text class="t" x="515" y="242">Reverse</text><text class="s" x="515" y="255">current protect</text></g>
+  <path d="M305 225 V212" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M420 225 V200 H501 V175" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+</svg>
+      </div>
+      <div class="explain" id="blkInfo"></div>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>Rectifier waveform lab</h2><span class="hint">2 input cycles = 5 ms at 400 Hz</span></div>
+      <div class="tools">
+        <div class="seg" id="pSeg"><button data-p="6" aria-pressed="false">6-pulse</button><button data-p="12" aria-pressed="true">12-pulse</button></div>
+        <div class="seg" id="fSeg"><button data-f="0" aria-pressed="false">No filter</button><button data-f="1" aria-pressed="true">LC filter</button></div>
+        <select id="wFault" aria-label="Fault"><option value="none">Healthy</option><option value="diode">One diode open</option><option value="phase">Phase C open</option></select>
+      </div>
+      <canvas id="wv" aria-label="Three-phase input and rectified DC output waveforms"></canvas>
+      <div class="legend hint" style="display:flex;gap:14px;flex-wrap:wrap"><span style="color:var(--pa)">━ A</span><span style="color:var(--pb)">━ B</span><span style="color:var(--pc)">━ C</span><span>┄ raw rectified</span><span style="color:var(--dc)">━ DC output</span></div>
+      <dl class="reads"><div><dt>DC average</dt><dd id="wAvg">–</dd></div><div><dt>Raw ripple</dt><dd id="wRaw">–</dd></div><div><dt>Output ripple</dt><dd id="wOut">–</dd></div><div><dt>Ripple freq</dt><dd id="wFr">–</dd></div></dl>
+      <div class="explain" id="wExp"></div>
+    </div>
+  </section>
+
+  <!-- bench -->
+  <section class="gridRig">
+    <div class="panel" id="pBench">
+      <div class="phead"><h2>Functional test bench</h2><span class="hint">TRU rated 28 V DC · 150 A</span></div>
+      <div class="bench" id="bench"></div>
+      <div class="grp" id="gCheck"><h3>Before applying power</h3><div class="check" id="check"></div></div>
+      <div class="grp" id="gSupply">
+        <h3>400 Hz ground power</h3>
+        <div class="tools"><button class="btn go" id="cbOn">Close input CB</button><button class="btn stop" id="cbOff" disabled>Open input CB</button><span class="hint" id="cbState">CB open · power off</span></div>
+        <div class="sl"><label for="sVin">Input<span>phase volts</span></label><input type="range" id="sVin" min="100" max="125" step="0.5" value="115"><output id="oVin"></output></div>
+        <div class="sl"><label for="sFin">Frequency<span>Hz</span></label><input type="range" id="sFin" min="360" max="440" step="1" value="400"><output id="oFin"></output></div>
+        <div class="tools"><span class="hint">Phase rotation</span><div class="seg" id="rotSeg"><button data-r="ABC" aria-pressed="true">A-B-C</button><button data-r="ACB" aria-pressed="false">A-C-B (reversed)</button></div></div>
+      </div>
+      <div class="grp" id="gLoad"><h3>Resistive DC load bank</h3><div class="loads" id="loads"></div><p class="note">Apply load in steps. Wait for readings to settle, then record. Do not exceed the rated 150 A.</p></div>
+      <div class="grp"><h3>Instructor: inject a fault</h3>
+        <div class="tools"><select id="fault" aria-label="Injected fault"><option value="none">No fault</option><option value="fan">Cooling fan failed</option><option value="diode">One rectifier diode open</option><option value="phase">Input phase C open</option><option value="out">Output lost (open feeder / internal)</option></select><span class="hint">Use for step 9 and fault-finding practice</span></div></div>
+    </div>
+
+    <div class="panel" id="pInst">
+      <div class="phead"><h2>Instruments</h2><div class="lights"><span class="lamp g" id="lPwr"><i></i>INPUT</span><span class="lamp a" id="lOvht"><i></i>OVHT</span><span class="lamp r" id="lFail"><i></i>TRU FAIL</span></div></div>
+      <div class="meters">
+        <div class="meter"><div class="l">Va (true RMS)</div><div class="v" id="mVa">–</div></div>
+        <div class="meter"><div class="l">Vb</div><div class="v" id="mVb">–</div></div>
+        <div class="meter"><div class="l">Vc</div><div class="v" id="mVc">–</div></div>
+        <div class="meter"><div class="l">Frequency</div><div class="v" id="mF">–</div></div>
+        <div class="meter big wide"><div class="l">Output DC volts</div><div class="v" id="mVo">–</div></div>
+        <div class="meter big wide"><div class="l">Output DC amps (shunt)</div><div class="v" id="mIo">–</div></div>
+      </div>
+      <div class="temp"><span>Heat-sink temp</span><div class="bar" id="tBar"><i></i><b style="left:60%"></b></div><output id="oT">–</output></div>
+      <div class="tools"><span class="hint">Cooling fan:</span><span class="chip n" id="fanChip">off</span><span class="hint">Accelerated time for heating</span></div>
+      <div class="crobox">
+        <canvas id="cro" aria-label="Oscilloscope showing output ripple with AC coupling"></canvas>
+        <div class="tools" style="justify-content:space-between"><div class="tools"><span class="hint">V/div</span><div class="seg" id="vdSeg"></div></div><div class="tools"><span class="hint">Time/div</span><div class="seg" id="tdSeg"></div></div></div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="tools"><button class="btn" id="recBtn">Record reading</button></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel" id="pLog">
+      <div class="phead"><h2>Log sheet</h2><button class="btn ghost sm" id="clrBtn">Clear</button></div>
+      <div class="tablewrap"><table><thead><tr><th>#</th><th>Vin A/B/C</th><th>Load</th><th>Vout</th><th>Ripple</th><th>Temp</th><th>Remarks</th></tr></thead><tbody id="log"></tbody></table></div>
+      <canvas id="vi" aria-label="Output voltage against load current from the log sheet"></canvas>
+      <div class="calc" id="regCalc"></div>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Procedure</h2><span class="hint">Click a step to set up the bench for it</span></div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel" id="pPins">
+      <div class="phead"><h2>Connector and insulation check</h2><span class="hint">Procedure steps 2–3</span></div>
+      <div class="conn">
+        <svg viewBox="0 0 200 200" role="img" aria-label="TRU input and monitoring connector face"><circle cx="100" cy="100" r="92" fill="var(--steel)" stroke="var(--ink)" stroke-width="2"/><circle cx="100" cy="100" r="80" fill="var(--box)"/><rect x="94" y="6" width="12" height="14" fill="var(--steel-d)"/><g id="pins"></g></svg>
+        <div class="explain" id="pinInfo">Click a pin to identify it. Input phases A, B, C and neutral, plus monitoring pins to the aircraft. The +28 V and − output are separate heavy studs.</div>
+      </div>
+      <div class="grp">
+        <h3>Insulation resistance (500 V)</h3>
+        <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox" id="dProt" style="accent-color:var(--ok);width:16px;height:16px">Rectifier diodes protected (output terminals shorted / diodes isolated per CMM)</label>
+        <div class="tools"><button class="btn sm" data-ir="pri">Primary (A-B-C-N) to case</button><button class="btn sm" data-ir="out">Output (+/−) to case</button><button class="btn sm" data-ir="pio">Primary to output</button></div>
+        <div class="irres" id="irRes">-- MΩ</div>
+        <div class="msg" id="irMsg">Example minimum: 2 MΩ (use the CMM figure).</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Quick check</h2><span class="score" id="score">0 / 7</span></div>
+      <div id="quiz" style="display:grid;gap:12px"></div>
+      <div class="safety"><h3>Safety precautions</h3><ul>
+        <li>Input is 115/200 V AC 3-phase: lethal voltages. Make all connections with power off.</li>
+        <li>Use isolated probes and insulated tools.</li>
+        <li>Check the TRU cooling fan is serviceable before operation: the TRU will overheat without cooling.</li>
+        <li>Do not exceed the rated DC output current.</li>
+        <li>Ensure correct phase rotation and earthing.</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const TAU=2*Math.PI;
+function fit(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return d}
+function seg(id,a,fn){$$('#'+id+' button').forEach(b=>b.onclick=()=>{$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[a])})}
+function setSeg(id,a,v){$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x.dataset[a]===String(v)))}
+
+/* ================= RECTIFIER MATH ================= */
+function six(th,fault){const va=Math.sin(th),vb=Math.sin(th-TAU/3),vc=Math.sin(th+TAU/3);
+  if(fault==='phase')return Math.abs(va-vb);
+  const hi=fault==='diode'?Math.max(vb,vc):Math.max(va,vb,vc);return hi-Math.min(va,vb,vc)}
+function raw(th,pulse,fault){if(pulse===6)return six(th,fault);return(six(th,fault)+six(th+Math.PI/6,fault==='diode'?'none':fault))/2}
+const K=28/(3*Math.sqrt(3)/Math.PI);
+const stats={};
+function wstats(pulse,fault){const key=pulse+fault;if(stats[key])return stats[key];let s=0,mn=9,mx=-9;const N=2400;for(let i=0;i<N;i++){const v=raw(i/N*TAU,pulse,fault);s+=v;mn=Math.min(mn,v);mx=Math.max(mx,v)}return stats[key]={avg:s/N,pp:mx-mn}}
+const rippleHarm=(pulse,fault)=>fault==='diode'?1:fault==='phase'?2:pulse; // multiples of input f
+const FC=2000;
+const atten=(pulse,fault,fin)=>{const fr=rippleHarm(pulse,fault)*fin;return 1/(1+(fr/FC)**2)};
+
+/* ================= BLOCK INFO ================= */
+const BLK={
+ xfmr:['Transformer','Steps 115/200 V down. The primary is star-connected. Two secondaries, one star and one delta, give two 3-phase sets 30° apart, which is what makes 12-pulse rectification possible.'],
+ b1:['Bridge 1 (star secondary)','Six silicon diodes in a 3-phase full-wave bridge. On its own it gives 6-pulse DC with ripple at 6 × 400 = 2400 Hz.'],
+ b2:['Bridge 2 (delta secondary)','A second 6-pulse bridge fed 30° later. Its peaks fall in the dips of bridge 1.'],
+ ipt:['Interphase transformer','Combines the two bridge outputs and shares current between them. The result is 12-pulse DC: ripple at 12 × 400 = 4800 Hz, much smaller and easier to filter.'],
+ filt:['Output filter','Series inductor and shunt capacitor smooth the remaining ripple before the DC busbar. It also reduces radio interference.'],
+ fan:['Cooling fan','Driven from the AC input and pulls air through the heat sinks. A failed or reverse-running fan (wrong phase rotation) lets the diodes and transformer overheat.'],
+ ovht:['Overheat sensor','Thermal switch on the heat sink. It lights the TRU OVHT warning and, at a higher temperature, can trip the TRU off line.'],
+ fail:['TRU FAIL relay','Monitors the output (voltage or current). If output is lost while input is present it signals TRU FAIL to the cockpit and opens the TRU contactor.'],
+ rcd:['Reverse-current protection','Stops the battery or another TRU feeding current back into a TRU that has failed or lost its input.']
+};
+function blk(k){$$('.diag .blk').forEach(b=>b.classList.toggle('sel',b.dataset.b===k));$('#blkInfo').innerHTML=`<b>${BLK[k][0]}.</b> ${BLK[k][1]}`}
+$$('.diag .blk').forEach(b=>b.onclick=()=>blk(b.dataset.b));
+
+/* ================= WAVEFORM LAB ================= */
+const W={pulse:12,filt:true,fault:'none',t0:0};
+seg('pSeg','p',v=>{W.pulse=+v;wText()});seg('fSeg','f',v=>{W.filt=v==='1';wText()});$('#wFault').onchange=e=>{W.fault=e.target.value;wText()};
+const wv=$('#wv');
+function drawW(){
+  const d=fit(wv),g=wv.getContext('2d'),Wd=wv.width,H=wv.height,l=40*d,r=8*d,pw=Wd-l-r;
+  g.clearRect(0,0,Wd,H);
+  const top={t:8*d,h:H*0.32},bot={t:H*0.40,h:H*0.52};
+  const Yt=v=>top.t+top.h/2-v*top.h/2.2,Yb=v=>bot.t+bot.h*(1-v/40);
+  g.strokeStyle=css('--line');g.lineWidth=d;g.beginPath();g.moveTo(l,Yt(0));g.lineTo(l+pw,Yt(0));[0,10,20,30,40].forEach(v=>{g.moveTo(l,Yb(v));g.lineTo(l+pw,Yb(v))});g.stroke();
+  g.fillStyle=css('--muted');g.font=`${10*d}px "JetBrains Mono",monospace`;g.textAlign='right';[0,10,20,30,40].forEach(v=>g.fillText(v+' V',l-4*d,Yb(v)+4*d));
+  g.textAlign='left';g.fillText('3φ input (phase to neutral)',l+4*d,top.t+10*d);g.fillText('rectifier output',l+4*d,bot.t-4*d);
+  const span=2*TAU,th=x=>W.t0+x/pw*span;
+  [['--pa',0],['--pb',-TAU/3],['--pc',TAU/3]].forEach(([c,o],i)=>{if(W.fault==='phase'&&i===2){g.setLineDash([3*d,4*d])}g.strokeStyle=css(c);g.lineWidth=1.6*d;g.beginPath();
+    for(let x=0;x<=pw;x+=2){const v=(W.fault==='phase'&&i===2)?0:Math.sin(th(x)+o);x?g.lineTo(l+x,Yt(v)):g.moveTo(l+x,Yt(v))}g.stroke();g.setLineDash([])});
+  const st=wstats(W.pulse,W.fault),A=W.filt?atten(W.pulse,W.fault,400):1,avg=st.avg*K;
+  g.strokeStyle=css('--muted');g.lineWidth=1.2*d;g.setLineDash([4*d,3*d]);g.beginPath();for(let x=0;x<=pw;x+=2){const v=raw(th(x),W.pulse,W.fault)*K;x?g.lineTo(l+x,Yb(v)):g.moveTo(l+x,Yb(v))}g.stroke();g.setLineDash([]);
+  g.strokeStyle=css('--dc');g.lineWidth=2.6*d;g.beginPath();for(let x=0;x<=pw;x+=2){const rv=raw(th(x),W.pulse,W.fault)*K,v=avg+(rv-avg)*A;x?g.lineTo(l+x,Yb(v)):g.moveTo(l+x,Yb(v))}g.stroke();
+  g.strokeStyle=css('--ink');g.lineWidth=d;g.setLineDash([2*d,4*d]);g.beginPath();g.moveTo(l,Yb(avg));g.lineTo(l+pw,Yb(avg));g.stroke();g.setLineDash([]);
+}
+function wText(){const st=wstats(W.pulse,W.fault),A=W.filt?atten(W.pulse,W.fault,400):1;
+  $('#wAvg').textContent=(st.avg*K).toFixed(1)+' V';$('#wRaw').textContent=(st.pp*K).toFixed(2)+' Vpp';$('#wOut').textContent=(st.pp*K*A).toFixed(2)+' Vpp';$('#wFr').textContent=rippleHarm(W.pulse,W.fault)*400+' Hz';
+  const t={none:W.pulse===6?'6-pulse: the output follows the highest line voltage, giving 6 humps per cycle (2400 Hz). Ripple is about 13 % of the peak before filtering.':'12-pulse: a second bridge fed 30° later fills the dips. Ripple frequency doubles to 4800 Hz and its size drops to about a quarter, so the filter can be small.',
+    diode:'One diode open: one hump in every cycle is missing. Ripple now repeats at the 400 Hz input frequency, which the filter hardly reduces, and the DC average drops slightly.',
+    phase:'Phase C open: only one line voltage remains, so the bridge acts as a single-phase rectifier. Output falls to about two-thirds and ripple at 800 Hz becomes very large.'}[W.fault];
+  $('#wExp').textContent=t+(W.filt?'':' (filter off: this is the raw rectifier output.)')}
+
+/* ================= BENCH MODEL ================= */
+const R={irated:150,vnl:29.0,rint:0.015};
+const CHECK=[['dead','Connections made with the input CB OPEN (power off)'],['conn','Input connector A, B, C, N fitted; output studs +28 V / − to load via shunt'],['rot','Phase rotation checked on the ground power unit'],['bond','TRU case bonded / earthed'],['fanchk','Cooling inlet and outlet clear; fan turns freely'],['probe','Isolated (differential) CRO probe on the output'],['ir','Insulation test done with diodes protected']];
+const S={chk:{},cb:false,vin:115,fin:400,rot:'ABC',load:0,fault:'none',T:25,trip:false,ovht:false,Vo:0,Io:0,rip:0,ph:0,vd:3,td:1,log:[],fanSpin:0};
+const VDS=[0.05,0.1,0.2,0.5,1,2,5],TDS=[0.05e-3,0.1e-3,0.2e-3,0.5e-3];
+$('#check').innerHTML=CHECK.map(([k,t])=>`<label><input type="checkbox" id="c_${k}">${t}</label>`).join('');
+CHECK.forEach(([k])=>$('#c_'+k).onchange=e=>{S.chk[k]=e.target.checked;if(k==='dead'&&S.cb&&e.target.checked===false){}ui()});
+let flash=null,flashT=0;const say=(k,t)=>{flash=[k,t];flashT=performance.now()};
+$('#cbOn').onclick=()=>{const miss=CHECK.filter(([k])=>!S.chk[k]);if(miss.length){say('bad','Do not apply power yet. Outstanding: '+miss.map(m=>m[1].split(/[;(]/)[0].toLowerCase()).join('; ')+'.');$('#gCheck').classList.add('focus');setTimeout(()=>$('#gCheck').classList.remove('focus'),1600);ui();return}
+  flash=null;S.cb=true;ui()};
+$('#cbOff').onclick=()=>{S.cb=false;S.trip=false;ui()};
+$('#sVin').oninput=e=>{S.vin=+e.target.value;ui()};$('#sFin').oninput=e=>{S.fin=+e.target.value;ui()};
+seg('rotSeg','r',v=>{S.rot=v;if(S.cb)say('warn','Phase rotation changed with power on. In practice, switch off before changing connections.');ui()});
+$('#fault').onchange=e=>{S.fault=e.target.value;ui()};
+const LOADS=[0,.25,.5,.75,1,1.25];
+$('#loads').innerHTML=LOADS.map(l=>`<button data-l="${l}" aria-pressed="${l===0}">${l*100}%<small>${(l*R.irated).toFixed(0)} A</small></button>`).join('');
+$$('#loads button').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(l-S.load>0.3&&S.cb)say('warn','Apply load in steps rather than all at once.');if(l>1)say('bad','125 % is above the rated 150 A. Do not exceed rated DC output current.');S.load=l;ui()});
+$('#vdSeg').innerHTML=VDS.map((v,i)=>`<button data-i="${i}" aria-pressed="${i===S.vd}">${v<1?v*1000+'m':v}</button>`).join('');
+$('#tdSeg').innerHTML=TDS.map((v,i)=>`<button data-i="${i}" aria-pressed="${i===S.td}">${v*1e3} ms</button>`).join('');
+seg('vdSeg','i',v=>S.vd=+v);seg('tdSeg','i',v=>S.td=+v);
+
+function fanState(){if(!S.cb||S.fault==='phase'&&false)return'off';if(S.fault==='fan')return'failed';if(S.fault==='phase')return'slow';return S.rot==='ABC'?'normal':'reverse'}
+function step(dt){
+  const on=S.cb&&!S.trip;
+  const vinF=S.vin/115,flt=S.fault==='diode'?'diode':S.fault==='phase'?'phase':'none';
+  const st=wstats(12,flt),hst=wstats(12,'none'),avgF=st.avg/hst.avg;
+  let Vnl=on&&S.fault!=='out'?R.vnl*vinF*avgF:0;
+  const rint=R.rint*(flt==='diode'?1.5:flt==='phase'?2.5:1);
+  const Rl=S.load>0?28/(S.load*R.irated):Infinity;
+  const V=Vnl===0?0:(Rl===Infinity?Vnl:Vnl*Rl/(Rl+rint)),I=Rl===Infinity?0:V/Rl;
+  S.Vo=V;S.Io=I;
+  const lf=0.3+0.7*Math.min(1.3,I/R.irated);S.rip=V>0?st.pp*K*vinF*atten(12,flt,S.fin)*lf:0;
+  // thermal
+  const fan=fanState(),Rth=fan==='normal'?0.06:fan==='reverse'?0.14:fan==='slow'?0.12:fan==='failed'?0.22:0.25;
+  const loss=on?120+900*(I/R.irated)**2:0,Tss=25+loss*Rth;S.T+=(Tss-S.T)*dt/12;
+  S.ovht=S.T>120;if(S.T>150&&!S.trip&&S.cb){S.trip=true;say('bad','Thermal trip at 150 °C: the TRU has switched itself off line. Open the CB, find the cooling fault and let it cool.')}
+  if(S.trip&&S.T<90){}
+  S.ph+=dt;
+}
+function failLamp(){return S.cb&&(S.trip||S.Vo<20)}
+
+/* ================= BENCH DRAWING ================= */
+function drawBench(){
+  const on=S.cb&&!S.trip,fan=fanState();
+  $('#bench').innerHTML=`<svg viewBox="0 0 560 230" role="img" aria-label="TRU test bench schematic">
+   <rect x="14" y="60" width="92" height="96" rx="8" fill="var(--box)"/><text x="60" y="96" class="t" text-anchor="middle">GPU</text><text x="60" y="114" text-anchor="middle" style="fill:var(--panel)">3φ 400 Hz</text><text x="60" y="130" text-anchor="middle" style="fill:var(--panel)">${S.rot}</text>
+   ${['A','B','C'].map((p,i)=>`<path class="w" d="M106 ${78+i*20} H150"/><text x="128" y="${74+i*20}" text-anchor="middle">${p}</text>`).join('')}<path class="w" d="M106 140 H150" style="stroke-dasharray:4 3"/><text x="128" y="136" text-anchor="middle">N</text>
+   <rect x="150" y="66" width="34" height="84" rx="4" fill="${S.cb?'var(--ok)':'var(--panel)'}" stroke="var(--ink)"/><text x="167" y="112" text-anchor="middle" style="fill:${S.cb?'var(--panel)':'var(--ink)'};font-weight:700">CB</text><text x="167" y="164" text-anchor="middle">${S.cb?'closed':'open'}</text>
+   ${['A','B','C'].map((p,i)=>`<path class="w" d="M184 ${78+i*20} H230" ${S.fault==='phase'&&i===2?'style="stroke-dasharray:3 5;stroke:var(--bad)"':''}/>`).join('')}<path class="w" d="M184 140 H230" style="stroke-dasharray:4 3"/>
+   <rect x="230" y="44" width="150" height="132" rx="10" fill="var(--box)"/><text x="305" y="78" class="t" text-anchor="middle">TRU</text><text x="305" y="96" text-anchor="middle" style="fill:var(--panel)">28 V DC 150 A</text>
+   <g id="fanG" transform="rotate(${S.fanSpin} 305 136)"><circle cx="305" cy="136" r="20" fill="var(--steel)" stroke="var(--ink)"/>${[0,90,180,270].map(a=>`<path d="M305 136 L${305+18*Math.cos(a*Math.PI/180)} ${136+18*Math.sin(a*Math.PI/180)}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>
+   <text x="305" y="170" text-anchor="middle" style="fill:var(--panel)">fan ${fan}</text>
+   <circle cx="250" cy="60" r="6" fill="${S.ovht?'#ffb020':'var(--steel-d)'}"/><circle cx="360" cy="60" r="6" fill="${failLamp()?'#ff3b30':'var(--steel-d)'}"/>
+   <path class="w" d="M380 80 H420"/><rect x="420" y="74" width="30" height="12" fill="var(--steel)" stroke="var(--ink)"/><text x="435" y="68" text-anchor="middle">shunt</text>
+   <path class="w" d="M450 80 H520 V96"/><path class="w" d="M380 160 H520 V184"/><text x="392" y="74">+28</text><text x="392" y="176">−</text>
+   <circle cx="470" cy="122" r="14" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="470" y="127" text-anchor="middle" style="fill:var(--ink);font-weight:700">V</text><path class="w" d="M470 80 V108 M470 136 V160"/>
+   <rect x="498" y="96" width="44" height="88" rx="4" fill="var(--panel)" stroke="var(--ink)"/>
+   ${[.25,.5,.75,1].map((st,i)=>`<rect x="504" y="${102+i*20}" width="32" height="14" rx="2" fill="${S.load>=st-1e-6&&on?(S.load>1?'var(--bad)':'var(--hl)'):'var(--panel-2)'}" stroke="var(--ink)" stroke-width=".8"/>`).join('')}
+   <text x="520" y="200" text-anchor="middle">load bank</text>
+   <path class="w" d="M305 176 V206 H40 V156" style="stroke-dasharray:2 4"/><text x="170" y="222" text-anchor="middle">bonding / earth</text>
+   ${S.Io>1?`<path class="flow" style="--dur:${Math.max(.25,1.6-S.Io/R.irated)}s" d="M380 80 H520 V96 M520 184 V160 H380"/>`:''}
+  </svg>`;
+}
+
+/* ================= CRO ================= */
+const cro=$('#cro');
+function drawCRO(){
+  const d=fit(cro),g=cro.getContext('2d'),Wd=cro.width,H=cro.height,dx=Wd/10,dy=H/6;
+  g.fillStyle=css('--scope-bg');g.fillRect(0,0,Wd,H);g.strokeStyle=css('--scope-grid');g.lineWidth=d;g.beginPath();
+  for(let i=1;i<10;i++){g.moveTo(i*dx,0);g.lineTo(i*dx,H)}for(let j=1;j<6;j++){g.moveTo(0,j*dy);g.lineTo(Wd,j*dy)}g.stroke();
+  g.strokeStyle=css('--scope-axis');g.beginPath();g.moveTo(0,H/2);g.lineTo(Wd,H/2);g.moveTo(Wd/2,0);g.lineTo(Wd/2,H);g.stroke();
+  const vd=VDS[S.vd],td=TDS[S.td],flt=S.fault==='diode'?'diode':S.fault==='phase'?'phase':'none';
+  const st=wstats(12,flt),scale=st.pp>0?S.rip/(st.pp*atten(12,flt,S.fin)):0,A=atten(12,flt,S.fin),avg=st.avg;
+  const w=TAU*S.fin;
+  g.strokeStyle=css('--tr');g.shadowColor=css('--tr');g.shadowBlur=6*d;g.lineWidth=2*d;g.beginPath();
+  for(let x=0;x<=Wd;x+=1.5*d){const t=x/Wd*10*td,th=w*t+(S.cb?0:0);const v=S.Vo>0?(raw(th,12,flt)-avg)*A*scale:0;const n=(Math.random()-.5)*0.004;const y=H/2-(v+n)/vd*dy;x?g.lineTo(x,clamp(y,-5,H+5)):g.moveTo(x,y)}
+  g.stroke();g.shadowBlur=0;
+  g.fillStyle=css('--scope-text');g.font=`${11*d}px "JetBrains Mono",monospace`;g.textAlign='left';g.fillText(`CH1 ${vd<1?vd*1000+' mV':vd+' V'}/div AC`,8*d,H-8*d);
+  g.textAlign='right';g.fillText(`${td*1e3} ms/div`,Wd-8*d,H-8*d);
+  g.textAlign='left';g.fillText(S.Vo>0?`ripple ≈ ${S.rip.toFixed(2)} Vpp · ${rippleHarm(12,flt)*S.fin} Hz`:'no output',8*d,16*d);
+}
+
+/* ================= UI ================= */
+function messages(){const m=[];if(flash&&performance.now()-flashT<9000)m.push(flash);
+  if(!S.cb){m.push(['info',CHECK.every(([k])=>S.chk[k])?'Checks complete. Close the input CB to apply 400 Hz power.':'Complete the checks before applying power. Input voltages are lethal.']);return m}
+  const fan=fanState();
+  if(fan==='failed')m.push(['bad','Cooling fan not running. Temperature is rising: switch off before the TRU overheats.']);
+  if(fan==='reverse')m.push(['warn','Phase rotation reversed: the 3-phase fan motor is running backwards and cooling airflow is poor. Correct the rotation.']);
+  if(S.ovht&&!S.trip)m.push(['bad','OVHT light on: heat-sink above 120 °C. Remove load and investigate cooling.']);
+  if(S.fault==='phase')m.push(['bad','Phase C reads 0 V: open input phase. The output has dropped and ripple is very large. TRU FAIL is lit.']);
+  if(S.fault==='out')m.push(['bad','Input present but no DC output: TRU FAIL lit. This is the indication check of step 9.']);
+  if(S.fault==='diode'&&S.Vo>0)m.push(['warn','Ripple is high and at 400 Hz: suspect an open rectifier diode.']);
+  if(S.load>1)m.push(['bad',`Overload: ${S.Io.toFixed(0)} A exceeds the rated 150 A.`]);
+  if(Math.abs(S.fin-400)>20)m.push(['warn','Input frequency outside 380–420 Hz. Check the ground power unit.']);
+  if(!m.length&&S.Vo>0){const ok=S.Vo>=26&&S.Vo<=29.5&&S.rip<=1;m.push([ok?'ok':'warn',ok?`Output ${S.Vo.toFixed(2)} V, ripple ${S.rip.toFixed(2)} Vpp: within example limits (26–29.5 V, ripple ≤ 1 Vpp).`:'Output outside example limits.'])}
+  return m}
+function ui(){
+  $('#cbOn').disabled=S.cb;$('#cbOff').disabled=!S.cb;$('#cbState').textContent=S.cb?(S.trip?'CB closed · TRU tripped':'CB closed · 400 Hz applied'):'CB open · power off';
+  $('#oVin').textContent=S.vin.toFixed(1)+' V';$('#oFin').textContent=S.fin+' Hz';
+  $$('#loads button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===S.load));
+  drawBench();
+}
+function meters(){
+  const on=S.cb,j=()=>(Math.random()-.5)*0.2;
+  $('#mVa').textContent=on?(S.vin+j()).toFixed(1)+' V':'0.0 V';$('#mVb').textContent=on?(S.vin*0.998+j()).toFixed(1)+' V':'0.0 V';$('#mVc').textContent=on?(S.fault==='phase'?'0.0':(S.vin*1.002+j()).toFixed(1))+' V':'0.0 V';
+  $('#mF').textContent=on?S.fin.toFixed(0)+' Hz':'–';
+  $('#mVo').textContent=(S.Vo+(S.Vo>0?(Math.random()-.5)*0.02:0)).toFixed(2)+' V';$('#mIo').textContent=S.Io.toFixed(1)+' A';
+  const tp=clamp((S.T-20)/(200-20),0,1);$('#tBar i').style.width=(tp*100)+'%';$('#tBar i').style.background=S.T>120?'var(--bad)':S.T>90?'var(--mid)':'var(--ok)';$('#tBar b').style.left=((120-20)/180*100)+'%';$('#oT').textContent=S.T.toFixed(0)+' °C';
+  const fan=fanState(),fc=$('#fanChip');fc.textContent=fan;fc.className='chip '+(fan==='normal'?'ok':fan==='off'?'n':fan==='reverse'||fan==='slow'?'mid':'bad');
+  $('#lPwr').classList.toggle('on',S.cb);$('#lOvht').classList.toggle('on',S.ovht);$('#lFail').classList.toggle('on',failLamp());
+  $('#msgs').innerHTML=messages().slice(0,3).map(([c,t])=>`<div class="msg ${c==='info'?'':c}">${t}</div>`).join('');
+}
+
+/* ================= LOG ================= */
+$('#recBtn').onclick=()=>{if(!S.cb){say('warn','Apply power before recording.');return}
+  const ok=S.Vo>=26&&S.Vo<=29.5&&S.rip<=1&&S.load<=1;
+  S.log.push({vin:S.vin,vb:S.vin*0.998,vc:S.fault==='phase'?0:S.vin*1.002,load:S.load,I:S.Io,V:S.Vo,rip:S.rip,T:S.T,ok,rem:S.fault!=='none'?{fan:'Fan failed',diode:'Diode open',phase:'Phase C open',out:'TRU FAIL'}[S.fault]:(ok?'In limits':'Out of limits')});renderLog()};
+$('#clrBtn').onclick=()=>{S.log=[];renderLog()};
+function renderLog(){
+  $('#log').innerHTML=S.log.length?S.log.map((r,i)=>`<tr><td>${i+1}</td><td>${r.vin.toFixed(0)}/${r.vb.toFixed(0)}/${r.vc.toFixed(0)}</td><td>${r.I.toFixed(0)} A</td><td>${r.V.toFixed(2)}</td><td>${r.rip.toFixed(2)}</td><td>${r.T.toFixed(0)}°</td><td class="${r.ok?'ok':'bad'}">${r.rem}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No readings yet. Close the CB, let the reading settle, then press Record.</td></tr>';
+  const healthy=S.log.filter(r=>r.rem==='In limits'||r.rem==='Out of limits');
+  const nl=[...healthy].reverse().find(r=>r.load===0),fl=[...healthy].reverse().find(r=>r.load===1);
+  $('#regCalc').innerHTML=nl&&fl?`<div><b>Load regulation</b> = (VNL − VFL) / VFL × 100 = (${nl.V.toFixed(2)} − ${fl.V.toFixed(2)}) / ${fl.V.toFixed(2)} × 100 = <b>${((nl.V-fl.V)/fl.V*100).toFixed(1)} %</b></div><div>A TRU is unregulated, so its output falls as load rises. That is normal, as long as it stays within limits.</div>`
+    :'<div>Record a <b>no-load</b> and a <b>100 % (150 A)</b> reading with no fault injected and the regulation is worked out here.</div>';
+  drawVI();
+}
+const vi=$('#vi');
+function drawVI(){const d=fit(vi),g=vi.getContext('2d'),Wd=vi.width,H=vi.height,l=44*d,r=10*d,t=10*d,b=26*d,pw=Wd-l-r,ph=H-t-b;
+  const X=i=>l+i/200*pw,Y=v=>t+(31-clamp(v,18,31))/13*ph;g.clearRect(0,0,Wd,H);
+  g.fillStyle=css('--ok-soft');g.fillRect(l,Y(29.5),pw,Y(26)-Y(29.5));
+  g.strokeStyle=css('--line');g.lineWidth=d;g.beginPath();[20,24,28].forEach(v=>{g.moveTo(l,Y(v));g.lineTo(l+pw,Y(v))});[0,50,100,150,200].forEach(i=>{g.moveTo(X(i),t);g.lineTo(X(i),t+ph)});g.stroke();
+  g.fillStyle=css('--muted');g.font=`${10*d}px "JetBrains Mono",monospace`;g.textAlign='right';[20,24,28].forEach(v=>g.fillText(v+' V',l-4*d,Y(v)+4*d));g.textAlign='center';[0,50,100,150,200].forEach(i=>g.fillText(i+' A',X(i),t+ph+16*d));
+  const pts=S.log.filter(r=>r.rem==='In limits'||r.rem==='Out of limits').sort((a,b)=>a.I-b.I);
+  if(pts.length>1){g.strokeStyle=css('--accent');g.lineWidth=2*d;g.beginPath();pts.forEach((p,i)=>{i?g.lineTo(X(p.I),Y(p.V)):g.moveTo(X(p.I),Y(p.V))});g.stroke()}
+  pts.forEach(p=>{g.fillStyle=css('--accent');g.beginPath();g.arc(X(p.I),Y(p.V),4*d,0,7);g.fill()});
+  if(!pts.length){g.fillStyle=css('--muted');g.textAlign='center';g.fillText('Output volts vs load current appears here',l+pw/2,t+ph/2)}}
+
+/* ================= CONNECTOR + IR ================= */
+const PINS=[['A','Phase A input, 115 V',100,40],['B','Phase B input, 115 V',152,70],['C','Phase C input, 115 V',152,130],['N','Neutral (star point), bonded to earth at the source',100,160],['FAIL','TRU FAIL signal to the cockpit warning',48,130],['OVHT','Overheat warning signal',48,70],['SENSE','+28 V output sense / TRU ON indication',100,100]];
+$('#pins').innerHTML=PINS.map(([k,t,x,y],i)=>`<g class="pin" data-i="${i}" role="button" aria-label="Pin ${k}"><circle cx="${x}" cy="${y}" r="15" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/><text x="${x}" y="${y+4}" text-anchor="middle" font-family="var(--f-mono)" font-size="${k.length>1?8:12}" font-weight="600" fill="var(--ink)">${k}</text></g>`).join('');
+$$('#pins .pin').forEach(p=>p.onclick=()=>{const[k,t]=PINS[+p.dataset.i];$('#pinInfo').innerHTML=`<b>Pin ${k}.</b> ${t}.${'ABC'.includes(k)&&k.length===1?' Check phase rotation A-B-C at the ground power unit before connecting.':''}`});
+let diodesHurt=false;
+$$('[data-ir]').forEach(b=>b.onclick=()=>{const prot=$('#dProt').checked,k=b.dataset.ir;const m=$('#irMsg');
+  if(!prot&&k!=='pri'){diodesHurt=true;$('#irRes').textContent='?? MΩ';m.className='msg bad';m.textContent='Diodes not protected: 500 V across the rectifier can break down the diodes and the reading is not valid. Short the output terminals or isolate the diodes as the CMM says, then retest.';return}
+  const v={pri:180,out:95,pio:220}[k];$('#irRes').textContent=v+' MΩ';m.className='msg ok';m.textContent=`${b.textContent}: ${v} MΩ, above the example minimum of 2 MΩ. Pass.`+(diodesHurt?' (Earlier unprotected test: check the diodes before returning the TRU to service.)':'')});
+
+/* ================= PROCEDURE ================= */
+const focus=id=>{$$('.focus').forEach(e=>e.classList.remove('focus'));const e=$('#'+id);if(e){e.classList.add('focus');setTimeout(()=>e.classList.remove('focus'),2400);e.scrollIntoView({behavior:'smooth',block:'center'})}};
+const tick=all=>{CHECK.forEach(([k])=>{S.chk[k]=all;$('#c_'+k).checked=all})};
+const setFault=f=>{S.fault=f;$('#fault').value=f};
+const STEPS=[
+ ['Record TRU nameplate details (input, output, rated current).','Rated 115/200 V 3φ 400 Hz in, 28 V DC 150 A out.',()=>{S.cb=false;setFault('none');focus('pBench')}],
+ ['Identify input connector (phases A, B, C, N), output terminals (+28 V, −), and monitoring pins.','Click the connector pins.',()=>{S.cb=false;focus('pPins')}],
+ ['Inspect cooling inlet/outlet, mounting and bonding; check insulation resistance (with diodes protected per manual).','Tick “diodes protected” before testing the output.',()=>{S.cb=false;focus('pPins')}],
+ ['Connect 3-phase 400 Hz input through CB; connect DC voltmeter and ammeter at output.','Complete the checklist with the CB open.',()=>{S.cb=false;tick(false);focus('gCheck')}],
+ ['Switch on; check cooling fan operation; record input voltages and no-load output voltage.','CB closed, no load. Record.',()=>{tick(true);setFault('none');S.trip=false;S.T=25;S.load=0;S.cb=true;S.rot='ABC';setSeg('rotSeg','r','ABC');focus('pInst')}],
+ ['Observe output ripple on CRO (AC coupling); measure ripple peak-to-peak.','Try 50 mV/div and 0.1 ms/div.',()=>{tick(true);S.cb=true;S.vd=0;S.td=1;setSeg('vdSeg','i',0);setSeg('tdSeg','i',1);focus('pInst')}],
+ ['Apply load in steps to rated current; record output voltage, current and ripple at each step.','Start at 25 %. Record at each step.',()=>{tick(true);setFault('none');S.cb=true;S.load=.25;focus('gLoad')}],
+ ['Calculate load regulation and plot output voltage vs load current.','Needs no-load and 150 A readings.',()=>{focus('pLog')}],
+ ['Check TRU fail/monitoring indication by simulating loss of output (as per trainer).','Fault “output lost” injected: TRU FAIL should light.',()=>{tick(true);S.cb=true;setFault('out');focus('pInst')}],
+ ['Remove load, switch off input and disconnect.','Load 0 %, CB open.',()=>{S.load=0;setFault('none');S.cb=false;S.trip=false;focus('gSupply')}]
+];
+$('#steps').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><span>${s[0]}<em>${s[1]}</em></span></button></li>`).join('');
+$$('#steps button').forEach(b=>b.onclick=()=>{$$('#steps button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','step');STEPS[+b.dataset.i][2]();ui()});
+
+/* ================= QUIZ ================= */
+const QZ=[
+ ['Why does a TRU transformer have both star and delta secondaries?',['To step up voltage','To give two 3-phase sets 30° apart for 12-pulse rectification','To provide a neutral','To cool the windings'],1,'Two 6-pulse bridges fed 30° apart combine into a 12-pulse output.'],
+ ['With 400 Hz input, the ripple frequency of a 12-pulse TRU is:',['400 Hz','2400 Hz','4800 Hz','800 Hz'],2,'12 × 400 = 4800 Hz. A 6-pulse rectifier gives 2400 Hz.'],
+ ['Why is a TRU described as unregulated?',['It has no transformer','It has no feedback control, so output falls with load and follows input voltage','It needs a battery','It only works at 400 Hz'],1,'Output depends on input voltage and internal voltage drop.'],
+ ['No-load 29.0 V, full-load 26.8 V. What is the load regulation?',['2.2 %','8.2 %','7.6 %','29 %'],1,'(29.0 − 26.8) / 26.8 × 100 = 8.2 %.'],
+ ['What happens if the cooling fan fails?',['Output rises','Diodes and transformer overheat; OVHT warning and eventually a trip','Ripple frequency doubles','Nothing'],1,'That is why the fan is checked before operation.'],
+ ['Ripple appears at 400 Hz instead of 4.8 kHz. The likely cause is:',['Normal operation','An open rectifier diode','Low load','Wrong CRO setting'],1,'A missing diode removes one hump per input cycle.'],
+ ['Why must the diodes be protected during a 500 V insulation test?',['To save time','The test voltage can break down the semiconductor diodes and give false readings','Diodes need cooling','The Megger needs AC'],1,'Short the output or isolate the rectifier as the CMM says.']
+];
+let score=0,ans=0;
+$('#quiz').innerHTML=QZ.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><p class="fb" hidden></p></div>`).join('');
+$$('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.dataset.done)return;q.dataset.done=1;ans++;const d=QZ[+q.dataset.i],ok=+b.dataset.j===d[2];if(ok)score++;
+  b.classList.add(ok?'right':'wrong');q.querySelectorAll('button')[d[2]].classList.add('right');const fb=q.querySelector('.fb');fb.hidden=false;fb.textContent=(ok?'Correct. ':'Not quite. ')+d[3];
+  $('#score').textContent=`${score} / ${QZ.length}`+(ans===QZ.length?(score===QZ.length?' · Excellent':' · Review and retry'):'')}));
+
+/* ================= LOOP ================= */
+blk('xfmr');wText();ui();renderLog();
+let last=performance.now(),acc=0,mt=0;
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+  step(dt);W.t0+=dt*0.8;drawW();drawCRO();
+  const fan=fanState(),sp=fan==='normal'?600:fan==='reverse'?-450:fan==='slow'?150:0;S.fanSpin=(S.fanSpin+sp*dt)%360;const fg=$('#fanG');if(fg)fg.setAttribute('transform',`rotate(${S.fanSpin} 305 136)`);
+  mt+=dt;if(mt>0.25){mt=0;meters();const fl=$('.bench .flow'),want=S.Io>1;if(!!fl!==want||S._lastFail!==failLamp()||S._lastOv!==S.ovht){S._lastFail=failLamp();S._lastOv=S.ovht;drawBench()}if(S.trip)$('#cbState').textContent='CB closed · TRU tripped'}
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const redraw=()=>{drawBench();drawVI()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+new ResizeObserver(()=>drawVI()).observe(document.body);
+})();
+</script>
+
+</body></html>

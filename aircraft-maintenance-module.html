@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AME Module | AME2047</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#071b29; --navy-mid:#0b2a3e; --navy-light:#102f52;
+    --accent:#4da6ff; --accent-gold:#f0b429; --accent-saffron:#ff9933; --accent-green:#138808;
+    --white:#ffffff; --text:#e8eef5; --text-muted:#8ba8c4; --panel:rgba(255,255,255,.035);
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Rajdhani',sans-serif; background:var(--navy); color:var(--text); overflow-x:hidden; padding-top:46px; padding-bottom:54px; }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--accent-gold); outline-offset:3px; border-radius:4px; }
+
+  .topbar { position:fixed; top:0; left:0; right:0; z-index:9999; background:linear-gradient(90deg,#0c2f45,#071428); border-bottom:1px solid #1c3d5a; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:'Cinzel',serif; font-weight:900; font-size:19px; letter-spacing:2px; background:linear-gradient(90deg,var(--accent-saffron),var(--white),var(--accent-green)); -webkit-background-clip:text; background-clip:text; color:transparent; text-decoration:none; }
+  .topbar-icons { display:flex; align-items:center; gap:14px; color:#1c3d5a; }
+
+  .crumbs { max-width:980px; margin:0 auto; padding:22px 24px 0; font-size:13px; letter-spacing:.5px; color:var(--text-muted); }
+  .crumbs a { color:var(--text-muted); text-decoration:none; }
+  .crumbs a:hover { color:var(--accent); }
+  .crumbs .sep { margin:0 8px; opacity:.5; }
+  .crumbs .here { color:var(--accent-gold); font-weight:600; }
+
+  .hero { max-width:980px; margin:0 auto; padding:34px 24px 0; text-align:center; }
+  .num { font-family:'Cinzel',serif; font-size:13px; letter-spacing:3px; color:var(--accent); margin-bottom:8px; }
+  .eyebrow { font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); }
+  .hero h1 { font-family:'Cinzel',serif; font-weight:900; color:var(--white); font-size:clamp(26px,4.6vw,42px); line-height:1.15; letter-spacing:1px; margin-top:6px; text-wrap:balance; }
+  .tricolour { width:120px; height:3px; margin:20px auto 0; border-radius:2px; background:linear-gradient(90deg,var(--accent-saffron) 33%,var(--white) 33% 66%,var(--accent-green) 66%); }
+
+  .wrap { max-width:980px; margin:36px auto 0; padding:0 24px; }
+  .card { background:var(--panel); border:1px solid rgba(77,166,255,.18); border-radius:18px; padding:28px 28px 24px; position:relative; overflow:hidden; }
+  .card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg,var(--accent-saffron),var(--white),var(--accent-green)); }
+  .card-head { margin-bottom:18px; }
+  .card-head h2 { font-family:'Cinzel',serif; font-size:14px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); font-weight:700; }
+
+  .topic-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; }
+  .topic-link { display:flex; align-items:center; gap:12px; text-decoration:none; padding:16px 18px; border-radius:14px; background:rgba(77,166,255,.08); border:1px solid rgba(77,166,255,.24); font-size:18px; font-weight:700; color:var(--text); transition:transform .2s ease, border-color .2s ease; }
+  .topic-link:hover { transform:translateY(-2px); border-color:var(--accent-gold); }
+  .topic-link .ico { font-size:22px; }
+
+  .passion-footer { position:fixed; bottom:0; left:0; right:0; background:var(--navy-light); padding:12px 16px; text-align:center; font-size:12.5px; color:#d3deea; border-top:1px solid rgba(255,255,255,.08); z-index:9998; }
+  .passion-footer a { color:#6dc5ff; text-decoration:none; }
+  .passion-footer .sep { color:rgba(255,255,255,.25); }
+
+  @media (max-width:600px) { .topbar { padding:10px 14px; } .card { padding:20px 18px; } }
+</style>
+</head>
+<body>
+
+<script src="shared-header.js" data-variant="minimal"></script>
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="index.html">Home</a><span class="sep">›</span>
+  <a href="index.html">Civil Aviation</a><span class="sep">›</span>
+  <a href="aircraft-maintenance-engineering.html">Aircraft Maintenance Engineering</a><span class="sep">›</span>
+  <span class="here" id="crumb-module">Module</span>
+</nav>
+
+<section class="hero">
+  <div class="num" id="module-num">Module</div>
+  <div class="eyebrow">Aircraft Maintenance Engineering</div>
+  <h1 id="module-title">Loading…</h1>
+  <div class="tricolour"></div>
+</section>
+
+<main class="wrap">
+  <article class="card">
+    <div class="card-head"><h2>Choose a section</h2></div>
+    <div class="topic-list" id="topic-list"></div>
+  </article>
+</main>
+
+<footer class="passion-footer">
+  <span>© 2026 <a href="index.html">AME2047</a></span>
+  <span class="sep">|</span>
+  <a href="aircraft-maintenance-engineering.html">Back to all modules</a>
+  <span class="sep">|</span>
+  <a href="index.html">Site Map</a>
+</footer>
+
+<script src="aircraft-maintenance-data.js"></script>
+<script>
+(function () {
+  var m = parseInt(new URLSearchParams(location.search).get('m'), 10);
+  var title = window.AME.modules[m];
+  if (!title) {
+    document.getElementById('module-title').textContent = 'Module not found';
+    return;
+  }
+  document.title = 'Module ' + m + ': ' + title + ' | AME2047';
+  document.getElementById('module-num').textContent = 'Module ' + m;
+  document.getElementById('crumb-module').textContent = 'Module ' + m;
+  document.getElementById('module-title').textContent = title;
+
+  var list = document.getElementById('topic-list');
+  function addLink(name, icon, href) {
+    var a = document.createElement('a');
+    a.className = 'topic-link';
+    a.href = href;
+    a.innerHTML = '<span class="ico">' + icon + '</span><span></span>';
+    a.lastChild.textContent = name;
+    list.appendChild(a);
+  }
+  window.AME.topics.forEach(function (t) {
+    var own = window.AME.links && window.AME.links[m] && window.AME.links[m][t.slug];
+    addLink(t.name, t.icon, own || ('aircraft-maintenance-topic.html?m=' + m + '&t=' + t.slug));
+  });
+  ((window.AME.extras && window.AME.extras[m]) || []).forEach(function (x) {
+    addLink(x.name, x.icon, x.href);
+  });
+})();
+</script>
+</body>
+</html>

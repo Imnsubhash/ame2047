@@ -1,0 +1,572 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head><body>
+<title>Rotary Inverter Bench TC-15</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: workshop bay. Construction cut-away and inspection on top; run bench and instruments; strip chart; log, procedure and quiz below. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --panel-2:#f3f6f9; --ink:#15202b; --muted:#56626f; --line:#ccd4dc;
+  --accent:#1d4f91; --accent-soft:#dfe8f5; --on-accent:#ffffff; --hl:#e0a100;
+  --ok:#1d7f46; --ok-soft:#dff2e6; --mid:#a8670f; --mid-soft:#fbefd9; --bad:#b8322a; --bad-soft:#fbe6e3;
+  --steel:#9aa5b0; --steel-d:#5f6b77; --copper:#c46a2b; --copper-2:#a4561f; --carbon:#34363c; --alu:#cdd4db; --mica:#d9b45a; --brass:#c9a227; --wire:#3a4652;
+  --dcz:#1d4f91; --acz:#7d3cb5; --spark:#ffb020;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --copper-2:#b8662c; --carbon:#202226; --alu:#8b97a3; --mica:#d8b55e; --brass:#d8b23a; --wire:#c4ccd4;
+  --dcz:#7fb0ec; --acz:#c597f0;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --copper-2:#b8662c; --carbon:#202226; --alu:#8b97a3; --mica:#d8b55e; --brass:#d8b23a; --wire:#c4ccd4;
+  --dcz:#7fb0ec; --acz:#c597f0;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1260px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.1rem;font-weight:600;letter-spacing:.02em}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:68ch;color:var(--muted);margin:6px 0 0}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.gridIPL{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px}
+.gridRig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+@media (max-width:1000px){.grid2,.gridIPL,.gridRig{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0;transition:box-shadow .3s}
+.panel.focus,.grp.focus{box-shadow:0 0 0 3px var(--hl)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted)}
+.note{font-size:.78rem;color:var(--muted);font-style:italic;margin:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:.76rem;padding:6px 10px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn.go{background:var(--ok);border-color:var(--ok);color:var(--panel)}
+.btn.stop{background:var(--bad);border-color:var(--bad);color:var(--panel)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select{font-family:var(--f-mono);font-size:.84rem;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+canvas{display:block;width:100%;max-width:100%}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.n{background:var(--panel-2);color:var(--muted)}
+.grp{border:1px solid var(--line);border-radius:6px;padding:12px;display:grid;gap:10px;background:var(--panel-2);min-width:0;transition:box-shadow .3s}
+.grp h3{font-family:var(--f-mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.explain{background:var(--accent-soft);border-radius:6px;padding:12px 14px;font-size:.92rem}
+
+/* IPL */
+.fig{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:640px;height:auto}
+.fig .part{cursor:pointer}
+.fig .part:hover>*:not(.bal){filter:brightness(1.12)}
+.fig .mv{transition:transform .8s cubic-bezier(.6,.05,.25,1),opacity .8s}
+.fig .sel>*:not(.bal){stroke:var(--accent);stroke-width:2.5}
+.fig .hl>*:not(.bal){stroke:var(--hl);stroke-width:3;animation:pulse 1.1s ease-in-out infinite}
+.fig .good>*:not(.bal){stroke:var(--ok);stroke-width:3}
+.fig .badc>*:not(.bal){stroke:var(--bad);stroke-width:3}
+@keyframes pulse{50%{stroke-opacity:.25}}
+.fig .bal circle{fill:var(--panel);stroke:var(--ink);stroke-width:1.3}
+.fig .bal text{font-family:var(--f-mono);font-size:11px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.fig.nobal .bal{display:none}
+.fig .zone{pointer-events:none;opacity:0;transition:opacity .4s}
+.fig.zones .zone{opacity:1}
+.fig text.cap{font-family:var(--f-mono);font-size:10.5px;fill:var(--muted)}
+.info{display:grid;gap:10px}
+.info .nm{font-family:var(--f-display);font-size:1.5rem;font-weight:700;line-height:1.05}
+.info dl{margin:0;display:grid;gap:8px}
+.info dt{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.info dd{margin:0;font-size:.93rem}
+.findbox{border:1px dashed var(--accent);border-radius:6px;padding:12px;background:var(--accent-soft)}
+.findbox .prompt{font-family:var(--f-display);font-size:1.4rem;font-weight:700}
+.ipl-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;font-size:.84rem}
+.ipl-list li{display:flex;gap:8px;cursor:pointer;padding:2px 4px;border-radius:4px}
+.ipl-list li:hover{background:var(--panel-2)}
+.ipl-list b{font-family:var(--f-mono);font-size:.78rem;min-width:22px;color:var(--muted)}
+.ipl-list i{font-style:normal;font-family:var(--f-mono);font-size:.66rem;padding:0 5px;border-radius:3px;align-self:center}
+.ipl-list i.dc{background:var(--accent-soft);color:var(--dcz)} .ipl-list i.ac{background:var(--panel-2);color:var(--acz);border:1px solid var(--line)}
+
+/* inspection */
+.insp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:800px){.insp{grid-template-columns:minmax(0,1fr)}}
+.icard{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel-2)}
+.icard svg{display:block;width:100%;height:auto}
+.icard .obs{font-size:.84rem;min-height:2.6em}
+.answer{display:flex;flex-wrap:wrap;gap:6px}
+.answer button,.opts button{font:inherit;font-size:.84rem;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.answer button.right,.opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.answer button.wrong,.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+
+/* bench */
+.bench{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.bench svg{display:block;width:100%;min-width:520px;height:auto}
+.bench text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.bench text.t{font-family:var(--f-display);font-size:14px;font-weight:700;fill:var(--panel)}
+.bench .w{stroke:var(--wire);stroke-width:2.5;fill:none;stroke-linecap:round}
+.bench .flow{stroke:var(--hl);stroke-width:4;stroke-dasharray:2 14;fill:none;stroke-linecap:round;animation:flow var(--dur,1s) linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.check label{display:flex;gap:8px;align-items:flex-start;font-size:.87rem;cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--ok);width:16px;height:16px;flex:none}
+@media (max-width:560px){.check{grid-template-columns:minmax(0,1fr)}}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.86rem}
+.sl{display:grid;grid-template-columns:110px minmax(0,1fr) 84px;gap:10px;align-items:center}
+.sl label{font-family:var(--f-display);font-weight:600;font-size:1rem}
+.sl label span{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+.sl output{font-family:var(--f-mono);font-size:.86rem;text-align:right}
+@media (max-width:480px){.sl{grid-template-columns:84px minmax(0,1fr) 72px}}
+.loads{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.loads button{font-family:var(--f-mono);font-weight:600;font-size:.82rem;padding:9px 2px;border:0;border-right:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.loads button:last-child{border-right:0}
+.loads button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.loads small{display:block;font-weight:400;font-size:.64rem;opacity:.8}
+.meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.meter{background:#1e2a24;border-radius:6px;padding:8px 10px;min-width:0}
+.meter .l{font-family:var(--f-mono);font-size:.6rem;color:#86a894;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter .v{font-family:var(--f-mono);font-size:1.2rem;font-weight:600;color:#b8f5c8;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter.dc .l{color:#8fb3e8} .meter.ac .l{color:#c7a8ec}
+@media (max-width:560px){.meters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.msgs{display:grid;gap:6px}
+.msg{font-size:.88rem;border-radius:6px;padding:9px 12px;background:var(--accent-soft)}
+.msg.warn{background:var(--mid-soft);color:var(--mid)}
+.msg.bad{background:var(--bad-soft);color:var(--bad);font-weight:500}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}
+#chart{aspect-ratio:16/5}
+@media (max-width:600px){#chart{aspect-ratio:16/8}}
+.tablewrap{overflow:auto;max-height:320px;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-family:var(--f-mono);font-size:.78rem;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--panel-2);text-align:right;font-weight:600;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:7px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{text-align:right;padding:5px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td.ok{color:var(--ok)} td.bad{color:var(--bad)}
+.empty{padding:14px;text-align:center;color:var(--muted);font-family:var(--f-body)}
+.calc{background:var(--accent-soft);border-radius:6px;padding:10px 12px;font-family:var(--f-mono);font-size:.82rem;display:grid;gap:3px;overflow-x:auto}
+.cmp{width:100%;border-collapse:collapse;font-family:var(--f-body);font-size:.88rem}
+.cmp th,.cmp td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:normal}
+.cmp th{font-family:var(--f-mono);font-size:.66rem;background:var(--panel-2)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+ol.steps li{counter-increment:s}
+ol.steps button{width:100%;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:9px 10px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer}
+ol.steps button::before{content:counter(s);font-family:var(--f-mono);font-weight:600;font-size:.8rem;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--muted)}
+ol.steps button:hover{background:var(--panel-2)}
+ol.steps button[aria-current="step"]{background:var(--accent-soft);border-color:var(--accent)}
+ol.steps button[aria-current="step"]::before{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+ol.steps em{display:block;font-style:normal;font-size:.76rem;color:var(--accent);font-family:var(--f-mono);margin-top:2px}
+.q{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0;padding-bottom:0}
+.q p{margin:0;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.fb{font-size:.84rem;color:var(--muted);margin:0}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.safety{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 6px 6px 0;padding:12px 16px}
+.safety h3{color:var(--bad);margin-bottom:6px}
+.safety ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.92rem}
+@media (prefers-reduced-motion: reduce){.fig .mv{transition:none}.fig .hl>*{animation:none}.bench .flow{animation:none;stroke-dasharray:none;opacity:.35}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Task Card TC-15 · 4.2.3.1P Electrical Fundamental-II</div>
+    <h1>Rotary Inverter Bench</h1>
+    <p class="lede">A rotary inverter is a DC motor and an AC generator on one shaft. Take it apart to see both sections, inspect the brushes, then run it from 28 V DC: watch the starting current, check that the governor holds 400 Hz and the regulator holds 115 V as load is applied, and work out its efficiency.</p>
+    <div class="badge-row"><span class="tag">28 V DC → 115 V AC 400 Hz</span><span class="tag">f = P × N / 120 (8 poles, 6000 rpm)</span><span class="tag">Freq regulation % = (fNL − fFL) / fFL × 100</span><span class="tag">η = Pac / (Vdc × Idc)</span></div>
+  </header>
+
+  <!-- construction -->
+  <section class="gridIPL">
+    <div class="panel" id="pModel">
+      <div class="phead"><h2>Construction</h2>
+        <div class="tools"><div class="seg"><button id="zoneBtn" aria-pressed="true">Show sections</button></div><div class="seg"><button id="covBtn" aria-pressed="false">Remove inspection covers</button></div><div class="seg" id="modeSeg"><button data-m="e" aria-pressed="true">Explore</button><button data-m="f" aria-pressed="false">Find the part</button></div></div></div>
+      <div class="fig zones" id="fig">
+<svg viewBox="0 0 760 330" role="img" aria-label="Cut-away of a rotary inverter: DC motor section and AC generator section on a common shaft">
+  <defs>
+    <pattern id="lam" width="6" height="10" patternUnits="userSpaceOnUse"><rect width="6" height="10" fill="var(--steel)"/><line x1="0" y1="0" x2="0" y2="10" stroke="var(--steel-d)" stroke-width="1"/></pattern>
+    <pattern id="wind" width="10" height="5" patternUnits="userSpaceOnUse"><rect width="10" height="5" fill="var(--copper)"/><line x1="0" y1="4.5" x2="10" y2="4.5" stroke="var(--copper-2)" stroke-width="1"/></pattern>
+    <pattern id="bars" width="7" height="10" patternUnits="userSpaceOnUse"><rect width="7" height="10" fill="var(--copper)"/><rect y="8.5" width="7" height="1.5" fill="var(--mica)"/></pattern>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--alu)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--steel-d)" stroke-width="1"/></pattern>
+  </defs>
+  <rect class="zone" x="4" y="62" width="268" height="212" rx="10" fill="var(--dcz)" fill-opacity=".08" stroke="var(--dcz)" stroke-dasharray="6 4"/>
+  <rect class="zone" x="300" y="62" width="250" height="212" rx="10" fill="var(--acz)" fill-opacity=".08" stroke="var(--acz)" stroke-dasharray="6 4"/>
+  <text class="zone cap" x="12" y="316" style="fill:var(--dcz);font-weight:600">◀ DC MOTOR SECTION (28 V in)</text><text class="zone cap" x="430" y="316" style="fill:var(--acz);font-weight:600">AC GENERATOR SECTION (115 V 400 Hz out) ▶</text>
+  <line x1="0" y1="165" x2="760" y2="165" stroke="var(--line)" stroke-dasharray="10 4 2 4"/>
+  <g class="part" data-part="housing"><rect x="40" y="62" width="680" height="12" fill="url(#hatch)" stroke="var(--ink)" stroke-width=".6"/><rect x="40" y="256" width="680" height="12" fill="url(#hatch)" stroke="var(--ink)" stroke-width=".6"/><rect x="40" y="62" width="26" height="206" fill="url(#hatch)" stroke="var(--ink)" stroke-width=".6"/><rect x="694" y="62" width="26" height="206" fill="url(#hatch)" stroke="var(--ink)" stroke-width=".6"/><g class="bal" transform="translate(290 68)"><circle r="11"/><text>1</text></g></g>
+  <g class="part" data-part="shaft"><rect x="14" y="158" width="732" height="14" fill="var(--steel-d)" stroke="var(--ink)" stroke-width=".6"/><g class="bal" transform="translate(735 148)"><circle r="11"/><text>2</text></g></g>
+  <g class="part" data-part="brg"><rect x="44" y="148" width="20" height="34" rx="2" fill="var(--steel)" stroke="var(--ink)" stroke-width=".8"/><rect x="696" y="148" width="20" height="34" rx="2" fill="var(--steel)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(54 196)"><circle r="11"/><text>3</text></g></g>
+  <g class="part" data-part="gov"><rect x="6" y="138" width="30" height="54" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="1"/><circle cx="21" cy="148" r="5" fill="var(--steel-d)"/><circle cx="21" cy="182" r="5" fill="var(--steel-d)"/><path d="M14 160 h14 M14 170 h14" stroke="var(--brass)" stroke-width="3"/><g class="bal" transform="translate(21 124)"><circle r="11"/><text>4</text></g></g>
+  <g class="part" data-part="comm"><rect x="80" y="142" width="44" height="46" rx="2" fill="url(#bars)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(102 165)"><circle r="11"/><text>5</text></g></g>
+  <g class="part" data-part="brush"><rect x="91" y="112" width="22" height="28" fill="var(--carbon)" stroke="var(--ink)" stroke-width=".8"/><rect x="91" y="190" width="22" height="28" fill="var(--carbon)" stroke="var(--ink)" stroke-width=".8"/><path d="M84 92 V140 M120 92 V140 M84 238 V190 M120 238 V190" stroke="var(--steel-d)" stroke-width="2.5"/><g class="bal" transform="translate(102 126)"><circle r="11"/><text>6</text></g></g>
+  <g class="part" data-part="marm"><rect x="138" y="122" width="116" height="86" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><rect x="132" y="128" width="10" height="74" rx="4" fill="url(#wind)"/><rect x="250" y="128" width="10" height="74" rx="4" fill="url(#wind)"/><g class="bal" transform="translate(196 165)"><circle r="11"/><text>7</text></g></g>
+  <g class="part" data-part="mfield"><rect x="150" y="76" width="92" height="42" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><rect x="140" y="80" width="12" height="34" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".6"/><rect x="240" y="80" width="12" height="34" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".6"/><rect x="150" y="212" width="92" height="42" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><rect x="140" y="216" width="12" height="34" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".6"/><rect x="240" y="216" width="12" height="34" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".6"/><g class="bal" transform="translate(196 97)"><circle r="11"/><text>8</text></g></g>
+  <g class="part" data-part="fan"><rect x="274" y="96" width="16" height="138" fill="var(--alu)" stroke="var(--ink)" stroke-width=".8"/><path d="M274 110 l16 12 M274 140 l16 12 M274 186 l16 12 M274 214 l16 12" stroke="var(--steel-d)" stroke-width="1.5"/><g class="bal" transform="translate(282 250)"><circle r="11"/><text>9</text></g></g>
+  <g class="part" data-part="astat"><rect x="318" y="76" width="160" height="44" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><rect x="308" y="80" width="12" height="36" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".6"/><rect x="476" y="80" width="12" height="36" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".6"/><rect x="318" y="210" width="160" height="44" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><rect x="308" y="214" width="12" height="36" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".6"/><rect x="476" y="214" width="12" height="36" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".6"/><g class="bal" transform="translate(398 98)"><circle r="11"/><text>10</text></g></g>
+  <g class="part" data-part="arot"><rect x="326" y="124" width="144" height="82" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><rect x="326" y="124" width="12" height="82" rx="4" fill="url(#wind)"/><rect x="458" y="124" width="12" height="82" rx="4" fill="url(#wind)"/><g class="bal" transform="translate(398 165)"><circle r="11"/><text>11</text></g></g>
+  <g class="part" data-part="slip"><rect x="508" y="146" width="12" height="38" rx="2" fill="var(--copper)" stroke="var(--ink)" stroke-width=".8"/><rect x="526" y="146" width="12" height="38" rx="2" fill="var(--copper)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(523 210)"><circle r="11"/><text>12</text></g></g>
+  <g class="part" data-part="sbrush"><rect x="507" y="122" width="14" height="22" fill="var(--carbon)" stroke="var(--ink)" stroke-width=".8"/><rect x="525" y="122" width="14" height="22" fill="var(--carbon)" stroke="var(--ink)" stroke-width=".8"/><path d="M502 94 V144 M544 94 V144" stroke="var(--steel-d)" stroke-width="2.5"/><g class="bal" transform="translate(560 128)"><circle r="11"/><text>13</text></g></g>
+  <g class="part" data-part="cover"><g class="mv" id="cov1"><rect x="74" y="54" width="56" height="20" rx="3" fill="url(#hatch)" stroke="var(--ink)" stroke-width=".8"/><rect x="74" y="256" width="56" height="20" rx="3" fill="url(#hatch)" stroke="var(--ink)" stroke-width=".8"/></g><g class="mv" id="cov2"><rect x="498" y="54" width="52" height="20" rx="3" fill="url(#hatch)" stroke="var(--ink)" stroke-width=".8"/><rect x="498" y="256" width="52" height="20" rx="3" fill="url(#hatch)" stroke="var(--ink)" stroke-width=".8"/></g><g class="bal" transform="translate(140 46)"><circle r="11"/><text>14</text></g></g>
+  <g class="part" data-part="dcterm"><rect x="120" y="22" width="70" height="32" rx="4" fill="var(--wire)"/><circle cx="138" cy="38" r="7" fill="var(--brass)"/><circle cx="172" cy="38" r="7" fill="var(--brass)"/><text x="138" y="16" class="cap" text-anchor="middle">+28</text><text x="172" y="16" class="cap" text-anchor="middle">−</text><g class="bal" transform="translate(106 36)"><circle r="11"/><text>15</text></g></g>
+  <g class="part" data-part="start"><rect x="198" y="22" width="76" height="32" rx="4" fill="var(--panel)" stroke="var(--ink)"/><text x="236" y="42" class="cap" text-anchor="middle" style="fill:var(--ink)">START RLY</text><g class="bal" transform="translate(284 26)"><circle r="11"/><text>16</text></g></g>
+  <g class="part" data-part="reg"><rect x="560" y="18" width="84" height="38" rx="4" fill="var(--panel)" stroke="var(--ink)"/><rect x="570" y="26" width="30" height="22" fill="var(--carbon)"/><path d="M572 28 h26 M572 33 h26 M572 38 h26 M572 43 h26" stroke="var(--steel)" stroke-width="1"/><text x="622" y="41" class="cap" text-anchor="middle" style="fill:var(--ink)">V REG</text><g class="bal" transform="translate(654 22)"><circle r="11"/><text>17</text></g></g>
+  <g class="part" data-part="acterm"><rect x="650" y="30" width="62" height="28" rx="4" fill="var(--wire)"/><circle cx="666" cy="44" r="6" fill="var(--brass)"/><circle cx="696" cy="44" r="6" fill="var(--brass)"/><text x="681" y="24" class="cap" text-anchor="middle">115 V AC</text><g class="bal" transform="translate(730 44)"><circle r="11"/><text>18</text></g></g>
+  <g class="part" data-part="plate"><rect x="300" y="276" width="150" height="22" rx="2" fill="var(--alu)" stroke="var(--ink)" stroke-width=".8"/><text x="375" y="291" class="cap" text-anchor="middle" style="font-size:8.5px;fill:var(--ink)">28VDC→115V 400Hz 500VA</text><g class="bal" transform="translate(462 287)"><circle r="11"/><text>19</text></g></g>
+</svg>
+      </div>
+      <p class="note">Some rotary inverters use a rotating armature and fixed field in the generator section. This one has a rotating field fed through slip rings, with the AC output taken from the stator.</p>
+    </div>
+    <div class="panel">
+      <div id="findBox" class="findbox" hidden><div class="eyebrow">Find the part · round <span id="fRound">1</span> of 8</div><div class="prompt" id="fPrompt">–</div><p class="hint" id="fMsg" style="margin:4px 0 0">Click it on the drawing.</p><div class="tools" style="margin-top:8px"><span class="score" id="fScore">Score 0</span><button class="btn ghost" id="fAgain" hidden>Play again</button></div></div>
+      <div class="info" id="info"></div>
+      <div><h3 style="margin-bottom:6px">Parts list</h3><ul class="ipl-list" id="iplList"></ul></div>
+    </div>
+  </section>
+
+  <section class="panel" id="pInsp">
+    <div class="phead"><h2>Inspect brushes and commutator</h2><span class="hint">Procedure step 3 · inspection covers off, supply isolated</span></div>
+    <div class="insp" id="insp"></div>
+    <div class="tools"><button class="btn ghost sm" id="inspNew">New unit</button><span class="hint" id="inspSum"></span></div>
+  </section>
+
+  <!-- bench -->
+  <section class="gridRig">
+    <div class="panel" id="pBench">
+      <div class="phead"><h2>Run bench</h2><span class="hint">28 V DC in · 115 V 400 Hz out · 500 VA</span></div>
+      <div class="bench" id="bench"></div>
+      <div class="grp" id="gCheck"><h3>Before switching on</h3><div class="check" id="check"></div>
+        <div class="row2"><span>Supply cable</span><div class="seg" id="cabSeg"><button data-v="small">16 AWG (light)</button><button data-v="big" aria-pressed="true">8 AWG (rated 50 A)</button></div></div>
+        <div class="row2"><span>Circuit breaker</span><div class="seg" id="cbrSeg"><button data-v="25">25 A</button><button data-v="50" aria-pressed="true">50 A</button></div></div>
+      </div>
+      <div class="grp" id="gSup">
+        <h3>28 V DC supply</h3>
+        <div class="tools"><button class="btn go" id="onBtn">Close CB: start</button><button class="btn stop" id="offBtn" disabled>Open CB: stop</button><span class="hint" id="cbTxt">CB open</span></div>
+        <div class="sl"><label for="sVs">Supply<span>volts DC</span></label><input type="range" id="sVs" min="22" max="30" step="0.5" value="28"><output id="oVs"></output></div>
+        <div class="row2"><span>Speed governor</span><div class="seg" id="govSeg"><button data-v="on" aria-pressed="true">In circuit</button><button data-v="off">Bypassed</button></div></div>
+        <div class="row2"><span>Voltage regulator</span><div class="seg" id="regSeg"><button data-v="on" aria-pressed="true">In circuit</button><button data-v="off">Bypassed</button></div></div>
+      </div>
+      <div class="grp" id="gLoad"><h3>Resistive AC load</h3><div class="loads" id="loads"></div><p class="note">Apply in steps and let speed and voltage settle before recording.</p></div>
+      <div class="grp"><h3>Instructor: inject a fault</h3><select id="fault" aria-label="Fault"><option value="none">No fault</option><option value="brush">Worn motor brushes (sparking)</option><option value="gov">Governor contacts stuck</option><option value="reg">Voltage regulator open</option><option value="brg">Dry bearing</option></select></div>
+    </div>
+
+    <div class="panel" id="pInst">
+      <div class="phead"><h2>Instruments</h2><div class="tools"><span class="chip n" id="stChip">stopped</span><span class="chip n" id="dbChip">– dB</span></div></div>
+      <div class="meters">
+        <div class="meter dc"><div class="l">DC input V</div><div class="v" id="mVdc">–</div></div>
+        <div class="meter dc"><div class="l">DC input A</div><div class="v" id="mIdc">–</div></div>
+        <div class="meter"><div class="l">Speed (tacho)</div><div class="v" id="mN">–</div></div>
+        <div class="meter"><div class="l">Efficiency</div><div class="v" id="mEff">–</div></div>
+        <div class="meter ac"><div class="l">AC out V (true RMS)</div><div class="v" id="mVac">–</div></div>
+        <div class="meter ac"><div class="l">Frequency</div><div class="v" id="mF">–</div></div>
+        <div class="meter ac"><div class="l">AC out A</div><div class="v" id="mIac">–</div></div>
+        <div class="meter ac"><div class="l">AC power</div><div class="v" id="mP">–</div></div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="tools"><button class="btn" id="recBtn">Record reading</button><span class="hint" id="startInfo"></span></div>
+      <canvas id="chart" aria-label="Strip chart of frequency, AC voltage and DC current over the last 30 seconds"></canvas>
+      <div class="hint" style="display:flex;gap:14px;flex-wrap:wrap"><span style="color:var(--acz)">━ frequency (Hz)</span><span style="color:var(--accent)">━ AC volts</span><span style="color:var(--mid)">┄ DC amps</span><span>shaded = limits 400 ± 8 Hz, 115 ± 3 V (examples)</span></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel" id="pLog">
+      <div class="phead"><h2>Log sheet</h2><button class="btn ghost sm" id="clrBtn">Clear</button></div>
+      <div class="tablewrap"><table><thead><tr><th>Condition</th><th>Vdc</th><th>Idc</th><th>rpm</th><th>Vac</th><th>Hz</th><th>Pac W</th><th>η %</th></tr></thead><tbody id="log"></tbody></table></div>
+      <div class="calc" id="regCalc"></div>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Procedure</h2><span class="hint">Click a step to set it up</span></div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>Rotary vs static inverter</h2>
+      <table class="cmp"><thead><tr><th>Feature</th><th>Rotary</th><th>Static</th></tr></thead><tbody>
+        <tr><td>Principle</td><td>DC motor drives an AC generator</td><td>Transistors switch DC into AC</td></tr>
+        <tr><td>Efficiency</td><td>About 50–60 %: friction, windage and two machines’ losses</td><td>About 85–90 %</td></tr>
+        <tr><td>Weight and noise</td><td>Heavy, noisy</td><td>Light, silent</td></tr>
+        <tr><td>Starting</td><td>High inrush current, takes seconds to reach speed</td><td>Instant</td></tr>
+        <tr><td>Frequency control</td><td>Speed governor</td><td>Crystal oscillator</td></tr>
+        <tr><td>Maintenance</td><td>Brushes, commutator, slip rings, bearings</td><td>Almost none</td></tr>
+        <tr><td>Output waveform</td><td>Good sine wave</td><td>Filtered square or PWM</td></tr>
+      </tbody></table>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Quick check</h2><span class="score" id="score">0 / 7</span></div>
+      <div id="quiz" style="display:grid;gap:12px"></div>
+      <div class="safety"><h3>Safety precautions</h3><ul>
+        <li>High starting current: use correctly rated cables and CB.</li>
+        <li>Output is 115 V AC: do not touch terminals while running.</li>
+        <li>Keep clear of rotating parts and the cooling fan.</li>
+        <li>Wear ear protection if the noise level is high.</li>
+        <li>Check brushes before running.</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function fit(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return d}
+function seg(id,fn){$$('#'+id+' button').forEach(b=>b.onclick=()=>{$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v||b.dataset.m)})}
+function setSeg(id,v){$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.v||x.dataset.m)===v))}
+
+/* ================= PARTS ================= */
+const PARTS={
+ housing:{n:1,z:'',name:'Housing / frame',mat:'Steel or aluminium alloy',fn:'Holds both machines in line on one shaft, and carries cooling air.',chk:'Cracks, mounting security, bonding strap.'},
+ shaft:{n:2,z:'',name:'Common shaft',mat:'Alloy steel',fn:'Couples the DC motor armature directly to the AC generator rotor, so both turn at the same speed.',chk:'Straightness, bearing journals.'},
+ brg:{n:3,z:'',name:'Bearings',mat:'Ball bearings',fn:'Support the shaft at each end.',chk:'Roughness, noise, play, grease leakage. A dry bearing raises current and noise.'},
+ gov:{n:4,z:'dc',name:'Speed governor',mat:'Centrifugal weights and contacts',fn:'Holds speed, and therefore frequency, constant. As speed rises the weights fly out and open contacts that insert resistance in the motor shunt field. This changes field strength to correct the speed.',chk:'Contact condition, spring setting, security on shaft.'},
+ comm:{n:5,z:'dc',name:'Commutator (motor)',mat:'Copper bars, mica insulation',fn:'Reverses current in the motor armature coils so the motor develops continuous torque.',chk:'Glazing, pitting, high mica, wear.'},
+ brush:{n:6,z:'dc',name:'Motor brushes and holders',mat:'Carbon / copper-graphite',fn:'Feed 28 V DC armature current into the commutator. They carry high current, so they wear fastest.',chk:'Length against limit, spring pressure, free movement.'},
+ marm:{n:7,z:'dc',name:'Motor armature',mat:'Laminated core, copper windings',fn:'The force on its current-carrying conductors turns the shaft.',chk:'Burn marks, rub marks, insulation.'},
+ mfield:{n:8,z:'dc',name:'Motor field poles and windings',mat:'Steel poles, copper (shunt and series) windings',fn:'Produce the motor magnetic field. The governor varies shunt-field current to control speed.',chk:'Winding resistance, insulation.'},
+ fan:{n:9,z:'',name:'Cooling fan',mat:'Aluminium',fn:'Blows cooling air through both machines.',chk:'Blades, security. Keep clear: guard must be fitted.'},
+ astat:{n:10,z:'ac',name:'Generator stator (AC output winding)',mat:'Laminated core, copper winding',fn:'The rotating field induces 115 V AC in this winding. Output frequency f = P × N / 120.',chk:'Winding resistance, insulation.'},
+ arot:{n:11,z:'ac',name:'Generator rotor (field)',mat:'Laminated poles, copper field coils',fn:'Rotating electromagnet, 8 poles. At 6000 rpm it gives 400 Hz.',chk:'Field winding resistance and insulation.'},
+ slip:{n:12,z:'ac',name:'Slip rings',mat:'Copper or bronze rings',fn:'Carry the regulator-controlled field current to the rotating field.',chk:'Grooving, burning.'},
+ sbrush:{n:13,z:'ac',name:'Generator field brushes',mat:'Carbon',fn:'Sliding contacts onto the slip rings. Light current, slow wear.',chk:'Length, spring pressure.'},
+ cover:{n:14,z:'',name:'Inspection covers / bands',mat:'Aluminium strip or mesh',fn:'Cover the brush gear. Removed for inspection at step 2.',chk:'Refit before running. Never run with covers off.'},
+ dcterm:{n:15,z:'dc',name:'DC input terminals',mat:'Brass studs on insulated block',fn:'+28 V and negative supply connections. Heavy cables needed for the high current.',chk:'Tightness, burning, cable size.'},
+ start:{n:16,z:'dc',name:'Starting relay and resistor',mat:'Relay, wire-wound resistor',fn:'Limits the high inrush current while the motor is stationary (no back EMF), then shorts out the resistor once speed builds.',chk:'Contact burning, resistor continuity.'},
+ reg:{n:17,z:'ac',name:'Voltage regulator (carbon pile)',mat:'Carbon disc pile, voltage coil',fn:'Senses AC output voltage and varies generator field current to hold 115 V as load changes.',chk:'Pile condition, adjustment setting.'},
+ acterm:{n:18,z:'ac',name:'AC output terminals',mat:'Brass studs',fn:'115 V 400 Hz output to the instrument bus or load.',chk:'Live while running: do not touch.'},
+ plate:{n:19,z:'',name:'Nameplate',mat:'Metal',fn:'Input 28 V DC, output 115 V 400 Hz single-phase, 500 VA, rated current, part number.',chk:'Record at step 1.'}
+};
+const ORDER=Object.keys(PARTS);const fig=$('#fig');let mode='e';
+function info(k){const p=PARTS[k];$$('.fig .part').forEach(e=>e.classList.toggle('sel',e.dataset.part===k));
+  $('#info').innerHTML=`<div class="eyebrow">Item ${p.n}${p.z?(p.z==='dc'?' · DC motor section':' · AC generator section'):''}</div><div class="nm">${p.name}</div><dl><div><dt>Material</dt><dd>${p.mat}</dd></div><div><dt>Function</dt><dd>${p.fn}</dd></div><div><dt>Inspect for</dt><dd>${p.chk}</dd></div></dl>`}
+const infoDef=()=>{$('#info').innerHTML=`<div class="eyebrow">How to use</div><div class="nm">Click any part</div><p class="hint" style="margin:0">Blue shading is the DC motor section and purple is the AC generator section. Both are on one shaft.</p>`};
+$('#iplList').innerHTML=ORDER.map(k=>`<li data-k="${k}"><b>${PARTS[k].n}</b>${PARTS[k].name}${PARTS[k].z?`<i class="${PARTS[k].z}">${PARTS[k].z.toUpperCase()}</i>`:''}</li>`).join('');
+$$('#iplList li').forEach(li=>li.onclick=()=>{if(mode==='e')info(li.dataset.k)});
+$('#zoneBtn').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);fig.classList.toggle('zones',on)};
+let covOff=false;function setCov(v){covOff=v;$('#covBtn').setAttribute('aria-pressed',v);$('#covBtn').textContent=v?'Refit inspection covers':'Remove inspection covers';
+  $('#cov1').style.transform=$('#cov2').style.transform=v?'translate(0px,-44px)':'';$('#cov1').style.opacity=$('#cov2').style.opacity=v?.3:1;
+  $$('.fig .part').forEach(e=>e.classList.toggle('hl',v&&['brush','comm','sbrush','slip','marm','mfield','astat','arot','reg','gov'].includes(e.dataset.part)));
+  if(S){S.chk.covers=!v;const c=$('#c_covers');if(c)c.checked=!v}}
+$('#covBtn').onclick=()=>{if(S.on){say('bad','Never remove the inspection covers while the inverter is running. Stop it first.');return}setCov(!covOff)};
+let fq=[],fi=0,fs=0,lock=false;
+const startFind=()=>{fq=[...ORDER].sort(()=>Math.random()-.5).slice(0,8);fi=0;fs=0;nextF();$('#fAgain').hidden=true};
+const nextF=()=>{$('#fRound').textContent=fi+1;$('#fPrompt').textContent=PARTS[fq[fi]].name;$('#fMsg').textContent='Click it on the drawing.';$('#fScore').textContent='Score '+fs};
+seg('modeSeg',v=>{mode=v;$('#findBox').hidden=v!=='f';$('#info').hidden=v==='f';fig.classList.toggle('nobal',v==='f');$$('.fig .part').forEach(e=>e.classList.remove('sel'));if(v==='f')startFind();else infoDef()});
+$('#fAgain').onclick=startFind;
+$$('.fig .part').forEach(el=>el.addEventListener('click',async()=>{const k=el.dataset.part;if(mode==='e'){info(k);return}if(lock||fi>=fq.length)return;lock=true;
+  const t=fq[fi],ok=k===t;$$(`.fig .part[data-part="${k}"]`).forEach(e=>e.classList.add(ok?'good':'badc'));
+  if(ok){fs++;$('#fMsg').textContent='Correct.'}else{$('#fMsg').textContent=`That is the ${PARTS[k].name.toLowerCase()}.`;$$(`.fig .part[data-part="${t}"]`).forEach(e=>e.classList.add('good'))}
+  $('#fScore').textContent='Score '+fs;await sleep(ok?700:1500);$$('.fig .part').forEach(e=>e.classList.remove('good','badc'));fi++;lock=false;
+  if(fi<fq.length)nextF();else{$('#fPrompt').textContent=`Finished: ${fs} / 8`;$('#fMsg').textContent=fs===8?'All parts identified.':'Switch to Explore to review.';$('#fAgain').hidden=false}}));
+
+/* ================= INSPECTION ================= */
+let IN={};
+const INS=[
+ {k:'mb',name:'Motor brushes',good:()=>`Brush length ${(13+Math.random()*3).toFixed(1)} mm (example minimum 9 mm). Free in holders, good spring pressure.`,bad:()=>`Brush length ${(6.5+Math.random()*1.5).toFixed(1)} mm: below the 9 mm example minimum. Edges chipped.`},
+ {k:'cm',name:'Commutator',good:()=>'Even chocolate-brown film, no pitting, mica below the bar surface.',bad:()=>'Burn marks and pitting on several bars from sparking. Needs skimming and its cause found.'},
+ {k:'sr',name:'Slip rings and field brushes',good:()=>'Rings smooth, brushes well above limit.',bad:()=>'Rings grooved and blackened: the field supply is intermittent, so voltage hunts.'}];
+function inspNew(){IN={};INS.forEach(i=>IN[i.k]={bad:Math.random()<.35,seen:false,ans:null,txt:''});INS.forEach(i=>IN[i.k].txt=IN[i.k].bad?i.bad():i.good());if(!INS.some(i=>IN[i.k].bad)&&Math.random()<.5){IN.mb.bad=true;IN.mb.txt=INS[0].bad()}inspDraw()}
+function inspSvg(k,bad,seen){if(!seen)return`<svg viewBox="0 0 200 80"><rect x="10" y="10" width="180" height="60" rx="6" fill="url(#hatch)" stroke="var(--ink)"/><text x="100" y="46" text-anchor="middle" font-family="var(--f-mono)" font-size="11" fill="var(--ink)">cover / not inspected</text></svg>`;
+  if(k==='mb'){const L=bad?24:44;return`<svg viewBox="0 0 200 80"><path d="M20 76 Q100 60 180 76" stroke="var(--copper)" stroke-width="8" fill="none"/><rect x="80" y="4" width="40" height="66" fill="none" stroke="var(--steel-d)" stroke-width="3"/><rect x="85" y="${70-L}" width="30" height="${L}" fill="var(--carbon)"/><line x1="70" x2="130" y1="${70-30}" y2="${70-30}" stroke="var(--bad)" stroke-dasharray="4 3" stroke-width="2"/><text x="134" y="44" font-family="var(--f-mono)" font-size="9" fill="var(--bad)">min</text></svg>`}
+  if(k==='cm'){let s='';for(let i=0;i<10;i++){s+=`<rect x="${12+i*18}" y="14" width="16" height="52" fill="${bad&&i%3===1?'#2a1a10':'#7a4a2a'}"/><rect x="${28+i*18}" y="14" width="2" height="52" fill="var(--mica)"/>`;if(bad&&i%2===0)s+=`<circle cx="${18+i*18}" cy="${30+(i*7)%20}" r="3" fill="#1d1410"/>`}return`<svg viewBox="0 0 200 80">${s}</svg>`}
+  return`<svg viewBox="0 0 200 80"><rect x="40" y="10" width="40" height="60" rx="4" fill="${bad?'#6b3a1c':'var(--copper)'}"/><rect x="110" y="10" width="40" height="60" rx="4" fill="${bad?'#6b3a1c':'var(--copper)'}"/>${bad?'<path d="M48 20 v40 M56 20 v40 M118 20 v40 M128 20 v40" stroke="#1d1410" stroke-width="2"/>':''}</svg>`}
+function inspDraw(){$('#insp').innerHTML=INS.map(i=>{const r=IN[i.k];return`<div class="icard"><b style="font-family:var(--f-display);font-size:1.05rem">${i.name}</b>${inspSvg(i.k,r.bad,r.seen)}
+  <div class="obs">${r.seen?r.txt:'<span class="hint">Remove the covers, then inspect.</span>'}</div>
+  <div class="tools"><button class="btn sm" data-ik="${i.k}">Inspect</button><div class="answer" data-ia="${i.k}"><button data-v="s" class="${r.ans?((r.ans==='s')!==r.bad?'right':'wrong'):''}">Serviceable</button><button data-v="u" class="${r.ans?((r.ans==='u')===r.bad?'right':'wrong'):''}">U/S</button></div>${r.ans&&r.bad&&!r.fixed?`<button class="btn ghost sm" data-fix="${i.k}">Replace / rectify</button>`:''}${r.fixed?'<span class="chip ok">rectified</span>':''}</div></div>`}).join('');
+  $$('[data-ik]').forEach(b=>b.onclick=()=>{if(!covOff){$('#inspSum').textContent='Remove the inspection covers first (button on the construction drawing).';focusEl('pModel');return}IN[b.dataset.ik].seen=true;inspDraw()});
+  $$('[data-ia] button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.ia;if(!IN[k].seen)return;IN[k].ans=b.dataset.v;inspDraw()});
+  $$('[data-fix]').forEach(b=>b.onclick=()=>{const k=b.dataset.fix;IN[k].fixed=true;IN[k].bad=false;IN[k].txt='Rectified: new brushes fitted and bedded in / surface dressed.';inspDraw()});
+  const bad=INS.filter(i=>IN[i.k].bad).map(i=>i.name);$('#inspSum').textContent=INS.every(i=>IN[i.k].seen)?(bad.length?`Outstanding defects: ${bad.join(', ')}. Running with them will show up on the bench.`:'All brush gear serviceable. Refit the covers before running.'):'';
+  S.chk.brush=INS.every(i=>IN[i.k].seen);const c=$('#c_brush');if(c)c.checked=S.chk.brush}
+$('#inspNew').onclick=inspNew;
+
+/* ================= BENCH MODEL ================= */
+const CHECK=[['brush','Brushes and commutator inspected (step 3)'],['covers','Inspection covers refitted'],['inst','DC V/A, tacho, true-RMS V, frequency meter connected'],['ear','Ear protection worn'],['clear','Area clear of rotating parts and fan']];
+const M={Ra:0.10,Rst:0.20,K:0.041,poles:8,N0:6000,J:0.012,Pfw:150,etaA:0.85,Zs:3.0,c:0.215};
+var S={chk:{covers:true},cab:'big',cbr:50,Vs:28,gov:'on',reg:'on',load:0,fault:'none',on:false,w:0,phi:1,phiI:1,If:0.5,IfI:0.5,rly:false,t:0,tOn:0,Ipk:0,tSpeed:null,trip:false,cabHeat:0,hist:[],log:[],ang:0,ovT:0};
+function eff(){
+  const brush=S.fault==='brush'||IN.mb?.bad||IN.cm?.bad,brg=S.fault==='brg';
+  return{brush,brg,Rarm:M.Ra+(brush?0.05:0)+(S.rly?0:M.Rst),Rcab:S.cab==='big'?0.01:0.06,Pfw:M.Pfw+(brg?90:0)+(brush?30:0)}
+}
+let OUT={Vdc:0,Idc:0,Vac:0,Iac:0,Pac:0,f:0,N:0};
+function step(dt){
+  const e=eff();
+  const ω0=M.N0*Math.PI/30,ω=S.w;
+  // field control (governor acts on motor shunt field)
+  if(S.on){if(S.fault==='gov')S.phi=0.86;else if(S.gov==='on'){const err=(ω-ω0)/ω0;if(ω<ω0*0.92){S.phiI=1;S.phi=1}else{S.phiI=clamp(S.phiI+6*err*dt,0.75,1.35);S.phi=clamp(S.phiI+4*err,0.75,1.35)}}else S.phi=1;}
+  // generator side
+  const RL=S.load>0?115*115/(S.load*500):Infinity;
+  const hunt=IN.sr?.bad&&S.on?1+0.035*Math.sin(S.t*2.7)+0.02*Math.sin(S.t*7.9):1;const E=M.c*ω*S.If*hunt;const Vac=S.on||ω>1?(RL===Infinity?E:E*RL/(RL+M.Zs)):0,Iac=RL===Infinity?0:Vac/RL,Pac=Vac*Iac;
+  if(S.on&&ω>ω0*0.5){if(S.fault==='reg'){S.If=0.42}else if(S.reg==='on'){const ev=115-Vac;S.IfI=clamp(S.IfI+0.004*ev*dt*10,0.1,1.6);S.If+=(clamp(S.IfI+0.01*ev,0.1,1.6)-S.If)*dt/0.15}else{S.If+=(0.89-S.If)*dt/0.15}}else if(!S.on){S.If+=(0-S.If)*dt/0.3}
+  else S.If+=(0.6-S.If)*dt/0.3;
+  // motor
+  const Kφ=M.K*S.phi,Vin=S.on?S.Vs:0;
+  let Ia=S.on?(Vin-Kφ*ω)/(e.Rarm+e.Rcab):0;Ia=Math.max(Ia,0);
+  const Vdc=S.on?S.Vs-Ia*e.Rcab:0;
+  const Tm=Kφ*Ia,Tl=(Pac/M.etaA+e.Pfw*(ω/ω0)**1.5)/Math.max(ω,30)+ (ω<5?0.3:0);
+  S.w=Math.max(0,ω+(Tm-Tl)/M.J*dt);
+  if(S.on&&!S.rly&&S.w>ω0*0.85){S.rly=true}
+  const Ishunt=S.on?Vdc/30*S.phi:0,Idc=Ia+Ishunt;
+  // CB / cable protection
+  if(S.on){S.Ipk=Math.max(S.Ipk,Idc);if(Idc>S.cbr*2.5)S.ovT+=dt;else S.ovT=Math.max(0,S.ovT-dt*0.5);
+    if(S.ovT>0.6&&!S.trip){S.trip=true;S.on=false;say('bad',`CB tripped: ${S.cbr} A breaker could not carry the ${S.Ipk.toFixed(0)} A starting current. Use a correctly rated CB (and cable) for the inrush.`)}
+    if(S.cab==='small')S.cabHeat=clamp(S.cabHeat+dt*(Idc*Idc/600-0.3),0,100);
+    if(S.tSpeed===null&&S.w>=ω0*0.97)S.tSpeed=S.t-S.tOn}
+  const dith=S.on&&S.gov==='on'&&S.fault!=='gov'&&S.tSpeed!==null?0.35*Math.sin(S.t*5.3)+0.2*Math.sin(S.t*13.1):0;
+  OUT={Vdc,Idc,Vac,Iac,Pac,f:M.poles*(S.w*30/Math.PI)/120+dith,N:S.w*30/Math.PI,Pin:Vdc*Idc};
+  S.t+=dt;
+}
+
+/* ================= BENCH DRAW ================= */
+function drawBench(){const on=S.on,spark=on&&eff().brush&&OUT.N>500;
+  $('#bench').innerHTML=`<svg viewBox="0 0 560 210" role="img" aria-label="Rotary inverter test bench">
+   <rect x="12" y="60" width="80" height="90" rx="8" fill="var(--wire)"/><text x="52" y="98" class="t" text-anchor="middle">28 V DC</text><text x="52" y="116" text-anchor="middle" style="fill:var(--panel)">supply</text>
+   <path class="w" d="M92 80 H118"/><rect x="118" y="68" width="34" height="24" rx="3" fill="${on?'var(--ok)':S.trip?'var(--bad)':'var(--panel)'}" stroke="var(--ink)"/><text x="135" y="84" text-anchor="middle" style="fill:${on||S.trip?'var(--panel)':'var(--ink)'};font-weight:700">CB</text><text x="135" y="62" text-anchor="middle">${S.cbr} A</text>
+   <path class="w" d="M152 80 H190" style="stroke-width:${S.cab==='big'?5:2}"/><path class="w" d="M92 140 H190" style="stroke-width:${S.cab==='big'?5:2}"/><text x="170" y="74" text-anchor="middle">${S.cab==='big'?'8 AWG':'16 AWG'}</text>
+   ${S.cab==='small'&&S.cabHeat>20?`<path d="M152 80 H190" stroke="var(--bad)" stroke-width="5" opacity="${clamp(S.cabHeat/80,0,1)}"/>`:''}
+   <rect x="190" y="50" width="120" height="110" rx="10" fill="var(--dcz)" fill-opacity=".85"/><text x="250" y="88" class="t" text-anchor="middle">DC MOTOR</text>
+   <rect x="310" y="96" width="30" height="18" fill="var(--steel-d)"/>
+   <g id="fanG" transform="rotate(${S.ang} 325 70)"><circle cx="325" cy="70" r="14" fill="var(--steel)" stroke="var(--ink)"/><path d="M311 70 h28 M325 56 v28" stroke="var(--ink)" stroke-width="3"/></g>
+   <rect x="340" y="50" width="120" height="110" rx="10" fill="var(--acz)" fill-opacity=".85"/><text x="400" y="88" class="t" text-anchor="middle">AC GEN</text>
+   <text x="250" y="110" text-anchor="middle" style="fill:var(--panel)">${Math.round(OUT.N)} rpm</text><text x="400" y="110" text-anchor="middle" style="fill:var(--panel)">${OUT.f.toFixed(0)} Hz</text>
+   ${spark?`<g>${[0,1,2,3].map(i=>`<circle cx="${214+Math.random()*16}" cy="${132+Math.random()*16}" r="${2+Math.random()*2}" fill="var(--spark)"/>`).join('')}</g><text x="214" y="176" style="fill:var(--mid)">sparking</text>`:''}
+   <text x="250" y="148" text-anchor="middle" style="fill:var(--panel);font-size:10px">${S.rly?'start resistor out':on?'START RESISTOR IN':''}</text>
+   <path class="w" d="M460 80 H520 V96 M460 140 H520 V128"/><rect x="505" y="96" width="30" height="32" rx="3" fill="${S.load>0&&OUT.Vac>20?'var(--hl)':'var(--panel)'}" stroke="var(--ink)"/><text x="520" y="148" text-anchor="middle">load</text>
+   <circle cx="485" cy="110" r="12" fill="var(--panel)" stroke="var(--ink)"/><text x="485" y="114" text-anchor="middle" style="fill:var(--ink);font-weight:700">Hz</text>
+   ${OUT.Idc>2?`<path class="flow" style="--dur:${clamp(1.6-OUT.Idc/60,0.25,1.6)}s" d="M92 80 H190 M190 140 H92"/>`:''}
+   ${OUT.Iac>0.2?`<path class="flow" style="--dur:${clamp(1.6-OUT.Iac/5,0.3,1.6)}s" d="M460 80 H520 V96 M520 128 V140 H460"/>`:''}
+   <text x="12" y="196">Governor: ${S.fault==='gov'?'STUCK':S.gov==='on'?'in circuit':'bypassed'} · Regulator: ${S.fault==='reg'?'OPEN':S.reg==='on'?'in circuit':'bypassed'}</text>
+  </svg>`}
+
+/* ================= CONTROLS ================= */
+let flash=null,flashT=0;function say(k,t){flash=[k,t];flashT=performance.now()}
+$('#check').innerHTML=CHECK.map(([k,t])=>`<label><input type="checkbox" id="c_${k}" ${S.chk[k]?'checked':''}>${t}</label>`).join('');
+CHECK.forEach(([k])=>$('#c_'+k).onchange=e=>{if(k==='brush'&&e.target.checked&&!INS.every(i=>IN[i.k]?.seen)){e.target.checked=false;say('warn','Inspect all three items in the inspection panel first.');focusEl('pInsp');return}if(k==='covers'&&e.target.checked&&covOff)setCov(false);if(k==='covers'&&!e.target.checked&&!covOff){}S.chk[k]=e.target.checked});
+seg('cabSeg',v=>{if(S.on){say('bad','Switch off before changing cables.');setSeg('cabSeg',S.cab);return}S.cab=v;S.cabHeat=0});
+seg('cbrSeg',v=>{if(S.on){say('bad','Switch off before changing the CB.');setSeg('cbrSeg',String(S.cbr));return}S.cbr=+v;S.trip=false});
+seg('govSeg',v=>S.gov=v);seg('regSeg',v=>S.reg=v);
+$('#sVs').oninput=e=>{S.Vs=+e.target.value;$('#oVs').textContent=S.Vs.toFixed(1)+' V'};
+$('#fault').onchange=e=>S.fault=e.target.value;
+$('#onBtn').onclick=()=>{const miss=CHECK.filter(([k])=>!S.chk[k]);if(covOff)miss.push(['covers','Inspection covers refitted']);
+  if(miss.length){say('bad','Not ready to run: '+[...new Set(miss.map(m=>m[1].split('(')[0].trim().toLowerCase()))].join('; ')+'.');$('#gCheck').classList.add('focus');setTimeout(()=>$('#gCheck').classList.remove('focus'),1600);return}
+  if(S.load>0)say('warn','Start with no load connected, then apply load once at speed.');else flash=null;
+  S.on=true;S.trip=false;S.rly=false;S.tOn=S.t;S.Ipk=0;S.tSpeed=null;S.phiI=1;S.IfI=0.6;S.ovT=0};
+$('#offBtn').onclick=()=>{S.on=false};
+const LOADS=[0,.25,.5,.75,1];
+$('#loads').innerHTML=LOADS.map(l=>`<button data-l="${l}" aria-pressed="${l===0}">${l*100}%<small>${l*500} VA</small></button>`).join('');
+$$('#loads button').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(l-S.load>0.3&&S.on)say('warn','Apply load in steps.');S.load=l;$$('#loads button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+/* ================= INSTRUMENTS + MESSAGES ================= */
+function messages(){const m=[];if(flash&&performance.now()-flashT<9000)m.push(flash);
+  if(!S.on&&OUT.N<20){if(!m.length)m.push(['info','Inspect the brushes, refit the covers, complete the checklist, then close the CB to start with no load.']);return m}
+  const ω0=M.N0,starting=S.on&&S.tSpeed===null;
+  if(starting)m.push(['warn',`Starting: no back EMF yet, so the inrush current is high (peak ${S.Ipk.toFixed(0)} A). The starting resistor limits it until the relay shorts it out.`]);
+  if(S.cab==='small'&&S.cabHeat>20)m.push(['bad','The 16 AWG supply cable is overheating and dropping voltage. Use a cable rated for the full current.']);
+  if(eff().brush&&S.on)m.push(['bad','Sparking at the motor commutator: brushes worn below limit. Stop and replace them.']);
+  if(IN.sr?.bad&&S.on&&S.tSpeed!==null)m.push(['warn','AC voltage is hunting: the slip rings and field brushes are giving an intermittent field supply.']);
+  if(S.fault==='brg'&&S.on)m.push(['warn','Grinding noise and higher input current: dry or worn bearing.']);
+  if(!starting&&S.on){const fok=Math.abs(OUT.f-400)<=8,vok=Math.abs(OUT.Vac-115)<=3;
+    if(S.gov==='off'&&S.fault!=='gov')m.push(['warn',`Governor bypassed: speed and frequency now drift with load and supply voltage (${OUT.f.toFixed(1)} Hz).`]);
+    if(S.fault==='gov')m.push(['bad',`Frequency ${OUT.f.toFixed(1)} Hz: the governor contacts are stuck and are no longer controlling speed.`]);
+    if(S.fault==='reg')m.push(['bad',`AC output ${OUT.Vac.toFixed(1)} V: the voltage regulator is not supplying field current correctly.`]);
+    if(S.reg==='off'&&S.fault!=='reg')m.push(['warn','Regulator bypassed: field fixed, so output voltage falls as load increases.']);
+    if(!m.length||m.every(x=>x===flash))m.push([fok&&vok?'ok':'warn',fok&&vok?`Running: ${OUT.Vac.toFixed(1)} V, ${OUT.f.toFixed(1)} Hz, within example limits. Reached speed in ${S.tSpeed?.toFixed(1)} s.`:'Output outside example limits.'])}
+  if(!S.on&&OUT.N>20)m.push(['info','Running down. Keep clear until it stops.']);
+  return m}
+function meters(){const live=S.chk.inst;const put=(id,v)=>$('#'+id).textContent=live?v:'–';
+  put('mVdc',OUT.Vdc.toFixed(1)+' V');put('mIdc',OUT.Idc.toFixed(1)+' A');put('mN',Math.round(OUT.N)+' rpm');
+  put('mVac',OUT.Vac.toFixed(1)+' V');put('mF',OUT.f.toFixed(1)+' Hz');put('mIac',OUT.Iac.toFixed(2)+' A');put('mP',OUT.Pac.toFixed(0)+' W');
+  put('mEff',OUT.Pin>50&&OUT.Pac>5?(OUT.Pac/OUT.Pin*100).toFixed(0)+' %':'–');
+  const c=$('#stChip');c.textContent=S.trip?'CB tripped':S.on?(S.tSpeed===null?'starting':'running'):OUT.N>20?'running down':'stopped';c.className='chip '+(S.trip?'bad':S.on?(S.tSpeed===null?'mid':'ok'):'n');
+  const db=OUT.N>100?Math.round(70+16*(OUT.N/6000)+(S.fault==='brg'?6:0)):0;const d=$('#dbChip');d.textContent=db?db+' dB(A)':'– dB';d.className='chip '+(db>85?'bad':db>80?'mid':'n');
+  $('#startInfo').textContent=S.Ipk>0?`Starting current peak ${S.Ipk.toFixed(0)} A${S.tSpeed?` · time to speed ${S.tSpeed.toFixed(1)} s`:''}`:'';
+  $('#onBtn').disabled=S.on;$('#offBtn').disabled=!S.on;$('#cbTxt').textContent=S.trip?'CB TRIPPED':S.on?'CB closed':'CB open';
+  $('#msgs').innerHTML=messages().slice(0,3).map(([k,t])=>`<div class="msg ${k==='info'?'':k}">${t}</div>`).join('')}
+
+/* ================= CHART ================= */
+const ch=$('#chart');
+function drawChart(){const d=fit(ch),g=ch.getContext('2d'),W=ch.width,H=ch.height,l=42*d,r=46*d,t=8*d,b=20*d,pw=W-l-r,ph=H-t-b;g.clearRect(0,0,W,H);
+  const X=tt=>l+(1-(S.t-tt)/30)*pw,YF=f=>t+(1-clamp((f-300)/150,0,1))*ph,YV=v=>t+(1-clamp((v-60)/80,0,1))*ph,YI=i=>t+(1-clamp(i/120,0,1))*ph;
+  g.fillStyle=css('--ok-soft');g.fillRect(l,YF(408),pw,YF(392)-YF(408));
+  g.strokeStyle=css('--line');g.lineWidth=d;g.beginPath();[300,350,400,450].forEach(f=>{g.moveTo(l,YF(f));g.lineTo(l+pw,YF(f))});g.stroke();
+  g.fillStyle=css('--acz');g.font=`${9.5*d}px "JetBrains Mono",monospace`;g.textAlign='right';[300,350,400,450].forEach(f=>g.fillText(f+' Hz',l-4*d,YF(f)+3*d));
+  g.fillStyle=css('--mid');g.textAlign='left';[0,60,120].forEach(i=>g.fillText(i+' A',l+pw+4*d,YI(i)+3*d));
+  const H2=S.hist.filter(p=>S.t-p.t<=30);if(H2.length<2)return;
+  const line=(fn,col,w,dash)=>{g.strokeStyle=col;g.lineWidth=w*d;g.setLineDash(dash?[4*d,3*d]:[]);g.beginPath();H2.forEach((p,i)=>{const x=X(p.t),y=fn(p);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.setLineDash([])};
+  line(p=>YI(p.i),css('--mid'),1.5,true);line(p=>YV(p.v),css('--accent'),2,false);line(p=>YF(p.f),css('--acz'),2.4,false)}
+
+/* ================= LOG ================= */
+$('#recBtn').onclick=()=>{if(!S.on||S.tSpeed===null){say('warn','Record once the inverter is running and steady.');return}
+  S.log.push({cond:`${S.load*100}% load${S.gov==='off'?' (gov off)':''}${S.reg==='off'?' (reg off)':''}${S.fault!=='none'?' ['+S.fault+']':''}`,load:S.load,gov:S.gov,reg:S.reg,fault:S.fault,Vdc:OUT.Vdc,Idc:OUT.Idc,N:OUT.N,Vac:OUT.Vac,f:OUT.f,P:OUT.Pac,eta:OUT.Pac>5?OUT.Pac/OUT.Pin*100:null});renderLog()};
+$('#clrBtn').onclick=()=>{S.log=[];renderLog()};
+function renderLog(){$('#log').innerHTML=S.log.length?S.log.map(r=>`<tr><td>${r.cond}</td><td>${r.Vdc.toFixed(1)}</td><td>${r.Idc.toFixed(1)}</td><td>${Math.round(r.N)}</td><td class="${Math.abs(r.Vac-115)<=3?'ok':'bad'}">${r.Vac.toFixed(1)}</td><td class="${Math.abs(r.f-400)<=8?'ok':'bad'}">${r.f.toFixed(1)}</td><td>${r.P.toFixed(0)}</td><td>${r.eta===null?'–':r.eta.toFixed(0)}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">No readings yet.</td></tr>';
+  const pick=(gov,l)=>[...S.log].reverse().find(r=>r.gov===gov&&r.load===l&&r.fault==='none'&&r.reg==='on');
+  let h='';for(const gov of['on','off']){const a=pick(gov,0),b=pick(gov,1);if(a&&b)h+=`<div><b>Frequency regulation (governor ${gov==='on'?'in circuit':'bypassed'}):</b> (${a.f.toFixed(1)} − ${b.f.toFixed(1)}) / ${b.f.toFixed(1)} × 100 = <b>${(Math.abs((a.f-b.f)/b.f*100)<0.005?0:(a.f-b.f)/b.f*100).toFixed(2)} %</b></div>`}
+  const fl=[...S.log].reverse().find(r=>r.load===1&&r.fault==='none');if(fl)h+=`<div><b>Efficiency at full load:</b> η = ${fl.P.toFixed(0)} W / (${fl.Vdc.toFixed(1)} V × ${fl.Idc.toFixed(1)} A) × 100 = <b>${fl.eta.toFixed(0)} %</b>. A static inverter would reach about 85–90 %.</div>`;
+  $('#regCalc').innerHTML=h||'<div>Record no-load and 100 % readings (governor in circuit, then bypassed) to calculate frequency regulation and efficiency.</div>'}
+
+/* ================= PROCEDURE ================= */
+function focusEl(id){$$('.focus').forEach(e=>e.classList.remove('focus'));const e=$('#'+id);e.classList.add('focus');setTimeout(()=>e.classList.remove('focus'),2600);e.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+const allChk=()=>{CHECK.forEach(([k])=>{S.chk[k]=true;$('#c_'+k).checked=true})};
+const STEPS=[
+ ['Record nameplate data.','28 V DC → 115 V 400 Hz, 500 VA.',()=>{info('plate');focusEl('pModel')}],
+ ['Remove inspection covers; identify DC motor field, armature, commutator and brushes, AC generator rotor and stator, regulators.','Covers off, parts highlighted.',()=>{if(S.on)S.on=false;setCov(true);info('gov');focusEl('pModel')}],
+ ['Inspect brushes and commutator for wear.','Inspect each item and decide S or U/S.',()=>{if(!covOff)setCov(true);focusEl('pInsp')}],
+ ['Refit covers; connect 28 V DC through CB, and connect measuring instruments.','Refit covers, choose the cable and CB, tick the checklist.',()=>{setCov(false);focusEl('gCheck')}],
+ ['Switch on; note starting current and time to reach speed.','Close the CB with no load.',()=>{INS.forEach(i=>IN[i.k].seen=true);inspDraw();allChk();setCov(false);S.load=0;$$('#loads button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l==='0'));S.cab='big';S.cbr=50;setSeg('cabSeg','big');setSeg('cbrSeg','50');focusEl('pInst')}],
+ ['Record DC input V and I, motor speed, AC output voltage and frequency at no load.','Wait until steady, then Record.',()=>focusEl('pInst')],
+ ['Apply load in steps; record readings.','25 % steps, Record at each.',()=>focusEl('gLoad')],
+ ['Check output frequency regulation as load changes.','Repeat 0 % and 100 % with the governor bypassed to compare.',()=>focusEl('pLog')],
+ ['Calculate efficiency; switch off and disconnect.','Efficiency from the full-load reading; then Open CB.',()=>focusEl('pLog')]
+];
+$('#steps').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><span>${s[0]}<em>${s[1]}</em></span></button></li>`).join('');
+$$('#steps button').forEach(b=>b.onclick=()=>{$$('#steps button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','step');STEPS[+b.dataset.i][2]()});
+
+/* ================= QUIZ ================= */
+const QZ=[
+ ['A rotary inverter consists of:',['A transformer and rectifier','A DC motor driving an AC generator on a common shaft','Transistors and a filter','A battery and a CSD'],1,'The motor runs from 28 V DC and the generator produces 115 V AC.'],
+ ['How is output frequency of a rotary inverter controlled?',['By the voltage regulator','By controlling motor speed with a governor acting on the motor field','By the load','It cannot be controlled'],1,'f = P × N / 120, so constant speed gives constant frequency.'],
+ ['An 8-pole generator section must run at what speed for 400 Hz?',['3000 rpm','6000 rpm','8000 rpm','12000 rpm'],1,'N = 120 f / P = 120 × 400 / 8 = 6000 rpm.'],
+ ['Why is starting current high?',['The generator is loaded','At standstill there is no back EMF, so only armature resistance limits current','The governor is open','The fan is stalled'],1,'A starting resistor or relay limits it until speed builds.'],
+ ['What does the voltage regulator act on?',['Motor armature','Generator field current','Supply voltage','Governor contacts'],1,'It varies field current to hold 115 V.'],
+ ['fNL = 401 Hz, fFL = 397 Hz. What is the frequency regulation?',['1.0 %','1.01 %','4 %','0.4 %'],1,'(401 − 397) / 397 × 100 = 1.01 %.'],
+ ['Why have rotary inverters largely been replaced by static inverters?',['They give a poor waveform','They are heavy, noisy, less efficient and need brush and bearing maintenance','They cannot give 400 Hz','They need AC input'],1,'Static inverters are lighter, silent and about 85–90 % efficient.']
+];
+let score=0,ans=0;
+$('#quiz').innerHTML=QZ.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><p class="fb" hidden></p></div>`).join('');
+$$('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.dataset.done)return;q.dataset.done=1;ans++;const d=QZ[+q.dataset.i],ok=+b.dataset.j===d[2];if(ok)score++;
+  b.classList.add(ok?'right':'wrong');q.querySelectorAll('button')[d[2]].classList.add('right');const fb=q.querySelector('.fb');fb.hidden=false;fb.textContent=(ok?'Correct. ':'Not quite. ')+d[3];
+  $('#score').textContent=`${score} / ${QZ.length}`+(ans===QZ.length?(score===QZ.length?' · Excellent':' · Review and retry'):'')}));
+
+/* ================= LOOP ================= */
+infoDef();inspNew();$('#oVs').textContent='28.0 V';renderLog();drawBench();
+let last=performance.now(),hT=0,uT=0;
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;for(let i=0;i<20;i++)step(dt/20);
+  S.ang=(S.ang+OUT.N*dt*0.05)%360;const fg=$('#fanG');if(fg)fg.setAttribute('transform',`rotate(${S.ang} 325 70)`);
+  hT+=dt;if(hT>0.05){hT=0;S.hist.push({t:S.t,f:OUT.f,v:OUT.Vac,i:OUT.Idc});if(S.hist.length>800)S.hist.shift()}
+  uT+=dt;if(uT>0.25){uT=0;meters();drawBench()}drawChart();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>

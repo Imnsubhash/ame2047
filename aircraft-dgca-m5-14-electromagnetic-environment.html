@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 5.14: Electromagnetic Environment | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 5.14: Electromagnetic Environment</h1>
+  <p>DGCA AME Module 5 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m5-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=5" style="color:#fff">Module 5</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 51 old DGCA questions on Electromagnetic Environment, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "5.14-1", "name": "HIRF", "car": "CAR 66-5.14", "qs": [{"q": "Manufacturers of aircraft can ensure HIRF protection by", "o": ["advising operators of all points susceptible to deterioration due to corrosion, moisture ingress, flexing etc", "designing specific avionic areas that are shielded against HIRF", "ensuring all single wires are shielded with metal conduit"], "a": 1, "l": "L1", "e": "Manufacturers design shielded avionics bays and screened areas that protect equipment from HIRF."}, {"q": "HIRF protection of LRUs is provided by", "o": ["internally shielded cables", "built in filters and overvoltage circuits", "built in filters only"], "a": 1, "l": "L1", "e": "LRUs are protected against HIRF by built-in filters and overvoltage protection circuits at their connectors."}, {"q": "Testing of HIRF on aircraft systems is done", "o": ["by periodically listening for interference on all systems", "at and during production and testing (initial certification)", "only after a report of radio interference"], "a": 1, "l": "L1", "e": "HIRF susceptibility testing is done during design, production and initial certification."}, {"q": "When carrying out airframe bonding checks as part of a program of HIRF prevention the airframe bonding resistance should be less than", "o": ["100 milliohms", "1 ohm", "50 milliohms"], "a": 2, "l": "L1", "e": "Primary airframe bonding resistance must be less than 0.05 ohm (50 milliohms)."}, {"q": "HIRF is acronym for", "o": ["Heavily Ionised Radio Frequencies", "High Intensity Radiated Field", "High Intensity Radio Frequencies"], "a": 1, "l": "L1", "e": "HIRF stands for High Intensity Radiated Field(s)."}, {"q": "When carrying out HIRF maintenance on aircraft, the max resistance is", "o": ["1 milliohm", "1 ohm", "0.05 ohms"], "a": 2, "l": "L1", "e": "The maximum bonding resistance for HIRF protection is 0.05 ohm."}, {"q": "HIRF protection is in the order of", "o": ["hardened skin and protecting wires I LRUs", "bonding as many parts of the aircraft as possible and a maximum resistance 0.05ohms", "periodically turn off components whilst radio transmitting"], "a": 0, "l": "L1", "e": "HIRF protection is layered: the conductive airframe skin shields first, then shielded wiring and protected LRUs."}, {"q": "HIRF stands for", "o": ["High Intensity Radia", "High Intensity Radio", "High Intensity Radiated Force"], "a": 0, "l": "L1", "e": "HIRF stands for High Intensity Radiated Field."}, {"q": "The effects of HIRF can be reduced by:", "o": ["screening only", "screening and filtering", "screening, bonding and filtering"], "a": 2, "l": "L1", "e": "HIRF effects are reduced by screening, bonding and filtering."}, {"q": "The ability of equipment to operate alongside other equipment without causing or suffering from EMI is called:", "o": ["EMC", "ESSD", "HIRF", "HERF"], "a": 0, "l": "L1", "e": "Electromagnetic compatibility (EMC) is the ability to operate without causing or suffering from EMI."}, {"q": "HIRF is caused by:", "o": ["noise sources inside the aircraft", "noise (RF) sources external to the aircraft", "both internal and external sources"], "a": 1, "l": "L1", "e": "HIRF comes from high-power RF transmitters outside the aircraft (radio, TV and radar stations)."}, {"q": "HIRF comes from:", "o": ["external radio frequency sources", "internal radio frequency sources", "both external and internal sources"], "a": 0, "l": "L1", "e": "HIRF comes from external radio frequency sources."}, {"q": "The main purpose of grounding and bonding in aircraft is to:", "o": ["provide a means of ensuring the electrical integrity of the aircraft structure as well as minimising the effects of HIRF and the hazards associated with lightning and static discharge", "limit the potential difference only", "provide a return path only"], "a": 0, "l": "L1", "e": "Grounding and bonding ensure the electrical integrity of the aircraft structure and systems."}, {"q": "High-power radio frequency transmissions propagating in free space create:", "o": ["EMI", "HIRF", "high voltage"], "a": 1, "l": "L1", "e": "High-power RF transmissions in free space create high intensity radiated fields (HIRF)."}]}, {"id": "5.14-2", "name": "Lightning, bonding and earthing", "car": "CAR 66-5.14", "qs": [{"q": "Ribbon cables effected by mutual impedance and current loop leakage should be protected by", "o": ["earthing each alternative conductor to separate point", "connecting all conductors to a common earth", "shielding each individual conductor"], "a": 0, "l": "L2", "e": "Earthing alternate conductors of a ribbon cable puts a grounded line between signal lines, reducing mutual coupling and current-loop pick-up."}, {"q": "To shield a fibre optic from EMI you must", "o": ["earth both transducer and couplings", "shield it with a braided shield", "use an opto-isolator"], "a": 2, "l": "L1", "e": "The fibre itself carries no electrical signal; interference enters only at the electrical ends, so opto-isolators are used there."}, {"q": "To stop earth loops forming, you would", "o": ["earth both ends of the cable screen", "leave both ends of the cable screen open circuit", "earth only one end of the cable screen"], "a": 2, "l": "L1", "e": "Earthing the cable screen at one end only prevents an earth loop through the screen."}, {"q": "When carrying out a bonding check on a surface protected by anodic film", "o": ["the film is conductive so no preparations are required", "the anodic film should be removed locally to ensure a good contact", "add a bonding factor to the result of the test to account for the resistance of the anodic film"], "a": 1, "l": "L1", "e": "Anodic film is an insulator, so it must be removed locally to get a good electrical contact for the bonding check."}, {"q": "Electromagnetic compatibility is achieved by", "o": ["shielding, screening, earthing, bonding and interference filters", "coating in a conductive paint", "enclosing the system with same frequency and strength of which screening is done"], "a": 0, "l": "L1", "e": "EMC is achieved by shielding, screening, earthing, bonding and interference filtering."}, {"q": "HF aerials are protected against lightning strike by", "o": ["current mode coupler", "bus terminal", "spark gap"], "a": 2, "l": "L1", "e": "HF aerials are protected from lightning by a spark gap (lightning arrestor), which diverts the strike current to the airframe."}, {"q": "How are earth loops prevented from forming?", "o": ["Ground only one end of the cable screen", "Ground both ends of the cable screen", "Ground neither end of the cable screen"], "a": 0, "l": "L1", "e": "Grounding the screen at one end only prevents earth (ground) loops."}, {"q": "Bonding is the process of maintaining a _________ resistance between two parts of an aircraft", "o": ["High", "Low", "Moderate"], "a": 1, "l": "L1", "e": "Bonding keeps a low resistance path between parts of the aircraft so they stay at the same potential."}, {"q": "Enclosing a wire within a metal case is known as", "o": ["Bonding", "Shielding", "Insulation"], "a": 1, "l": "L1", "e": "Enclosing a wire in a metal covering is shielding."}, {"q": "Effect of lightning strike:", "o": ["On vertical and horizontal tail planes is minimized by large current carry capacity of the CFRP material", "It is indirectly felt on the electrical and avionics due to electromagnetic fields due to currents in the aircraft structure", "Both are applicable"], "a": 2, "l": "L1", "e": "Lightning current through the structure is handled by bonding and conductive paths, and its electromagnetic effects are also induced indirectly into electrical and avionic systems."}, {"q": "EMI can be reduced by means of:", "o": ["screening only", "screening and filtering", "screening, bonding and filtering"], "a": 2, "l": "L1", "e": "EMI is reduced by screening, bonding and filtering."}, {"q": "Effective protection against lightning and static discharge damage to an aircraft requires that:", "o": ["all isolated conducting parts have a high resistance to ground", "all parts of the metal structure of the aircraft are bonded together (to ground)", "all power and bus cables are well insulated"], "a": 1, "l": "L1", "e": "All parts of the metal structure must be bonded together so lightning and static currents flow safely through a low-resistance path."}, {"q": "Secondary bonding is done to:", "o": ["carry lightning strike currents", "provide a power return path", "keep all parts at the same potential (dissipate static)"], "a": 2, "l": "L1", "e": "Secondary bonding keeps parts at the same potential and dissipates static; primary bonding carries lightning and fault currents."}, {"q": "When a lightning discharge is dissipated safely through the aircraft, structural damage is most likely to occur at the:", "o": ["bonding between structures", "exit points of the discharge", "entry points of the discharge"], "a": 1, "l": "L1", "e": "Structural damage from a lightning strike is usually greatest at the exit points of the discharge."}, {"q": "Static charge on an aircraft is discharged to the atmosphere by:", "o": ["static wicks", "the landing gear", "the radio antennas"], "a": 0, "l": "L1", "e": "Static wicks on the trailing edges discharge static charge from the aircraft into the atmosphere."}, {"q": "When an aircraft is struck by lightning, the most damage is usually found at the:", "o": ["bonding cables", "exit area", "centre of the fuselage", "nowhere; there is no damage"], "a": 1, "l": "L1", "e": "Lightning damage is usually found at the exit area of the strike."}]}, {"id": "5.14-3", "name": "EMI and EMC", "car": "CAR 66-5.14", "qs": [{"q": "When clamping cable looms containing co-axial cables", "o": ["avoid distortion to the co-axial cable to maintain the dielectric constant", "the clamps must be no more than 1 metre apart", "distortion of the outer sheath is allowed providing the inner cable is not affected"], "a": 0, "l": "L1", "e": "Clamps must not distort a coaxial cable, because changing its geometry changes the dielectric spacing and its impedance."}, {"q": "When incorporating an aerial cable it must be", "o": ["in the centre of the other wires", "outside the other wires for easy access", "positioned separately from the loom"], "a": 2, "l": "L1", "e": "Aerial (RF coaxial) cables are routed separately from other wiring looms to avoid interference."}, {"q": "For braided cables, the amount of braiding", "o": ["must conform to the requirement for the shielding to cover at least 50% of the surface of the cable", "keeps radiated power inside the emitting assembly or away from the susceptible circuit", "is a trade-off design feature"], "a": 1, "l": "L1", "e": "Braiding keeps radiated power inside the emitting assembly or keeps it away from susceptible circuits."}, {"q": "High Intensity Radiated Fields", "o": ["do not pose any threats to low power , low signal circuits / buses", "testing for the equipment ensures that they are safe for use on aircraft", "are generated mainly by coaxial cables carrying RF currents inside the aircraft"], "a": 1, "l": "L1", "e": "Equipment is tested to HIRF levels during certification to ensure it is safe for use on the aircraft."}, {"q": "Aperiodic noise is:", "o": ["regular but not continuous", "regular and continuous", "entirely random in nature"], "a": 2, "l": "L1", "e": "Aperiodic noise is entirely random in nature."}, {"q": "EMI can be conveyed from a source to a receiver by:", "o": ["conduction only", "radiation only", "conduction and radiation"], "a": 2, "l": "L1", "e": "EMI reaches a receiver by conduction (through wires) and by radiation (through space)."}, {"q": "The display produced by a spectrum analyser shows:", "o": ["frequency plotted against time", "amplitude plotted against time", "amplitude plotted against frequency"], "a": 2, "l": "L1", "e": "A spectrum analyser displays amplitude against frequency."}, {"q": "Supply-borne noise can be eliminated by means of:", "o": ["a low-pass filter", "a high-pass filter", "a band-pass filter"], "a": 0, "l": "L1", "e": "Supply-borne noise is high frequency, so a low-pass filter on the supply removes it."}, {"q": "Noise generated by a switching circuit is worse when:", "o": ["switching is fast and current is low", "switching is slow and current is high", "switching is fast and current is high"], "a": 2, "l": "L1", "e": "Fast switching of high currents gives high di/dt and so the most noise."}, {"q": "The effects of EMI include:", "o": ["adverse effects on avionic system performance due to unwanted voltages and currents", "errors in instrument indications and noise in communication systems", "degraded performance of the emitting device itself", "all of the above"], "a": 3, "l": "L1", "e": "EMI affects avionics through unwanted voltages, causes instrument errors and communication noise, and can degrade the emitting device itself."}, {"q": "The twists in a twisted-pair cable are kept uniform to:", "o": ["prevent EMP", "prevent cross-talk", "calculate copper loss"], "a": 1, "l": "L1", "e": "Uniform twists make the induced noise cancel equally along the pair, preventing cross-talk."}, {"q": "EMI can be categorised as:", "o": ["periodic, aperiodic and random", "broadband and narrowband", "all of the above"], "a": 2, "l": "L1", "e": "EMI can be classified as periodic, aperiodic or random, and also as broadband or narrowband."}, {"q": "Systems susceptible to EMI include:", "o": ["radio and radar assemblies", "microprocessors and microelectronic sources", "electric instruments", "all of these"], "a": 3, "l": "L1", "e": "Radio and radar, microprocessor-based equipment and electric instruments are all susceptible to EMI."}, {"q": "EMI can be reduced by:", "o": ["suppressing interference at source", "reducing noise coupling", "increasing susceptibility thresholds", "all of the above"], "a": 3, "l": "L1", "e": "EMI is reduced by suppressing it at source, reducing coupling paths and making equipment less susceptible."}, {"q": "Compared with copper cable, fibre optic cable has ____ interference and ____ susceptibility to EMI.", "o": ["less, less", "high, high", "less, high", "high, less"], "a": 0, "l": "L1", "e": "Fibre optic cable neither radiates interference nor picks it up, so it has less interference and less susceptibility than copper."}, {"q": "Unwanted voltages induced in a circuit by external fields are produced by:", "o": ["ESSID", "EMI", "EMC"], "a": 1, "l": "L1", "e": "Unwanted voltages induced by external fields are electromagnetic interference (EMI)."}, {"q": "Undesirable induced voltages and currents are called:", "o": ["EMI", "FMC", "EMC"], "a": 0, "l": "L1", "e": "Unwanted induced voltages and currents are electromagnetic interference (EMI)."}, {"q": "A square wave comprises:", "o": ["one fundamental component only", "two fundamental components", "a fundamental component together with a number of (odd) harmonic components"], "a": 2, "l": "L1", "e": "A square wave is a fundamental plus odd harmonics, which is why fast digital edges radiate high-frequency interference."}, {"q": "Sources of EMI include:", "o": ["fluorescent lights", "radio and radar transmitters", "power lines", "all of the above"], "a": 3, "l": "L1", "e": "Fluorescent lights, radio and radar transmitters and power lines are all sources of EMI."}, {"q": "In a twisted-pair cable, the number of twists per given length is specified in order to achieve the:", "o": ["desired EMI protection", "desired repeater spacing", "desired copper loss"], "a": 0, "l": "L1", "e": "The twist rate is specified to give the required protection against EMI."}, {"q": "EMI can be:", "o": ["not reduced at all", "fully eliminated in all cases", "reduced by suppressing interference at its source"], "a": 2, "l": "L1", "e": "EMI cannot always be eliminated, but it can be reduced, for example by suppressing it at its source."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m5-14";
+const QUIZ_TITLE = "DGCA Questions 5.14: Electromagnetic Environment";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m5_14_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m5_14_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

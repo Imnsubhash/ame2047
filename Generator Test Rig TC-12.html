@@ -1,0 +1,548 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head><body>
+<title>Generator Test Rig TC-12</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a test bay. Rig and its controls on the left, the instrument panel and regulator on the right, strip chart across, log sheet and procedure below. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --panel-2:#f3f6f9; --ink:#15202b; --muted:#56626f; --line:#ccd4dc;
+  --accent:#1d4f91; --accent-soft:#dfe8f5; --on-accent:#ffffff; --hl:#e0a100;
+  --ok:#1d7f46; --ok-soft:#dff2e6; --mid:#a8670f; --mid-soft:#fbefd9; --bad:#b8322a; --bad-soft:#fbe6e3;
+  --steel:#9aa5b0; --steel-d:#5f6b77; --machine:#46586b; --wire:#3a4652; --guard:#e0a100;
+  --dial:#fbfaf6; --dial-ink:#1b1f24; --needle:#c0392b;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --machine:#5d7187; --wire:#c4ccd4; --guard:#ffc93c;
+  --dial:#e9e6dc;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --machine:#5d7187; --wire:#c4ccd4; --guard:#ffc93c;
+  --dial:#e9e6dc;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1260px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.1rem;font-weight:600;letter-spacing:.02em}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:68ch;color:var(--muted);margin:6px 0 0}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.gridRig{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:1000px){.grid2,.gridRig{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0;transition:box-shadow .3s}
+.panel.focus,.grp.focus{box-shadow:0 0 0 3px var(--hl)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted)}
+.note{font-size:.78rem;color:var(--muted);font-style:italic;margin:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:.76rem;padding:6px 10px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn.go{background:var(--ok);border-color:var(--ok);color:var(--panel)}
+.btn.stop{background:var(--bad);border-color:var(--bad);color:var(--panel)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.n{background:var(--panel-2);color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.grp{border:1px solid var(--line);border-radius:6px;padding:12px;display:grid;gap:10px;background:var(--panel-2);min-width:0;transition:box-shadow .3s}
+.grp h3{font-family:var(--f-mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* rig */
+.rig{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.rig svg{display:block;width:100%;min-width:520px;height:auto}
+.rig text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.rig text.t{font-family:var(--f-display);font-size:15px;font-weight:700;fill:var(--panel)}
+.rig .w{stroke:var(--wire);stroke-width:2.5;fill:none;stroke-linecap:round}
+.rig .flow{stroke:var(--hl);stroke-width:4;stroke-dasharray:2 14;fill:none;stroke-linecap:round;animation:flow var(--dur,1s) linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.check label{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--ok);width:16px;height:16px}
+@media (max-width:560px){.check{grid-template-columns:minmax(0,1fr)}}
+.sl{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;gap:10px;align-items:center}
+.sl label{font-family:var(--f-display);font-weight:600;font-size:1rem}
+.sl label span{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+.sl output{font-family:var(--f-mono);font-size:.86rem;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.sl{grid-template-columns:84px minmax(0,1fr) 78px}}
+.loads{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.loads button{font-family:var(--f-mono);font-weight:600;font-size:.82rem;padding:9px 2px;border:0;border-right:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.loads button:last-child{border-right:0;color:var(--bad)}
+.loads button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.loads button:last-child[aria-pressed="true"]{background:var(--bad);color:var(--panel)}
+.loads small{display:block;font-weight:400;font-size:.64rem;opacity:.8}
+
+/* instruments */
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gauge{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:6px}
+.gauge svg{display:block;width:100%;height:auto}
+.gauge.off{opacity:.45}
+.dvm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#1e2a24;border-radius:8px;padding:10px 14px}
+.dvm .v{font-family:var(--f-mono);font-size:2.2rem;font-weight:600;color:#b8f5c8;font-variant-numeric:tabular-nums;line-height:1}
+.dvm .l{font-family:var(--f-mono);font-size:.68rem;color:#86a894;letter-spacing:.06em;text-transform:uppercase}
+.dvm .side{text-align:right;font-family:var(--f-mono);font-size:.82rem;color:#b8f5c8;display:grid;gap:2px}
+.status{display:flex;gap:6px;flex-wrap:wrap}
+.msg{font-size:.88rem;border-radius:6px;padding:9px 12px;background:var(--accent-soft)}
+.msg.warn{background:var(--mid-soft);color:var(--mid)}
+.msg.bad{background:var(--bad-soft);color:var(--bad);font-weight:500}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}
+.msgs{display:grid;gap:6px}
+.pot{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}
+.pot svg{width:110px;height:110px;display:block}
+#potKnob{transform-box:view-box;transform-origin:55px 55px;transition:transform .2s}
+.pot .tools{gap:6px}
+.lockbadge{font-family:var(--f-mono);font-size:.74rem;font-weight:600;color:var(--bad)}
+
+/* chart, tables */
+#chart{aspect-ratio:16/5;width:100%;display:block}
+@media (max-width:600px){#chart{aspect-ratio:16/8}}
+.tablewrap{overflow:auto;max-height:360px;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-family:var(--f-mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--panel-2);text-align:right;font-weight:600;font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+td.ok{color:var(--ok)} td.bad{color:var(--bad)}
+.empty{padding:16px;text-align:center;color:var(--muted);font-family:var(--f-body)}
+.calc{background:var(--accent-soft);border-radius:6px;padding:10px 12px;font-family:var(--f-mono);font-size:.84rem;display:grid;gap:3px;overflow-x:auto}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+ol.steps li{counter-increment:s}
+ol.steps button{width:100%;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:9px 10px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer}
+ol.steps button::before{content:counter(s);font-family:var(--f-mono);font-weight:600;font-size:.8rem;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--muted)}
+ol.steps button:hover{background:var(--panel-2)}
+ol.steps button[aria-current="step"]{background:var(--accent-soft);border-color:var(--accent)}
+ol.steps button[aria-current="step"]::before{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+ol.steps em{display:block;font-style:normal;font-size:.76rem;color:var(--accent);font-family:var(--f-mono);margin-top:2px}
+.q{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0;padding-bottom:0}
+.q p{margin:0;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{font:inherit;font-size:.86rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer}
+.opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.fb{font-size:.84rem;color:var(--muted);margin:0}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.safety{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 6px 6px 0;padding:12px 16px}
+.safety h3{color:var(--bad);margin-bottom:6px}
+.safety ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.92rem}
+.regs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.regs div{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:.84rem}
+.regs b{font-family:var(--f-display);font-size:1.05rem;display:block}
+@media (max-width:600px){.regs{grid-template-columns:minmax(0,1fr)}}
+.fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fx div{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.fx code{font-family:var(--f-mono);font-size:.88rem;font-weight:600;display:block}
+.fx span{font-size:.78rem;color:var(--muted)}
+@media (max-width:480px){.fx{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion: reduce){.rig .flow{animation:none;stroke-dasharray:none;opacity:.3}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Task Card TC-12 · 4.2.3.1P Electrical Fundamental-II</div>
+    <h1>Generator Test Rig</h1>
+    <p class="lede">Run a generator on a variable-speed test bench. Complete the pre-start safety checks, bring it to rated speed, adjust the regulator to the specified voltage, apply load in steps and vary the speed. Then work out the voltage regulation from your log sheet.</p>
+    <div class="badge-row"><span class="tag">E = k Φ N</span><span class="tag">V = E − I Ra</span><span class="tag">Regulation % = (VNL − VFL) / VFL × 100</span><span class="tag">Example limits: 28.5 V ± 0.25 V</span></div>
+  </header>
+
+  <section class="gridRig">
+    <div class="panel" id="pRig">
+      <div class="phead"><h2>Test bench</h2>
+        <div class="seg" role="group" aria-label="Generator under test" id="modeSeg"><button data-m="dc" aria-pressed="true">28 V DC</button><button data-m="ac" aria-pressed="false">115 V AC 400 Hz</button></div></div>
+      <div class="rig" id="rig"></div>
+      <div class="grp" id="gCheck">
+        <h3>Pre-start checklist</h3>
+        <div class="check" id="check"></div>
+      </div>
+      <div class="grp" id="gDrive">
+        <h3>Variable-speed drive</h3>
+        <div class="tools"><button class="btn go" id="startBtn">Start drive</button><button class="btn stop" id="stopBtn" disabled>Stop drive</button><span class="hint" id="driveState">Stopped</span></div>
+        <div class="sl"><label for="sN">Speed set<span>drive rpm</span></label><input type="range" id="sN" min="0" max="13000" step="50"><output id="oN"></output></div>
+        <div class="tools"><span class="hint">Quick set:</span><button class="btn ghost sm" data-n="min">Minimum</button><button class="btn ghost sm" data-n="rated">Rated</button><button class="btn ghost sm" data-n="max">Maximum</button></div>
+      </div>
+      <div class="grp" id="gLoad">
+        <h3>Load bank (resistive)</h3>
+        <div class="loads" id="loads"></div>
+        <p class="note" id="loadNote"></p>
+      </div>
+    </div>
+
+    <div class="panel" id="pInst">
+      <div class="phead"><h2>Instrument panel</h2><div class="status" id="status"></div></div>
+      <div class="gauges">
+        <div class="gauge" id="gV"></div><div class="gauge" id="gA"></div>
+        <div class="gauge" id="gN"></div><div class="gauge" id="gF"></div>
+      </div>
+      <div class="dvm"><div><div class="l">Precision voltmeter</div><div class="v" id="dvm">0.000 V</div></div><div class="side"><span id="dvF">–</span><span id="dvP">–</span></div></div>
+      <div class="msgs" id="msgs"></div>
+      <div class="grp" id="gReg">
+        <h3>Voltage regulator / GCU</h3>
+        <div class="tools"><span class="hint">Type</span><div class="seg" id="typeSeg"><button data-t="solid" aria-pressed="true">Solid-state GCU</button><button data-t="carbon" aria-pressed="false">Carbon pile</button><button data-t="vib" aria-pressed="false">Vibrating contact</button></div></div>
+        <div class="tools"><span class="hint">Control</span><div class="seg" id="regSeg"><button data-r="on" aria-pressed="true">Regulating</button><button data-r="bypass" aria-pressed="false">Bypassed (manual field)</button></div><button class="btn ghost sm" id="resetBtn" hidden>Reset GCU</button></div>
+        <div class="sl" id="manRow" hidden><label for="sIf">Field rheostat<span>manual field current</span></label><input type="range" id="sIf" min="0" max="8" step="0.01"><output id="oIf"></output></div>
+        <div class="pot" id="potRow">
+          <svg viewBox="0 0 110 110" aria-label="Voltage adjust potentiometer"><circle cx="55" cy="55" r="50" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+            <path d="M18 85 A 45 45 0 1 1 92 85" fill="none" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>
+            <text x="16" y="104" font-family="var(--f-mono)" font-size="9" fill="var(--muted)">−</text><text x="88" y="104" font-family="var(--f-mono)" font-size="9" fill="var(--muted)">+</text>
+            <g id="potKnob"><circle cx="55" cy="55" r="26" fill="var(--steel)" stroke="var(--ink)" stroke-width="1.5"/><rect x="51" y="31" width="8" height="48" rx="2" fill="var(--steel-d)"/></g>
+            <g id="potSeal" opacity="0"><circle cx="55" cy="55" r="30" fill="none" stroke="var(--bad)" stroke-width="4" stroke-dasharray="6 4"/><text x="55" y="100" text-anchor="middle" font-family="var(--f-mono)" font-size="9" font-weight="600" fill="var(--bad)">SEALED</text></g></svg>
+          <div style="display:grid;gap:8px">
+            <div class="tools"><span class="hint">Tool</span><div class="seg" id="toolSeg"><button data-x="ins" aria-pressed="false">Insulated screwdriver</button><button data-x="std" aria-pressed="true">Standard screwdriver</button></div></div>
+            <div class="tools"><button class="btn ghost sm" data-adj="-0.2">⟲ coarse</button><button class="btn ghost sm" data-adj="-0.02">⟲ fine</button><button class="btn ghost sm" data-adj="0.02">fine ⟳</button><button class="btn ghost sm" data-adj="0.2">coarse ⟳</button></div>
+            <div class="tools"><span class="hint" id="setTxt">Set point –</span><button class="btn sm" id="lockBtn">Lock &amp; seal</button><span class="lockbadge" id="lockTxt"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="pChart">
+    <div class="phead"><h2>Strip chart</h2><div class="tools"><span class="hint">Last 30 s · shaded band = voltage limits</span><button class="btn ghost sm" id="recBtn">Record reading</button></div></div>
+    <canvas id="chart" aria-label="Strip chart of output voltage and load current over the last 30 seconds"></canvas>
+  </section>
+
+  <section class="grid2">
+    <div class="panel" id="pLog">
+      <div class="phead"><h2>Log sheet</h2><div class="tools"><button class="btn sm" id="recBtn2">Record reading</button><button class="btn ghost sm" id="clrBtn">Clear</button></div></div>
+      <div class="tablewrap"><table><thead><tr><th>#</th><th>Condition</th><th>Speed</th><th>Load</th><th>Volts</th><th>Amps</th><th id="thF">Field A</th><th>Limits</th></tr></thead><tbody id="log"></tbody></table></div>
+      <div class="calc" id="regCalc"></div>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Procedure</h2><span class="hint">Click a step to set up the rig for it</span></div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>How the regulator holds the voltage</h2>
+      <p style="margin:0">Output voltage depends on speed and field strength (E = kΦN). Engine speed varies, so the regulator changes field current to keep the output constant. Watch the <b>Field</b> gauge: it falls as speed rises and climbs as load is applied.</p>
+      <div class="regs">
+        <div><b>Carbon pile</b>A stack of carbon discs in the field circuit. A voltage coil changes the pressure on the pile, which changes its resistance. Slower to respond, may hunt.</div>
+        <div><b>Vibrating contact</b>Contacts open and close many times a second to insert a resistor in the field. The average field gives the set voltage, with a small ripple.</div>
+        <div><b>Solid-state GCU</b>Transistors control field current. Fast and accurate, and the GCU also gives over-voltage, under-voltage and frequency protection.</div>
+      </div>
+      <div class="fx">
+        <div><code>E = k Φ N</code><span>Generated EMF: flux × speed</span></div>
+        <div><code>V = E − I Ra</code><span>Terminal voltage falls with load</span></div>
+        <div><code>Reg % = (VNL − VFL) / VFL × 100</code><span>Voltage regulation</span></div>
+        <div><code>f = P × N / 120</code><span>AC: frequency set by speed</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Quick check</h2><span class="score" id="score">0 / 7</span></div>
+      <div id="quiz" style="display:grid;gap:12px"></div>
+      <div class="safety"><h3>Safety precautions</h3><ul>
+        <li>Ensure guards are fitted over rotating parts; keep clear of the drive coupling.</li>
+        <li>Wear ear protection when the test bench is running.</li>
+        <li>Use insulated tools for adjustment on live equipment.</li>
+        <li>Apply load gradually; do not exceed rated current.</li>
+        <li>Ensure a fire extinguisher (CO₂) is available near the test rig.</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- machine models ---------- */
+const MODES={
+ dc:{key:'dc',name:'28 V DC starter-generator · 200 A',vnom:28.5,tol:0.25,irated:200,ra:0.01,c:0.0085,if0:1.5,ifmax:8,nmin:4000,nmax:12000,nrated:8000,nlimit:13000,vset0:27.6,setLo:26,setHi:31,ovp:32,vmax:40,imax:300,tmax:15000,poles:null,unit:'V'},
+ ac:{key:'ac',name:'115 V AC 400 Hz · 8-pole · 40 kVA',vnom:115,tol:1,irated:116,ra:0.1,c:0.024,if0:1.5,ifmax:8,nmin:5700,nmax:6300,nrated:6000,nlimit:7500,vset0:112,setLo:108,setHi:122,ovp:130,vmax:150,imax:150,tmax:8000,poles:8,flo:380,fhi:420,unit:'V'}
+};
+const REG={solid:{kp:0.05,ki:0.6,tau:0.12},carbon:{kp:0.01,ki:0.25,tau:0.3},vib:{tau:0.06}};
+const CHECK=[['wire','Generator mounted and connected as per wiring diagram'],['inst','Voltmeter across output, ammeter shunt in series with load, tachometer fitted'],['guard','Guard fitted over the drive coupling'],['ear','Ear protection worn'],['co2','CO₂ fire extinguisher available at the rig'],['area','Area clear of loose tools and people']];
+
+let M=MODES.dc;
+const S={chk:{},running:false,nset:0,N:0,If:0,Ii:0,load:0,prevLoad:0,reg:'on',type:'solid',vset:M.vset0,manIf:0,tool:'std',locked:false,
+  trip:null,lc:true,ovpT:0,fT:0,olT:0,V:0,I:0,vAvg:0,iAvg:0,t:0,hist:[],log:[],ang:0,warn:{},disp:{V:0,A:0,N:0,F:0}};
+
+/* ---------- simulation ---------- */
+function freq(){return M.poles?M.poles*S.N/120:null}
+function simStep(dt){
+  const target=S.running?S.nset:0;S.N+=clamp(target-S.N,-2500*dt,2500*dt);if(S.N<1&&!S.running)S.N=0;
+  const conn=M.key==='ac'?S.lc:true;
+  const lf=conn?S.load:0,R=lf>0?M.vnom/(lf*M.irated):Infinity;
+  const E=M.c*S.N*(Math.tanh(S.If/M.if0)+0.02);
+  const V=R===Infinity?E:E*R/(R+M.ra),I=R===Infinity?0:V/R;S.V=V;S.I=I;
+  let cmd;
+  const enabled=S.N>M.nmin*0.85;
+  if(S.trip)cmd=0;
+  else if(S.reg==='bypass')cmd=S.manIf;
+  else if(!enabled){cmd=0;S.Ii=0}
+  else if(S.type==='vib')cmd=V<S.vset?M.ifmax*0.45:0;
+  else{const g=REG[S.type],e=S.vset-V;S.Ii=clamp(S.Ii+g.ki*e*dt,0,M.ifmax);cmd=clamp(S.Ii+g.kp*e,0,M.ifmax)}
+  if(S.N<200&&S.reg!=='bypass'){S.Ii=0}
+  const tau=S.reg==='bypass'?0.12:S.type==='vib'?REG.vib.tau:REG[S.type].tau;
+  S.If+=(cmd-S.If)*dt/tau;
+  if(V>M.ovp)S.ovpT+=dt;else S.ovpT=0;
+  if(S.ovpT>0.15&&!S.trip){S.trip='OVP';S.Ii=0;flash('bad',`Over-voltage protection tripped at ${V.toFixed(1)} V: the field relay opened. Find the cause, then reset.`)}
+  if(M.key==='ac'){const f=freq();if(S.lc&&S.load>0&&S.N>500&&(f<M.flo||f>M.fhi))S.fT+=dt;else S.fT=0;
+    if(S.fT>0.5){S.lc=false;flash('bad',`${f<M.flo?'Under':'Over'}-frequency (${f.toFixed(0)} Hz): the GCU opened the line contactor and dropped the load. Bring the speed back into limits.`)}}
+  if(S.load>1&&I>M.irated*1.05)S.olT+=dt;else S.olT=0;
+}
+
+/* ---------- messages ---------- */
+let flashMsg=null,flashT=0;
+function flash(k,t){flashMsg=[k,t];flashT=performance.now()}
+function messages(){
+  const m=[];const now=performance.now();
+  if(flashMsg&&now-flashT<9000)m.push(flashMsg);
+  const allChk=CHECK.every(([k])=>S.chk[k]);
+  if(!S.running&&S.N<10){m.push(['info',allChk?'Pre-start checks complete. Start the drive and bring it to rated speed.':'Complete the pre-start checklist before starting the drive.']);return m}
+  if(S.trip)m.push(['bad','GCU tripped. The field is off and output has collapsed. Press Reset GCU once the fault is cleared.']);
+  if(M.key==='ac'&&!S.lc)m.push(['warn','Line contactor open: the load is disconnected. Press Reset GCU to close it.']);
+  if(S.olT>0.5)m.push(['bad',`Overload: ${S.I.toFixed(0)} A is above the ${M.irated} A rating. Reduce the load now.`]);
+  if(S.N>M.nmax*1.03)m.push(['warn','Speed is above the maximum operating speed.']);
+  const v=S.vAvg,ok=Math.abs(v-M.vnom)<=M.tol;
+  if(S.N>=M.nmin*0.97&&!S.trip){
+    if(S.reg==='bypass')m.push(['warn','Regulator bypassed: the field is fixed, so voltage now follows speed and load. Change the speed or load to see it.']);
+    else if(Math.abs(S.vset-M.vnom)>M.tol&&!S.locked)m.push(['warn',`Regulated voltage ${v.toFixed(2)} V is out of limits (${M.vnom} ± ${M.tol} V). Adjust the voltage pot slowly with an insulated screwdriver.`]);
+    else if(ok)m.push(['ok',`Regulated at ${v.toFixed(2)} V: within ${M.vnom} ± ${M.tol} V.`]);
+  }else if(S.N>200&&S.N<M.nmin*0.97&&!S.trip)m.push(['warn',`Below minimum operating speed (${M.nmin} rpm). The regulator may run out of field and the voltage will droop${M.key==='ac'?', and frequency is low':''}.`]);
+  return m;
+}
+
+/* ---------- gauges ---------- */
+function polar(r,deg){const a=deg*Math.PI/180;return[100+r*Math.sin(a),100-r*Math.cos(a)]}
+function arc(r,d0,d1){const[x0,y0]=polar(r,d0),[x1,y1]=polar(r,d1);return`M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${d1-d0>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`}
+function makeGauge(el,o){
+  const ang=v=>-120+240*(clamp(v,o.min,o.max)-o.min)/(o.max-o.min);
+  let s=`<svg viewBox="0 0 200 150" role="img" aria-label="${o.label} gauge"><circle cx="100" cy="100" r="92" fill="var(--dial)" stroke="var(--ink)" stroke-width="2"/>`;
+  (o.bands||[]).forEach(([a,b,c])=>{s+=`<path d="${arc(76,ang(a),ang(b))}" stroke="${c}" stroke-width="8" fill="none" opacity=".75"/>`});
+  const span=o.max-o.min;
+  for(let v=o.min;v<=o.max+1e-9;v+=o.minor){const major=Math.abs(((v-o.min)/o.major)-Math.round((v-o.min)/o.major))<1e-6;const[a1,b1]=polar(major?66:71,ang(v)),[a2,b2]=polar(80,ang(v));
+    s+=`<line x1="${a1.toFixed(1)}" y1="${b1.toFixed(1)}" x2="${a2.toFixed(1)}" y2="${b2.toFixed(1)}" stroke="var(--dial-ink)" stroke-width="${major?2:1}"/>`;
+    if(major){const[tx,ty]=polar(54,ang(v));s+=`<text x="${tx.toFixed(1)}" y="${(ty+3.5).toFixed(1)}" text-anchor="middle" font-family="var(--f-mono)" font-size="10" fill="var(--dial-ink)">${o.fmt?o.fmt(v):v}</text>`}}
+  s+=`<text x="100" y="80" text-anchor="middle" font-family="var(--f-display)" font-size="15" font-weight="700" fill="var(--dial-ink)">${o.label}</text>
+    <text x="100" y="128" text-anchor="middle" font-family="var(--f-mono)" font-size="13" font-weight="600" fill="var(--dial-ink)" class="gv">–</text>
+    <g class="nd" style="transform-box:view-box;transform-origin:100px 100px"><path d="M98 104 L100 24 L102 104 Z" fill="var(--needle)"/></g><circle cx="100" cy="100" r="7" fill="var(--dial-ink)"/></svg>`;
+  el.innerHTML=s;const nd=el.querySelector('.nd'),gv=el.querySelector('.gv');
+  return(v,txt)=>{nd.style.transform=`rotate(${ang(v)}deg)`;gv.textContent=txt}
+}
+let G={};
+function buildGauges(){
+  const ok=css('--ok'),bad=css('--bad');
+  G.V=makeGauge($('#gV'),M.key==='dc'?{label:'VOLTS DC',min:0,max:40,major:10,minor:2,bands:[[M.vnom-M.tol,M.vnom+M.tol,ok],[M.ovp,40,bad]]}:{label:'VOLTS AC',min:0,max:150,major:25,minor:5,bands:[[M.vnom-M.tol*2,M.vnom+M.tol*2,ok],[M.ovp,150,bad]]});
+  G.A=makeGauge($('#gA'),M.key==='dc'?{label:'AMPS',min:0,max:300,major:50,minor:10,bands:[[M.irated,300,bad]]}:{label:'AMPS / PHASE',min:0,max:150,major:25,minor:5,bands:[[M.irated,150,bad]]});
+  G.N=makeGauge($('#gN'),M.key==='dc'?{label:'RPM ×1000',min:0,max:15000,major:3000,minor:1000,fmt:v=>v/1000,bands:[[M.nmin,M.nmax,ok],[M.nmax,15000,bad]]}:{label:'RPM ×1000',min:0,max:8000,major:1000,minor:250,fmt:v=>v/1000,bands:[[M.nmin,M.nmax,ok],[M.nmax*1.06,8000,bad]]});
+  G.F=M.key==='dc'?makeGauge($('#gF'),{label:'FIELD A',min:0,max:8,major:2,minor:0.5}):makeGauge($('#gF'),{label:'FREQ Hz',min:350,max:450,major:25,minor:5,bands:[[M.flo,M.fhi,ok],[350,M.flo,bad],[M.fhi,450,bad]]});
+  $('#thF').textContent=M.key==='dc'?'Field A':'Freq Hz';
+}
+
+/* ---------- rig drawing ---------- */
+function drawRig(){
+  const lf=S.load,steps=[0.25,0.5,0.75,1];
+  let s=`<svg viewBox="0 0 560 240" role="img" aria-label="Generator test bench schematic">
+   <rect x="0" y="196" width="560" height="44" fill="var(--panel)"/><line x1="0" y1="196" x2="560" y2="196" stroke="var(--line)"/>
+   <rect x="16" y="72" width="104" height="90" rx="8" fill="var(--machine)"/><text x="68" y="112" class="t" text-anchor="middle">DRIVE</text><text x="68" y="130" text-anchor="middle" style="fill:var(--panel)">variable speed</text>
+   <rect x="120" y="111" width="140" height="12" fill="var(--steel-d)"/>
+   <g id="coup"><circle cx="186" cy="117" r="24" fill="var(--steel)" stroke="var(--ink)"/>${[0,60,120].map(a=>`<line x1="186" y1="117" x2="${186+22*Math.cos(a*Math.PI/180)}" y2="${117+22*Math.sin(a*Math.PI/180)}" stroke="var(--ink)" stroke-width="3" transform="rotate(0)"/>`).join('')}</g>
+   <rect x="150" y="80" width="72" height="74" rx="6" fill="var(--guard)" fill-opacity=".25" stroke="var(--guard)" stroke-width="2" stroke-dasharray="4 3" id="guardR"/>
+   <text x="186" y="74" text-anchor="middle" id="guardT">guard</text>
+   <circle cx="226" cy="150" r="7" fill="var(--hl)"/><text x="226" y="176" text-anchor="middle">tacho</text>
+   <rect x="260" y="62" width="120" height="110" rx="10" fill="var(--machine)"/><text x="320" y="104" class="t" text-anchor="middle">${M.key==='dc'?'DC GEN':'AC GEN'}</text><text x="320" y="122" text-anchor="middle" style="fill:var(--panel)">${M.key==='dc'?'28 V · 200 A':'115 V · 400 Hz'}</text>
+   <g id="fan"><circle cx="355" cy="150" r="12" fill="var(--steel)" stroke="var(--ink)"/><line x1="343" y1="150" x2="367" y2="150" stroke="var(--ink)" stroke-width="3"/><line x1="355" y1="138" x2="355" y2="162" stroke="var(--ink)" stroke-width="3"/></g>
+   <rect x="262" y="200" width="116" height="34" rx="5" fill="var(--panel-2)" stroke="var(--ink)"/><text x="320" y="216" text-anchor="middle" style="fill:var(--ink);font-weight:600">${M.key==='dc'?'REGULATOR':'GCU'}</text><text x="320" y="229" text-anchor="middle">${S.reg==='bypass'?'bypassed':S.type==='solid'?'solid-state':S.type==='carbon'?'carbon pile':'vibrating contact'}</text>
+   <path class="w" d="M300 172 V200 M340 172 V200"/><text x="352" y="190" style="font-size:9px">field</text>
+   <path class="w" d="M380 82 H430"/><rect x="430" y="76" width="30" height="12" fill="var(--steel)" stroke="var(--ink)"/><text x="445" y="70" text-anchor="middle">shunt</text>
+   <path class="w" d="M460 82 H520 V96"/><path class="w" d="M380 152 H520 V180"/>
+   <circle cx="410" cy="117" r="15" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="410" y="122" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:13px">V</text><path class="w" d="M410 82 V102 M410 132 V152"/>
+   ${M.key==='ac'?`<rect x="470" y="70" width="22" height="24" rx="3" fill="${S.lc?'var(--ok)':'var(--bad)'}"/><text x="481" y="108" text-anchor="middle" style="font-size:9px">LC</text>`:''}
+   <rect x="500" y="96" width="44" height="84" rx="4" fill="var(--panel)" stroke="var(--ink)"/>
+   ${steps.map((st,i)=>`<rect x="506" y="${102+i*19}" width="32" height="14" rx="2" fill="${lf>=st-1e-6?(lf>1?'var(--bad)':'var(--hl)'):'var(--panel-2)'}" stroke="var(--ink)" stroke-width=".8"/>`).join('')}
+   <text x="522" y="192" text-anchor="middle">load bank</text>
+   ${S.I>0.5?`<path class="flow" style="--dur:${Math.max(.25,1.6-S.I/M.irated)}s" d="M380 82 H520 V96 M520 180 V152 H380"/>`:''}
+  </svg>`;
+  $('#rig').innerHTML=s;
+  $('#guardR').style.display=S.chk.guard?'':'none';$('#guardT').textContent=S.chk.guard?'guard fitted':'NO GUARD';$('#guardT').style.fill=S.chk.guard?'':'var(--bad)';
+}
+function animRig(dt){S.ang=(S.ang+S.N*dt*0.06)%360;const c=$('#coup'),f=$('#fan');if(c)c.setAttribute('transform',`rotate(${S.ang} 186 117)`);if(f)f.setAttribute('transform',`rotate(${S.ang} 355 150)`)}
+
+/* ---------- controls ---------- */
+$('#check').innerHTML=CHECK.map(([k,t])=>`<label><input type="checkbox" id="c_${k}">${t}</label>`).join('');
+CHECK.forEach(([k])=>$('#c_'+k).onchange=e=>{S.chk[k]=e.target.checked;if(k==='guard'&&!e.target.checked&&S.running){flash('bad','Guard removed while running: the drive has been stopped.');stopDrive()}drawRig();ui()});
+function startDrive(){const miss=CHECK.filter(([k])=>!S.chk[k]);if(miss.length){flash('bad','Cannot start: '+miss.map(m=>m[1].split(' ').slice(0,3).join(' ').toLowerCase()).join('; ')+'.');$('#gCheck').classList.add('focus');setTimeout(()=>$('#gCheck').classList.remove('focus'),1600);ui();return}
+  flashMsg=null;S.running=true;if(S.nset<500)S.nset=M.nrated;ui()}
+function stopDrive(){S.running=false;S.nset=0;ui()}
+$('#startBtn').onclick=startDrive;$('#stopBtn').onclick=stopDrive;
+$('#sN').oninput=e=>{S.nset=+e.target.value;ui()};
+$$('[data-n]').forEach(b=>b.onclick=()=>{S.nset=b.dataset.n==='min'?M.nmin:b.dataset.n==='max'?M.nmax:M.nrated;ui()});
+const LOADS=[0,0.25,0.5,0.75,1,1.25];
+function buildLoads(){$('#loads').innerHTML=LOADS.map(l=>`<button data-l="${l}" aria-pressed="false">${l*100}%<small>${(l*M.irated).toFixed(0)} A</small></button>`).join('');
+  $$('#loads button').forEach(b=>b.onclick=()=>setLoad(+b.dataset.l))}
+function setLoad(l){const jump=l-S.load;
+  if(jump>0.3&&S.N>1000)flash('warn','Apply load gradually. A big step load causes a large voltage dip and stresses the generator and drive.');
+  if(jump< -0.6&&S.N>1000)flash('warn','Load dumped in one step: watch the voltage overshoot on the strip chart. Remove load gradually.');
+  if(l>1)flash('bad',`125 % is above rated current (${M.irated} A). Do not exceed rated current except for a short overload test the manual allows.`);
+  S.load=l;ui()}
+seg('typeSeg','t',v=>{S.type=v;S.Ii=S.If;drawRig()});
+seg('regSeg','r',v=>{S.reg=v;S.manIf=S.If;$('#sIf').value=S.manIf;drawRig()});
+seg('toolSeg','x',v=>{S.tool=v});
+seg('modeSeg','m',v=>{M=MODES[v];resetRig()});
+function seg(id,a,fn){$$('#'+id+' button').forEach(b=>b.onclick=()=>{$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[a]);ui()})}
+function setSeg(id,a,v){$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x.dataset[a]===String(v)))}
+$('#sIf').oninput=e=>{S.manIf=+e.target.value;ui()};
+$$('[data-adj]').forEach(b=>b.onclick=()=>{
+  if(S.locked){flash('warn','The adjustment is locked and sealed. Break the seal only with authority, and re-seal after adjustment.');ui();return}
+  if(S.tool!=='ins'&&S.N>500){flash('bad','Use an insulated screwdriver to adjust live equipment. Select the insulated screwdriver first.');$('#toolSeg').scrollIntoView({block:'nearest'});ui();return}
+  flashMsg=null;S.vset=clamp(+(S.vset+ +b.dataset.adj*(M.key==='ac'?4:1)).toFixed(3),M.setLo,M.setHi);ui()});
+$('#lockBtn').onclick=()=>{S.locked=!S.locked;if(S.locked)flash(Math.abs(S.vset-M.vnom)<=M.tol?'ok':'warn',Math.abs(S.vset-M.vnom)<=M.tol?'Adjustment locked with locking wire and sealing compound. Record the setting on the log sheet.':'Locked, but the set point is outside limits. Unlock and adjust first.');ui()};
+$('#resetBtn').onclick=()=>{if(S.trip==='OVP'&&S.reg==='bypass'){flash('warn','Restore the regulator before resetting, or the over-voltage will recur.');ui();return}S.trip=null;S.lc=true;S.ovpT=0;S.fT=0;ui()};
+
+function resetRig(){flashMsg=null;Object.assign(S,{running:false,nset:0,N:0,If:0,Ii:0,load:0,reg:'on',type:'solid',vset:M.vset0,manIf:0,locked:false,trip:null,lc:true,hist:[],log:[],vAvg:0,iAvg:0});
+  setSeg('regSeg','r','on');setSeg('typeSeg','t','solid');$('#sN').max=M.nlimit;$('#sIf').max=M.ifmax;buildGauges();buildLoads();drawRig();renderLog();ui()}
+
+/* ---------- UI refresh ---------- */
+function ui(){
+  $('#startBtn').disabled=S.running;$('#stopBtn').disabled=!S.running;
+  $('#driveState').textContent=S.running?`Running → ${S.nset} rpm`:S.N>10?'Running down…':'Stopped';
+  $('#sN').value=S.nset;$('#oN').textContent=S.nset+' rpm';
+  $$('#loads button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===S.load));
+  $('#loadNote').textContent=`Each step is 25 % of rated: ${(M.irated*0.25).toFixed(0)} A${M.key==='ac'?' per phase':''} at ${M.vnom} V. Apply in steps, wait for the reading to settle, then record.`;
+  $('#manRow').hidden=S.reg!=='bypass';$('#oIf').textContent=S.manIf.toFixed(2)+' A';
+  $('#potRow').style.opacity=S.reg==='bypass'?.5:1;
+  $('#potKnob').style.transform=`rotate(${(S.vset-M.setLo)/(M.setHi-M.setLo)*270-135}deg)`;
+  $('#potSeal').setAttribute('opacity',S.locked?1:0);
+  $('#setTxt').textContent=`Set point ${S.vset.toFixed(2)} V`;$('#lockBtn').textContent=S.locked?'Unlock':'Lock & seal';$('#lockTxt').textContent=S.locked?'Locked':'';
+  $('#resetBtn').hidden=!(S.trip||(M.key==='ac'&&!S.lc));
+  drawRig();
+}
+
+/* ---------- instruments + status ---------- */
+function instruments(){
+  const inst=S.chk.inst;['gV','gA','gN','gF'].forEach(id=>$('#'+id).classList.toggle('off',!inst));
+  const k=0.12;S.disp.V+=(S.V-S.disp.V)*k;S.disp.A+=(S.I-S.disp.A)*k;S.disp.N+=(S.N-S.disp.N)*k;
+  const f=freq();S.disp.F+=((M.key==='dc'?S.If:(f||0))-S.disp.F)*k;
+  if(inst){G.V(S.disp.V,S.disp.V.toFixed(1)+' V');G.A(S.disp.A,S.disp.A.toFixed(0)+' A');G.N(S.disp.N,Math.round(S.disp.N)+' rpm');
+    G.F(M.key==='dc'?S.disp.F:Math.max(350,S.disp.F),M.key==='dc'?S.disp.F.toFixed(2)+' A':(f||0).toFixed(1)+' Hz');
+    $('#dvm').textContent=S.V.toFixed(3)+' V';$('#dvF').textContent=M.key==='dc'?`Field ${S.If.toFixed(2)} A`:`f ${(f||0).toFixed(1)} Hz`;$('#dvP').textContent=`P ${(M.key==='dc'?S.V*S.I/1000:3*S.V*S.I/1000).toFixed(1)} kW`}
+  else{[G.V,G.A,G.N,G.F].forEach(g=>g(0,'not connected'));$('#dvm').textContent='– – –';$('#dvF').textContent='';$('#dvP').textContent=''}
+  const st=[];
+  if(S.trip)st.push(['bad','TRIP']);
+  else if(S.N>M.nmin*0.97&&S.chk.inst)st.push(Math.abs(S.vAvg-M.vnom)<=M.tol?['ok','IN LIMITS']:['mid','OUT OF LIMITS']);
+  if(M.key==='ac')st.push(S.lc?['ok','LC CLOSED']:['bad','LC OPEN']);
+  if(S.locked)st.push(['n','SEALED']);
+  st.push([S.reg==='bypass'?'mid':'n',S.reg==='bypass'?'REG BYPASS':'REG ON']);
+  $('#status').innerHTML=st.map(([c,t])=>`<span class="chip ${c}">${t}</span>`).join('');
+  $('#msgs').innerHTML=messages().slice(0,3).map(([c,t])=>`<div class="msg ${c==='info'?'':c}">${t}</div>`).join('');
+}
+
+/* ---------- strip chart ---------- */
+const ch=$('#chart');
+function fit(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return d}
+function drawChart(){
+  const d=fit(ch),g=ch.getContext('2d'),W=ch.width,H=ch.height,l=46*d,r=50*d,t=10*d,b=22*d,pw=W-l-r,ph=H-t-b;
+  g.clearRect(0,0,W,H);
+  const vlo=M.key==='dc'?20:80,vhi=M.key==='dc'?34:135,Y=v=>t+(vhi-clamp(v,vlo,vhi))/(vhi-vlo)*ph,YI=i=>t+(1-clamp(i/(M.irated*1.3),0,1))*ph,X=tt=>l+(1-(S.t-tt)/30)*pw;
+  g.fillStyle=css('--ok-soft');g.fillRect(l,Y(M.vnom+M.tol),pw,Y(M.vnom-M.tol)-Y(M.vnom+M.tol));
+  g.strokeStyle=css('--line');g.lineWidth=d;g.beginPath();
+  const vt=M.key==='dc'?[20,24,28,32]:[80,95,110,125];vt.forEach(v=>{g.moveTo(l,Y(v));g.lineTo(l+pw,Y(v))});
+  for(let s=0;s<=30;s+=5){g.moveTo(l+s/30*pw,t);g.lineTo(l+s/30*pw,t+ph)}g.stroke();
+  g.fillStyle=css('--muted');g.font=`${10*d}px "JetBrains Mono",monospace`;g.textAlign='right';vt.forEach(v=>g.fillText(v+' V',l-5*d,Y(v)+4*d));
+  g.textAlign='left';[0,0.5,1].forEach(f=>g.fillText((f*M.irated).toFixed(0)+' A',l+pw+5*d,YI(f*M.irated)+4*d));
+  g.textAlign='center';g.fillText('−30 s',l,H-5*d);g.fillText('now',l+pw,H-5*d);
+  const H2=S.hist.filter(p=>S.t-p.t<=30);
+  if(H2.length>1){
+    g.strokeStyle=css('--muted');g.lineWidth=1.6*d;g.setLineDash([4*d,3*d]);g.beginPath();H2.forEach((p,i)=>{const x=X(p.t),y=YI(p.i);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.setLineDash([]);
+    g.strokeStyle=css('--accent');g.lineWidth=2.4*d;g.beginPath();H2.forEach((p,i)=>{const x=X(p.t),y=Y(p.v);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+    const last=H2[H2.length-1];g.fillStyle=css('--accent');g.beginPath();g.arc(X(last.t),Y(last.v),4*d,0,7);g.fill();
+  }
+  g.font=`600 ${11*d}px "JetBrains Mono",monospace`;g.textAlign='left';g.fillStyle=css('--accent');g.fillText('— volts',l+6*d,t+12*d);g.fillStyle=css('--muted');g.fillText('- - amps',l+80*d,t+12*d);
+}
+
+/* ---------- log sheet ---------- */
+function record(){
+  if(!S.chk.inst){flash('warn','Connect the instruments first (checklist).');ui();return}
+  const f=freq(),within=Math.abs(S.vAvg-M.vnom)<=M.tol;
+  const cond=S.N<50?'Stopped':S.load===0?'No load':`${S.load*100}% load`;
+  S.log.push({cond:cond+(S.reg==='bypass'?' (reg bypassed)':''),N:Math.round(S.N),load:S.load,V:S.vAvg,I:S.iAvg,x:M.key==='dc'?S.If:f,ok:within,reg:S.reg});renderLog()}
+$('#recBtn').onclick=record;$('#recBtn2').onclick=record;$('#clrBtn').onclick=()=>{S.log=[];renderLog()};
+function renderLog(){
+  const tb=$('#log');
+  tb.innerHTML=S.log.length?S.log.map((r,i)=>`<tr><td>${i+1}</td><td>${r.cond}</td><td>${r.N}</td><td>${r.load*100}%</td><td>${r.V.toFixed(2)}</td><td>${r.I.toFixed(1)}</td><td>${M.key==='dc'?r.x.toFixed(2):(r.x||0).toFixed(1)}</td><td class="${r.ok?'ok':'bad'}">${r.ok?'✓':'✗'}</td></tr>`).join(''):'<tr><td colspan="8" class="empty">No readings yet. Wait for the reading to settle, then press Record reading.</td></tr>';
+  const near=r=>Math.abs(r.N-M.nrated)<=M.nrated*0.05&&r.reg==='on';
+  const nl=[...S.log].reverse().find(r=>near(r)&&r.load===0),fl=[...S.log].reverse().find(r=>near(r)&&r.load===1);
+  $('#regCalc').innerHTML=nl&&fl?`<div><b>Voltage regulation at rated speed</b></div><div>Reg % = (VNL − VFL) / VFL × 100 = (${nl.V.toFixed(2)} − ${fl.V.toFixed(2)}) / ${fl.V.toFixed(2)} × 100 = <b>${((nl.V-fl.V)/fl.V*100).toFixed(2)} %</b></div><div>A good regulator keeps this close to 0 %. Bypass the regulator and repeat to compare.</div>`
+    :`<div><b>Voltage regulation:</b> record a <b>no-load</b> and a <b>100 % load</b> reading at rated speed (${M.nrated} rpm) with the regulator on, and the result is worked out here.</div>`;
+}
+
+/* ---------- procedure ---------- */
+function focus(id){$$('.focus').forEach(e=>e.classList.remove('focus'));const e=$('#'+id);if(e){e.classList.add('focus');setTimeout(()=>e.classList.remove('focus'),2400)}}
+const tick=keys=>{keys.forEach(k=>{S.chk[k]=true;$('#c_'+k).checked=true})};
+const STEPS=[
+ ['Mount the generator on the test rig, connect the drive and the regulator/GCU as per wiring diagram.','Tick the first checklist item.',()=>{resetRig();CHECK.forEach(([k])=>{S.chk[k]=false;$('#c_'+k).checked=false});focus('gCheck')}],
+ ['Connect voltmeter across output terminals, ammeter in series with load, and tachometer/frequency meter.','Instruments connected. Complete the safety items too.',()=>{tick(['wire','inst']);focus('gCheck')}],
+ ['Start the drive and bring the generator to rated speed; record no-load voltage.','Running at rated speed, no load. Press Record.',()=>{tick(CHECK.map(c=>c[0]));S.load=0;S.nset=M.nrated;S.running=true;focus('gDrive')}],
+ ['Check regulated voltage; if out of limits, adjust the voltage adjust potentiometer slowly to obtain the specified value (e.g. 28.5 V DC).','Select the insulated screwdriver, then use the fine buttons.',()=>{tick(CHECK.map(c=>c[0]));S.running=true;S.nset=M.nrated;S.load=0;S.locked=false;S.vset=M.vset0;focus('gReg')}],
+ ['Apply load in steps (25%, 50%, 75%, 100%) and record voltage, current and speed at each step.','Start at 25 %. Record at each step.',()=>{tick(CHECK.map(c=>c[0]));S.running=true;S.nset=M.nrated;if(Math.abs(S.vset-M.vnom)>M.tol)S.vset=M.vnom;S.load=0.25;focus('gLoad')}],
+ ['Vary speed between minimum and maximum operating rpm at constant load; verify voltage remains within limits.','75 % load. Use the Minimum and Maximum buttons.',()=>{tick(CHECK.map(c=>c[0]));S.running=true;if(Math.abs(S.vset-M.vnom)>M.tol)S.vset=M.vnom;S.load=0.75;S.nset=M.nmin;focus('gDrive')}],
+ ['Remove load gradually and check for voltage overshoot.','100 % load. Step down one stage at a time, watching the chart.',()=>{tick(CHECK.map(c=>c[0]));S.running=true;S.nset=M.nrated;if(Math.abs(S.vset-M.vnom)>M.tol)S.vset=M.vnom;S.load=1;focus('pChart')}],
+ ['Lock/seal the adjustment, reduce speed and stop the drive.','Press Lock & seal, then Stop drive.',()=>{S.load=0;focus('gReg')}],
+ ['Record all readings and calculate voltage regulation % = (VNL – VFL)/VFL × 100.','Needs no-load and 100 % readings at rated speed.',()=>{focus('pLog');$('#pLog').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}]
+];
+$('#steps').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><span>${s[0]}<em>${s[1]}</em></span></button></li>`).join('');
+$$('#steps button').forEach(b=>b.onclick=()=>{$$('#steps button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','step');STEPS[+b.dataset.i][2]();ui()});
+
+/* ---------- quiz ---------- */
+const QZ=[
+ ['Why does an aircraft generator need a voltage regulator?',['To change frequency','Engine speed and load vary, so field current must be adjusted to keep output voltage constant','To start the engine','To charge the battery only'],1,'E = kΦN. When speed or load changes, the regulator changes Φ by changing field current.'],
+ ['VNL = 28.9 V and VFL = 28.3 V. What is the voltage regulation?',['0.6 %','2.12 %','2.08 %','21.2 %'],1,'(28.9 − 28.3) / 28.3 × 100 = 2.12 %.'],
+ ['With the regulator bypassed (fixed field), doubling the speed will:',['Halve the voltage','Roughly double the voltage','Not change the voltage','Reverse the polarity'],1,'With Φ fixed, E is proportional to N.'],
+ ['In a carbon-pile regulator, the field resistance is changed by:',['Moving a sliding contact','Changing the pressure on a stack of carbon discs','Switching transistors','Changing frequency'],1,'More pressure gives lower resistance and more field current.'],
+ ['Why is an insulated screwdriver used for the voltage adjustment?',['It is more accurate','The regulator is live while the generator runs; insulation protects you and prevents shorts','It is required for torque','To avoid scratching the pot'],1,'Adjustment is made with the generator running and loaded.'],
+ ['When load is suddenly removed, the voltage briefly:',['Drops to zero','Rises above the set value (overshoot) until the regulator reduces the field','Stays exactly constant','Reverses'],1,'The I × Ra drop disappears at once; the field takes time to decay.'],
+ ['For an AC generator without a CSD on the test rig, what happens to frequency when speed changes?',['Nothing','It changes in proportion: f = P × N / 120','It doubles','The GCU corrects it'],1,'Voltage can be regulated by the field, but frequency depends only on speed. That is why aircraft use a CSD / IDG.']
+];
+let score=0,ans=0;
+$('#quiz').innerHTML=QZ.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><p class="fb" hidden></p></div>`).join('');
+$$('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.dataset.done)return;q.dataset.done=1;ans++;const d=QZ[+q.dataset.i],ok=+b.dataset.j===d[2];if(ok)score++;
+  b.classList.add(ok?'right':'wrong');q.querySelectorAll('button')[d[2]].classList.add('right');const fb=q.querySelector('.fb');fb.hidden=false;fb.textContent=(ok?'Correct. ':'Not quite. ')+d[3];
+  $('#score').textContent=`${score} / ${QZ.length}`+(ans===QZ.length?(score===QZ.length?' · Excellent':' · Review and retry'):'')}));
+
+/* ---------- loop ---------- */
+resetRig();
+let last=performance.now(),acc=0,uiT=0,hT=0;
+function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;
+  const n=20;for(let i=0;i<n;i++)simStep(dt/n);
+  S.t+=dt;S.vAvg+=(S.V-S.vAvg)*Math.min(1,dt/0.4);S.iAvg+=(S.I-S.iAvg)*Math.min(1,dt/0.4);
+  hT+=dt;if(hT>0.05){hT=0;S.hist.push({t:S.t,v:S.V,i:S.I});if(S.hist.length>800)S.hist.shift()}
+  animRig(dt);instruments();drawChart();
+  uiT+=dt;if(uiT>0.5){uiT=0;const fl=$('.rig .flow');const want=S.I>0.5;if(!!fl!==want)drawRig();if(fl&&want)fl.style.setProperty('--dur',Math.max(.25,1.6-S.I/M.irated)+'s');
+    if(M.key==='ac'){const lc=$('#rig rect[x="470"]');if(lc)lc.setAttribute('fill',S.lc?'var(--ok)':'var(--bad)')}$('#resetBtn').hidden=!(S.trip||(M.key==='ac'&&!S.lc));$('#driveState').textContent=S.running?`Running → ${S.nset} rpm`:S.N>10?'Running down…':'Stopped'}
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const rebuild=()=>{buildGauges();drawRig()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',rebuild);
+new MutationObserver(rebuild).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 10.1: Regulatory Framework | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 10.1: Regulatory Framework</h1>
+  <p>DGCA AME Module 10 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m10-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=10" style="color:#fff">Module 10</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 85 old DGCA questions on Regulatory Framework, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "10.1-1", "name": "ICAO and the Chicago Convention", "car": "CAR 66-10.1", "qs": [{"q": "'Chicago International Convention'", "o": ["7\" December 1944", "7 December 1934", "7\" January 1944"], "a": 0, "l": "L2", "e": "The Convention on International Civil Aviation (the Chicago Convention) was signed at Chicago on 7 December 1944 by 52 States and came into force on 4 April 1947, the date ICAO came into being. India is a founder signatory, so its Aircraft Rules and every CAR are framed to meet the Convention's Standards and Recommended Practices (SARPs) in the 19 Annexes; for example CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 7.4 issues the C of R \"in accordance with Article 29 of the ICAO Convention\"."}, {"q": "Guidance on applying human factors principles is found in the Human Factors Training Manual, which is", "o": ["ICAO Doc 9683", "ICAO Doc 3986", "ICAO Doc 6893", "ICAO Doc 9638"], "a": 0, "l": "L2", "e": "ICAO Doc 9683 is the Human Factors Training Manual. It gives guidance on applying human factors principles in maintenance and operations, and it is the source document behind Module 9 and the human factors training required by CAR-145 (Issue 3, Rev 2, Nov 2026) for maintenance staff. Docs 3986, 6893 and 9638 are distractors made by jumbling the digits."}, {"q": "Annex 8 of ICAO is concerned with", "o": ["A/c operation", "Personnel recruitment", "A/w of a/c"], "a": 2, "l": "L2", "e": "ICAO Annex 8 is \"Airworthiness of Aircraft\". It sets the standards for type certification, certificates of airworthiness and continuing airworthiness, and the State of Registry's duties. Aircraft operation is Annex 6 and personnel licensing (not recruitment) is Annex 1. In India Annex 8 is implemented through Rules 49-60 of the Aircraft Rules 1937 and the airworthiness CARs (Section 2), e.g. CAR Sec 2 Series F Part III on the C of A."}, {"q": "ICAO annex 7 is talks about", "o": ["Registration of aircraft", "Operations", "Investigations of accidents", "None"], "a": 0, "l": "L2", "e": "ICAO Annex 7 is \"Aircraft Nationality and Registration Marks\". CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 1.3 states that its registration requirements comply with the Aircraft Rules and ICAO Annex 7. Operations are in Annex 6 and accident investigation in Annex 13."}, {"q": "The procedure for registration of a/c is given in annexure", "o": ["ICAO ANNEX 8", "ICAO ANNEX 7", "ICAO annex 6", "Annex 1"], "a": 1, "l": "L2", "e": "Registration of aircraft and the nationality and registration marks come from ICAO Annex 7. India gives effect to it through Rules 30 to 37A of the Aircraft Rules 1937 and CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026), which says in para 1.3 that it complies with the Aircraft Rules and Annex 7. Annex 8 is airworthiness, Annex 6 operations and Annex 1 personnel licensing."}]}, {"id": "10.1-2", "name": "Registration and nationality marks", "car": "CAR 66-10.1", "qs": [{"q": "Mark the correct statement", "o": ["A glider is a power driven, lighter than air aircraft", "An airship is a power driven, heavier than air aircraft", "An amphibian is a power driven, heavier than air aircraft", "None of the above"], "a": 2, "l": "L2", "e": "CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 2 defines an aeroplane as a power-driven heavier-than-air aircraft, and an amphibian is a type of aeroplane (Table 1 classification), so C is correct. A glider is a NON-power-driven HEAVIER-than-air aircraft (para 2(t)) and an airship is a power-driven LIGHTER-than-air aircraft (para 2(r)), so A and B are both wrong."}, {"q": "Mark the correct statement", "o": ["Rule 134 covers scheduled air transport services", "Rule 134A covers scheduled air transport services", "Rule 133A covers scheduled air transport services"], "a": 0, "l": "L1", "e": "Rule 134 of the Aircraft Rules 1937 governs scheduled air transport services (the Scheduled Operator's Permit); CAR-145 (Issue 3, Rev 2, Nov 2026) and CAR-M still refer to operators \"holding a permit under Rule 134\". Rule 134A covers non-scheduled services and Rule 133A is the power to issue CARs. Note: from 1 Jan 2027 the Bharatiya Vayuyan Niyam 2026 replace the 1937 Rules, but the current CARs and the exam still use the 1937 rule numbers."}, {"q": "Mark the in-correct statement", "o": ["All maintenance work on aircraft engaged in public transport operation shall be performed by approved organization", "All work performed by approved organization shall be regulated by QC organization", "The CAR is issued under the provision of Aircraft act 133 A of 1934", "The Airworthiness oversight and safety regulation are applicable to schedule operator"], "a": 2, "l": "L2", "e": "Statement C is the incorrect one: CARs are issued under Rule 133A of the Aircraft Rules 1937 (made under the Aircraft Act 1934), not under any \"section 133A\" of the Act. Every current CAR repeats this, e.g. CAR Sec 2 Series X Part VII (Issue 2, Rev 10, Dec 2025) para 1.2 \"issued under the provision of Rule 133A of the Aircraft Rules, 1937\". Statements A, B and D are correct: maintenance of public transport aircraft is done by approved organisations (Rule 133B / CAR-145) under a quality system."}, {"q": "Application for C OF R", "o": ["CA form 28", "CA form 29", "CA form 25"], "a": 0, "l": "L2", "e": "The application for a Certificate of Registration is made on form CA-28. CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 3.5 says the owner applies \"in the prescribed form CA-28 (Appendix A)\" at least 5 working days (outright purchase) or 10 working days (lease) before the expected date of issue, with the fee paid on the eGCA portal. CA-25 is the C of A application."}, {"q": "Application for Registration", "o": ["CA 25", "CA 28", "FORM 28"], "a": 1, "l": "L2", "e": "Registration is applied for on form CA-28, CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 3.5 and Appendix A (CA-28 Revised 2015). The same form is used again by a new owner after a change of ownership (para 5.2). Option C \"Form 28\" is not the DGCA form designation; CA-25 is for the C of A."}, {"q": "C OF R duplicate", "o": ["10% fee payable of original fee", "20 % fee payable of original fee", "50% fee payable of original fee"], "a": 0, "l": "L1", "e": "A duplicate C of R is issued on payment of a fee equal to 10% of the original registration fee prescribed under the Aircraft Rules. Under the latest CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 8, the owner applies to the Regional Airworthiness Office with an affidavit and a copy of the police FIR (if lost), or with the mutilated certificate, plus the prescribed fee."}, {"q": "C OF R lost/destroyed", "o": ["Duplicated thereof may be issued on payment of 10% of the payable", "For lost duplicate is issued", "For destroyed temporary C OF R is issued"], "a": 0, "l": "L2", "e": "If a C of R is lost or mutilated a DUPLICATE is issued on payment of the prescribed fee (10% of the original fee). CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 8.1 (lost: affidavit + FIR copy + fee) and para 8.2 (mutilated: return the mutilated certificate + fee). A TEMPORARY C of R is something different: it is only for ferrying an imported aircraft to India by air (para 6)."}, {"q": "Fee for a duplicate certificate of registration is", "o": ["10%", "25%", "50%", "20%"], "a": 0, "l": "L2", "e": "The fee for a duplicate C of R is 10% of the original registration fee. CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 8 requires the application to the Regional Airworthiness Office with the \"prescribed fee\", which is this 10% under the Aircraft Rules fee provisions."}, {"q": "Fees for c of R is given in accordance to", "o": ["MTOW", "Seating capacity", "Both a & b", "None"], "a": 0, "l": "L1", "e": "Registration fees are prescribed in the Aircraft Rules (Rule 35, referred to in CAR Sec 2 Series F Part I Issue II, Rev 14, para 3.5(xi)) on a scale based on the aircraft's all-up weight, i.e. its maximum take-off weight (MTOW). Seating capacity does not decide the fee. The fee is now paid through the eGCA portal with the CA-28 application."}, {"q": "For category B by a company or corporation", "o": ["Registered and having its principal place of business within India", "Registered elsewhere than in India and carry on business in India", "Both A and B"], "a": 1, "l": "L1", "e": "CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 3.1: Category B is an aircraft wholly owned by (i) persons resident in or carrying on business in India who are not citizens of India, or (ii) a company or corporation registered elsewhere than in India and carrying on business in India. A company registered and having its principal place of business within India (option A) is Category A."}, {"q": "MTCS", "o": ["Temporary C Of R for purpose of bringing the aircraft by air", "Valid till first landing at custom aerodrome in India", "Both A and B", "Tem c of r is valid for 1yr"], "a": 2, "l": "L2", "e": "CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 6: when registration is applied for before import, for the purpose of bringing the aircraft by air, a temporary C of R may be granted under Rules 30 and 31, and para 6.1 says it is valid only until the first landing at a customs aerodrome in India. So both A and B are true; it is not valid for one year. It must then be surrendered with the regular application (para 6.2)."}, {"q": "MTCS", "o": ["Nationality marks are group of characters affixed on aircraft surface to identify the country to which the aircraft belongs", "Registration marks is a group of characters affixed on aircraft structure to identify the country", "Nationality mark is a group of characters affixed on aircraft surface to identify the operator", "ATA"], "a": 0, "l": "L2", "e": "CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 2(a): the nationality or common mark is \"a group of characters affixed on aircraft surface to identify the country to which the aircraft belongs\" (\"VT\" for India). The registration mark (para 2(b)) follows the nationality mark and identifies the particular aircraft, so B and C are wrong."}, {"q": "MTCS", "o": ["Nationality mark shows exact country of aircraft", "Registration mark shows country of aircraft", "Registration marking identified nationality marking", "ATA"], "a": 0, "l": "L2", "e": "Per CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 2, the nationality mark (VT) identifies the country the aircraft belongs to, while the registration mark (the three letters after the hyphen, para 11.1) identifies the individual aircraft. So only A is correct."}, {"q": "On an unmanned free balloon , registration marking shall be on", "o": ["Two opposite sides", "Under surface", "Identification plate", "None"], "a": 2, "l": "L2", "e": "CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 11.2(i)(e): on unmanned free balloons the marks shall appear on the identification plate, and para 14 requires that plate to be fixed conspicuously to the exterior of the payload. Two diametrically opposite places is the rule for manned spherical balloons (para 11.2(i)(b))."}, {"q": "Registration of an aircraft is cancelled by DGCA if", "o": ["Registration was done by furnishing false information", "The lease period is expired for leased aircraft", "As at a) & b)", "The C of R is lost by the operator"], "a": 2, "l": "L2", "e": "CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 9.1 lets DGCA cancel registration if it was obtained by furnishing false information (ii), or if the lease of an aircraft registered under para 3.1(iv) has expired or been terminated (vi), among other grounds. Losing the C of R is not a ground; a duplicate is issued instead (para 8). New in the current revision: registration can also be cancelled if the C of A has expired for five years or more (para 9.1(vii))."}, {"q": "Temporary C of R valid upto", "o": ["Until the aircraft is issued with regular registration", "Till the first landing in custom aerodrome", "Till it return to main base", "Both (b) and (c)"], "a": 1, "l": "L2", "e": "CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 6.1: the temporary C of R \"will be valid only until the first landing at a customs aerodrome in India\". It is then surrendered with the application for regular registration (para 6.2)."}, {"q": "The nationality and registration mark should be affixed on the aircraft in accordance with", "o": ["Rule 5", "Rule 37", "Rule 30", "Rule 15"], "a": 1, "l": "L2", "e": "Rule 5 of the Aircraft Rules 1937 forbids flying an aircraft unless it bears its nationality and registration marks \"affixed or painted thereon in accordance with Rule 37\", as quoted in CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 1.1. The detailed location and size of the marks are in paras 11 and 12 of that CAR. (Rule 30 is registration, Rule 15 the C of A.)"}, {"q": "The registration of an aircraft registered in India may be canceled at any time", "o": ["The registration has been obtained bu furnished false information", "The aircraft has been destroyed (or) permanently with drawn from use", "The lease in respect of aircraft is expired", "ATA"], "a": 3, "l": "L2", "e": "All three are grounds in CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 9.1: registration obtained by false information (ii), aircraft destroyed or permanently withdrawn from use (iv), and expiry or termination of the lease of a leased aircraft (vi). Other grounds are non-conformity with para 3.1, better registered in another country, public interest, and C of A expired for five years or more (vii)."}, {"q": "What is true about temporary C of R", "o": ["It is valid for 1 year", "It is valid upto first landing at custom aerodrome", "Short limited period", "ATA"], "a": 1, "l": "L2", "e": "CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 6.1: a temporary C of R is valid only until the first landing at a customs aerodrome in India. It is not valid for one year."}, {"q": "When CofR destroy or lost then issued", "o": ["Duplicate CofR", "Temporary CofR", "Only a is correct"], "a": 0, "l": "L2", "e": "When a C of R is lost or mutilated a duplicate C of R is issued: CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 8.1 (lost, with affidavit and FIR copy) and 8.2 (mutilated). A temporary C of R (para 6) is only for flying an imported aircraft to India before regular registration."}, {"q": "Application for regn. of an aircraft should contain", "o": ["Nationality of the owners", "Seating accommodation", "Manufacturers serial no", "All above"], "a": 3, "l": "L2", "e": "Form CA-28 (Appendix A of CAR Sec 2 Series F Part I, Issue II, Rev 14, 30 Oct 2026) asks for the manufacturer's serial number (item 3), seating accommodation for crew and passengers (item 5) and the names and nationalities of the owners or directors (item 12), along with MTOW, engines and history. So all of the above."}, {"q": "What is the period of validity for a Certificate of Registration?", "o": ["Until a change of ownership or maintenance arrangements", "Until a change of ownership", "The same as for the aircrafts C of A"], "a": 1, "l": "L2", "e": "The exam answer is \"until a change of ownership\": on a sale the registered owner must notify DGCA (Rule 33) and the new owner must re-apply on CA-28; until then nobody may fly the aircraft without DGCA permission (CAR Sec 2 Series F Part I, Issue II, Rev 14, 30 Oct 2026, paras 5.1-5.3). Note the latest CAR also states (para 7.3, 7.5) that the C of R is valid till the date indicated on it, and for a leased aircraft only while the lease is in force (para 7.6). It is not linked to the C of A."}, {"q": "When a Certificate of Registration is lost:", "o": ["A duplicate C of R is issued on application with an affidavit and copy of the FIR", "A temporary C of R is issued", "A fresh registration with new marks is required", "The aircraft must be deregistered"], "a": 0, "l": "L1", "e": "CAR Section 2 Series F Part I (Rev 14): if the C of R is lost or mutilated, the owner applies for a duplicate C of R, with an affidavit and (for loss) a copy of the police FIR."}]}, {"id": "10.1-3", "name": "Aircraft Act and Aircraft Rules 1937", "car": "CAR 66-10.1", "qs": [{"q": "Minimum age for sole control of aircraft according to IAR 28", "o": ["15 yr", "18 yr", "16yr"], "a": 2, "l": "L2", "e": "Under the Aircraft Rules 1937 a person must be at least 16 years old to fly an aircraft solo (sole control, e.g. as a student pilot). Note: from 1 Jan 2027 the Bharatiya Vayuyan Niyam 2026 replace the 1937 Rules, but the exam and current CARs still use the 1937 rule numbers."}, {"q": "Which aircraft rule specifies procedure of fuelling aircraft?", "o": ["25/1937", "25A/1937", "25B/1937", "25A/1934"], "a": 1, "l": "L2", "e": "Rule 25A of the Aircraft Rules 1937 covers fuelling of aircraft (no fuelling with engines running, no persons on board except as permitted, fire precautions). The detailed procedures are in CAR Sec 2 Series H Part II \"Aircraft Fuelling Procedures\" (Issue II, 29 Sep 2015). Rule 25 is smoking in aircraft."}, {"q": "Any power or duty conferred or imposed by the Aircraft Rules on the Central Government may be exercised or discharged by authorised officers under Rule", "o": ["3A", "3B", "3"], "a": 0, "l": "L1", "e": "Rule 3A of the Aircraft Rules 1937 allows any power or duty conferred on the Central Government by the Rules to be exercised or discharged by an officer it authorises (e.g. the DGCA). Note: from 1 Jan 2027 the Bharatiya Vayuyan Niyam 2026 replace the 1937 Rules."}, {"q": "IAR 60 (2) authorise DGCA to:", "o": ["Specify the standard of balloons maintenance", "Specify the standard of glider maintenance", "Specify the standard of aircraft maintenance", "None of the above"], "a": 2, "l": "L2", "e": "Rule 60 of the Aircraft Rules 1937 deals with maintenance and certification; sub-rule (2) empowers the DGCA to specify the standards of maintenance of aircraft. These standards are laid down through CARs, mainly CAR-M (Issue 3, Rev 1, July 2026) and CAR-145 (Issue 3, Rev 2, Nov 2026)."}, {"q": "CARs are issued by DGCA under rule", "o": ["133 A", "133 B", "133 C", "133 D"], "a": 0, "l": "L2", "e": "CARs are issued under Rule 133A of the Aircraft Rules 1937, which lets the DGCA issue directions (CARs, AICs, NOTAMs etc.) to ensure safety of aircraft operations. Every current CAR states this, e.g. CAR Sec 2 Series X Part VII (Issue 2, Rev 10) para 1.2 and CAR Sec 2 Series C Part I (Rev 9, Feb 2026). Rule 133B is approval of organisations and 133C fees."}, {"q": "Section 10 of the Aircraft Act 1934 deals with", "o": ["Penalty for act in contravention of rule made under this Act", "Penalty for flying so as to cause danger", "Penalty for failure to comply with directions issued under section 5A"], "a": 0, "l": "L2", "e": "Section 10 of the Aircraft Act 1934 prescribes the penalty for acting in contravention of rules made under the Act (and of directions). Note: the Aircraft Act 1934 was replaced by the Bharatiya Vayuyan Adhiniyam 2024 with effect from 1 Jan 2025; the exam still uses the 1934 section numbers."}, {"q": "Section 14 of the Aircraft Act 1934 deals with", "o": ["Penalty for abetment of offences and attempted offences", "Power of court to order forfeiture", "Rules to be made after publication"], "a": 2, "l": "L2", "e": "Section 14 of the Aircraft Act 1934 requires that rules be made after previous publication (draft rules are published for comments first). The other options (abetment penalty, forfeiture by court) are separate sections. Note: the Act was replaced by the Bharatiya Vayuyan Adhiniyam 2024 from 1 Jan 2025."}, {"q": "Section 6 of the Aircraft Act 1934 deals with", "o": ["Power of central govt. to make rules for investigation", "Power of central govt. to make orders in emergency", "Power to detain aircraft"], "a": 1, "l": "L2", "e": "Section 6 of the Aircraft Act 1934 gives the Central Government power to make orders in an emergency (in the interest of public safety it may cancel licences, prohibit flying, take possession of aircraft). Section 7 covers investigation rules and section 8 detention of aircraft. Note: replaced by the Bharatiya Vayuyan Adhiniyam 2024 from 1 Jan 2025."}, {"q": "Section 5 of the Aircraft Act states", "o": ["Power to make orders in emergency", "Power to make rules", "Power to issue directions"], "a": 1, "l": "L2", "e": "Section 5 of the Aircraft Act 1934 gives the Central Government power to make rules regulating manufacture, possession, use, operation, sale, import and export of aircraft; the Aircraft Rules 1937 were made under it. Section 5A is the power to issue directions and section 6 emergency orders. Note: replaced by the Bharatiya Vayuyan Adhiniyam 2024 from 1 Jan 2025."}, {"q": "Smoking in aircraft comes under rule", "o": ["Rule 24A", "25A", "25", "24"], "a": 2, "l": "L2", "e": "Rule 25 of the Aircraft Rules 1937 deals with smoking in aircraft (smoking prohibited where notices are displayed and during fuelling etc.). Rule 25A is fuelling of aircraft. Note: from 1 Jan 2027 the Bharatiya Vayuyan Niyam 2026 replace the 1937 Rules."}, {"q": "Who has power to exempt rule", "o": ["DGCA", "JDGCA", "Central government /authorized person by them", "ATA"], "a": 2, "l": "L2", "e": "Exemption from the Aircraft Rules is granted under Rule 160 by the Central Government (or an officer it authorises, Rule 3A), by general or special order. DGCA exercises this only as the authorised officer, so C is correct."}, {"q": "Rule 19 of the Aircraft Rules 1937 deals with", "o": ["Cancellation, suspension of licenses", "Endorsement of licenses certificates", "Authorization and approval", "All"], "a": 3, "l": "L2", "e": "Rule 19 of the Aircraft Rules 1937 empowers the cancellation, suspension or endorsement of licences, certificates, authorisations and approvals (for example after a violation), so all the options are covered. Its effect is seen in CAR-66 (Issue III, Rev 3, Oct 2026) on suspension and revocation of AME licences."}, {"q": "IAR 7 states", "o": ["Documents to be carried on board", "Carriage CCL", "Carriage ECL", "None"], "a": 0, "l": "L2", "e": "Rule 7 of the Aircraft Rules 1937 deals with documents to be carried on board. CAR Sec 2 Series X Part VII (Issue 2, Rev 10, Dec 2025) para 1.1 quotes sub-rule (2) of Rule 7 and para 2.1 lists the documents: C of R, C of A, ARC, noise certificate, AOC, crew licences, radio licence, journey log book, Operations Manual, MEL, Flight Manual, CRS and more. CCL and ECL are covered by Rule 7B."}, {"q": "In case of General safety No person shall, act in any manner, either directly or indirectly, so as to", "o": ["Endanger safety and security of an aircraft or aircraft operation;", "Cause interference with the normal functioning of any facility established for the safe and secure operation of aircraft; or", "Obstruct or distract the functioning of any person entrusted with any responsibility towards ensuring safe and secure operation of aircraft", "ALL"], "a": 3, "l": "L2", "e": "The general safety provision of the Aircraft Rules 1937 prohibits any act, direct or indirect, that endangers the safety and security of an aircraft or its operation, interferes with facilities for safe and secure operation, or obstructs or distracts persons responsible for safe operation. All three listed acts are prohibited."}, {"q": "No person shall operate air transport service ( non schedule) unless it holds non scheduled operators permit as per rule", "o": ["Rule 134", "Rule 134A", "Rule 140", "Both Rule 1333A"], "a": 1, "l": "L2", "e": "Non-scheduled air transport services require a Non-Scheduled Operator's Permit under Rule 134A of the Aircraft Rules 1937. Scheduled services are under Rule 134. CAR CAO (Issue 1, Rev 1, July 2026) and CAR-M refer to operators holding permits under these rules. Note: from 1 Jan 2027 the Bharatiya Vayuyan Niyam 2026 replace the 1937 Rules."}, {"q": "Requirement for grant of permit for scheduled operations is reflected in .... Of a/c rule 1937", "o": ["Rule 134", "Rule 134 A", "Schedule XI", "All"], "a": 0, "l": "L2", "e": "The permit for scheduled air transport services is granted under Rule 134 of the Aircraft Rules 1937 (Schedule XI gives the requirements to be met). CAR-145 (Issue 3, Rev 2, Nov 2026) refers to \"operator holding a permit under Rule 134\". Rule 134A is non-scheduled operations."}, {"q": "Rule 134A defines", "o": ["Non-scheduled operator", "Scheduled operator", "Aerodrome", "Both A and B"], "a": 0, "l": "L2", "e": "Rule 134A of the Aircraft Rules 1937 deals with non-scheduled air transport services (the NSOP). Rule 134 deals with scheduled services. Note: from 1 Jan 2027 the Bharatiya Vayuyan Niyam 2026 replace the 1937 Rules (foreign non-scheduled services move to new Rule 184)."}, {"q": "According to IAR 59A, MTCS which is most appropriate ?", "o": ["The DGCA prohibit an a/c which suffers major damage in Indian territory after getting approval from the state of registry of the a/c", "The state of registration of a/c or a/w authority of the country of registration will notify DGCA that the damage can ascertain & removed", "The a/c must be permitted to fly without passenger to place where it can be restored to a/w condition by DGCA after receiving notification from the state of registry of a/c", "Both b&c are correct"], "a": 3, "l": "L2", "e": "Rule 59A of the Aircraft Rules 1937 deals with foreign-registered aircraft that suffer damage in India: DGCA may prohibit further flight; the State of Registry (or its airworthiness authority) notifies DGCA about the damage and its assessment; DGCA may then permit the aircraft to fly without passengers or cargo to a place where it can be restored to airworthy condition. So both B and C are correct; DGCA does not need the State of Registry's approval to prohibit the flight (A wrong)."}, {"q": "Aircraft rules 7 B specifies that all radian registered aircrafts shall carry on board", "o": ["First Aid kit and Physicians kit", "Cockpit check list & emergency check list", "Up dated CAR", "Flight manual"], "a": 1, "l": "L2", "e": "Rule 7B of the Aircraft Rules 1937 requires every Indian-registered aircraft to carry the cockpit check list and emergency check list. CAR Sec 2 Series X Part VII (Issue 2, Rev 10, Dec 2025) para 2.1(xiii) repeats this (\"Cockpit and Emergency Check List unless these form part of Flight Manual carried on board\") and the checklists for take-off, cruise and landing must be displayed in the cockpit."}, {"q": "Certificate of Airworthiness is issued by DGCA vide", "o": ["Rule 13 of Aircraft rules 1937", "Rule 60 of Aircraft rules 1937", "Rule 50 of Aircraft rules 1937", "Rule 5 of Aircraft rules 1937"], "a": 2, "l": "L2", "e": "The C of A is issued (or an existing one rendered valid) by DGCA under Rule 50 of the Aircraft Rules 1937. The procedure is in CAR Sec 2 Series F Part III (Issue II, Rev 6, Oct 2026). Rule 15 only says an aircraft must not fly without a valid C of A; Rule 60 is maintenance and Rule 5 registration marks."}, {"q": "DGCA can prohibit the flight registered foreign , when operation in India suffered major defect /damage", "o": ["Rule 59", "Rule 61", "Rule 59 A", "Rule 53"], "a": 2, "l": "L2", "e": "Rule 59A of the Aircraft Rules 1937 empowers DGCA to prohibit the flight of a foreign-registered aircraft that suffers major damage or defect while operating in India, and to allow a ferry flight without passengers once the State of Registry has been notified. Rule 59 covers major defects of Indian aircraft and Rule 61 AME licences."}, {"q": "DGCA is authorized to issue /validate C of A under", "o": ["Rule 50", "Rule 15", "Rule30", "Sub rule 2 of 55"], "a": 0, "l": "L2", "e": "DGCA issues a C of A, or renders valid a C of A issued by another State, under Rule 50 of the Aircraft Rules 1937. CAR Sec 2 Series F Part III (Issue II, Rev 6, Oct 2026) gives the detailed procedure for issue/validation and suspension. Rule 15 requires a valid C of A before flight; Rule 30 is registration."}, {"q": "DGCA is empowered to issue type certificate vide", "o": ["Aircraft rule 33", "Aircraft rule 60", "Aircraft rule 49", "Aircraft rule 13"], "a": 2, "l": "L2", "e": "DGCA issues type certificates under Rule 49 of the Aircraft Rules 1937 (Rules 49A-49I cover type certificates, changes, STCs and design organisations), implemented through CAR-21. Rule 50 is the C of A, Rule 60 maintenance and Rule 13 photography."}, {"q": "DGCA is empowered to register an aircraft in India vide", "o": ["Rule 60(2)", "Rule 15", "Rule 30", "Rule 5"], "a": 2, "l": "L2", "e": "Rule 30 of the Aircraft Rules 1937 empowers the Central Government (DGCA) to register an aircraft and grant a C of R. CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 1.2 quotes this, and says Rules 31 to 37A cover cancellation, change of ownership and the marks."}, {"q": "Fees for C of A is given in which IAR", "o": ["Rule 68", "Rule 133 C", "Rule 36", "Rule 62"], "a": 1, "l": "L2", "e": "Fees for certificates and approvals, including the C of A, are prescribed under Rule 133C of the Aircraft Rules 1937 (\"Fees\"), read with the fee provisions of the Rules. Current CARs require the fee to be paid through the eGCA portal. Rule 62 is the fee for AME licences, so D is a distractor."}, {"q": "IAR 7 of 1937", "o": ["Documents to be carried on board aircraft", "Radio telegraph apparatus", "Prohibited flights", "None"], "a": 0, "l": "L2", "e": "Rule 7 of the Aircraft Rules 1937 covers the documents to be carried on board. CAR Sec 2 Series X Part VII (Issue 2, Rev 10, Dec 2025), issued under Rule 133A, lists them in para 2.1 and says physical copies are needed unless approved as part of an EFB."}, {"q": "Issue (or) renewal of C of A is under which rule", "o": ["Rule 30", "Rule 50", "Rule61", "None"], "a": 1, "l": "L2", "e": "Issue or renewal (validation) of the C of A is under Rule 50 of the Aircraft Rules 1937, with detailed procedure in CAR Sec 2 Series F Part III (Issue II, Rev 6, Oct 2026). With CAR-M, the C of A no longer needs renewal; its continued validity is ensured by the Airworthiness Review Certificate (ARC)."}, {"q": "Organization approval fees required under the rule", "o": ["133 B itself", "133 A", "133 C", "132 C"], "a": 2, "l": "L2", "e": "Fees for approval of organisations are prescribed under Rule 133C of the Aircraft Rules 1937. Rule 133B is the requirement for approval of organisations itself, and Rule 133A the power to issue CARs."}, {"q": "Organization approved under 133 B shall be approved by prescribed fees which specified in", "o": ["Rule 133A", "Rule 133C", "Rule 62", "None"], "a": 1, "l": "L2", "e": "Organisations approved under Rule 133B (e.g. CAR-145 AMOs, CAR-147 training organisations) pay the fees specified in Rule 133C of the Aircraft Rules 1937. CAR-145 (Issue 3, Rev 2, Nov 2026) refers to the fee \"as specified in Rule 133C\"."}, {"q": "Rule 15 of Aircraft rules 1937 requires that", "o": ["All Indian registered aircraft should have a valid type certificate", "All Indian registered aircraft should have a valid C of A", "As at b) but before it is flown", "None of the above"], "a": 2, "l": "L2", "e": "Rule 15 of the Aircraft Rules 1937 requires that no aircraft shall be flown unless it has a valid Certificate of Airworthiness (except as otherwise permitted, e.g. special flight permit under Rule 55A). It is a \"before it is flown\" requirement, not a requirement for a type certificate."}, {"q": "Type certificate is issued by DGCA for an aircraft manufactured in India under", "o": ["Rule 59", "Rule 49", "Rule 38", "Rule 59A"], "a": 1, "l": "L2", "e": "Rule 49 of the Aircraft Rules 1937 empowers DGCA to issue a type certificate for an aircraft (or engine/propeller) designed and manufactured in India, after verifying compliance with the applicable airworthiness standards; procedures are in CAR-21. Rule 59 is major defects and Rule 59A damaged foreign aircraft."}, {"q": "Which rule stipulates the conditions necessary for a Certificate of Airworthiness to remaining in force", "o": ["Rule 50 A", "Rule 54A", "Rule 133 B", "Rule 133 A"], "a": 0, "l": "L2", "e": "Rule 50A of the Aircraft Rules 1937 stipulates the conditions for the C of A to remain in force (maintained per approved programme, valid ARC, no unapproved modification/repair, etc.). CAR-M (Issue 3, Rev 1, July 2026) quotes \"Rule 50A of the Aircraft Rules 1937 stipulates the conditions necessary for a Certificate of Airworthiness to remain in force\"."}, {"q": "Organization engaged in the maintenance of a/c and a/c component shall be approved in accordance with", "o": ["Rule 133A", "Rule 133B", "Rule 133C", "Either a or b or c"], "a": 1, "l": "L2", "e": "Rule 133B of the Aircraft Rules 1937 requires organisations engaged in maintenance of aircraft and components (and training, manufacture etc.) to be approved by DGCA. CAR-145 (Issue 3, Rev 2, Nov 2026) and CAR-M both state \"Rule 133B of the Aircraft Rules 1937 stipulates that organisations engaged in the maintenance of aircraft... shall be approved\"."}, {"q": "To issue Notice to Airmen (NOT AMS) & AIP (Aeronautical Information publication, aircraft owners and Maintains Engineers, Civil Aviation requirement of rule", "o": ["61", "133A", "133B"], "a": 1, "l": "L2", "e": "Rule 133A of the Aircraft Rules 1937 lets the DGCA issue directions through NOTAMs, the AIP, AICs, Notices to Aircraft Owners and Maintenance Engineers and Civil Aviation Requirements. Rule 61 is AME licensing and Rule 133B approval of organisations."}, {"q": "Which rule stipulates that organizations engaged in the maintenance of aircraft and aircraft components shall be approved", "o": ["Rule 133B of the Aircraft Rules 1937", "Rule 134 of the Aircraft Rules 1937", "Rule 154 of the Aircraft Rules 1937", "Rule 133A of the Aircraft Rules 1937"], "a": 0, "l": "L2", "e": "Rule 133B of the Aircraft Rules 1937 stipulates that organisations engaged in the maintenance of aircraft and aircraft components shall be approved by DGCA. This line is quoted in the introduction of CAR-145 (Issue 3, Rev 2, Nov 2026) and CAR-M (Issue 3, Rev 1, July 2026)."}, {"q": "CAR section 2. series B, part II is issued vide (Preparation of CCL & ECL)", "o": ["Aircraft rule 7B", "Aircraft rule 133A", "Aircraft rule 50", "Aircraft rule 15"], "a": 0, "l": "L2", "e": "Rule 7B of the Aircraft Rules 1937 requires Indian-registered aircraft to carry the cockpit and emergency check lists, and CAR Sec 2 Series B Part II (preparation of CCL and ECL) gives effect to it. The carriage requirement is also in CAR Sec 2 Series X Part VII (Issue 2, Rev 10) para 2.1(xiii)."}, {"q": "Regarding Maintenance", "o": ["Maintenance and certificate standards - Rule 60 of 37", "Major defect of aircraft - Rule 59 of 37", "All correct", "None of these"], "a": 2, "l": "L2", "e": "Both pairings are correct: Rule 60 of the Aircraft Rules 1937 covers maintenance and certification (standards specified by DGCA, today through CAR-M and CAR-145), and Rule 59 covers major defects (which must be reported and rectified; see CAR Sec 2 Series C Part I, Rev 9, Feb 2026)."}, {"q": "Rule 60 of aircraft rules 1937 deals with", "o": ["Licensing of AME'S", "Defects in an aircraft", "Maintenance & certification standards", "All the above are covered in rule 60"], "a": 2, "l": "L2", "e": "Rule 60 of the Aircraft Rules 1937 deals with maintenance and certification of aircraft. AME licensing is Rule 61 (CAR-66 Issue III, Rev 3 cites amended Rule 61) and defects are Rule 59, so not \"all the above\"."}]}, {"id": "10.1-4", "name": "DGCA, CARs and other publications", "car": "CAR 66-10.1", "qs": [{"q": "\"AED\" stands for", "o": ["Aeronautical Engineering Degree", "Aircraft Engineering Directorate", "Aircraft Engineering Directive", "Aircraft Engineering Document"], "a": 1, "l": "L2", "e": "AED is the Aircraft Engineering Directorate of DGCA, which deals with type certification, design approvals (CAR-21) and engineering matters. The Airworthiness Directorate (and regional airworthiness offices) handle continuing airworthiness under CAR-M and CAR-145."}, {"q": "Airship means", "o": ["Lighter than air aircraft", "Heavier than air aircraft", "Power driven lighter than air aircraft", "Normally capable of taking off from land, water or a platform"], "a": 2, "l": "L2", "e": "CAR Sec 2 Series F Part I (Issue II, Rev 14, 30 Oct 2026) para 2(r): \"Airship: A power-driven lighter-than-air aircraft\". A balloon is non-power-driven lighter-than-air (para 2(s)). Option A alone is too broad because it also covers balloons."}, {"q": "Compliance is recommended but not compulsory the word that gives this meaning is", "o": ["Shall or Must", "Will", "Should", "May"], "a": 2, "l": "L2", "e": "In CARs \"shall\" or \"must\" makes a requirement mandatory, \"should\" means it is recommended but not compulsory, and \"may\" means permissive. CAR-M Issue 3 and CAR-145 Issue 3 also explain that AMC are acceptable means (recommended) while the rule text is mandatory."}, {"q": "If any person is aggrieved by order passed by an officer in exercise of a power conferred by him, then he may prefer an appeal to the next higher officer within how many days", "o": ["24 days", "30 days", "48 days", "60 days"], "a": 1, "l": "L2", "e": "Under the Aircraft Rules 1937 (appeal provision), a person aggrieved by an order of an officer exercising a delegated power may appeal to the next higher officer within 30 days of the order. Note: from 1 Jan 2027 the Bharatiya Vayuyan Niyam 2026 replace the 1937 Rules."}, {"q": "Kite is", "o": ["An aircraft", "An aircraft an is an Aerostat", "An aircraft is an aerodyne", "As in (c) and is an aeroplane"], "a": 2, "l": "L2", "e": "A kite is a non-power-driven heavier-than-air aircraft, so it is an aerodyne (lift from aerodynamic reactions). It is not an aeroplane, because an aeroplane is power-driven (CAR Sec 2 Series F Part I, Issue II, Rev 14, para 2(p)). A tethered balloon or \"kite-balloon\" is an aerostat (Table 1 note 1)."}, {"q": "Promulgation and implementation of CAR is:", "o": ["To meet the obligation of contracting state", "To Harmonize requirements with other regulating authorities like FAA, JAA & CAA", "To specify the detailed requirements for compliance and effective monitoring", "All the above"], "a": 3, "l": "L2", "e": "CARs are promulgated (i) to meet India's obligations as an ICAO contracting State, (ii) to harmonise with other authorities (the latest CAR-M Issue 3, CAR-145 Issue 3, CAR-ML and CAR-CAMO are explicitly harmonised with EASA Part-M, Part-145, Part-ML and Part-CAMO), and (iii) to specify detailed requirements for compliance and effective monitoring. So all the above."}, {"q": "Any authority authorized by the central government can detain the aircraft under", "o": ["Section 8", "Section 8A", "Section 11", "None"], "a": 0, "l": "L2", "e": "Section 8 of the Aircraft Act 1934 gives the power to detain aircraft (by an authorised officer, where a contravention of the Act or rules is involved). Section 11 is the penalty for flying so as to cause danger. Note: the Act was replaced by the Bharatiya Vayuyan Adhiniyam 2024 from 1 Jan 2025."}, {"q": "Carriage of animals, birds and reptiles in aircraft", "o": ["24A", "24B", "24C"], "a": 2, "l": "L2", "e": "Rule 24C of the Aircraft Rules 1937 deals with the carriage of animals, birds and reptiles in aircraft. Rules 24A and 24B are different provisions; the animals/birds/reptiles rule is 24C."}, {"q": "DGR stands for", "o": ["Director general regulation", "Dangerous goods receipt", "Dangerous goods regulations", "Director general reform"], "a": 2, "l": "L2", "e": "DGR stands for Dangerous Goods Regulations (IATA DGR, based on ICAO Annex 18 and Doc 9284 Technical Instructions). In India carriage of dangerous goods is governed by the Aircraft (Carriage of Dangerous Goods) Rules and the related CAR, and the list of DG carried must be on board (CAR Sec 2 Series X Part VII, Rev 10, para 2.1(xxiv))."}, {"q": "Petroleum in bulk: means petroleum contained in receptacle", "o": ["Upto 900 liters", "Exceeding 900 liters", "900 liters"], "a": 1, "l": "L2", "e": "Under the Petroleum Act/Rules, \"petroleum in bulk\" means petroleum contained in a receptacle exceeding 900 litres in capacity. Up to 900 litres it is not \"in bulk\"."}, {"q": "Power of central government to make a order in an emergency covered in", "o": ["Section 6", "Section 9", "Section 10", "Section 1"], "a": 0, "l": "L2", "e": "Section 6 of the Aircraft Act 1934: power of the Central Government to make orders in an emergency, in the interest of public safety or tranquillity. Note: the Act was replaced by the Bharatiya Vayuyan Adhiniyam 2024 from 1 Jan 2025."}, {"q": "Power of central government to prohibit (or) regulate construction of buildings , planting of trees, etc under", "o": ["Section 8A", "Section 11 A", "Section 9A", "Section 11 B"], "a": 2, "l": "L2", "e": "Section 9A of the Aircraft Act 1934 gives the Central Government power to prohibit or regulate construction of buildings, planting of trees etc. in the vicinity of aerodromes. Section 11A is the penalty for failure to comply with directions issued under section 5A. Note: replaced by the Bharatiya Vayuyan Adhiniyam 2024 from 1 Jan 2025."}, {"q": "Power to issue directions comes under Section", "o": ["5", "5A", "6", "11A"], "a": 1, "l": "L2", "e": "Section 5A of the Aircraft Act 1934 gives the Central Government (and DGCA as authorised) power to issue directions to persons in the interest of safety. Section 5 is the rule-making power. Note: replaced by the Bharatiya Vayuyan Adhiniyam 2024 from 1 Jan 2025."}, {"q": "Identify the objective of airworthiness authority", "o": ["Ensuring design level of reliability", "Ensuring operating safety of civil registered aircraft", "A & B are correct", "Monitoring of aircraft operation & approved organization only"], "a": 2, "l": "L2", "e": "The airworthiness authority aims both to ensure that the design level of reliability (safety) is maintained throughout the aircraft's life and to ensure the operating safety of civil registered aircraft. This is the stated objective of CAR-M (Issue 3, Rev 1, July 2026) M.2, which establishes measures to ensure continuing airworthiness. Monitoring of operators and organisations is only a means to that end."}, {"q": "Documents to be carried on board", "o": ["7", "7A", "7B"], "a": 0, "l": "L2", "e": "Rule 7 of the Aircraft Rules 1937 (sub-rule 2) requires all Indian-registered aircraft to carry valid documents, as quoted in CAR Sec 2 Series X Part VII (Issue 2, Rev 10, Dec 2025) para 1.1. Rule 7B is the cockpit and emergency checklists."}, {"q": "The guidance for enforcement is given in", "o": ["Operations Manual", "Administrative Manual", "Enforcement Policy and procedure Manual 4. None"], "a": 2, "l": "L2", "e": "DGCA's guidance for enforcement action is given in the Enforcement Policy and Procedures Manual. The Operations Manual belongs to the operator and the Administrative Manual covers internal DGCA administration."}, {"q": "Which roul applicable for non-schedule operator", "o": ["134-A", "134-B", "133-B"], "a": 0, "l": "L2", "e": "Rule 134A of the Aircraft Rules 1937 applies to non-scheduled air transport operations. Rule 134 applies to scheduled operators, and 133B to approval of organisations."}, {"q": "Incase of aircraft registered in the foreign country , suffer damage / defect while operation in India", "o": ["The foreign country of the registered aircraft may prohibit it", "DGCA may prohibit it", "The foreign country has the power to continue the damage/defect aircraft operation", "None"], "a": 1, "l": "L2", "e": "Under Rule 59A of the Aircraft Rules 1937, if a foreign-registered aircraft suffers damage or a defect while operating in India, DGCA may prohibit it from continuing its flight; it informs the State of Registry, and may later allow a non-passenger ferry flight for repair."}, {"q": "AIC stands for", "o": ["Aeronautical information circular", "Airworthiness information circular", "Airworthiness inspection certificate"], "a": 0, "l": "L2", "e": "AIC stands for Aeronautical Information Circular, a publication issued (with NOTAMs and the AIP) under Rule 133A of the Aircraft Rules 1937 to give information that does not qualify for a NOTAM or the AIP, e.g. AIC 12/2018 on IDERA de-registration referred to in CAR Sec 2 Series F Part I para 9.2."}]}];
+const L = "ABCDE";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m10-01";
+const QUIZ_TITLE = "DGCA Questions 10.1: Regulatory Framework";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m10_01_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m10_01_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head><body>
+<title>Relay and Solenoid Bench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: two tabs; each is a scene beside an instrument card, a control row, one message line and its table. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f3f5f9; --ink:#15213a; --muted:#5a6683; --line:#d0d7e4;
+  --navy:#1f3864; --on-navy:#ffffff; --wire:#33405c; --amber:#f2a516; --copper:#c8743a; --iron:#7d8794;
+  --ok:#1b7a49; --ok-bg:#e3f3ea; --bad:#b3261e; --bad-bg:#fbe7e5;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --iron:#6b7584; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --iron:#6b7584; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:16px}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:36px;line-height:1.1} h2{font-size:22px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.lede{color:var(--muted);margin:4px 0 0;max-width:66ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px;min-width:0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tab{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left;display:grid}
+.tab b{font-family:var(--display);font-size:21px}
+.tab span{font-size:13.5px;color:var(--muted)}
+.tab[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.tab[aria-pressed="true"] span{color:var(--on-navy);opacity:.8}
+.instr{font-size:19px;font-weight:600;line-height:1.4;padding:12px 16px;border-radius:10px;background:var(--surface-2);border-left:6px solid var(--navy);margin:0}
+.instr small{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--surface-2);padding:7px 13px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.chip.seen{border-color:var(--ok)}
+.lbl{font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media (max-width:840px){.bench{grid-template-columns:minmax(0,1fr)}}
+.scene-wrap{overflow-x:auto}
+.scene{width:100%;min-width:520px;height:auto;display:block;background:var(--surface-2);border-radius:10px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);padding:8px 15px;border-radius:8px;cursor:pointer;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.vrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.vrow input{width:100%;accent-color:var(--navy);height:28px}
+.vbig{font-family:var(--mono);font-size:28px;font-weight:600;min-width:100px;text-align:right}
+.fine{display:flex;gap:6px;flex-wrap:wrap}
+.fine button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 11px;cursor:pointer;font-family:var(--mono);font-weight:600}
+.say{margin:0;font-size:16px;font-weight:600;padding:10px 12px;border-radius:8px;background:var(--surface-2);min-height:2.6em}
+.say.ok{background:var(--ok-bg);color:var(--ok)}.say.bad{background:var(--bad-bg);color:var(--bad)}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface-2);display:grid;gap:8px;align-content:start}
+.cap{font-size:13px;color:var(--muted);font-weight:600}
+.lcd{background:#b5c39f;border:2px solid #7f8b6e;border-radius:8px;padding:6px 12px;font-family:var(--mono);font-size:28px;color:#1b2316;text-align:right;font-variant-numeric:tabular-nums}
+.lcd small{font-size:13px}
+.heat{height:12px;border-radius:6px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.heat i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2c14e,#e0442f)}
+.think{background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.think b{display:block;font-family:var(--display);font-size:16px}
+.click{animation:pop .5s ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}30%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1)}}
+.tug{display:grid;gap:6px;padding:12px;border-radius:10px;background:var(--surface-2)}
+.tug-row{display:grid;grid-template-columns:130px 1fr 60px;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.tug-bar{height:18px;border-radius:9px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.tug-bar i{display:block;height:100%;transition:width .25s}
+.tug-v{font-family:var(--display);font-size:20px;font-weight:700;text-align:center;padding-top:2px}
+.zones{display:grid;gap:4px}
+.zt{position:relative;height:34px;border-radius:8px;overflow:hidden;display:flex;font-size:12px;font-weight:700;color:#fff}
+.zt>div{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;padding:0 4px}
+.zmark{position:absolute;top:-4px;width:4px;height:42px;background:var(--ink);border-radius:2px;transform:translateX(-50%);transition:left .15s}
+.zlab{position:relative;height:16px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.zlab span{position:absolute;transform:translateX(-50%)}
+@media (max-width:520px){.tug-row{grid-template-columns:96px 1fr 44px;font-size:12.5px}.zt{font-size:10.5px}}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th{background:var(--surface-2);font-size:13.5px;font-weight:600;padding:8px 10px;border:1px solid var(--line);text-align:left}
+td{border:1px solid var(--line);padding:8px 10px;font-variant-numeric:tabular-nums}
+td:first-child{font-weight:600}
+td.m{font-family:var(--mono)}
+.s-ok{color:var(--ok);font-weight:700}.s-bad{color:var(--bad);font-weight:700}
+.empty{color:var(--muted);font-style:italic}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Relay and Solenoid Bench</h1>
+    <p class="lede">A relay is a switch flipped by a magnet. A solenoid is a magnet that pulls an iron rod. Both are just a coil of wire with current flowing through it.</p>
+  </header>
+  <div class="tabs" id="tabs">
+    <button class="tab" data-t="r" aria-pressed="true"><b>Relay · 12 V SPDT</b><span>Parts, contacts, pick-up and drop-out</span></button>
+    <button class="tab" data-t="s" aria-pressed="false"><b>Solenoid · 10 Ω</b><span>Voltage, current and pulling power</span></button>
+  </div>
+
+  <!-- RELAY -->
+  <section id="p-r" style="display:grid;gap:16px">
+    <div class="panel">
+      <div class="chips" id="parts"></div>
+      <p class="instr" id="r-instr"></p>
+    </div>
+    <div class="panel">
+      <div class="bench">
+        <div style="display:grid;gap:12px;min-width:0">
+          <div class="scene-wrap"><svg class="scene" id="r-scene" viewBox="0 0 720 360" role="img" aria-label="Inside a relay"></svg></div>
+          <div class="vrow"><span class="lbl">Coil supply</span><input type="range" id="v" min="0" max="15" step="0.1" value="0" aria-label="Coil voltage"><span class="vbig" id="v-o">0.0 V</span></div>
+          <div class="fine"><button data-d="-1">−1 V</button><button data-d="-0.1">−0.1</button><button data-d="0.1">+0.1</button><button data-d="1">+1 V</button><button data-d="0" id="v0">0 V (off)</button></div>
+          <div class="tug" id="tug"></div>
+          <div class="zones" id="zones"></div>
+          <p class="say" id="r-say"></p>
+        </div>
+        <div class="card">
+          <span class="cap">Multimeter (Ω) · supply must be off for coil</span>
+          <div class="lcd" id="dmm">---- <small></small></div>
+          <div class="controls" style="gap:6px"><button class="btn ghost" id="m-coil">Coil</button><button class="btn ghost" id="m-nc">COM–NC</button><button class="btn ghost" id="m-no">COM–NO</button></div>
+          <span class="cap" id="coil-i">Coil current: 0 mA</span>
+          <div class="think"><b>Why use a relay?</b>A tiny current (30 mA) in the coil safely switches a big current in the load circuit. The two circuits never touch: the magnet links them.</div>
+          <div class="think"><b>Think of it like…</b>A railway point switch. The train (load current) goes one way (NC) until a small push from the coil flips the points, and then it goes the other way (NO).</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel"><h2>Relay (12 V coil)</h2>
+      <div class="tbl"><table><thead><tr><th>Parameter</th><th>Rated</th><th>Measured</th><th>Status</th></tr></thead><tbody id="t1"></tbody></table></div></div>
+  </section>
+
+  <!-- SOLENOID -->
+  <section id="p-s" style="display:none;gap:16px">
+    <div class="panel">
+      <div class="chips" id="volts"></div>
+      <p class="instr" id="s-instr"></p>
+    </div>
+    <div class="panel">
+      <div class="bench">
+        <div style="display:grid;gap:12px;min-width:0">
+          <div class="scene-wrap"><svg class="scene" id="s-scene" viewBox="0 0 720 380" role="img" aria-label="Solenoid lifting a weight"></svg></div>
+          <div class="controls"><button class="btn" id="s-sw">Switch ON</button><button class="btn ghost" id="w-dn">− 50 g</button><button class="btn ghost" id="w-up">+ 50 g</button><button class="btn" id="find">Find max load</button></div>
+          <p class="say" id="s-say"></p>
+        </div>
+        <div class="card">
+          <span class="cap">Ammeter</span><div class="lcd" id="amm">0.00 <small>A</small></div>
+          <span class="cap">Load on the hook</span><div class="lcd" id="wt" style="background:var(--surface);border-color:var(--line);color:var(--ink)">50 <small>g</small></div>
+          <span class="cap">Coil heat</span><div class="heat"><i id="heat"></i></div>
+          <div class="think"><b>Think of it like…</b>A fridge magnet you can turn up. More volts push more current through the coil (I = V ÷ R), and more current makes a stronger magnet that lifts more weight.</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel"><h2>Solenoid (coil resistance = 10 Ω)</h2>
+      <div class="tbl"><table><thead><tr><th>Supply (V)</th><th>Current (A)</th><th>Plunger action</th><th>Load lifted (g)</th></tr></thead><tbody id="t2"></tbody></table></div></div>
+  </section>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ================= RELAY ================= */
+const PU=8.5, DO=3.2, RC=395;
+let V=0, prevV=0, en=false, ang=8, rec={}, seen=new Set(), hl=null, clickT=0;
+const PARTS=[
+ {id:'coil',n:'Coil',d:'Copper wire wound round an iron core. Current here makes the magnet.'},
+ {id:'arm',n:'Armature',d:'The iron lever. The magnet pulls it down and it rocks on its hinge.'},
+ {id:'com',n:'COM contact',d:'The moving contact on the end of the armature. It is always connected.'},
+ {id:'nc',n:'NC contact',d:'Normally Closed: touching COM when the coil is OFF.'},
+ {id:'no',n:'NO contact',d:'Normally Open: touches COM only when the coil is ON.'},
+ {id:'spring',n:'Spring',d:'Pulls the armature back when the coil is switched off.'}];
+const PX=330,PY=120;
+function rot(x,y,a){const t=a*Math.PI/180,dx=x-PX,dy=y-PY;return[PX+dx*Math.cos(t)-dy*Math.sin(t),PY+dx*Math.sin(t)+dy*Math.cos(t)]}
+function rDraw(){
+  const f=Math.min(1,V/12),H=p=>hl===p?'filter:drop-shadow(0 0 6px #f2a516) drop-shadow(0 0 2px #f2a516)':'';
+  let s='';
+  // case
+  s+=`<rect x="110" y="40" width="420" height="290" rx="14" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="7 6"/><text x="124" y="60" font-size="12" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">relay case (see-through)</text>`;
+  s+=`<rect x="8" y="140" width="96" height="120" rx="10" fill="#8a7bd8" opacity=".14"/><text x="56" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif">CONTROL</text><text x="56" y="175" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">small current</text>`;
+  s+=`<text x="56" y="205" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="var(--ink)">${V.toFixed(1)} V</text><text x="56" y="225" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--muted)">${(V/RC*1000).toFixed(0)} mA</text>`;
+  s+=`<path d="M104 200 L146 200" stroke="#8a7bd8" stroke-width="3"/>`;
+  s+=`<rect x="545" y="40" width="168" height="250" rx="10" fill="#f2a516" opacity=".12"/><text x="629" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif">LOAD · big current</text>`;
+  // field lines
+  if(V>0.2)for(let i=0;i<3;i++)s+=`<ellipse cx="180" cy="215" rx="${60+i*22}" ry="${85+i*16}" fill="none" stroke="#8a7bd8" stroke-width="2" stroke-dasharray="5 6" opacity="${(f*(0.7-i*.18)).toFixed(2)}"/>`;
+  // yoke + core
+  s+=`<path d="M165 300 L345 300 L345 135 L325 135 L325 282 L195 282 L195 300 Z" fill="var(--iron)"/>`;
+  s+=`<rect x="168" y="138" width="24" height="150" fill="var(--iron)"/>`;
+  s+=`<g style="${H('coil')}">`;for(let i=0;i<14;i++)s+=`<rect x="146" y="${150+i*9.5}" width="68" height="7" rx="3" fill="var(--copper)" opacity="${.75+.25*f}"/>`;s+=`</g>`;
+  s+=`<text x="180" y="318" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif">coil · A1 A2</text>`;
+  // armature lever (rotates about hinge)
+  const L=rot(160,PY,ang),R=rot(470,PY,ang);
+  s+=`<g style="${H('arm')}"><path d="M${rot(160,PY-7,ang)} L${rot(330,PY-7,ang)} L${rot(330,PY+7,ang)} L${rot(160,PY+7,ang)} Z" fill="#59616e"/></g>`;
+  s+=`<g style="${H('com')}"><line x1="${PX}" y1="${PY}" x2="${R[0]}" y2="${R[1]}" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/><circle cx="${R[0]}" cy="${R[1]}" r="7" fill="#e8c840" stroke="#8a6d10"/></g>`;
+  s+=`<circle cx="${PX}" cy="${PY}" r="7" fill="#2b2f37"/><text x="${PX}" y="${PY-14}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">hinge</text>`;
+  // spring from lever (right side) down to base
+  const sp=rot(400,PY,ang);let d=`M${sp[0]} ${sp[1]}`;const n=8,top=sp[1],bot=250;for(let i=1;i<=n;i++)d+=` L${sp[0]+(i%2?9:-9)} ${top+(bot-top)*i/n}`;
+  s+=`<g style="${H('spring')}"><path d="${d}" fill="none" stroke="#7d838c" stroke-width="2.5"/><rect x="${sp[0]-14}" y="250" width="28" height="8" fill="#555c66"/></g>`;
+  // contacts
+  s+=`<g style="${H('no')}"><rect x="455" y="86" width="30" height="10" rx="2" fill="#e8c840" stroke="#8a6d10"/><path d="M485 91 L560 91" stroke="var(--wire)" stroke-width="3"/><text x="500" y="80" font-size="13" font-weight="700" fill="var(--ink)" font-family="IBM Plex Mono, monospace">NO</text></g>`;
+  s+=`<g style="${H('nc')}"><rect x="455" y="146" width="30" height="10" rx="2" fill="#e8c840" stroke="#8a6d10"/><path d="M485 151 L560 151" stroke="var(--wire)" stroke-width="3"/><text x="500" y="175" font-size="13" font-weight="700" fill="var(--ink)" font-family="IBM Plex Mono, monospace">NC</text></g>`;
+  s+=`<text x="${R[0]-36}" y="${R[1]+4}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)" font-family="IBM Plex Mono, monospace">COM</text>`;
+  // lamps
+  const lamp=(x,y,on,col,lab)=>`${on?`<circle cx="${x}" cy="${y}" r="26" fill="${col}" opacity=".3"/>`:''}<circle cx="${x}" cy="${y}" r="15" fill="${on?col:'var(--surface)'}" stroke="var(--wire)" stroke-width="2.5"/><text x="${x}" y="${y+34}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif">${lab}</text>`;
+  s+=`<path d="M560 91 L600 91" stroke="var(--wire)" stroke-width="3"/><path d="M560 151 L600 151 L600 190" stroke="var(--wire)" stroke-width="3"/>`;
+  s+=lamp(615,91,en,'#ff6b5e','NO lamp')+lamp(615,215,!en,'#4cd38a','NC lamp');
+  if(Date.now()-clickT<500)s+=`<text class="click" x="${R[0]}" y="${en?55:200}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="24" fill="var(--amber)">CLICK!</text>`;
+  if(V>12.05)s+=`<text x="320" y="30" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="17" fill="var(--bad)">Above the 12 V rating · coil overheating!</text>`;
+  $('#r-scene').innerHTML=s;
+}
+function rInstr(){
+  const st=seen.size<PARTS.length?0:!(rec.coil&&rec.nc)?1:!rec.pu?2:!rec.do?3:!rec.no?4:5;
+  const T=[['Step 1: tap each part name to find it in the relay.',`${seen.size} of ${PARTS.length} found.`],
+   ['Step 2: with the supply at 0 V, measure the Coil and COM–NC.','This checks the coil wire is whole and the NC contact is closed when the relay is off.'],
+   ['Step 3: raise the voltage SLOWLY (use +0.1) until the relay clicks.','The voltage where it clicks ON is the pick-up voltage.'],
+   ['Step 4: now lower the voltage slowly until it clicks OFF.','The voltage where it lets go is the drop-out voltage. Notice it is much lower!'],
+   ['Step 5: raise it again until it clicks ON, then measure COM–NO.','When energised the NO contact should be closed (about 0 Ω).'],
+   ['All relay checks done!','Every row passed. Try the solenoid tab next.']][st];
+  $('#r-instr').innerHTML=`${T[0]}<small>${T[1]}</small>`;
+}
+function rExplain(){
+  const spring=1, pull=V/PU*(en?PU/DO:1), mx=3;
+  const win=pull>=spring-1e-9;
+  $('#tug').innerHTML=`<span class="cap">Tug of war inside the relay</span>
+   <div class="tug-row"><span>Magnet pull</span><div class="tug-bar"><i style="width:${Math.min(100,pull/mx*100)}%;background:#8a7bd8"></i></div><span class="m" style="font-family:var(--mono)">${pull.toFixed(2)}</span></div>
+   <div class="tug-row"><span>Spring pull</span><div class="tug-bar"><i style="width:${spring/mx*100}%;background:#7d838c"></i></div><span style="font-family:var(--mono)">1.00</span></div>
+   <div class="tug-v" style="color:${en?'var(--ok)':'var(--muted)'}">${en?'Magnet wins → armature DOWN → relay ON':'Spring wins → armature UP → relay OFF'}</div>
+   <span class="cap">${en?'The armature is now touching the core: no air gap, so the same voltage gives a much stronger pull. That is why it holds on until the voltage drops very low.':'There is an air gap between the armature and the core, and air weakens the magnet. It needs a big push to win.'}</span>`;
+  const z=v=>v/15*100,puK=rec.pu!=null,doK=rec.do!=null;
+  $('#zones').innerHTML=`<span class="cap">What the relay does at each voltage</span>
+   <div class="zt"><div style="width:${z(DO)}%;background:#6b7584">${doK?'always OFF':'?'}</div><div style="width:${z(PU)-z(DO)}%;background:#b07a1c">${puK&&doK?'stays as it was':'?'}</div><div style="width:${z(12)-z(PU)}%;background:#1b7a49">${puK?'always ON':'?'}</div><div style="width:${100-z(12)}%;background:#b3261e">too high</div>
+   <div class="zmark" style="left:${z(V)}%"></div></div>
+   <div class="zlab"><span style="left:0;transform:none">0 V</span>${doK?`<span style="left:${z(DO)}%">${DO} V</span>`:''}${puK?`<span style="left:${z(PU)}%">${PU} V</span>`:''}<span style="left:${z(12)}%">12 V</span><span style="right:0;left:auto;transform:none">15 V</span></div>
+   <span class="cap">${puK&&doK?'Between 3.2 V and 8.5 V the relay remembers what it was doing. Coming up from 0 it stays OFF; coming down from 12 V it stays ON.':'Find the pick-up and drop-out voltages to fill in this strip.'}</span>`;
+}
+function rsay(t,c){const m=$('#r-say');m.textContent=t;m.className='say'+(c?' '+c:'')}
+function setV(x){prevV=V;V=Math.max(0,Math.min(15,Math.round(x*10)/10));$('#v').value=V;$('#v-o').textContent=V.toFixed(1)+' V';
+  const jump=Math.abs(V-prevV)>0.35;
+  if(!en&&V>=PU){en=true;clickT=Date.now();
+    if(jump)rsay(`CLICK! It pulled in, but you jumped from ${prevV.toFixed(1)} V to ${V.toFixed(1)} V. Go back to 0 and raise it slowly in 0.1 V steps to catch the exact pick-up.`,'bad');
+    else{rec.pu=V;rsay(`CLICK! Pick-up voltage = ${V.toFixed(1)} V. The armature snapped down: NC lamp off, NO lamp on.`,'ok')}}
+  else if(en&&V<DO){en=false;clickT=Date.now();
+    if(jump)rsay(`It dropped out, but the step was too big. Raise it above pick-up again and lower slowly.`,'bad');
+    else{rec.do=DO;rsay(`CLICK! Drop-out voltage = ${DO.toFixed(1)} V. The spring pulled it back. It held on far below the pick-up voltage, because once the gap is closed the magnet grips much harder.`,'ok')}}
+  else if(V>12.05)rsay('Do not exceed the 12 V coil rating! The coil will overheat. Turn it down.','bad');
+  else if(en)rsay(`Energised at ${V.toFixed(1)} V. ${rec.do?'':'Now lower the voltage slowly to find the drop-out.'}`);
+  else if(V>0)rsay(`${V.toFixed(1)} V: the magnet is getting stronger but cannot pull the armature down yet.`);
+  $('#coil-i').textContent=`Coil current: ${(V/RC*1000).toFixed(1)} mA`;
+  renderT1();rInstr();rExplain();
+}
+$('#v').addEventListener('input',e=>setV(+e.target.value));
+document.querySelector('.fine').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='v0'){setV(0);return}setV(V+ +b.dataset.d)});
+$('#parts').innerHTML=`<span class="lbl">Parts</span>`+PARTS.map(p=>`<button class="chip" data-p="${p.id}">${p.n}</button>`).join('');
+$('#parts').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const p=PARTS.find(x=>x.id===b.dataset.p);hl=p.id;seen.add(p.id);b.classList.add('seen');
+  document.querySelectorAll('#parts .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));rsay(`${p.n}: ${p.d}`);rInstr();setTimeout(()=>{if(hl===p.id)hl=null},2500)});
+function lcd(v,u){$('#dmm').innerHTML=`${v} <small>${u}</small>`}
+$('#m-coil').onclick=()=>{if(V>0){rsay('Turn the supply to 0 V before measuring coil resistance. Never use an ohmmeter on a powered coil.','bad');return}lcd(RC,'Ω');rec.coil=RC;rsay(`Coil resistance = ${RC} Ω (rated 400 Ω). The coil wire is unbroken.`,'ok');renderT1();rInstr()};
+$('#m-nc').onclick=()=>{if(en){lcd('OL','');rsay('COM–NC reads OL now because the relay is ON: COM has moved to NO.');return}lcd('0.1','Ω');rec.nc=0.1;rsay('COM–NC = 0.1 Ω: closed when de-energised, as it should be. BEEP!','ok');renderT1();rInstr()};
+$('#m-no').onclick=()=>{if(!en){lcd('OL','');rsay('COM–NO reads OL: open while the relay is OFF. Energise it and measure again.');return}lcd('0.1','Ω');rec.no=0.1;rsay('COM–NO = 0.1 Ω: closed when energised. BEEP!','ok');renderT1();rInstr()};
+function renderT1(){
+  const rows=[['Coil resistance','400 Ω',rec.coil!=null?rec.coil+' Ω':null,rec.coil&&Math.abs(rec.coil-400)<=40],
+    ['Pick-up voltage','≤ 9 V',rec.pu!=null?rec.pu.toFixed(1)+' V':null,rec.pu<=9],
+    ['Drop-out voltage','≥ 1.2 V',rec.do!=null?rec.do.toFixed(1)+' V':null,rec.do>=1.2],
+    ['NO contact (energised)','≈ 0 Ω',rec.no!=null?'0.1 Ω':null,true],
+    ['NC contact (de-energised)','≈ 0 Ω',rec.nc!=null?'0.1 Ω':null,true]];
+  $('#t1').innerHTML=rows.map(([p,r,m,ok])=>`<tr><td>${p}</td><td class="m">${r}</td><td class="m">${m??'<span class="empty">–</span>'}</td><td class="${m?(ok?'s-ok':'s-bad'):''}">${m?(ok?'OK':'Check'):''}</td></tr>`).join('');
+}
+function rLoop(){const tgt=en?-8:8;ang+=(tgt-ang)*.35;if(Math.abs(tgt-ang)<.05)ang=tgt;if($('#p-r').style.display!=='none')rDraw();requestAnimationFrame(rLoop)}
+
+/* ================= SOLENOID ================= */
+const RS=10, CAP=[[0,0],[4,50],[8,150],[12,300]];
+let sV=4, sOn=false, w=50, travel=0, heat=0, t2={}, finding=false;
+const capOf=v=>{for(let i=1;i<CAP.length;i++)if(v<=CAP[i][0]){const [a,b]=[CAP[i-1],CAP[i]];return a[1]+(b[1]-a[1])*(v-a[0])/(b[0]-a[0])}return 300};
+const action=v=>v<=5?'Weak pull, partial travel':v<=9?'Pulls in':'Full pull-in, firm hold';
+function sTarget(){if(!sOn)return 0;if(w>capOf(sV)+0.1)return 0.04;return sV<=5?0.45:1}
+function sDraw(){
+  const f=sOn?sV/12:0;let s='';
+  // frame + coil
+  s+=`<rect x="250" y="30" width="220" height="16" rx="3" fill="var(--iron)"/><rect x="250" y="30" width="16" height="200" fill="var(--iron)"/><rect x="454" y="30" width="16" height="200" fill="var(--iron)"/>`;
+  for(let i=0;i<16;i++)s+=`<rect x="290" y="${54+i*10}" width="140" height="7" rx="3" fill="var(--copper)" opacity="${.7+.3*f}"/>`;
+  if(sOn)for(let i=0;i<3;i++)s+=`<ellipse cx="360" cy="130" rx="${100+i*25}" ry="${110+i*18}" fill="none" stroke="#8a7bd8" stroke-width="2" stroke-dasharray="5 6" opacity="${(f*(0.7-i*.18)).toFixed(2)}"/>`;
+  s+=`<text x="490" y="120" font-size="13" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif">coil 10 Ω</text>`;
+  // plunger: top from 210 (rest) to 60 (fully in)
+  const top=210-150*travel;
+  s+=`<rect x="340" y="${top}" width="40" height="150" rx="5" fill="#59616e"/><rect x="344" y="${top+4}" width="8" height="142" fill="#fff" opacity=".15"/>`;
+  s+=`<text x="398" y="${top+145}" font-size="12" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">iron plunger</text>`;
+  // hook + weights
+  const hookY=top+150, discs=Math.round(w/50), stackH=discs*12, table=350, hangBottom=hookY+30+stackH;
+  const restOnTable=hangBottom>table;const by=restOnTable?table-stackH:hookY+30;
+  s+=`<path d="M360 ${hookY} L360 ${by-4}" stroke="var(--wire)" stroke-width="3"/>`;
+  for(let i=0;i<discs;i++)s+=`<rect x="320" y="${by+i*12}" width="80" height="11" rx="3" fill="${i%2?'#a6763e':'#c08a4a'}"/>`;
+  s+=`<text x="410" y="${by+stackH/2+4}" font-size="13" font-weight="700" fill="var(--ink)" font-family="IBM Plex Mono, monospace">${w} g</text>`;
+  s+=`<rect x="200" y="${table}" width="320" height="8" fill="var(--line)"/>`;
+  // supply + ammeter
+  s+=`<path d="M266 60 L120 60 L120 150 M120 200 L120 290 L266 290 L266 230" fill="none" stroke="var(--wire)" stroke-width="3"/>`;
+  s+=`<line x1="100" y1="150" x2="140" y2="150" stroke="var(--wire)" stroke-width="3"/><line x1="108" y1="164" x2="132" y2="164" stroke="var(--wire)" stroke-width="5"/><path d="M120 164 L120 200" stroke="var(--wire)" stroke-width="3"/>`;
+  s+=`<text x="40" y="162" font-size="14" font-weight="700" fill="var(--ink)" font-family="IBM Plex Mono, monospace">${sV} V</text>`;
+  s+=`<text x="60" y="235" font-size="13" font-weight="700" fill="${sOn?'var(--ok)':'var(--muted)'}" font-family="IBM Plex Sans, sans-serif">${sOn?'ON':'OFF'}</text>`;
+  if(sOn)s+=`<path d="M120 150 L120 60 L266 60" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1.5 11" style="animation:fl ${(0.9/Math.max(.3,sV/12)).toFixed(2)}s linear infinite"/>`;
+  if(sOn&&w>capOf(sV)+0.1)s+=`<text x="360" y="22" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="17" fill="var(--bad)">Too heavy: the magnet cannot lift ${w} g at ${sV} V</text>`;
+  $('#s-scene').innerHTML=s;
+}
+function ssay(t,c){const m=$('#s-say');m.textContent=t;m.className='say'+(c?' '+c:'')}
+function sInstr(){const done=[4,8,12].filter(v=>t2[v]).length;
+  $('#s-instr').innerHTML=done<3?`Pick a voltage, then press “Find max load”.<small>Done ${done} of 3 (4, 8 and 12 V). Or switch on and add weights yourself.</small>`:`All three voltages tested!<small>Look at the table: double the voltage → double the current → much stronger pull.</small>`}
+$('#volts').innerHTML=`<span class="lbl">Supply</span>`+[4,8,12].map(v=>`<button class="chip" data-v="${v}" ${v===4?'aria-pressed="true"':''}>${v} V</button>`).join('');
+$('#volts').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||finding)return;sV=+b.dataset.v;document.querySelectorAll('#volts .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  ssay(`${sV} V selected. Current will be ${sV} ÷ 10 = ${(sV/RS).toFixed(2)} A.`);upd()});
+$('#s-sw').onclick=()=>{if(finding)return;sOn=!sOn;upd();if(sOn)ssay(w>capOf(sV)?`ON at ${sV} V, but ${w} g is too heavy. Remove some weight.`:`ON: ${(sV/RS).toFixed(2)} A flows and the plunger is pulled up. ${action(sV)}.`,'ok');else ssay('Switched OFF: the plunger drops.')};
+$('#w-up').onclick=()=>{if(finding)return;w=Math.min(400,w+50);upd()};$('#w-dn').onclick=()=>{if(finding)return;w=Math.max(50,w-50);upd()};
+$('#find').onclick=async()=>{
+  if(finding)return;finding=true;w=50;sOn=true;upd();ssay(`Testing at ${sV} V: adding 50 g at a time…`);await wait(900);
+  let best=0;while(w<=400){if(w<=capOf(sV)+0.1){best=w;w+=50;upd();await wait(800)}else break}
+  ssay(`${w} g is too heavy, the plunger drops. Max load at ${sV} V = ${best} g.`,'ok');await wait(1100);
+  w=best;upd();t2[sV]={I:sV/RS,a:action(sV),g:best};renderT2();sInstr();
+  await wait(600);sOn=false;finding=false;upd();ssay(`Recorded: ${sV} V, ${(sV/RS).toFixed(2)} A, ${best} g. Switched off so the coil does not heat up.`,'ok');
+};
+function upd(){$('#s-sw').textContent=sOn?'Switch OFF':'Switch ON';$('#s-sw').className='btn'+(sOn?' on':'');$('#amm').innerHTML=`${(sOn?sV/RS:0).toFixed(2)} <small>A</small>`;$('#wt').innerHTML=`${w} <small>g</small>`}
+function renderT2(){const ks=[4,8,12].filter(v=>t2[v]);
+  $('#t2').innerHTML=ks.length?ks.map(v=>`<tr><td class="m">${v}</td><td class="m">${t2[v].I.toFixed(2)}</td><td>${t2[v].a}</td><td class="m">${t2[v].g}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Use “Find max load” at each voltage.</td></tr>'}
+let slast=performance.now(),hotSaid=false;
+function sLoop(t){const dt=Math.min(.05,(t-slast)/1000);slast=t;
+  travel+=(sTarget()-travel)*Math.min(1,dt*(sTarget()>travel?6:9));
+  if(sOn)heat=Math.min(100,heat+dt*(sV/RS)**2*9);else heat=Math.max(0,heat-dt*6);
+  $('#heat').style.width=heat+'%';
+  if(heat>70&&sOn&&!hotSaid&&!finding){hotSaid=true;ssay('The coil is getting hot! Do not hold a solenoid energised for long. Switch it OFF.','bad')}if(heat<40)hotSaid=false;
+  if($('#p-s').style.display!=='none')sDraw();requestAnimationFrame(sLoop)}
+
+/* tabs */
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||finding)return;
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#p-r').style.display=b.dataset.t==='r'?'grid':'none';$('#p-s').style.display=b.dataset.t==='s'?'grid':'none'});
+
+const st=document.createElement('style');st.textContent='@keyframes fl{to{stroke-dashoffset:-25}}';document.head.appendChild(st);
+renderT1();rInstr();rExplain();rsay('The relay is OFF: COM rests on NC, so the green NC lamp is lit.');renderT2();sInstr();upd();ssay('Pick a voltage and switch on, or press “Find max load”.');
+requestAnimationFrame(rLoop);requestAnimationFrame(sLoop);
+})();
+</script>
+
+</body></html>

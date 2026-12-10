@@ -1,0 +1,252 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head><body>
+<title>Wheatstone Bridge Bench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: three numbered steps, a bridge picture beside the needle and balance bars, one slider, then the answer and table. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f3f5f9; --ink:#15213a; --muted:#5a6683; --line:#d0d7e4;
+  --navy:#1f3864; --on-navy:#ffffff; --wire:#33405c; --amber:#f2a516; --left:#2f6fd2; --right:#d2562f;
+  --ok:#1b7a49; --ok-bg:#e3f3ea; --bad:#b3261e;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --left:#6ea0ff; --right:#ff8a63; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --left:#6ea0ff; --right:#ff8a63; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 48px}
+.wrap{max-width:980px;margin:0 auto;display:grid;gap:16px}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:36px;line-height:1.1} h2{font-size:22px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.lede{color:var(--muted);margin:4px 0 0;max-width:62ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px;min-width:0}
+.step{display:flex;gap:10px;align-items:center}
+.num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--on-navy);display:grid;place-items:center;font-family:var(--display);font-size:18px;font-weight:700;flex:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--surface-2);padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media (max-width:820px){.bench{grid-template-columns:minmax(0,1fr)}}
+.circ-wrap{overflow-x:auto}
+#circ{width:100%;min-width:440px;height:auto;display:block}
+#circ .w{stroke:var(--wire);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#circ .t{fill:var(--ink);font-family:var(--mono);font-size:14px;font-weight:600}
+#circ .s{fill:var(--muted);font-family:var(--body);font-size:12.5px}
+#circ .node{fill:var(--wire)}
+.flow{fill:none;stroke:var(--amber);stroke-width:4;stroke-linecap:round;stroke-dasharray:1.5 13;animation:flow linear infinite}
+@keyframes flow{to{stroke-dashoffset:-29}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+
+.side{display:grid;gap:12px}
+@media (max-width:820px){.side{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.side{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-2);display:grid;gap:6px}
+.card svg{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:var(--muted);font-weight:600}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;height:120px;padding:0 10px;border-bottom:2px solid var(--line)}
+.bar{display:grid;align-content:end;justify-items:center;height:100%;gap:4px}
+.bar i{display:block;width:44px;border-radius:5px 5px 0 0;transition:height .25s}
+.bar span{font-family:var(--mono);font-size:13px;font-weight:600}
+.bar-l i{background:var(--left)} .bar-r i{background:var(--right)}
+.barlbl{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:13px;color:var(--muted)}
+
+.slide{display:grid;gap:10px}
+.slide-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.slide-top output{font-family:var(--mono);font-size:30px;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--navy);height:28px}
+.fine{display:flex;gap:6px;flex-wrap:wrap}
+.fine button{border:1px solid var(--line);background:var(--surface-2);border-radius:6px;padding:6px 12px;cursor:pointer;font-family:var(--mono);font-weight:600}
+.msg{font-size:18px;font-weight:600;margin:0;padding:12px 14px;border-radius:8px;background:var(--surface-2)}
+.msg.ok{background:var(--ok-bg);color:var(--ok)}
+
+.answer{display:grid;gap:8px}
+.formula{font-family:var(--mono);font-size:17px;background:var(--surface-2);border-radius:8px;padding:12px 14px;margin:0;overflow-x:auto}
+.btn{border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);padding:9px 18px;border-radius:7px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.lcd{background:#b5c39f;border:2px solid #7f8b6e;border-radius:8px;padding:4px 12px;font-family:var(--mono);font-size:24px;color:#1b2316;min-width:140px;text-align:right}
+.idea{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:720px){.idea{grid-template-columns:1fr}}
+.idea div{background:var(--surface-2);border-radius:8px;padding:12px;font-size:14.5px}
+.idea b{display:block;font-family:var(--display);font-size:18px;margin-bottom:2px}
+
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th{background:var(--surface-2);font-size:13.5px;font-weight:600;padding:8px 10px;border:1px solid var(--line);text-align:left}
+td{border:1px solid var(--line);padding:8px 10px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--body);font-weight:600}
+.empty{color:var(--muted);font-family:var(--body);font-style:italic}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Wheatstone Bridge Bench</h1>
+    <p class="lede">Find an unknown resistor X by balancing the bridge. When the needle sits on zero, X = R × Q ÷ P.</p>
+  </header>
+
+  <div class="panel">
+    <div class="step"><span class="num">1</span><h2>Pick a resistor to find</h2></div>
+    <div class="row" id="unk"></div>
+  </div>
+
+  <div class="panel">
+    <div class="step"><span class="num">2</span><h2>Slide R until the needle stands at 0</h2></div>
+    <div class="bench">
+      <div style="display:grid;gap:12px;min-width:0">
+        <div class="circ-wrap"><svg id="circ" viewBox="0 0 600 320" role="img" aria-label="Wheatstone bridge"></svg></div>
+        <div class="slide">
+          <div class="slide-top"><span class="cap">R (the resistor you can change)</span><output id="R-o">0 Ω</output></div>
+          <input type="range" id="R" min="0" max="1000" step="1" value="0" aria-label="R in ohms">
+          <div class="fine"><button data-d="-10">−10</button><button data-d="-1">−1</button><button data-d="1">+1</button><button data-d="10">+10</button></div>
+        </div>
+        <p class="msg" id="msg"></p>
+      </div>
+      <div class="side">
+        <div class="card"><span class="cap">Needle (galvanometer)</span><svg viewBox="0 0 220 130" id="galvo"></svg></div>
+        <div class="card"><span class="cap">Voltage at the two middle points</span>
+          <div class="bars"><div class="bar bar-l"><span id="vb">0 V</span><i id="bb"></i></div><div class="bar bar-r"><span id="vd">0 V</span><i id="bd"></i></div></div>
+          <div class="barlbl"><span>Point B</span><span>Point D</span></div>
+          <span class="cap" id="eq" style="text-align:center"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel answer">
+    <div class="step"><span class="num">3</span><h2>Work out X</h2></div>
+    <p class="formula" id="formula"></p>
+    <div class="row"><button class="btn ghost" id="meter">Check X with a meter</button><span class="lcd" id="lcd">---- Ω</span><button class="btn" id="rec" disabled>Save to table</button></div>
+  </div>
+
+  <div class="panel">
+    <h2>Why does this work?</h2>
+    <div class="idea">
+      <div><b>Two paths</b>Current from the cell splits: one path through P and Q, the other through R and X.</div>
+      <div><b>Same height</b>When points B and D have the same voltage, no current crosses the needle. It reads 0. This is called balance.</div>
+      <div><b>The rule</b>At balance P ÷ Q = R ÷ X, so X = R × Q ÷ P. You can find X without measuring it directly.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>My readings</h2>
+    <div class="tbl"><table><thead><tr><th>Unknown</th><th>P (Ω)</th><th>Q (Ω)</th><th>R at balance (Ω)</th><th>X = R × Q ÷ P (Ω)</th><th>Meter (Ω)</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const E=[56,68,82,100,120,150,180,220,270,330,390,470,560,680,820,1000,1200,1500,2200,3300,4700,6800];
+const V=3, RG=50, FS=40e-6;
+function mystery(){const n=E[Math.floor(Math.random()*E.length)];const x=Math.round(n*(1+(Math.random()*2-1)*.05)*10)/10;return{x,P:100,Q:x>900?1000:100}}
+const UNK=[{id:'X1',x:470.4,P:100,Q:100},{id:'X2',x:988.6,P:100,Q:100},{id:'X3',x:2213,P:100,Q:1000},{id:'Mystery',x:0,P:100,Q:100}];
+let u=UNK[0], R=0, rows=[], balanced=false;
+
+function solve(Rv){
+  const r=Math.max(Rv,.01),X=u.x,P=u.P,Q=u.Q,gg=1/RG;
+  const a11=1/P+1/Q+gg,a22=1/r+1/X+gg,det=a11*a22-gg*gg;
+  const VB=(V/P*a22+gg*V/r)/det,VD=(a11*V/r+gg*V/P)/det;
+  return{VB,VD,Ig:(VB-VD)*gg,IP:(V-VB)/u.P,IQ:VB/u.Q,IR:(V-VD)/r,IX:VD/X};
+}
+const ig=r=>Math.abs(solve(r).Ig);
+const isBest=r=>ig(r)<=ig(r+1)&&(r===0||ig(r)<=ig(r-1));
+
+/* picture */
+const A=[300,40],B=[140,160],C=[300,280],D=[460,160];
+function arm(p1,p2){const dx=p2[0]-p1[0],dy=p2[1]-p1[1],L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,s=.3,e=.7,n=6;
+  let d=`M${p1[0]} ${p1[1]} L${p1[0]+dx*s} ${p1[1]+dy*s}`;
+  for(let i=0;i<n;i++){const t=s+(e-s)*(i+.5)/n,k=i%2?8:-8;d+=` L${p1[0]+dx*t+nx*k} ${p1[1]+dy*t+ny*k}`}
+  return d+` L${p1[0]+dx*e} ${p1[1]+dy*e} L${p2[0]} ${p2[1]}`}
+const ln=(a,b)=>`M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
+const flow=(d,f)=>f<.03?'':`<path class="flow" d="${d}" style="animation-duration:${(0.9/Math.sqrt(f)).toFixed(2)}s;opacity:${(.4+.6*f).toFixed(2)}"/>`;
+function draw(s){
+  let h=`<path class="w" d="${arm(A,B)}"/><path class="w" d="${arm(B,C)}"/><path class="w" d="${arm(A,D)}"/><path class="w" d="${arm(D,C)}"/>`;
+  h+=`<text class="t" x="200" y="90" text-anchor="end">P = ${u.P} Ω</text><text class="t" x="200" y="245" text-anchor="end">Q = ${u.Q} Ω</text>`;
+  h+=`<text class="t" x="400" y="90">R = ${R} Ω</text><text class="s" x="400" y="106">you change this</text><text class="t" x="400" y="245">X = ?</text><text class="s" x="400" y="261">unknown</text>`;
+  h+=`<path class="w" d="M300 40 L40 40 L40 148"/><line x1="22" y1="150" x2="58" y2="150" stroke="var(--wire)" stroke-width="3"/><line x1="31" y1="162" x2="49" y2="162" stroke="var(--wire)" stroke-width="5"/><path class="w" d="M40 164 L40 305 L300 305 L300 280"/>`;
+  h+=`<text class="t" x="64" y="155">+</text><text class="s" x="64" y="172">cell 3 V</text>`;
+  h+=`<path class="w" d="M140 160 L278 160 M322 160 L460 160"/><circle cx="300" cy="160" r="22" fill="var(--surface)" stroke="var(--wire)" stroke-width="3"/><text x="300" y="167" text-anchor="middle" style="font-family:var(--display);font-size:20px;font-weight:700;fill:var(--ink)">G</text>`;
+  h+=`<circle cx="140" cy="160" r="7" fill="var(--left)"/><circle cx="460" cy="160" r="7" fill="var(--right)"/><circle cx="300" cy="40" r="5" class="node"/><circle cx="300" cy="280" r="5" class="node"/>`;
+  h+=`<text class="t" x="120" y="165" text-anchor="end">B</text><text class="t" x="480" y="165">D</text>`;
+  const m=Math.max(s.IP,s.IR);
+  h+=flow('M40 148 L40 40 L300 40',1)+flow('M300 280 L300 305 L40 305 L40 164',1);
+  h+=flow(ln(A,B),s.IP/m)+flow(ln(B,C),s.IQ/m)+flow(ln(A,D),s.IR/m)+flow(ln(D,C),s.IX/m);
+  const f=Math.min(1,Math.abs(s.Ig)/FS);if(f>.03)h+=flow(s.Ig>0?'M140 160 L460 160':'M460 160 L140 160',f);
+  $('#circ').innerHTML=h;
+}
+
+/* needle */
+const GX=110,GY=120,gp=(a,r)=>{const t=a*Math.PI/180;return[GX+r*Math.sin(t),GY-r*Math.cos(t)]};
+(function(){let s=`<rect x="2" y="2" width="216" height="126" rx="8" fill="#f6f2e7" stroke="#c9c1ab"/>`;
+  const [ax,ay]=gp(-45,92),[bx,by]=gp(45,92);s+=`<path d="M${ax} ${ay} A92 92 0 0 1 ${bx} ${by}" stroke="#222" stroke-width="1.4" fill="none"/>`;
+  for(let v=-30;v<=30;v+=10){const a=v*1.5,[x1,y1]=gp(a,92),[x2,y2]=gp(a,102),[tx,ty]=gp(a,113);
+    s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${v?'#222':'#1b7a49'}" stroke-width="${v?1.4:3}"/><text x="${tx}" y="${ty+3}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="${v?'#222':'#1b7a49'}" font-weight="${v?400:700}">${Math.abs(v)}</text>`}
+  s+=`<line id="gn" x1="${GX}" y1="${GY}" x2="${GX}" y2="${GY-100}" stroke="#c0261b" stroke-width="2.5" stroke-linecap="round"/><circle cx="${GX}" cy="${GY}" r="6" fill="#333"/>`;
+  $('#galvo').innerHTML=s})();
+let th=0,om=0;
+(function loop(){const s=solve(R);const t=Math.max(-48,Math.min(48,s.Ig/FS*45));om+=(t-th)*.06;om*=.85;th+=om;
+  $('#gn').setAttribute('transform',`rotate(${th.toFixed(2)} ${GX} ${GY})`);requestAnimationFrame(loop)})();
+
+/* update */
+function update(){
+  const s=solve(R);
+  $('#R').value=R;$('#R-o').textContent=R+' Ω';
+  const h=v=>Math.max(4,v/V*100)+'px';
+  $('#bb').style.height=h(s.VB);$('#bd').style.height=h(s.VD);
+  $('#vb').textContent=s.VB.toFixed(2)+' V';$('#vd').textContent=s.VD.toFixed(2)+' V';
+  balanced=isBest(R)&&R>0;
+  const m=$('#msg');
+  if(balanced){m.className='msg ok';m.textContent='Balanced! The needle is at 0. B and D are at the same voltage.';$('#eq').textContent='B = D, no current through G'}
+  else{m.className='msg';
+    // VB > VD means R is too big
+    m.textContent=s.VB>s.VD?'Needle swings right. R is too big: slide R lower.':'Needle swings left. R is too small: slide R higher.';
+    $('#eq').textContent=s.VB>s.VD?'B is higher than D':'D is higher than B'}
+  $('#rec').disabled=!balanced;
+  const X=R*u.Q/u.P;
+  $('#formula').innerHTML=balanced?`X = R × Q ÷ P = ${R} × ${u.Q} ÷ ${u.P} = <b>${+X.toFixed(1)} Ω</b>`:`X = R × Q ÷ P &nbsp;→ balance the bridge first`;
+  draw(s);
+}
+$('#R').addEventListener('input',e=>{R=+e.target.value;update()});
+document.querySelector('.fine').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;R=Math.max(0,Math.min(+$('#R').max,R+ +b.dataset.d));update()});
+$('#unk').innerHTML=UNK.map(x=>`<button class="chip" data-id="${x.id}">${x.id}</button>`).join('');
+$('#unk').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;u=UNK.find(x=>x.id===b.dataset.id);
+  if(u.id==='Mystery')Object.assign(u,mystery());
+  $('#R').max=u.id==='Mystery'?Math.ceil(u.x*u.P/u.Q*1.6/100)*100:1000;
+  R=0;$('#lcd').textContent='---- Ω';
+  document.querySelectorAll('#unk .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));update()});
+$('#meter').onclick=()=>{const r=u.x+.2;$('#lcd').textContent=(r<1999.5?Math.round(r):Math.round(r/10)*10)+' Ω'};
+$('#rec').onclick=()=>{const r=u.x+.2;rows=rows.filter(x=>x.id!==u.id);
+  rows.push({id:u.id,P:u.P,Q:u.Q,R,X:+(R*u.Q/u.P).toFixed(1),m:r<1999.5?Math.round(r):Math.round(r/10)*10});render()};
+function render(){$('#rows').innerHTML=rows.length?rows.map(r=>`<tr><td>${r.id}</td><td>${r.P}</td><td>${r.Q}</td><td>${r.R}</td><td>${r.X}</td><td>${r.m}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">Balance the bridge, then press Save to table.</td></tr>'}
+document.querySelector('#unk .chip').click();render();
+})();
+</script>
+
+</body></html>

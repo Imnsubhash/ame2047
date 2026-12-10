@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ohm, KVL and KCL Bench</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: three tabs; each = example picker, pick-your-own controls, circuit, one big picture of the rule, real-life examples, table. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f3f5f9; --ink:#15213a; --muted:#5a6683; --line:#d0d7e4;
+  --navy:#1f3864; --on-navy:#ffffff; --wire:#33405c; --amber:#f2a516; --volt:#7a5fd0; --amp:#2f6fd2;
+  --c1:#2f6fd2; --c2:#d07a12; --c3:#1b8a52;
+  --ok:#1b7a49; --ok-bg:#e3f3ea; --bad:#b3261e; --bad-bg:#fbe7e5;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --volt:#a58ff0; --amp:#6ea0ff; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --volt:#a58ff0; --amp:#6ea0ff; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 48px}
+.wrap{max-width:920px;margin:0 auto;display:grid;gap:16px}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:36px;line-height:1.1} h2{font-size:22px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.lede{color:var(--muted);margin:4px 0 0;max-width:62ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:14px;min-width:0}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tab{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;display:grid}
+.tab b{font-family:var(--display);font-size:21px;line-height:1.1}
+.tab span{font-size:13.5px;color:var(--muted)}
+.tab[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.tab[aria-pressed="true"] span{color:var(--on-navy);opacity:.8}
+@media (max-width:520px){.tab span{display:none}}
+.goal{font-size:20px;font-weight:600;line-height:1.4;padding:12px 16px;border-radius:10px;background:var(--surface-2);border-left:6px solid var(--navy);margin:0}
+.goal small{display:block;font-size:15.5px;font-weight:500;color:var(--muted);margin-top:3px}
+.lbl{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ex{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left;font-size:14.5px;font-weight:600}
+.ex small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.ex[aria-pressed="true"]{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.vb{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 13px;cursor:pointer;font-family:var(--mono);font-size:16px;font-weight:700}
+.vb[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.vb.done{border-color:var(--ok)}
+.vb.hotb{border-color:var(--bad)}
+select{padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--surface);font-family:var(--mono);font-size:16px;font-weight:700}
+.slot{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.slot i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.scene-wrap{overflow-x:auto}
+.scene{width:100%;min-width:480px;height:auto;display:block;background:var(--surface-2);border-radius:10px}
+.flow{fill:none;stroke:#ffd166;stroke-linecap:round;stroke-dasharray:1.5 11;animation:flow linear infinite}
+@keyframes flow{to{stroke-dashoffset:-25}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+.big-btn{border:0;background:var(--navy);color:var(--on-navy);padding:14px 22px;border-radius:12px;cursor:pointer;font-weight:700;font-size:19px;justify-self:start}
+.big-btn:disabled{opacity:.45;cursor:default}
+.tiles{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center}
+@media (max-width:560px){.tiles{grid-template-columns:1fr;text-align:center}}
+.tile{border-radius:12px;padding:12px;text-align:center;background:var(--surface-2)}
+.tile .k{font-size:14px;font-weight:600;color:var(--muted)}
+.tile .v{font-family:var(--mono);font-size:28px;font-weight:700;line-height:1.2}
+.tile.p .v{color:var(--volt)}.tile.f .v{color:var(--amp)}
+.op{font-family:var(--display);font-size:34px;font-weight:700;color:var(--muted);text-align:center}
+.say{margin:0;font-size:17px;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--surface-2)}
+.say.ok{background:var(--ok-bg);color:var(--ok)}.say.bad{background:var(--bad-bg);color:var(--bad)}
+.split{display:grid;gap:8px}
+.sbar{display:flex;height:58px;border-radius:12px;overflow:hidden;border:2px solid var(--line);background:var(--surface-2)}
+.sbar>div{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:700;overflow:hidden;white-space:nowrap;transition:flex-grow .6s ease;font-size:13.5px;line-height:1.2;min-width:0}
+.sbar>div b{font-family:var(--mono);font-size:16px}
+.sbar .empty{color:var(--muted);font-weight:500;flex-grow:1}
+.whole{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}
+.whole .tot{font-family:var(--mono);font-size:20px}
+.life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.life{grid-template-columns:1fr}}
+.lc{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface-2);display:grid;gap:6px;align-content:start;font-size:15px}
+.lc b{font-family:var(--display);font-size:19px}
+.lc .calc{font-family:var(--mono);font-size:14px;font-weight:600;background:var(--surface);border-radius:6px;padding:6px 8px}
+.lc svg{width:56px;height:40px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:360px;font-size:15px}
+th{background:var(--surface-2);font-size:13.5px;font-weight:600;padding:7px 10px;border:1px solid var(--line);text-align:left}
+td{border:1px solid var(--line);padding:7px 10px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.empty-row{color:var(--muted);font-style:italic;font-family:var(--body)}
+.pic{width:100%;height:auto;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media (max-width:700px){.two{grid-template-columns:1fr}}
+.btn-s{border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:14px;justify-self:start}
+</style>
+
+<!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Ohm, KVL and KCL Bench</h1>
+    <p class="lede">Three simple rules about electricity. Start with the task-card example, then try your own resistors and voltages to see that the rule always works.</p>
+  </header>
+  <div class="tabs" id="tabs">
+    <button class="tab" data-t="o" aria-pressed="true"><b>1 · Ohm's law</b><span>push, narrowness, flow</span></button>
+    <button class="tab" data-t="v" aria-pressed="false"><b>2 · KVL</b><span>voltage is shared</span></button>
+    <button class="tab" data-t="i" aria-pressed="false"><b>3 · KCL</b><span>current splits</span></button>
+  </div>
+
+  <!-- OHM -->
+  <section id="p-o" style="display:grid;gap:16px">
+    <div class="panel">
+      <p class="goal">Pick a resistor, then tap the voltage buttons.<small>Rule to discover: <b>more push → more flow</b>, and a <b>bigger resistor → less flow</b>.</small></p>
+      <div class="row"><span class="lbl">Resistor</span><span id="o-r"></span></div>
+      <div class="row"><span class="lbl">Supply</span><span id="o-v"></span></div>
+      <div class="scene-wrap"><svg class="scene" id="o-scene" viewBox="0 0 640 230" role="img" aria-label="Supply, meter and resistor"></svg></div>
+      <div class="tiles">
+        <div class="tile p"><div class="k">Push (Voltage)</div><div class="v" id="t-v">0 V</div></div><div class="op">÷</div>
+        <div class="tile"><div class="k">Narrowness (Resistance)</div><div class="v" id="t-r">1000 Ω</div></div><div class="op">=</div>
+        <div class="tile f"><div class="k">Flow (Current)</div><div class="v" id="t-i">0 mA</div></div>
+      </div>
+      <p class="say" id="o-say"></p>
+    </div>
+    <div class="panel two">
+      <div style="display:grid;gap:8px;min-width:0"><h2>Graph</h2><svg class="pic" id="o-graph" viewBox="0 0 380 280" aria-label="Current against voltage for each resistor"></svg><span id="o-gt" style="font-size:15px;color:var(--muted)"></span></div>
+      <div style="display:grid;gap:8px;min-width:0"><h2>Readings</h2>
+        <div class="tbl"><table><thead><tr><th>R</th><th>V (V)</th><th>I (mA)</th><th>V ÷ I (Ω)</th></tr></thead><tbody id="o-t"></tbody></table></div>
+        <button class="btn-s" id="o-clr">Clear readings</button></div>
+    </div>
+    <div class="panel"><h2>Ohm's law in real life</h2><div class="life" id="o-life"></div></div>
+  </section>
+
+  <!-- KVL -->
+  <section id="p-v" style="display:none;gap:16px">
+    <div class="panel">
+      <p class="goal">Resistors in a line (series) share the supply voltage.<small>Pick an example or choose your own, then press Measure. The shares always add up to the supply.</small></p>
+      <div class="row"><span class="lbl">Examples</span><span class="row" id="v-ex"></span></div>
+      <div class="row" id="v-pick"></div>
+      <div class="scene-wrap"><svg class="scene" id="v-scene" viewBox="0 0 640 220" role="img" aria-label="Resistors in series"></svg></div>
+      <button class="big-btn" id="v-go">Measure each resistor</button>
+      <div class="split">
+        <div class="whole"><span id="v-head">The supply, shared out:</span><span class="tot" id="v-tot"></span></div>
+        <div class="sbar" id="v-bar"></div>
+      </div>
+      <p class="say" id="v-say"></p>
+    </div>
+    <div class="panel"><h2>Readings</h2><div class="tbl"><table><thead><tr><th>Supply</th><th>Resistors</th><th>Shares (V)</th><th>Total (V)</th></tr></thead><tbody id="v-t"></tbody></table></div></div>
+    <div class="panel"><h2>KVL in real life</h2><div class="life" id="v-life"></div></div>
+  </section>
+
+  <!-- KCL -->
+  <section id="p-i" style="display:none;gap:16px">
+    <div class="panel">
+      <p class="goal">Resistors side by side (parallel) share the current.<small>Pick an example or choose your own, then press Measure. The branches always add up to the total.</small></p>
+      <div class="row"><span class="lbl">Examples</span><span class="row" id="i-ex"></span></div>
+      <div class="row" id="i-pick"></div>
+      <div class="scene-wrap"><svg class="scene" id="i-scene" viewBox="0 0 640 260" role="img" aria-label="Resistors in parallel"></svg></div>
+      <button class="big-btn" id="i-go">Measure each branch</button>
+      <div class="split">
+        <div class="whole"><span>Total current, split up:</span><span class="tot" id="i-tot"></span></div>
+        <div class="sbar" id="i-bar"></div>
+      </div>
+      <p class="say" id="i-say"></p>
+    </div>
+    <div class="panel"><h2>Readings</h2><div class="tbl"><table><thead><tr><th>Supply</th><th>Branches</th><th>Branch currents (mA)</th><th>Total (mA)</th></tr></thead><tbody id="i-t"></tbody></table></div></div>
+    <div class="panel"><h2>KCL in real life</h2><div class="life" id="i-life"></div></div>
+  </section>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const M='font-family="IBM Plex Mono, monospace"';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const KIT=[100,220,330,1000,2200,4700];
+const REAL={100:100,220:220,330:330,1000:1008,2200:2210,4700:4720};   // measured values of the lab kit
+const PMAX=0.25;
+const rn=r=>r>=1000?(r/1000)+' kΩ':r+' Ω';
+const COLS=['var(--c1)','var(--c2)','var(--c3)'];
+const RCOL={100:'#d2402f',220:'#d07a12',330:'#b59a00',1000:'#2f6fd2',2200:'#7a5fd0',4700:'#1b8a52'};
+const f2=x=>x.toFixed(2);
+const fmA=x=>x>=100?x.toFixed(0):x.toFixed(2);
+function zig(x1,x2,y,col){let d=`M${x1} ${y}`;const n=6,st=(x2-x1)/n;for(let i=0;i<n;i++)d+=` L${x1+st*(i+.5)} ${y+(i%2?9:-9)}`;return `<path d="${d} L${x2} ${y}" fill="none" stroke="${col||'var(--wire)'}" stroke-width="3.5"/>`}
+function zigV(x,y1,y2,col){let d=`M${x} ${y1}`;const n=6,st=(y2-y1)/n;for(let i=0;i<n;i++)d+=` L${x+(i%2?9:-9)} ${y1+st*(i+.5)}`;return `<path d="${d} L${x} ${y2}" fill="none" stroke="${col||'var(--wire)'}" stroke-width="3.5"/>`}
+const fl=(d,f,w)=>f>0.01?`<path class="flow" d="${d}" style="stroke-width:${w||4};animation-duration:${(0.9/Math.sqrt(Math.min(1,f))).toFixed(2)}s"/>`:'';
+const meter=(x,y,l,col,val)=>`<circle cx="${x}" cy="${y}" r="19" fill="var(--surface)" stroke="${col}" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="20" fill="var(--ink)">${l}</text>${val?`<rect x="${x-46}" y="${y+24}" width="92" height="26" rx="6" fill="${col}"/><text x="${x}" y="${y+43}" text-anchor="middle" ${M} font-size="15" font-weight="700" fill="#fff">${val}</text>`:''}`;
+const batt=(x,y,lab)=>`<line x1="${x-18}" y1="${y-6}" x2="${x+18}" y2="${y-6}" stroke="var(--wire)" stroke-width="3"/><line x1="${x-9}" y1="${y+6}" x2="${x+9}" y2="${y+6}" stroke="var(--wire)" stroke-width="6"/><text x="${x-26}" y="${y+5}" text-anchor="end" ${M} font-size="15" font-weight="700" fill="var(--ink)">${lab}</text>`;
+const hotGlow=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#e0442f" opacity=".35"/>`;
+function lifeCards(el,cards){$(el).innerHTML=cards.map(c=>`<div class="lc">${c.icon||''}<b>${c.t}</b><span>${c.d}</span><span class="calc">${c.c}</span></div>`).join('')}
+function say(el,t,c){const m=$(el);m.textContent=t;m.className='say'+(c?' '+c:'')}
+
+/* ================= OHM ================= */
+let oR=1000,oV=0,oRows=[];
+const VSET=[2,4,6,8,10,12];
+function oI(R,V){let i=V/REAL[R]*1000;if(R===1000&&V===2)i=1.98;return +i.toFixed(i>=100?0:2)}
+const oP=(R,V)=>V*V/REAL[R];
+function oButtons(){
+  $('#o-r').innerHTML=KIT.map(r=>`<button class="vb" data-r="${r}" aria-pressed="${r===oR}" style="${r===oR?'':`border-color:${RCOL[r]}`}">${rn(r)}</button>`).join(' ');
+  $('#o-v').innerHTML=VSET.map(v=>{const hot=oP(oR,v)>PMAX,done=oRows.some(x=>x.R===oR&&x.V===v);return `<button class="vb${done?' done':''}${hot?' hotb':''}" data-v="${v}" aria-pressed="${v===oV}">${v} V${hot?' ⚠':''}</button>`}).join(' ');
+}
+$('#o-r').addEventListener('click',e=>{const b=e.target.closest('.vb');if(!b)return;oR=+b.dataset.r;oV=0;oButtons();oDraw();
+  say('#o-say',`${rn(oR)} fitted. ${oR<=330?'Small resistor: easy path, big currents. Watch the ⚠ voltages: too much power for a 0.25 W resistor.':'Now tap the voltage buttons.'}`)});
+$('#o-v').addEventListener('click',e=>{const b=e.target.closest('.vb');if(!b)return;oV=+b.dataset.v;
+  const hot=oP(oR,oV)>PMAX,I=oI(oR,oV);
+  if(hot){say('#o-say',`${oV} V on ${rn(oR)} = ${oP(oR,oV).toFixed(2)} W of heat, but the resistor is only rated 0.25 W. It burns! Use a lower voltage or a bigger resistor.`,'bad')}
+  else{oRows=oRows.filter(x=>!(x.R===oR&&x.V===oV));oRows.push({R:oR,V:oV,I});
+    const same=oRows.filter(x=>x.R===oR).length;
+    say('#o-say',`${oV} V ÷ ${REAL[oR]} Ω = ${I} mA.${oV>2&&same>1?` ${oV/2}× the push of 2 V gives ${oV/2}× the flow.`:''}${oRows.map(x=>x.R).filter((v,i,a)=>a.indexOf(v)===i).length>=2?' Compare the lines on the graph!':''}`,'ok')}
+  oButtons();oDraw()});
+$('#o-clr').onclick=()=>{oRows=[];oButtons();oDraw();say('#o-say','Readings cleared.')};
+function oDraw(){
+  const I=oV?oI(oR,oV):0,hot=oV&&oP(oR,oV)>PMAX;
+  let s=`<path d="M90 104 L90 40 L250 40 M290 40 L400 40 M520 40 L580 40 L580 190 L90 190 L90 116" fill="none" stroke="var(--wire)" stroke-width="3"/>`;
+  if(hot)s+=hotGlow(392,18,136,44);
+  s+=batt(90,110,oV+' V')+meter(270,40,'A','var(--amp)',oV?fmA(I)+' mA':'')+zig(400,520,40,hot?'#e0442f':RCOL[oR]);
+  s+=`<text x="460" y="80" text-anchor="middle" ${M} font-size="14" font-weight="600" fill="var(--ink)">${rn(oR)}</text>`;
+  if(hot)s+=`<text x="460" y="140" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="19" fill="var(--bad)">TOO HOT! ${oP(oR,oV).toFixed(2)} W &gt; 0.25 W</text>`;
+  s+=fl('M90 104 L90 40 L580 40 L580 190 L90 190 L90 116',Math.min(1,I/30),3+Math.min(10,I*.3));
+  $('#o-scene').innerHTML=s;
+  $('#t-v').textContent=oV+' V';$('#t-r').textContent=REAL[oR]+' Ω';$('#t-i').textContent=(oV?fmA(I):0)+' mA';
+  // graph with one line per resistor
+  const ymax=Math.max(10,...oRows.map(x=>x.I)),nice=[10,20,50,100,200].find(n=>n>=ymax)||200;
+  const X=v=>46+v/12*310,Y=i=>240-i/nice*210;let g='';
+  for(let v=0;v<=12;v+=2)g+=`<line x1="${X(v)}" y1="30" x2="${X(v)}" y2="240" stroke="var(--line)"/><text x="${X(v)}" y="256" text-anchor="middle" ${M} font-size="11" fill="var(--muted)">${v}</text>`;
+  for(let k=0;k<=5;k++){const i=nice*k/5;g+=`<line x1="46" y1="${Y(i)}" x2="356" y2="${Y(i)}" stroke="var(--line)"/><text x="40" y="${Y(i)+4}" text-anchor="end" ${M} font-size="11" fill="var(--muted)">${i}</text>`}
+  g+=`<text x="46" y="22" font-size="12" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">mA</text><text x="356" y="274" text-anchor="end" font-size="12" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">volts</text>`;
+  const rs=[...new Set(oRows.map(x=>x.R))];
+  rs.forEach(R=>{const pts=oRows.filter(x=>x.R===R).sort((a,b)=>a.V-b.V);
+    if(pts.length>=2){const vm=Math.min(12,nice*REAL[R]/1000);g+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(vm)}" y2="${Y(vm/REAL[R]*1000)}" stroke="${RCOL[R]}" stroke-width="2" stroke-dasharray="6 4"/>`;
+      const lp=pts[pts.length-1];g+=`<text x="${X(lp.V)+8}" y="${Y(lp.I)-6}" ${M} font-size="12" font-weight="700" fill="${RCOL[R]}">${rn(R)}</text>`}
+    pts.forEach(p=>g+=`<circle cx="${X(p.V)}" cy="${Y(p.I)}" r="6" fill="${RCOL[R]}"/>`)});
+  $('#o-graph').innerHTML=g;
+  $('#o-gt').textContent=rs.length>=2?'Each resistor makes its own straight line. Smaller resistor = steeper line = more current for the same push.':oRows.length>=2?'A straight line through zero: double the voltage, double the current. Now pick another resistor and compare.':'Tap some voltages to put dots on the graph.';
+  const rows=[...oRows].sort((a,b)=>a.R-b.R||a.V-b.V);
+  $('#o-t').innerHTML=rows.length?rows.map(x=>`<tr><td style="color:${RCOL[x.R]};font-weight:700">${rn(x.R)}</td><td>${x.V.toFixed(1)}</td><td>${fmA(x.I)}</td><td>${Math.round(x.V/x.I*1000)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty-row">No readings yet.</td></tr>';
+}
+lifeCards('#o-life',[
+ {t:'Torch',d:'Two 1.5 V cells push current through a small bulb of about 10 Ω.',c:'3 V ÷ 10 Ω = 0.3 A (300 mA)'},
+ {t:'LED with a resistor',d:'An LED needs about 20 mA. On a 5 V supply a 150 Ω resistor limits the flow so it does not burn.',c:'(5 − 2) V ÷ 150 Ω ≈ 20 mA'},
+ {t:'Why a bigger resistor dims a lamp',d:'Same 12 V push, but a narrower path means less flow and a dimmer lamp.',c:'12 V ÷ 100 Ω = 120 mA  vs  12 V ÷ 1 kΩ = 12 mA'}]);
+
+/* ============ shared series/parallel helpers ============ */
+function pickRow(el,st,onChange){
+  const opts=v=>KIT.map(r=>`<option value="${r}"${r===v?' selected':''}>${rn(r)}</option>`).join('');
+  $(el).innerHTML=`<span class="lbl">Supply</span><select data-k="v">${[6,9,12,24].map(v=>`<option value="${v}"${v===st.V?' selected':''}>${v} V</option>`).join('')}</select>
+   <span class="lbl" style="margin-left:6px">How many</span><select data-k="n"><option value="2"${st.R.length===2?' selected':''}>2</option><option value="3"${st.R.length===3?' selected':''}>3</option></select>
+   ${st.R.map((r,k)=>`<label class="slot"><i style="background:${COLS[k]}"></i>R${k+1}<select data-k="r${k}">${opts(r)}</select></label>`).join('')}`;
+  $(el).querySelectorAll('select').forEach(s=>s.onchange=()=>{const k=s.dataset.k,v=+s.value;
+    if(k==='v')st.V=v;else if(k==='n'){st.R=v===3?[...st.R,st.R[st.R.length-1]||1000].slice(0,3):st.R.slice(0,2)}else st.R[+k[1]]=v;
+    onChange(null)});
+}
+function exRow(el,list,cur,onPick){$(el).innerHTML=list.map((x,i)=>`<button class="ex" data-i="${i}" aria-pressed="${i===cur}">${x.n}<small>${x.s}</small></button>`).join('');
+  $(el).onclick=e=>{const b=e.target.closest('.ex');if(b)onPick(+b.dataset.i)}}
+
+/* ================= KVL ================= */
+const VEX=[{n:'Task card',s:'100, 220, 330 Ω on 12 V',V:12,R:[100,220,330]},
+ {n:'All the same',s:'3 × 1 kΩ on 12 V',V:12,R:[1000,1000,1000]},
+ {n:'One big, one small',s:'100 Ω + 4.7 kΩ on 12 V',V:12,R:[100,4700]},
+ {n:'Half and half',s:'2 × 2.2 kΩ on 9 V',V:9,R:[2200,2200]}];
+let vs={V:12,R:[100,220,330]},vEx=0,vShown=0,vOn=-1,vBusy=false,vRows=[];
+const vCalc=()=>{const Rt=vs.R.reduce((a,r)=>a+REAL[r],0),I=vs.V/Rt;return{I,D:vs.R.map(r=>I*REAL[r]),P:vs.R.map(r=>I*I*REAL[r])}};
+function vSetup(i){if(vBusy)return;if(i!=null){vEx=i;vs={V:VEX[i].V,R:[...VEX[i].R]}}else vEx=-1;vShown=0;vOn=-1;
+  exRow('#v-ex',VEX,vEx,vSetup);pickRow('#v-pick',vs,vSetup);vDraw();
+  const c=vCalc(),hot=c.P.findIndex(p=>p>PMAX);
+  if(hot>=0)say('#v-say',`Careful: R${hot+1} (${rn(vs.R[hot])}) would get ${c.P[hot].toFixed(2)} W, more than its 0.25 W rating. It would burn. Choose bigger resistors or a lower supply.`,'bad');
+  else say('#v-say',`Current is the same through every resistor: ${fmA(c.I*1000)} mA. Press Measure to see how the ${vs.V} V is shared.`)}
+function vDraw(){
+  const n=vs.R.length,c=vCalc(),W=n===3?90:150,gap=n===3?60:100,x0=n===3?150:160;
+  const xs=vs.R.map((_,k)=>[x0+k*(W+gap),x0+k*(W+gap)+W]);
+  let s=`<path d="M70 94 L70 50 L${xs[0][0]} 50 ${xs.slice(1).map((x,k)=>`M${xs[k][1]} 50 L${x[0]} 50`).join(' ')} M${xs[n-1][1]} 50 L590 50 L590 180 L70 180 L70 106" fill="none" stroke="var(--wire)" stroke-width="3"/>`+batt(70,100,vs.V+' V');
+  xs.forEach(([a,b],k)=>{const hot=c.P[k]>PMAX;if(hot)s+=hotGlow(a-8,30,b-a+16,40);
+    s+=zig(a,b,50,hot?'#e0442f':(k<vShown||k===vOn)?COLS[k]:null)+`<text x="${(a+b)/2}" y="30" text-anchor="middle" ${M} font-size="14" font-weight="600" fill="var(--ink)">R${k+1} ${rn(vs.R[k])}</text>`;
+    if(k<vShown&&k!==vOn)s+=`<text x="${(a+b)/2}" y="82" text-anchor="middle" ${M} font-size="15" font-weight="700" fill="${COLS[k]}">${f2(c.D[k])} V</text>`});
+  if(vOn>=0){const [a,b]=xs[vOn];s+=`<path d="M${a} 50 L${a} 120 L${(a+b)/2-19} 120 M${(a+b)/2+19} 120 L${b} 120 L${b} 50" fill="none" stroke="var(--volt)" stroke-width="2.5" stroke-dasharray="5 4"/>`+meter((a+b)/2,120,'V','var(--volt)',f2(c.D[vOn])+' V')}
+  s+=fl('M70 94 L70 50 L590 50 L590 180 L70 180 L70 106',Math.min(1,c.I*1000/20),3+Math.min(8,c.I*1000*.15));
+  $('#v-scene').innerHTML=s;
+  const shown=c.D.slice(0,vShown),rest=vs.V-shown.reduce((a,b)=>a+b,0);
+  $('#v-head').textContent=`The ${vs.V} V supply, shared out:`;
+  $('#v-bar').innerHTML=vShown?shown.map((v,k)=>`<div style="flex-grow:${v};background:${COLS[k]}"><span>${rn(vs.R[k])}</span><b>${f2(v)} V</b></div>`).join('')+(vShown<n?`<div class="empty" style="flex-grow:${rest}">?</div>`:''):'<div class="empty">press the button</div>';
+  $('#v-tot').textContent=vShown===n?`${c.D.map(f2).join(' + ')} = ${f2(c.D.reduce((a,b)=>a+b,0))} V`:`${vs.V} V`;
+  $('#v-t').innerHTML=vRows.length?vRows.map(r=>`<tr><td>${r.V.toFixed(1)}</td><td>${r.R.map(rn).join(', ')}</td><td>${r.D.map(f2).join(' + ')}</td><td>${f2(r.D.reduce((a,b)=>a+b,0))}</td></tr>`).join(''):'<tr><td colspan="4" class="empty-row">Press Measure to add a row.</td></tr>';
+}
+$('#v-go').onclick=async()=>{if(vBusy)return;const c=vCalc();
+  if(c.P.some(p=>p>PMAX)){say('#v-say','A resistor would burn at this setting. Change it first (look for the red one).','bad');return}
+  vBusy=true;$('#v-go').disabled=true;vShown=0;const n=vs.R.length,big=vs.R.indexOf(Math.max(...vs.R)),eq=vs.R.every(r=>r===vs.R[0]);
+  for(let k=0;k<n;k++){vOn=k;vDraw();say('#v-say',`Voltmeter across R${k+1} (${rn(vs.R[k])}): ${f2(c.D[k])} V.${eq?' Same resistors, same share.':k===big?' Biggest resistor, biggest share.':''}`);await wait(1300);vShown=k+1;vOn=-1;vDraw();await wait(250)}
+  vRows=vRows.filter(r=>!(r.V===vs.V&&r.R.join()===vs.R.join()));vRows.push({V:vs.V,R:[...vs.R],D:c.D});vDraw();
+  say('#v-say',`${c.D.map(f2).join(' + ')} = ${f2(c.D.reduce((a,b)=>a+b,0))} V = the supply. KVL works again!${eq?' Equal resistors split it equally.':` The ${rn(vs.R[big])} resistor took the biggest share.`}`,'ok');
+  $('#v-go').textContent='Measure again';$('#v-go').disabled=false;vBusy=false};
+lifeCards('#v-life',[
+ {t:'Fairy lights',d:'Many tiny bulbs in one line share the mains voltage. Each bulb only needs a small share.',c:'240 V ÷ 20 bulbs = 12 V each'},
+ {t:'Old fairy lights go dark',d:'In series there is only one path. If one bulb breaks, the path is broken and every bulb goes out.',c:'1 broken → 0 V for all'},
+ {t:'Torch with 2 cells',d:'KVL works backwards too: two 1.5 V cells in a line add up to give the bulb 3 V.',c:'1.5 V + 1.5 V = 3 V'}]);
+
+/* ================= KCL ================= */
+const IEX=[{n:'Task card',s:'1, 2.2, 4.7 kΩ on 12 V',V:12,R:[1000,2200,4700]},
+ {n:'All the same',s:'3 × 2.2 kΩ on 12 V',V:12,R:[2200,2200,2200]},
+ {n:'Easy path vs hard path',s:'330 Ω ∥ 4.7 kΩ on 6 V',V:6,R:[330,4700]},
+ {n:'Two equal branches',s:'2 × 1 kΩ on 9 V',V:9,R:[1000,1000]}];
+let is={V:12,R:[1000,2200,4700]},iEx=0,iShown=0,iOn=-1,iBusy=false,iRows=[];
+const iCalc=()=>{const B=is.R.map(r=>is.V/REAL[r]*1000);return{B,T:B.reduce((a,b)=>a+b,0),P:is.R.map(r=>is.V*is.V/REAL[r])}};
+function iSetup(i){if(iBusy)return;if(i!=null){iEx=i;is={V:IEX[i].V,R:[...IEX[i].R]}}else iEx=-1;iShown=0;iOn=-1;
+  exRow('#i-ex',IEX,iEx,iSetup);pickRow('#i-pick',is,iSetup);iDraw();
+  const c=iCalc(),hot=c.P.findIndex(p=>p>PMAX);
+  if(hot>=0)say('#i-say',`Careful: the ${rn(is.R[hot])} branch gets the full ${is.V} V, which is ${c.P[hot].toFixed(2)} W. That is more than 0.25 W, so it would burn. Choose a bigger resistor or a lower supply.`,'bad');
+  else say('#i-say',`Every branch gets the full ${is.V} V. Press Measure to see how the current splits.`)}
+function iDraw(){
+  const n=is.R.length,c=iCalc(),bx=n===3?[260,400,540]:[300,480];
+  let s=`<path d="M70 104 L70 40 L${bx[n-1]} 40 M70 116 L70 230 L${bx[n-1]} 230" fill="none" stroke="var(--wire)" stroke-width="3"/>`+batt(70,110,is.V+' V');
+  const mx=Math.max(...c.B);
+  bx.forEach((x,k)=>{const sel=k===iOn,hot=c.P[k]>PMAX;
+    s+=sel?`<path d="M${x} 40 L${x} 61 M${x} 99 L${x} 120" stroke="var(--wire)" stroke-width="3"/>`+meter(x,80,'A','var(--amp)',''):`<path d="M${x} 40 L${x} 120" stroke="var(--wire)" stroke-width="3"/>`;
+    if(hot)s+=hotGlow(x-20,112,40,96);
+    s+=zigV(x,120,200,hot?'#e0442f':(k<iShown||sel)?COLS[k]:null)+`<path d="M${x} 200 L${x} 230" stroke="var(--wire)" stroke-width="3"/>`;
+    s+=`<text x="${x+16}" y="160" ${M} font-size="14" font-weight="600" fill="var(--ink)">${rn(is.R[k])}</text>`;
+    if(k<iShown||sel)s+=`<rect x="${x+12}" y="172" width="92" height="24" rx="6" fill="${COLS[k]}"/><text x="${x+58}" y="189" text-anchor="middle" ${M} font-size="14" font-weight="700" fill="#fff">${fmA(c.B[k])} mA</text>`;
+    s+=fl(`M${x} 40 L${x} 230`,c.B[k]/mx,2+8*c.B[k]/mx)});
+  s+=fl(`M70 104 L70 40 L${bx[n-1]} 40`,1,4+6)+fl(`M${bx[n-1]} 230 L70 230 L70 116`,1,4+6);
+  $('#i-scene').innerHTML=s;
+  const shown=c.B.slice(0,iShown),rest=c.T-shown.reduce((a,b)=>a+b,0);
+  $('#i-bar').innerHTML=iShown?shown.map((v,k)=>`<div style="flex-grow:${v};background:${COLS[k]}"><span>${rn(is.R[k])}</span><b>${fmA(v)}</b></div>`).join('')+(iShown<n?`<div class="empty" style="flex-grow:${rest}">?</div>`:''):'<div class="empty">press the button</div>';
+  $('#i-tot').textContent=iShown===n?`${c.B.map(fmA).join(' + ')} = ${fmA(c.T)} mA`:`${fmA(c.T)} mA`;
+  $('#i-t').innerHTML=iRows.length?iRows.map(r=>`<tr><td>${r.V.toFixed(1)}</td><td>${r.R.map(rn).join(', ')}</td><td>${r.B.map(fmA).join(' + ')}</td><td>${fmA(r.T)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty-row">Press Measure to add a row.</td></tr>';
+}
+$('#i-go').onclick=async()=>{if(iBusy)return;const c=iCalc();
+  if(c.P.some(p=>p>PMAX)){say('#i-say','A resistor would burn at this setting. Change it first (look for the red one).','bad');return}
+  iBusy=true;$('#i-go').disabled=true;iShown=0;const n=is.R.length,sm=is.R.indexOf(Math.min(...is.R)),eq=is.R.every(r=>r===is.R[0]);
+  for(let k=0;k<n;k++){iOn=k;iDraw();say('#i-say',`Ammeter in the ${rn(is.R[k])} branch: ${fmA(c.B[k])} mA.${eq?' Same resistors, same current.':k===sm?' Smallest resistor = easiest path = biggest current.':''}`);await wait(1300);iShown=k+1;iOn=-1;iDraw();await wait(250)}
+  iRows=iRows.filter(r=>!(r.V===is.V&&r.R.join()===is.R.join()));iRows.push({V:is.V,R:[...is.R],B:c.B,T:c.T});iDraw();
+  say('#i-say',`${c.B.map(fmA).join(' + ')} = ${fmA(c.T)} mA = the total from the supply. KCL works again!${eq?' Equal branches share it equally.':` The ${rn(is.R[sm])} branch carried the most.`}`,'ok');
+  $('#i-go').textContent='Measure again';$('#i-go').disabled=false;iBusy=false};
+lifeCards('#i-life',[
+ {t:'House wiring',d:'Fan, light and TV are in parallel. Each gets the full 230 V, and the main wire carries all their currents added together.',c:'0.3 A + 0.1 A + 0.5 A = 0.9 A in the main'},
+ {t:'Why one bulb going off does not matter',d:'Each appliance has its own branch. Switch the light off and the fan keeps running.',c:'other branches unchanged'},
+ {t:'Why too many plugs trip the MCB',d:'Every extra appliance adds its current to the main wire. Too much total and the breaker trips.',c:'heater 8 A + iron 4 A + kettle 6 A = 18 A > 16 A'}]);
+
+/* tabs */
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  ['o','v','i'].forEach(k=>$('#p-'+k).style.display=b.dataset.t===k?'grid':'none')});
+
+oButtons();oDraw();say('#o-say','Start with the 1 kΩ resistor (the task-card one) and tap 2 V.');
+vSetup(0);iSetup(0);
+})();
+</script>
+
+</body>
+</html>

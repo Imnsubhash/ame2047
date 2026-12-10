@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 3.10: Magnetism | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 3.10: Magnetism</h1>
+  <p>DGCA AME Module 3 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m3-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=3" style="color:#fff">Module 3</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 100 old DGCA questions on Magnetism, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "3.10-1", "name": "Magnetic materials (ferro, para, dia)", "car": "CAR 66-3.10", "qs": [{"q": "Diamagnetic materials have a permeability of", "o": ["slightly less than 1", "much greater than 1", "slightly greater than 1"], "a": 0, "l": "L1", "e": "Diamagnetic materials (copper, silver, glass) are weakly repelled by a magnetic field, so their relative permeability is slightly less than 1."}, {"q": "In magnetism", "o": ["The induced poles always have opposite polarity from the inducing poles", "A short air gap between pole ends has a weaker field than a large air gap, for the same magnetising force", "Steel is diamagnetic material"], "a": 0, "l": "L1", "e": "A magnet induces the opposite pole in the nearby end of a magnetic material, which is why the material is attracted. A shorter air gap gives a stronger field, and steel is ferromagnetic."}, {"q": "The property of a material able to concentrate magnetic flux is", "o": ["Permeability", "Inductance", "Diamagnetism"], "a": 0, "l": "L1", "e": "Permeability is a material's ability to concentrate (conduct) magnetic flux."}, {"q": "A ferromagnetic material is", "o": ["Aluminium, becoming weakly magnetised in the same direction as the magnetising field", "Nickel, becoming strongly magnetised in the same direction as the magnetising field", "Copper, becoming weakly magnetised but in the opposite direction to the magnetising field"], "a": 1, "l": "L1", "e": "Ferromagnetic materials such as iron, nickel and cobalt become strongly magnetised in the same direction as the magnetising field."}, {"q": "Copper is a", "o": ["paramagnetic materials", "ferromagnetic material", "diamagnetic material"], "a": 2, "l": "L1", "e": "Copper is diamagnetic: it is very weakly magnetised in the opposite direction to the applied field (μr slightly below 1)."}, {"q": "Ferromagnetic materials can be magnetized", "o": ["within a band of temperatures", "above a certain temperature", "below a certain temperature"], "a": 2, "l": "L1", "e": "Ferromagnetic materials can only be magnetised below their Curie temperature. Above it they lose their ferromagnetism and become paramagnetic."}, {"q": "If cobalt has a permeability of 4800 it is a", "o": ["ferromagnetic", "paramagnetic", "diamagnetic"], "a": 0, "l": "L1", "e": "A relative permeability of thousands (4,800) is typical of a ferromagnetic material. Paramagnetic and diamagnetic materials have μr very close to 1."}, {"q": "Manganese is classified as a", "o": ["ferromagnetic material with a very pronounced magnetic field", "diamagnetic material with no appreciable magnetic field", "paramagnetic material with a non-magnetic property"], "a": 2, "l": "L1", "e": "Manganese is paramagnetic: it is only weakly attracted (μr slightly above 1) and is treated as non-magnetic in practice."}, {"q": "Nickel is classified as a", "o": ["paramagnetic material with permeability slightly more than 1", "paramagnetic material with permeability slightly less than 1", "ferromagnetic material with high values of permeability"], "a": 2, "l": "L1", "e": "Nickel is one of the ferromagnetic metals (with iron and cobalt) and has a high permeability."}, {"q": "Spontaneous magnetisation occurs in a", "o": ["permomagnet", "ferromagnet", "diamagnet"], "a": 1, "l": "L1", "e": "In ferromagnetic materials the atomic magnetic moments line up by themselves within domains, so they are spontaneously magnetised."}, {"q": "A paramagnetic material has a relative permeability", "o": ["less than unity", "greater than unity", "equal to unity"], "a": 1, "l": "L1", "e": "Paramagnetic materials are weakly attracted to a field, so their relative permeability is slightly greater than unity (1)."}, {"q": "A paramagnetic material has a relative permeability of", "o": ["greater than unity", "less than unity", "zero"], "a": 0, "l": "L1", "e": "Paramagnetic materials have a relative permeability slightly greater than unity."}, {"q": "Glass is an example of a", "o": ["paramagnetic material", "diamagnetic material", "coercive material"], "a": 1, "l": "L1", "e": "Glass is diamagnetic: it is very weakly repelled by a magnetic field (μr slightly less than 1)."}, {"q": "A soft iron core is used in an ELECTRO magnet because", "o": ["it has HIGH permeability and HIGH coercivity", "it has HIGH permeability and LOW coercivity", "it has LOW permeability and HIGH coercivity"], "a": 1, "l": "L1", "e": "An electromagnet needs high permeability (to give strong flux) and low coercivity (so it loses its magnetism when the current is switched off). Soft iron has both."}, {"q": "The core material used for an electromagnet is soft iron because", "o": ["it demagnetizes easily", "its magnetism is not easily destroyed", "it retains most of its flux density when demagnetized"], "a": 0, "l": "L1", "e": "Soft iron magnetises strongly but loses its magnetism easily when the current stops, so the electromagnet can be switched on and off."}, {"q": "Which of the following materials is easiest to magnetize?", "o": ["Soft iron", "High grade steel", "Cast iron"], "a": 0, "l": "L1", "e": "Soft iron has the highest permeability and lowest coercivity of these, so it is the easiest to magnetise."}]}, {"id": "3.10-2", "name": "Hysteresis, retentivity & coercivity", "car": "CAR 66-3.10", "qs": [{"q": "Permanent magnets have", "o": ["high reluctance, low coercive force", "low reluctance, high coercive force", "high reluctance, high coercive force"], "a": 2, "l": "L1", "e": "Permanent magnet materials (hard steel, alnico) have low permeability, so high reluctance, and high coercive force, so they keep their magnetism."}, {"q": "The point of coercivity occurs when the", "o": ["magnetizing force applied causes the material to become magnetically saturated", "magnetic flux is zero even though a magnetizing force is being applied", "magnetizing force reaches a peak positive or negative value"], "a": 1, "l": "L1", "e": "The coercive point is where the reverse magnetising force has reduced the flux density (B) to zero, even though a magnetising force (H) is still applied."}, {"q": "The point of coercivity occurs when the", "o": ["magnetic force applied causes the material to become magnetically saturated", "magnetic flux is zero even though a magnetising force is being applied", "magnetic force reaches its peak positive of negative value"], "a": 1, "l": "L1", "e": "The coercive point is where the reverse magnetising force has reduced the flux density (B) to zero, even though a magnetising force (H) is still applied."}, {"q": "When magnetizing a piece of material, magnetic strength will rise", "o": ["linearly with coercive force", "linearly with magnetic force", "non-linearly with magnetic force"], "a": 2, "l": "L1", "e": "Flux density does not rise linearly with magnetising force: the B-H curve rises steeply, then levels off as the material approaches saturation."}, {"q": "A material with a narrow hysteresis loop", "o": ["will have high retentivity", "will have low retentivity", "cannot be magnetised"], "a": 1, "l": "L1", "e": "A narrow hysteresis loop means low remanence and low coercivity, so the material has low retentivity (a \"soft\" magnetic material)."}, {"q": "Hysteresis losses are much", "o": ["higher in magnetically soft material like iron", "higher with higher applied frequencies", "lower in magnetically hard materials like steel"], "a": 1, "l": "L1", "e": "Hysteresis loss happens once per magnetising cycle, so it rises with frequency. It is lower in soft materials such as iron."}, {"q": "Hysteresis losses are much", "o": ["higher in soft magnetic material like iron", "higher with higher applied frequencies", "lower in hard magnetic materials like steel"], "a": 1, "l": "L1", "e": "Hysteresis loss happens once per magnetising cycle, so it rises with frequency. It is lower in soft materials such as iron."}, {"q": "Hysteresis losses in an iron core are best minimised by", "o": ["connecting an inductor in series with the output winding", "decreasing the frequency applied to the coil", "non conductive laminations within the core"], "a": 1, "l": "L1", "e": "Hysteresis loss is proportional to the number of cycles per second, so a lower frequency reduces it. Laminations reduce eddy-current loss, not hysteresis loss."}, {"q": "The area of a hysteresis loop is proportional to the", "o": ["energy dissipated in putting the material through a complete cycle of magnetization and demagnetization", "relative permeability of the material being magnetized", "energy absorbed in completely demagnetizing the material"], "a": 0, "l": "L1", "e": "The area inside the hysteresis loop represents the energy lost as heat in taking the material through one complete cycle of magnetisation."}, {"q": "The hysteresis loop for a magnetic material is on a graph with", "o": ["total flux against flux density", "current against flux density", "flux density against magnetising force"], "a": 2, "l": "L1", "e": "A hysteresis loop plots flux density (B) on the vertical axis against magnetising force (H) on the horizontal axis."}, {"q": "Remanence is the", "o": ["max magnetic strength of a material even if magnetising force increased", "magnetising force required to cancel magnetic strength of a material", "max magnetic strength of a material once magnetising force removed from coil"], "a": 2, "l": "L1", "e": "Remanence is the flux density left in the material after the magnetising force is removed."}, {"q": "If the correct supply were connected to a DC shunt motor which had lost its residual magnetism it would", "o": ["fail to run", "run in the reverse direction", "run normally"], "a": 2, "l": "L1", "e": "A motor's field is supplied from the external supply, so it does not rely on residual magnetism and will run normally. A self-excited generator would fail to build up voltage."}, {"q": "What is a method used for restoring generator field residual magnetism?", "o": ["Flash the fields", "Reseat the brushes", "Energize the armature"], "a": 0, "l": "L1", "e": "\"Flashing the field\" means briefly connecting a DC source (such as a battery) to the field winding to restore its residual magnetism."}, {"q": "A material with a narrow hysterisis loop", "o": ["has a high retentivity", "has a low retentivity", "cannot be magnetised"], "a": 1, "l": "L1", "e": "A narrow hysteresis loop means low remanence and low coercivity, so the material has low retentivity."}, {"q": "The term used to denote the strength of a magnetic field is", "o": ["retentivity", "hysterisis", "flux density"], "a": 2, "l": "L1", "e": "Flux density (B, in tesla) is the amount of flux per unit area and describes the strength of a magnetic field."}, {"q": "Remanance is the", "o": ["remaining magnetic flux in a material after the magnetising force has been removed", "magnetic flux in a material when saturation has been reached", "the amount of force required to get the remaining magnetism back to zero"], "a": 0, "l": "L1", "e": "Remanence is the magnetic flux left in a material after the magnetising force has been removed."}]}, {"id": "3.10-3", "name": "Permeability, reluctance & MMF", "car": "CAR 66-3.10", "qs": [{"q": "Ampere turns is calculated by the number of turns", "o": ["multiplied by current", "divided by current", "multiplied by magnetic flux"], "a": 0, "l": "L1", "e": "Ampere-turns (MMF) = number of turns × current."}, {"q": "A coil carrying 4 amps is to provide a magnetising force of 600 ampere-turns. How many turn are necessary?", "o": ["150", "2400", "9600"], "a": 0, "l": "L2", "e": "N = MMF ÷ I = 600 ÷ 4 = 150 turns."}, {"q": "Flux density is measured in", "o": ["webers with the symbol PHI", "tesla with the symbol B", "ampere-turns with the symbol mu"], "a": 1, "l": "L1", "e": "Flux density is measured in tesla (Wb/m²) and has the symbol B. Flux is in webers (Φ)."}, {"q": "Flux density will", "o": ["increase linearly with coercive force", "increase linearly with magnetic flux", "decrease linearly with magnetic flux"], "a": 1, "l": "L1", "e": "B = Φ/A, so for a given area flux density increases in direct proportion to the magnetic flux."}, {"q": "The flux density of a magnetic field is 1.5T. The length of the conductor in the field is 2 m and the current flowing through the conductor is 5 amps. The force on the conductor is", "o": ["15 Newtons", "0.6 Newtons", "3.75 Newtons"], "a": 0, "l": "L2", "e": "F = BIl = 1.5 T × 5 A × 2 m = 15 N."}, {"q": "The flux density of a magnetic field is 1.5T. The length of the conductor in the field is 2 m and the speed of the conductor is 10 m/s. The EMF induced is", "o": ["0.3 V", "30 V", "7.5 V"], "a": 1, "l": "L2", "e": "E = Blv = 1.5 T × 2 m × 10 m/s = 30 V."}, {"q": "The S.I. unit of magnetic flux density is the", "o": ["Weber", "Henry", "Tesla"], "a": 2, "l": "L1", "e": "The SI unit of magnetic flux density is the tesla (T), equal to one weber per square metre."}, {"q": "The symbol for flux density is", "o": ["H", "B", "ø"], "a": 1, "l": "L1", "e": "Flux density uses the symbol B. H is magnetising force and Φ is flux."}, {"q": "What is the effect of inserting an iron core into a current carrying coil?", "o": ["The flux density of the original magnetic field produced by the coil is increased", "The flux density of the original magnetic field remains constant", "The core tends to move from a stronger to a weaker part of the field"], "a": 0, "l": "L1", "e": "Iron has a much higher permeability than air, so inserting an iron core greatly increases the flux density produced by the coil."}, {"q": "A small air gap between magnetic poles has a", "o": ["stronger field than a large air gap, for the same magnetising force", "stronger field than a large air gap, only if the magnetising force is reduced", "weaker field than a large air gap, for the same magnetising force"], "a": 0, "l": "L1", "e": "Air has high reluctance, so a smaller air gap means lower total reluctance and a stronger field for the same magnetising force."}, {"q": "The magnetising force (H) of a coil of 20 turns and 5 meters long magnetic circuit with a current of 6 amperes flowing though it is", "o": ["1.5 At/m", "16.66 At/m", "24 At/m"], "a": 2, "l": "L2", "e": "H = NI ÷ l = (20 × 6) ÷ 5 = 120 ÷ 5 = 24 At/m."}, {"q": "If the magnetomotive force is 244 ampere turns and the current is doubled with the same number of turns the new magnetomotive force is", "o": ["122", "488", "not found without knowing the number of turns"], "a": 1, "l": "L2", "e": "MMF = N × I. With the same turns, doubling the current doubles the MMF: 244 × 2 = 488 At."}, {"q": "Magnetomotive force is measured in", "o": ["newton", "watt", "amper-turns"], "a": 2, "l": "L1", "e": "Magnetomotive force is measured in ampere-turns (At)."}, {"q": "Calculate the MMF (Magneto Motive Force) of a coil with 2000 turns and a 5mA current", "o": ["5", "10", "20"], "a": 1, "l": "L2", "e": "MMF = N × I = 2,000 × 0.005 A = 10 ampere-turns."}, {"q": "Cobalt has permeability", "o": ["greater than unity", "same as unity", "less than unity"], "a": 0, "l": "L1", "e": "Cobalt is ferromagnetic, so its relative permeability is much greater than unity."}, {"q": "Permeability of a material can be found by", "o": ["flux density / MMF", "MMF x flux density", "MMF / flux density"], "a": 0, "l": "L1", "e": "Permeability μ = B/H: flux density divided by magnetising force (MMF per metre)."}, {"q": "The ability to allow flux to build up in a medium is called", "o": ["reactance and is measured in ohms", "permeability and has no unit", "reluctance and is measured in ampere-turns"], "a": 1, "l": "L1", "e": "Permeability is the ability of a medium to allow flux to build up. Relative permeability is a ratio, so it has no unit."}, {"q": "The best shield for a steady magnetic field is a", "o": ["Material with a high resistance", "magnetic shield with high permeability", "magnetic shield with low permeability"], "a": 1, "l": "L1", "e": "A high-permeability shield (such as soft iron or mu-metal) gives the flux an easy path around the protected item, diverting it away."}, {"q": "To prevent one component from affecting another through a common magnetic field, shielding is used. The best shield material for steady magnetic fields is a", "o": ["magnetic material with high permeability", "magnetic material with low permeability", "any material with high insulating properties"], "a": 0, "l": "L1", "e": "A high-permeability magnetic material carries the steady field around the component, shielding it."}, {"q": "Which of the following is absolute permeability?", "o": ["µ", "µo", "µr"], "a": 0, "l": "L1", "e": "Absolute permeability μ = μ₀ × μr. μ₀ is the permeability of free space and μr is relative permeability."}, {"q": "E.M.F. in an electric circuit corresponds to what in a magnetic circuit", "o": ["mmf", "flux", "reluctance"], "a": 0, "l": "L1", "e": "In the magnetic circuit analogy, MMF corresponds to EMF, flux to current and reluctance to resistance."}, {"q": "In a dc generator, the reluctance of the magnetic circuit", "o": ["is reduced by using soft-iron windings", "is reduced by minimising the air gap between armature and field", "does not affect the size of the generated voltage"], "a": 1, "l": "L1", "e": "The air gap has very high reluctance, so keeping the gap between armature and field poles as small as possible reduces the circuit's reluctance."}, {"q": "Pole pieces are laminated to prevent", "o": ["eddy currents", "high reluctance", "armature reaction"], "a": 0, "l": "L1", "e": "Laminating the pole pieces breaks the eddy current paths, which reduces eddy current losses."}, {"q": "Why is ferrite used in memory circuits?", "o": ["High remanence", "Low permeability", "High reluctance"], "a": 0, "l": "L1", "e": "Ferrite cores have high remanence (a square hysteresis loop), so they stay magnetised in one direction or the other and can store a binary 1 or 0."}, {"q": "The property of a material to accept lines of flux is called", "o": ["permeability", "reluctance", "retentivity"], "a": 0, "l": "L1", "e": "Permeability is the property of a material that allows it to accept (conduct) lines of flux."}, {"q": "In a coil", "o": ["less current produces more magnetomotive force for a specified number of turns", "higher permeability of the core material produces more flux for a specified ampere-turns", "air has a lower reluctance than soft iron"], "a": 1, "l": "L1", "e": "Flux = MMF ÷ reluctance. A core of higher permeability has lower reluctance, so the same ampere-turns produce more flux."}, {"q": "In a DC generator the reluctance of the magnetic circuit is reduced by", "o": ["using soft iron windings", "minimising air gaps", "increasing the field current"], "a": 1, "l": "L1", "e": "The air gap has very high reluctance compared with iron, so keeping it small greatly reduces the total reluctance."}, {"q": "In a magnetic circuit", "o": ["more reluctance means more flux for a specified mmf", "air has a higher reluctance than soft iron", "more length of coil produces less field intensity for a specified mmf"], "a": 1, "l": "L1", "e": "Air has a much higher reluctance than soft iron. More reluctance gives less flux, and a longer coil gives lower H for the same MMF."}, {"q": "In a magnetic circuit", "o": ["more reluctance means more flux for a given Magnetomotive force", "air has a higher reluctance than soft iron", "more length of coil produces more field intensity H for a specified magnetomotive force"], "a": 1, "l": "L1", "e": "Air has a much higher reluctance than soft iron. More reluctance gives less flux, and H = MMF ÷ length, so a longer coil gives lower H."}]}, {"id": "3.10-4", "name": "Electromagnets & field direction rules", "car": "CAR 66-3.10", "qs": [{"q": "How would you find the direction of the current flow in an armature located in a magnetic field?", "o": ["Maxwells corkscrew rule", "Flemings right hand rule", "Fleming's left hand rule"], "a": 1, "l": "L1", "e": "When an armature conductor moves in a magnetic field, the induced current direction is found with Fleming's right-hand (generator) rule."}, {"q": "If a load in series has a current passing through it, the magnetic field can be worked out by using", "o": ["the corkscrew rule", "left hand rule", "right hand rule"], "a": 0, "l": "L1", "e": "The direction of the magnetic field around a current-carrying conductor is found with Maxwell's corkscrew rule."}, {"q": "The direction of the magnetic field around a conductor carrying direct current may be determined by using", "o": ["the corkscrew rule", "Flemings right hand rule", "faradays law"], "a": 0, "l": "L1", "e": "Maxwell's corkscrew rule: if a corkscrew is driven in the direction of current, its rotation shows the direction of the magnetic field."}, {"q": "To determine the direction of the magnetic field around a conductor you would use", "o": ["the corkscrew rule", "Fleming's left hand rule", "Fleming's right hand rule"], "a": 0, "l": "L1", "e": "Maxwell's corkscrew rule gives the direction of the field around a conductor. Fleming's rules are for motors and generators."}, {"q": "A generator produces Voltage by", "o": ["chemical reaction", "electromagnetic induction", "friction"], "a": 1, "l": "L1", "e": "A generator produces voltage by electromagnetic induction: conductors cutting magnetic flux."}, {"q": "An electromagnet of resistance 16ohm requires a current of 1.5A, the voltage required is", "o": ["11V", "18V", "24V"], "a": 2, "l": "L2", "e": "V = I × R = 1.5 A × 16 Ω = 24 V."}, {"q": "Electromagnetism will provide an electrical effect from a", "o": ["Battery", "Thermocouple", "Generator"], "a": 2, "l": "L1", "e": "A generator uses electromagnetism (induction) to produce electricity. A battery uses chemical action and a thermocouple uses heat."}, {"q": "Electromagnetism will provide an electrical output from a", "o": ["battery", "cathode ray tube", "generator"], "a": 2, "l": "L1", "e": "A generator uses electromagnetism (induction) to produce electricity."}, {"q": "In an electromagnet the right hand grasp rule gives the", "o": ["South pole with thumb when fingers are pointing in direction of electron flow", "North pole with thumb when fingers are pointing in direction of conventional current flow", "South pole with thumb when fingers are pointing in direction of conventional current flow"], "a": 1, "l": "L1", "e": "Right-hand grasp rule: grip the coil with the fingers in the direction of conventional current and the thumb points to the north pole."}, {"q": "The electromagnetic force between two charged bodies is", "o": ["proportional to the distance between them", "inversely proportional to the distance between them", "inversely proportional to the square of the distance between them"], "a": 2, "l": "L1", "e": "The force between two charges (Coulomb's law) is inversely proportional to the square of the distance between them."}, {"q": "To find which end of an electromagnet is the North Pole, use the", "o": ["Fleming's Left Hand Rule", "Right Hand Clasp Rule", "Cork Screw Rule"], "a": 1, "l": "L1", "e": "The right-hand grip (clasp) rule: fingers along the conventional current, thumb points to the north pole."}, {"q": "When a number of ferrite pieces are grouped together, they", "o": ["are semi-permanent magnets when DC is passed through them", "can be used to store binary code", "electromagnets"], "a": 1, "l": "L1", "e": "Ferrite cores keep their magnetic direction (high remanence), so a group of them can store binary code, as in core memory."}, {"q": "The right hand grasp rule is used to determine the", "o": ["polarity of the magnetic field in a coil", "polarity of the magnetic field in a straight conductor", "direction of the field between magnetic poles"], "a": 0, "l": "L1", "e": "The right-hand grasp rule gives the polarity of the magnetic field of a coil: the thumb points to the north pole."}, {"q": "The right hand grasp rule is used to determine the", "o": ["direction of current flow in a conductor", "direction of the north pole in a solenoid", "the way a coil should be connected in a circuit"], "a": 1, "l": "L1", "e": "The right-hand grasp rule shows which end of a solenoid is the north pole."}, {"q": "A solenoid of 10 turns per meter carries a current of 5A. If the current is reduced to 2.5A, how many turns would be required to maintain the same magnetic field?", "o": ["5", "50", "20"], "a": 2, "l": "L2", "e": "Field strength depends on ampere-turns: 10 × 5 = 50 At. At 2.5 A you need 50 ÷ 2.5 = 20 turns."}, {"q": "The part of a relay which is attracted by the solenoid when current is applied is known as the", "o": ["contact", "spring", "armature"], "a": 2, "l": "L1", "e": "The armature is the movable iron part of a relay that is attracted by the solenoid and operates the contacts."}]}, {"id": "3.10-5", "name": "Earth's magnetism, poles & storage", "car": "CAR 66-3.10", "qs": [{"q": "Where is the magnetic dip least?", "o": ["Poles", "Equator", "Isoclinals"], "a": 1, "l": "L1", "e": "Magnetic dip (inclination) is zero at the magnetic equator, where the field lines are horizontal, and 90° at the magnetic poles."}, {"q": "The earth's magnetic field is greatest at the", "o": ["magnetic poles", "geographic poles", "magnetic equator"], "a": 0, "l": "L1", "e": "The flux lines converge at the magnetic poles, so the earth's field is strongest there."}, {"q": "Magnetic inclination is the least at the", "o": ["poles", "equator", "isoclines"], "a": 1, "l": "L1", "e": "Magnetic inclination (dip) is least (zero) at the magnetic equator."}, {"q": "Storage of magnets should be", "o": ["in pairs end to end", "in a non magnetic pox", "in pairs with keeper plates"], "a": 2, "l": "L1", "e": "Magnets are stored in pairs with keepers (soft iron bars) across the poles. This gives the flux a closed path and stops the magnets weakening."}, {"q": "Magnetic lines of force tend to", "o": ["contract to shortest possible length and attract one another", "never cross each other but generally contract to the shortest possible length", "run from north to south through a magnet and laterally repel one another"], "a": 1, "l": "L1", "e": "Magnetic lines of force never cross, act like stretched elastic bands contracting to the shortest path, and repel each other sideways."}, {"q": "Through which material will magnetic lines of force pass the most readily?", "o": ["aluminium", "iron", "copper"], "a": 1, "l": "L1", "e": "Iron has a very high permeability, so flux passes through it far more easily than through aluminium or copper."}, {"q": "When a conductor is cut by magnetic lines of force an EMF is induced. This is", "o": ["Lenz's Law", "Faraday's Law", "Kirchhoff's Law"], "a": 1, "l": "L1", "e": "Faraday's law: when a conductor cuts (or is cut by) magnetic flux, an EMF is induced in proportion to the rate of cutting."}, {"q": "If a bar magnet is cut in half", "o": ["the magnet is destroyed", "two bar magnets are formed", "one bar magnet and one non-magnet is formed"], "a": 1, "l": "L1", "e": "Each piece of a magnet is made of aligned domains, so cutting it in half gives two complete magnets, each with a north and south pole."}, {"q": "Vibration in a magnet causes", "o": ["flux to increase", "flux to decrease", "flux to stay the same"], "a": 1, "l": "L1", "e": "Vibration disturbs the alignment of the magnetic domains, so the magnet's flux decreases."}, {"q": "A wire is rotated through a magnetic field. To give DC it must be connected to", "o": ["a commutator", "slip rings", "a rectifier"], "a": 0, "l": "L1", "e": "A commutator reverses the coil connections every half turn, so the output stays in one direction (DC). Slip rings give AC."}, {"q": "An electrical force is produced when", "o": ["a conducting closed loop is passed through a magnetic field", "a steady magnetic field is applied to a stationary conducting closed loop", "a conducting closed loop is at rest in a magnetic field"], "a": 0, "l": "L1", "e": "An EMF is induced only when there is relative motion (changing flux): a closed loop passed through a field. A loop at rest in a steady field has no induced EMF."}, {"q": "An electrical force is produced when a", "o": ["Conducting closed loop is continuously passed through a magnetic field", "Conducting closed loop is placed at rest in a magnetic field", "Steady magnetic field is applied to a stationary conducting closed loop"], "a": 0, "l": "L1", "e": "An EMF is induced only when the flux through the loop changes, for example when the loop is moved through the field."}, {"q": "Lines of magnetic flux pass from", "o": ["N to S", "E to W", "S to N"], "a": 0, "l": "L1", "e": "Outside a magnet, lines of flux are taken to run from the north pole to the south pole."}, {"q": "The direction of current in a wire rotating in a magnetic field can be determined by", "o": ["Fleming's right hand rule", "Fleming's left hand rule", "cork screw rule"], "a": 0, "l": "L1", "e": "Fleming's right-hand (generator) rule gives the direction of induced current in a conductor moving in a magnetic field."}, {"q": "The lines of magnetic flux from a magnet will", "o": ["repel each other", "attract each other", "have no effect upon each other"], "a": 0, "l": "L1", "e": "Magnetic lines of force running in the same direction repel each other sideways, so they never cross."}, {"q": "The resultant magnetic field of a sinusoidal waveform is effectively in motion as it expands and contracts with", "o": ["Current variation and is at a minimum once during one complete cycle", "Voltage variations and is at a minimum twice during one cycle", "Current variations and is at a minimum twice during one cycle"], "a": 2, "l": "L1", "e": "The field follows the current. A sine-wave current passes through zero twice per cycle, so the field collapses to a minimum twice every cycle."}, {"q": "A material exposed to heat will", "o": ["be harder to magnetise", "be easier to magnetise", "have no effect on magnetism"], "a": 0, "l": "L1", "e": "Heat increases atomic vibration and disturbs domain alignment, so a hot material is harder to magnetise. Above the Curie point it cannot be magnetised."}, {"q": "If the North pole of a magnet is brought nearer to the North pole of another magnet", "o": ["attraction between them will be increased", "repulsion between them will be increased", "repulsion between them will be reduced"], "a": 1, "l": "L1", "e": "Like poles repel, and the force increases as they get closer, so the repulsion increases."}, {"q": "If two magnetic poles have the distance between them shortened to a quarter of the original distance, the force would change by a factor of", "o": ["2", "4", "16"], "a": 2, "l": "L2", "e": "Force is inversely proportional to the square of the distance. Quartering the distance multiplies the force by 4² = 16."}, {"q": "One of the laws of magnetism states-'the force between two magnetic poles of constant strength is", "o": ["proportional to the distance between them'", "inversely proportional to the square of the distance between them'", "inversely proportional to the distance between them'"], "a": 1, "l": "L1", "e": "The force between two poles is proportional to their strengths and inversely proportional to the square of the distance between them."}, {"q": "A conductor is placed in a magnetized coil. What will happen?", "o": ["A force will be created", "Nothing will happen unless the conductor is moved", "The conductor will move"], "a": 1, "l": "L1", "e": "A conductor in a steady field has no EMF induced unless it moves (or the field changes), and no force acts on it unless it carries a current."}, {"q": "Magneto motive force can be found by", "o": ["N/I", "I x N", "Blv"], "a": 1, "l": "L1", "e": "MMF = I × N (ampere-turns)."}, {"q": "Of the following which pair of materials would most readily become magnetized?", "o": ["copper and steel", "nickel and bronze", "iron and steel"], "a": 2, "l": "L1", "e": "Iron and steel are ferromagnetic and magnetise readily. Copper and bronze are not magnetic."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m3-10";
+const QUIZ_TITLE = "DGCA Questions 3.10: Magnetism";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m3_10_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m3_10_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

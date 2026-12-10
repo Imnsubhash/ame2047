@@ -1,0 +1,592 @@
+<head>
+</head>
+<!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: transparent; font-family: var(--font-mono, monospace); }
+
+  .radar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 1rem;
+    gap: 1rem;
+  }
+
+  .cockpit-panel {
+    background: #0d0d0d;
+    border: 2px solid #333;
+    border-radius: 12px;
+    padding: 1rem;
+    width: 100%;
+    max-width: 540px;
+    box-shadow: 0 0 0 1px #222;
+  }
+
+  .panel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .label-green {
+    color: #00e060;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .label-amber {
+    color: #ffa500;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .label-cyan {
+    color: #00cfff;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .label-white {
+    color: #ccc;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  #radarCanvas {
+    display: block;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 2px solid #1a3a1a;
+    background: #000;
+  }
+
+  .controls-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .ctrl-btn {
+    background: #111;
+    border: 1px solid #444;
+    color: #aaa;
+    font-family: var(--font-mono, monospace);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .ctrl-btn:hover { background: #222; color: #fff; border-color: #666; }
+  .ctrl-btn.active { background: #003300; color: #00e060; border-color: #00e060; }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #222;
+  }
+
+  .legend-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    color: #888;
+    letter-spacing: 0.06em;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  .audio-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: #555;
+  }
+  .audio-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #333;
+    transition: background 0.1s;
+  }
+  .audio-dot.speaking { background: #00e060; }
+
+  #situation-label {
+    font-size: 12px;
+    color: #ffa500;
+    letter-spacing: 0.12em;
+    text-align: center;
+    min-height: 16px;
+  }
+</style>
+
+<div class="radar-wrap">
+  <div class="cockpit-panel">
+    <div class="panel-top">
+      <span class="label-green">WXR  MODE: AUTO</span>
+      <span class="label-cyan" id="tilt-display">TILT  +2.0°</span>
+      <span class="label-amber" id="range-display">RNG  80 NM</span>
+    </div>
+
+    <div id="situation-label">CLEAR AIR — NOMINAL</div>
+
+    <canvas id="radarCanvas" width="460" height="460"></canvas>
+
+    <div class="status-bar">
+      <span class="label-white" id="attenuation-label">ATTN: OFF</span>
+      <div class="audio-indicator">
+        <div class="audio-dot" id="audioDot"></div>
+        <span id="audioLabel" style="color:#555">AUDIO</span>
+      </div>
+      <span class="label-white" id="gain-label">GAIN: CAL</span>
+    </div>
+
+    <div class="legend-row">
+      <div class="legend-item"><div class="legend-dot" style="background:#00cc44"></div>LIGHT</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ffdd00"></div>MOD</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ff6600"></div>HEAVY</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ff1111"></div>EXTREME</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ff00ff"></div>HAIL</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#00ccff"></div>TURB</div>
+    </div>
+
+    <div class="controls-row">
+      <button class="ctrl-btn" onclick="nextScenario()">NEXT SCENARIO ▶</button>
+      <button class="ctrl-btn" onclick="toggleSweep()" id="sweepBtn">SWEEP: ON</button>
+      <button class="ctrl-btn" onclick="toggleAudio()" id="audioBtn">AUDIO: ON</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('radarCanvas');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const CX = W/2, CY = H/2;
+const MAX_R = 210;
+
+let sweepAngle = -Math.PI/2;
+let sweepOn = true;
+let audioOn = true;
+let currentScenario = 0;
+let animFrame;
+let lastSpeakTime = 0;
+let isSpeaking = false;
+let speakQueue = [];
+
+const SCENARIOS = [
+  {
+    name: "CLEAR AIR — NOMINAL",
+    tilt: "+2.0°", range: "80 NM", gain: "CAL", attn: "OFF",
+    cells: [],
+    turbulence: [],
+    raf: null,
+    voice: "Weather radar clear. No significant returns. Proceed on course.",
+    ambience: "cockpit_hum",
+    extraVoice: []
+  },
+  {
+    name: "ISOLATED CB — 12 O'CLOCK",
+    tilt: "+1.5°", range: "80 NM", gain: "CAL", attn: "OFF",
+    cells: [
+      { x: 0, y: -120, r: 38, intensity: 'heavy', shape: 'blob' },
+      { x: 0, y: -120, r: 22, intensity: 'extreme', shape: 'blob' },
+      { x: 0, y: -118, r: 10, intensity: 'hail', shape: 'blob' },
+    ],
+    turbulence: [
+      { x: -30, y: -90, r: 18 },
+      { x: 28, y: -95, r: 14 },
+    ],
+    voice: "Weather alert. Cumulonimbus at twelve o'clock, forty miles. Possible hail core. Recommend deviation.",
+    ambience: "cockpit_hum",
+    extraVoice: ["Traffic avoidance advisory. Suggest thirty degree right deviation."]
+  },
+  {
+    name: "SQUALL LINE — CROSSING TRACK",
+    tilt: "+0.5°", range: "160 NM", gain: "CAL", attn: "OFF",
+    cells: [
+      { x: -160, y: -60, r: 28, intensity: 'moderate', shape: 'blob' },
+      { x: -120, y: -70, r: 35, intensity: 'heavy', shape: 'blob' },
+      { x: -80,  y: -65, r: 32, intensity: 'heavy', shape: 'blob' },
+      { x: -40,  y: -55, r: 40, intensity: 'extreme', shape: 'blob' },
+      { x: -40,  y: -55, r: 22, intensity: 'hail', shape: 'blob' },
+      { x:  0,   y: -50, r: 38, intensity: 'heavy', shape: 'blob' },
+      { x:  40,  y: -60, r: 34, intensity: 'heavy', shape: 'blob' },
+      { x:  80,  y: -55, r: 28, intensity: 'moderate', shape: 'blob' },
+      { x: 120,  y: -60, r: 22, intensity: 'light', shape: 'blob' },
+    ],
+    turbulence: [
+      { x: -60, y: -30, r: 20 },
+      { x: 10, y: -25, r: 22 },
+    ],
+    voice: "Squall line detected. Continuous line of heavy precipitation crossing track. No gaps visible. Advise holding or alternate route.",
+    ambience: "turbulence",
+    extraVoice: ["No navigable gaps in squall line. Recommend immediate ATC coordination."]
+  },
+  {
+    name: "EMBEDDED STORMS — LOW VIS",
+    tilt: "+3.0°", range: "40 NM", gain: "+3", attn: "ON",
+    cells: [
+      { x: -55, y: -80, r: 30, intensity: 'light', shape: 'blob' },
+      { x: -55, y: -80, r: 16, intensity: 'extreme', shape: 'blob' },
+      { x:  30, y: -90, r: 28, intensity: 'moderate', shape: 'blob' },
+      { x:  30, y: -90, r: 12, intensity: 'hail', shape: 'blob' },
+      { x: -10, y: -110, r: 25, intensity: 'heavy', shape: 'blob' },
+    ],
+    turbulence: [
+      { x: -20, y: -55, r: 25 },
+    ],
+    voice: "Embedded thunderstorm activity detected in stratus layer. Exercise caution. Attenuation compensation active.",
+    ambience: "turbulence",
+    extraVoice: ["Radar attenuation warning. Returns beyond heavy precipitation may be masked."]
+  },
+  {
+    name: "SUPERCELL — HOOK ECHO",
+    tilt: "+1.0°", range: "80 NM", gain: "CAL", attn: "OFF",
+    cells: [
+      { x: 60, y: -100, r: 60, intensity: 'heavy', shape: 'hook_outer' },
+      { x: 60, y: -100, r: 42, intensity: 'extreme', shape: 'hook_inner' },
+      { x: 68, y: -88,  r: 18, intensity: 'hail', shape: 'blob' },
+    ],
+    turbulence: [
+      { x: 30, y: -80, r: 22 },
+      { x: 80, y: -70, r: 18 },
+    ],
+    voice: "Supercell signature detected. Hook echo at two o'clock, fifty miles. Mesocyclone possible. Do not penetrate. Deviation required.",
+    ambience: "turbulence",
+    extraVoice: ["Severe turbulence probable. Fasten seatbelts. Inform cabin crew immediately."]
+  },
+  {
+    name: "MOUNTAIN WAVE TURBULENCE",
+    tilt: "+5.0°", range: "40 NM", gain: "CAL", attn: "OFF",
+    cells: [],
+    turbulence: [
+      { x: -100, y: -80, r: 35 },
+      { x: -40,  y: -100, r: 28 },
+      { x:  20,  y: -85, r: 32 },
+      { x:  70,  y: -95, r: 20 },
+    ],
+    voice: "Turbulence returns detected. No precipitation present. Mountain wave activity likely. Recommend altitude change.",
+    ambience: "cockpit_hum",
+    extraVoice: []
+  },
+  {
+    name: "GROUND CLUTTER — LOW ALT",
+    tilt: "+0.0°", range: "20 NM", gain: "+6", attn: "OFF",
+    cells: [
+      { x: -80, y: 60,  r: 22, intensity: 'light', shape: 'blob' },
+      { x: 40,  y: 80,  r: 18, intensity: 'light', shape: 'blob' },
+      { x: -20, y: 100, r: 25, intensity: 'moderate', shape: 'blob' },
+      { x: 60,  y: 30,  r: 15, intensity: 'light', shape: 'blob' },
+      { x: -60, y: -10, r: 12, intensity: 'light', shape: 'blob' },
+    ],
+    turbulence: [],
+    voice: "Ground clutter returns present. Below aircraft altitude. Adjust tilt upward to eliminate spurious returns.",
+    ambience: "cockpit_hum",
+    extraVoice: []
+  },
+];
+
+const COLORS = {
+  light:    '#00cc44',
+  moderate: '#ffdd00',
+  heavy:    '#ff6600',
+  extreme:  '#ff1111',
+  hail:     '#ff44ff',
+  turb:     '#00bbff',
+};
+
+function drawBackground() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(CX, CY, MAX_R + 4, 0, Math.PI * 2);
+  ctx.fillStyle = '#000814';
+  ctx.fill();
+  ctx.restore();
+
+  for (let i = 1; i <= 4; i++) {
+    ctx.beginPath();
+    ctx.arc(CX, CY, (MAX_R / 4) * i, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(0,80,0,0.35)';
+    ctx.lineWidth = 0.5;
+    ctx.stroke();
+  }
+
+  for (let a = 0; a < 360; a += 30) {
+    const rad = a * Math.PI / 180;
+    ctx.beginPath();
+    ctx.moveTo(CX, CY);
+    ctx.lineTo(CX + Math.cos(rad - Math.PI/2) * MAX_R, CY + Math.sin(rad - Math.PI/2) * MAX_R);
+    ctx.strokeStyle = 'rgba(0,70,0,0.25)';
+    ctx.lineWidth = 0.5;
+    ctx.stroke();
+  }
+
+  // Heading line
+  ctx.beginPath();
+  ctx.moveTo(CX, CY);
+  ctx.lineTo(CX, CY - MAX_R);
+  ctx.strokeStyle = 'rgba(0,180,0,0.6)';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4,4]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Aircraft symbol
+  ctx.save();
+  ctx.translate(CX, CY);
+  ctx.strokeStyle = '#00ff80';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(0, -12); ctx.lineTo(0, 5);
+  ctx.moveTo(-8, -2); ctx.lineTo(8, -2);
+  ctx.moveTo(-4, 5);  ctx.lineTo(4, 5);
+  ctx.stroke();
+  ctx.restore();
+
+  // Range rings labels
+  const sc = SCENARIOS[currentScenario];
+  const rngVal = parseInt(sc.range);
+  for (let i = 1; i <= 4; i++) {
+    const r = (MAX_R / 4) * i;
+    const label = Math.round((rngVal / 4) * i);
+    ctx.font = '10px monospace';
+    ctx.fillStyle = 'rgba(0,160,0,0.6)';
+    ctx.textAlign = 'right';
+    ctx.fillText(label + '', CX - 4, CY - r + 10);
+  }
+}
+
+function sceneToCanvas(sx, sy) {
+  return { cx: CX + sx, cy: CY + sy };
+}
+
+function drawWeatherCells(cells) {
+  cells.forEach(cell => {
+    const {x, y, r, intensity, shape} = cell;
+    const {cx, cy} = sceneToCanvas(x, y);
+    ctx.save();
+
+    if (shape === 'hook_outer') {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = hexToRgba(COLORS[intensity], 0.75);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(cx + 20, cy + 30, r * 0.45, -Math.PI*0.7, Math.PI*0.4);
+      ctx.strokeStyle = hexToRgba(COLORS[intensity], 0.9);
+      ctx.lineWidth = r * 0.55;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    } else if (shape === 'hook_inner') {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = hexToRgba(COLORS[intensity], 0.85);
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = hexToRgba(COLORS[intensity], 0.78);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(cx - r*0.15, cy - r*0.12, r * 0.6, 0, Math.PI * 2);
+      ctx.fillStyle = hexToRgba(COLORS[intensity], 0.22);
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+}
+
+function drawTurbulence(turbulence) {
+  turbulence.forEach(t => {
+    const {x, y, r} = t;
+    const {cx, cy} = sceneToCanvas(x, y);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = hexToRgba(COLORS.turb, 0.35);
+    ctx.fill();
+    ctx.setLineDash([3,3]);
+    ctx.strokeStyle = hexToRgba(COLORS.turb, 0.75);
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  });
+}
+
+function drawSweep() {
+  if (!sweepOn) return;
+  const gradient = ctx.createConicalGradient
+    ? null : null;
+
+  ctx.save();
+  ctx.translate(CX, CY);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.arc(0, 0, MAX_R, sweepAngle, sweepAngle + 0.55);
+  ctx.closePath();
+  const g = ctx.createLinearGradient(0, 0,
+    Math.cos(sweepAngle + 0.27) * MAX_R,
+    Math.sin(sweepAngle + 0.27) * MAX_R);
+  g.addColorStop(0, 'rgba(0,255,80,0.0)');
+  g.addColorStop(0.6, 'rgba(0,255,80,0.18)');
+  g.addColorStop(1, 'rgba(0,255,80,0.38)');
+  ctx.fillStyle = g;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(Math.cos(sweepAngle) * MAX_R, Math.sin(sweepAngle) * MAX_R);
+  ctx.strokeStyle = 'rgba(0,255,80,0.85)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function clipToCircle() {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(CX, CY, MAX_R, 0, Math.PI * 2);
+  ctx.clip();
+}
+
+function hexToRgba(hex, alpha) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+function render() {
+  drawBackground();
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(CX, CY, MAX_R, 0, Math.PI * 2);
+  ctx.clip();
+  const s = SCENARIOS[currentScenario];
+  drawWeatherCells(s.cells);
+  drawTurbulence(s.turbulence);
+  drawSweep();
+  ctx.restore();
+}
+
+function animate() {
+  if (sweepOn) {
+    sweepAngle += 0.025;
+    if (sweepAngle > Math.PI * 2 - Math.PI/2) sweepAngle = -Math.PI/2;
+  }
+  render();
+  animFrame = requestAnimationFrame(animate);
+}
+
+function updateHUD() {
+  const s = SCENARIOS[currentScenario];
+  document.getElementById('tilt-display').textContent = 'TILT  ' + s.tilt;
+  document.getElementById('range-display').textContent = 'RNG  ' + s.range;
+  document.getElementById('gain-label').textContent = 'GAIN: ' + s.gain;
+  document.getElementById('attenuation-label').textContent = 'ATTN: ' + s.attn;
+  document.getElementById('situation-label').textContent = s.name;
+}
+
+function nextScenario() {
+  currentScenario = (currentScenario + 1) % SCENARIOS.length;
+  updateHUD();
+  const s = SCENARIOS[currentScenario];
+  if (audioOn) {
+    setTimeout(() => speak(s.voice), 400);
+    s.extraVoice.forEach((v, i) => {
+      setTimeout(() => speak(v), 4000 + i * 5000);
+    });
+  }
+}
+
+function toggleSweep() {
+  sweepOn = !sweepOn;
+  document.getElementById('sweepBtn').textContent = 'SWEEP: ' + (sweepOn ? 'ON' : 'OFF');
+  document.getElementById('sweepBtn').classList.toggle('active', sweepOn);
+}
+
+function toggleAudio() {
+  audioOn = !audioOn;
+  document.getElementById('audioBtn').textContent = 'AUDIO: ' + (audioOn ? 'ON' : 'OFF');
+  document.getElementById('audioBtn').classList.toggle('active', !audioOn);
+  if (!audioOn && window.speechSynthesis) window.speechSynthesis.cancel();
+}
+
+function speak(text) {
+  if (!audioOn) return;
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.rate = 0.88;
+  utter.pitch = 0.82;
+  utter.volume = 1.0;
+  const voices = window.speechSynthesis.getVoices();
+  const deepVoice = voices.find(v => v.name.toLowerCase().includes('male') || v.name.toLowerCase().includes('daniel') || v.name.toLowerCase().includes('alex') || v.name.toLowerCase().includes('david'));
+  if (deepVoice) utter.voice = deepVoice;
+  utter.onstart = () => {
+    isSpeaking = true;
+    document.getElementById('audioDot').classList.add('speaking');
+    document.getElementById('audioLabel').style.color = '#00e060';
+  };
+  utter.onend = () => {
+    isSpeaking = false;
+    document.getElementById('audioDot').classList.remove('speaking');
+    document.getElementById('audioLabel').style.color = '#555';
+  };
+  window.speechSynthesis.speak(utter);
+}
+
+window.speechSynthesis && window.speechSynthesis.addEventListener && window.speechSynthesis.onvoiceschanged !== undefined
+  ? (window.speechSynthesis.onvoiceschanged = () => {})
+  : null;
+
+document.getElementById('sweepBtn').classList.add('active');
+updateHUD();
+animate();
+
+setTimeout(() => {
+  if (audioOn) speak(SCENARIOS[0].voice);
+}, 1200);
+</script>

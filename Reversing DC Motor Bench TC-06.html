@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reversing DC Motor Bench TC-06</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: task-card bench. Header, live simulation beside its controls, then record table, reference and quiz. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --panel-2:#f3f6f9; --ink:#15202b; --muted:#56626f; --line:#ccd4dc;
+  --accent:#1d4f91; --accent-soft:#dfe8f5; --on-accent:#ffffff; --hl:#e0a100;
+  --ok:#1d7f46; --ok-soft:#dff2e6; --mid:#a8670f; --mid-soft:#fbefd9; --bad:#b8322a; --bad-soft:#fbe6e3;
+  --steel:#9aa5b0; --steel-d:#5f6b77; --copper:#c46a2b; --carbon:#34363c; --alu:#cdd4db; --flux:#3b7dd8; --force:#c0392b;
+  --pa:#c0392b; --pb:#b98a00; --pc:#1d4f91;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --carbon:#202226; --alu:#8b97a3; --flux:#6aa6ff; --force:#ff7a6b;
+  --pa:#ff7a6b; --pb:#ffc93c; --pc:#7fb0ec;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --carbon:#202226; --alu:#8b97a3; --flux:#6aa6ff; --force:#ff7a6b;
+  --pa:#ff7a6b; --pb:#ffc93c; --pc:#7fb0ec;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;padding:20px 16px 48px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.15rem;font-weight:600;letter-spacing:.02em}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:68ch;color:var(--muted);margin-top:6px}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.grid2.wide{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media (max-width:960px){.grid2,.grid2.wide{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted)}
+.note{font-size:.8rem;color:var(--muted);font-style:italic}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:.74rem;padding:7px 10px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg button:disabled{opacity:.4;cursor:default}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center}
+.row .lab{font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.15}
+.row .lab small{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+@media (max-width:480px){.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.warn{background:transparent;border-color:var(--bad);color:var(--bad)}
+.btn.warn[aria-pressed="true"]{background:var(--bad);color:var(--panel)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn:disabled{opacity:.45;cursor:default}
+canvas{display:block;width:100%;max-width:100%}
+.ctrl{display:grid;grid-template-columns:130px minmax(0,1fr) 84px;align-items:center;gap:12px}
+.ctrl label{font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.15}
+.ctrl label span{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+.ctrl output{font-family:var(--f-mono);font-size:.9rem;text-align:right;font-variant-numeric:tabular-nums}
+.ctrl.off{opacity:.45}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:480px){.ctrl{grid-template-columns:92px minmax(0,1fr) 70px;gap:8px}}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0}
+.reads.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.reads div{background:var(--panel);padding:8px 10px;min-width:0}
+.reads dt{font-family:var(--f-mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.reads dd{margin:2px 0 0;font-family:var(--f-mono);font-size:.98rem;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.reads,.reads.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.explain{background:var(--accent-soft);border-radius:6px;padding:12px 14px;font-size:.93rem}
+.explain.bad{background:var(--bad-soft);color:var(--bad);font-weight:500}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border-radius:50%}
+.legend i.ln{height:3px;width:18px;border-radius:2px;vertical-align:middle}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.n{background:var(--panel-2);color:var(--muted)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:6px;max-height:420px}
+table.rec{border-collapse:collapse;width:100%;font-size:.86rem}
+table.rec th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-family:var(--f-mono);font-weight:600;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.rec td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}
+table.rec td.n{font-family:var(--f-mono);color:var(--muted)}
+table.rec td.empty{color:var(--muted);font-style:italic}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem}
+.checks li{display:flex;gap:10px;align-items:baseline}
+.checks li::before{content:"";flex:none;width:14px;height:14px;border:1.5px solid var(--muted);border-radius:3px;transform:translateY(2px)}
+.checks li.done{color:var(--ok)}
+.checks li.done::before{background:var(--ok);border-color:var(--ok)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:6px;align-content:start;font-size:.92rem}
+.fig{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:640px;height:auto}
+.fig text{font-family:var(--f-mono);font-size:12px;fill:var(--ink)}
+.fig text.cap{fill:var(--muted);font-size:11px}
+.info{display:grid;gap:10px;align-content:start}
+.info .nm{font-family:var(--f-display);font-size:1.6rem;font-weight:700;line-height:1.05}
+.info dl{margin:0;display:grid;gap:8px}
+.info dt{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.info dd{margin:0;font-size:.94rem}
+.q{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.q .opts{display:flex;flex-wrap:wrap;gap:6px}
+.q .opts button{font:inherit;font-size:.88rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer;text-align:left}
+.q .opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.q .opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.q .why{font-size:.88rem;color:var(--muted)}
+.qfoot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-family:var(--f-mono);font-size:.9rem;font-weight:600}
+</style>
+</head><body>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],TAU=Math.PI*2;
+function theme(){const s=getComputedStyle(document.documentElement),o={};
+  for(const k of['bg','panel','panel-2','ink','muted','line','accent','accent-soft','hl','ok','mid','bad','steel','steel-d','copper','carbon','alu','flux','force','pa','pb','pc'])
+    o[k.replace(/-(.)/g,(m,c)=>c.toUpperCase())]=s.getPropertyValue('--'+k).trim();
+  return o}
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return{g,w:r.width,h:r.height}}
+function seg(el,cb){el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cb(b.dataset.v)})}
+function setSeg(el,v){el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===String(v)?'true':'false'))}
+function arrow(g,x1,y1,x2,y2,col,lw){const a=Math.atan2(y2-y1,x2-x1),s=5+(lw||2)*1.6;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=lw||2;
+  g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+  g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-s*Math.cos(a-.45),y2-s*Math.sin(a-.45));g.lineTo(x2-s*Math.cos(a+.45),y2-s*Math.sin(a+.45));g.closePath();g.fill()}
+function quiz(el,qs){function build(){el.innerHTML='';let done=0,score=0;
+  const foot=document.createElement('div');foot.className='qfoot';
+  const sc=document.createElement('span'),rs=document.createElement('button');rs.type='button';rs.className='btn ghost sm';rs.textContent='Reset quiz';rs.onclick=build;
+  const show=()=>{sc.textContent='Score '+score+' / '+qs.length+(done===qs.length?(score===qs.length?' · all correct':' · read the explanations, then reset and retry'):'')};
+  qs.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+    d.innerHTML='<p><b>'+(i+1)+'.</b> '+q.q+'</p><div class="opts"></div><p class="why" hidden></p>';
+    const o=d.querySelector('.opts');
+    q.o.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+      b.onclick=()=>{if(d.dataset.done)return;d.dataset.done='1';done++;
+        if(j===q.a){score++;b.classList.add('right')}else{b.classList.add('wrong');o.children[q.a].classList.add('right')}
+        const w=d.querySelector('.why');w.hidden=false;w.textContent=q.why;show()};
+      o.appendChild(b)});
+    el.appendChild(d)});
+  foot.append(sc,rs);el.appendChild(foot);show()}
+  build()}
+function loop(fn){let last=performance.now();function f(t){const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);requestAnimationFrame(f)}requestAnimationFrame(f)}
+</script>
+<style>
+#mc{aspect-ratio:1/1;max-width:440px;margin:0 auto}
+</style>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Task Card TC-06 · Syllabus 4.2.3.1.P6 · ATA 24</p>
+  <h1>Reversing DC Motor Bench</h1>
+  <p class="lede">Connect a 28 V DC motor, switch it on and find out which lead changes reverse the shaft. The cross-section shows the armature current, the field and the force on each conductor as you change the connections.</p>
+  <div class="badge-row"><span class="tag">B2 Avionics</span><span class="tag">Electrical Fundamental-II</span><span class="tag">4 hrs</span><span class="tag">28 V DC supply</span></div>
+</header>
+
+<div class="grid2">
+  <section class="panel">
+    <div class="phead"><h2>Motor cross-section</h2><span class="hint">Viewed from the commutator end</span></div>
+    <canvas id="mc" role="img" aria-label="Cross-section of a two-pole DC motor showing field poles, armature conductors, force arrows and rotation"></canvas>
+    <div class="legend">
+      <span><i style="background:var(--copper)"></i>• current towards you, × current away</span>
+      <span><i class="ln" style="background:var(--flux)"></i>Field, N to S</span>
+      <span><i class="ln" style="background:var(--force)"></i>Force on conductor</span>
+    </div>
+    <dl class="reads">
+      <div><dt>Armature current</dt><dd id="rIa">0.0 A</dd></div>
+      <div><dt>Field</dt><dd id="rF">Off</dd></div>
+      <div><dt>Rotation</dt><dd id="rDir">Stopped</dd></div>
+      <div><dt>Speed</dt><dd id="rN">0 rpm</dd></div>
+      <div><dt>Peak current</dt><dd id="rPk">0.0 A</dd></div>
+      <div><dt>Back EMF</dt><dd id="rE">0.0 V</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel">
+    <div class="phead"><h2>Connection panel</h2><span id="pw" class="chip n">Power off</span></div>
+    <div class="row"><span class="lab">Motor type</span>
+      <div class="seg" id="sType"><button data-v="shunt" aria-pressed="true">Shunt</button><button data-v="series" aria-pressed="false">Series</button><button data-v="split" aria-pressed="false">Split-field series</button><button data-v="pm" aria-pressed="false">Permanent magnet</button></div></div>
+    <div class="row"><span class="lab">Supply polarity<small>at the motor terminals</small></span>
+      <div class="seg" id="sSup"><button data-v="1" aria-pressed="true">Normal</button><button data-v="-1" aria-pressed="false">Reversed</button></div></div>
+    <div class="row" id="rowA"><span class="lab">Armature leads<small>A1 and A2</small></span>
+      <div class="seg" id="sArm"><button data-v="1" aria-pressed="true">Normal</button><button data-v="-1" aria-pressed="false">Interchanged</button></div></div>
+    <div class="row" id="rowF"><span class="lab">Field leads<small>F1 and F2</small></span>
+      <div class="seg" id="sFld"><button data-v="1" aria-pressed="true">Normal</button><button data-v="-1" aria-pressed="false">Interchanged</button></div></div>
+    <div class="row" id="rowS" hidden><span class="lab">Direction switch<small>selects one field winding</small></span>
+      <div class="seg" id="sSel"><button data-v="1" aria-pressed="true">Field 1</button><button data-v="0" aria-pressed="false">Off</button><button data-v="-1" aria-pressed="false">Field 2</button></div></div>
+    <div class="tools"><button class="btn" id="bPow" type="button">Switch on</button><button class="btn ghost" id="bRec" type="button">Record reading</button></div>
+    <div class="explain" id="ex"></div>
+    <p class="note">Model values: 28 V supply, 2 Ω armature circuit, no-load speed about 1450 rpm. Series-field flux is treated as constant to keep the direction logic clear.</p>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="phead"><h2>Task and observation table</h2><button class="btn ghost sm" id="bClr" type="button">Clear table</button></div>
+  <div class="grid2">
+    <ul class="checks" id="chk">
+      <li data-k="t1">Shunt or series motor, all connections normal (reference direction)</li>
+      <li data-k="t2">Supply polarity reversed only</li>
+      <li data-k="t3">Armature leads interchanged only</li>
+      <li data-k="t4">Field leads interchanged only</li>
+      <li data-k="t5">Armature and field leads both interchanged</li>
+      <li data-k="t6">Split-field motor run on Field 1 and on Field 2</li>
+    </ul>
+    <div class="explain" id="concl">Switch the motor on, wait for a steady speed, then press Record reading for each test in the list. The conclusion appears here when all six are done.</div>
+  </div>
+  <div class="tablewrap"><table class="rec"><thead><tr><th>#</th><th>Motor</th><th>Supply</th><th>Armature leads</th><th>Field leads</th><th>Rotation</th><th>Speed</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<section class="panel">
+  <h2>How aircraft reverse a DC motor</h2>
+  <div class="cards">
+    <div class="card"><h3>Split-field series motor</h3><p>Two series field windings are wound in opposite directions on the same poles. A single-pole switch or relay selects one winding, so the field reverses while the armature current stays the same. Used in flap, trim, cowl flap and landing gear actuators.</p></div>
+    <div class="card"><h3>Reversing switch or relay</h3><p>A double-pole double-throw switch interchanges the armature leads only. The field stays connected the same way, so the torque reverses.</p></div>
+    <div class="card"><h3>Permanent-magnet motor</h3><p>The field cannot change, so reversing the supply polarity reverses the armature current and the rotation. Common in small trim and valve actuators.</p></div>
+    <div class="card"><h3>Precaution</h3><p>Let the motor stop before reversing it. Reversing at speed makes the back EMF add to the supply, so the current rises to about twice the starting value. Actuators use limit switches and a brake to stop travel.</p></div>
+  </div>
+</section>
+
+<section class="panel"><h2>Check your understanding</h2><div id="quiz"></div></section>
+</div>
+
+<script>
+const S={type:'shunt',sup:1,as:1,fs:1,sel:1,on:false,w:0,th:0,ia:0,peak:0,plug:0,recs:[]};
+const P={V:28,R:2,k:.17,J:.004,B:.0004,Tf:.12};
+const mc=$('#mc');
+function signs(){
+  if(S.type==='split')return{arm:S.sup,f:S.sup*S.sel||1,open:S.sel===0};
+  if(S.type==='pm')return{arm:S.sup*S.as,f:1,open:false};
+  return{arm:S.sup*S.as,f:S.sup*S.fs,open:false}}
+function step(dt){const {arm,f,open}=signs(),live=S.on&&!open;
+  const n=4,h=dt/n;let ia=0;
+  for(let i=0;i<n;i++){
+    ia=live?(P.V*arm-P.k*f*S.w)/P.R:0;
+    let T=P.k*f*ia-P.B*S.w;
+    if(Math.abs(S.w)<1&&Math.abs(T)<=P.Tf){S.w=0}
+    else{const w0=S.w;T-=P.Tf*Math.sign(S.w||T);S.w+=T/P.J*h;if(!live&&w0*S.w<0)S.w=0}}
+  S.ia=ia;S.th+=S.w*dt*.12;
+  if(live){S.peak=Math.max(S.peak,Math.abs(ia));if(Math.abs(ia)>18)S.plug=3}
+  if(S.plug>0)S.plug-=dt}
+function rot(){const rpm=S.w*9.5493;return Math.abs(rpm)<40?'Stopped':(rpm>0?'Clockwise':'Counter-clockwise')}
+function draw(){
+  const {g,w,h}=fit(mc),T=theme();g.clearRect(0,0,w,h);
+  const cx=w/2,cy=h/2,R=Math.min(w,h)*.47,ra=R*.44;
+  const {arm,f,open}=signs(),live=S.on&&!open,fieldOn=S.type==='pm'||live,dir=arm*f;
+  g.lineWidth=R*.1;g.strokeStyle=T.steel;g.beginPath();g.arc(cx,cy,R*.93,0,TAU);g.stroke();
+  g.textAlign='center';g.textBaseline='middle';
+  for(const sd of[-1,1]){const isN=fieldOn?sd*f<0:null,x0=cx+sd*(ra+R*.06),x1=cx+sd*R*.88;
+    g.fillStyle=isN===null?T.steelD:(isN?T.bad:T.accent);
+    g.fillRect(Math.min(x0,x1),cy-R*.3,Math.abs(x1-x0),R*.6);
+    if(S.type!=='pm'){g.fillStyle=T.copper;const xm=cx+sd*(ra+R*.27);g.fillRect(xm-R*.08,cy-R*.39,R*.16,R*.09);g.fillRect(xm-R*.08,cy+R*.3,R*.16,R*.09)}
+    g.fillStyle=T.panel;g.font='700 '+Math.round(R*.16)+'px "Barlow Condensed",sans-serif';
+    g.fillText(isN===null?'':(isN?'N':'S'),(x0+x1)/2,cy)}
+  g.fillStyle=T.panel2;g.strokeStyle=T.ink;g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,ra,0,TAU);g.fill();g.stroke();
+  if(fieldOn){g.globalAlpha=.75;for(const dy of[-.2,0,.2]){const xa=cx-f*(ra+R*.04),xb=cx+f*(ra+R*.04);
+      g.setLineDash([5,4]);arrow(g,xa,cy+dy*R,(xa+xb)/2+f*6,cy+dy*R,T.flux,1.6);
+      g.beginPath();g.moveTo((xa+xb)/2,cy+dy*R);g.lineTo(xb,cy+dy*R);g.stroke();g.setLineDash([])}g.globalAlpha=1}
+  g.save();g.translate(cx,cy);g.rotate(S.th);g.strokeStyle=T.steelD;g.lineWidth=1.5;
+  for(let i=0;i<12;i++){const a=i*TAU/12;g.strokeStyle=i===0?T.hl:T.steelD;g.lineWidth=i===0?4:1.5;g.beginPath();g.moveTo(Math.cos(a)*ra*.34,Math.sin(a)*ra*.34);g.lineTo(Math.cos(a)*ra*.62,Math.sin(a)*ra*.62);g.stroke()}
+  g.restore();
+  g.fillStyle=T.steel;g.beginPath();g.arc(cx,cy,ra*.2,0,TAU);g.fill();
+  const cr=R*.05;
+  for(let i=0;i<8;i++){const a=(i*45+22.5)*Math.PI/180,x=cx+Math.cos(a)*ra*.82,y=cy+Math.sin(a)*ra*.82,left=Math.cos(a)<0;
+    g.fillStyle=T.copper;g.beginPath();g.arc(x,y,cr,0,TAU);g.fill();
+    if(live){const out=(left?1:-1)*arm>0;g.strokeStyle=T.ink;g.fillStyle=T.ink;g.lineWidth=2;
+      if(out){g.beginPath();g.arc(x,y,cr*.35,0,TAU);g.fill()}
+      else{g.beginPath();g.moveTo(x-cr*.5,y-cr*.5);g.lineTo(x+cr*.5,y+cr*.5);g.moveTo(x+cr*.5,y-cr*.5);g.lineTo(x-cr*.5,y+cr*.5);g.stroke()}
+      if(Math.abs(Math.cos(a))>.9){const sg=(left?1:-1)*dir,xo=x+(left?-1:1)*cr*1.7;arrow(g,xo,y,xo,y-sg*R*.17,T.force,2.5)}}}
+  g.fillStyle=T.carbon;g.fillRect(cx-R*.05,cy-ra-R*.075,R*.1,R*.075);g.fillRect(cx-R*.05,cy+ra,R*.1,R*.075);
+  if(S.on){g.fillStyle=T.ink;g.font='600 '+Math.round(R*.1)+'px "JetBrains Mono",monospace';
+    g.fillText(arm>0?'+':'−',cx+R*.12,cy-ra-R*.04);g.fillText(arm>0?'−':'+',cx+R*.12,cy+ra+R*.04)}
+  if(Math.abs(S.w)>4){const r=ra*.48,cw=S.w>0,a0=-2.3,a1=-.85;g.strokeStyle=T.hl;g.fillStyle=T.hl;g.lineWidth=3;
+    g.beginPath();g.arc(cx,cy,r,a0,a1);g.stroke();
+    const a=cw?a1:a0,tx=cw?-Math.sin(a):Math.sin(a),ty=cw?Math.cos(a):-Math.cos(a),px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r,nx=-ty,ny=tx;
+    g.beginPath();g.moveTo(px+tx*10,py+ty*10);g.lineTo(px+nx*6,py+ny*6);g.lineTo(px-nx*6,py-ny*6);g.closePath();g.fill()}
+}
+function explain(){const {arm,f,open}=signs(),dir=arm*f,ex=$('#ex');let cls='explain',t;
+  if(!S.on)t='Power is off. Set the connections, then switch on.';
+  else if(open)t='Direction switch is at Off. Neither field winding is in circuit, so no current flows and the motor stays at rest.';
+  else{
+    const d=dir>0?'clockwise':'counter-clockwise';
+    if(S.type==='pm')t='The magnets fix the field, so the armature current alone decides the direction. Current is '+(arm>0?'normal':'reversed')+', so the shaft turns '+d+'.';
+    else if(S.type==='split')t='Field '+(S.sel>0?'1':'2')+' is in circuit. The two windings are wound in opposite directions, so changing the switch reverses the field while the armature current stays the same. The shaft turns '+d+'.'+(S.sup<0?' Reversing the supply reversed both armature and field current, so it did not change the direction.':'');
+    else{t='Armature current is '+(arm>0?'normal':'reversed')+' and the field is '+(f>0?'normal':'reversed')+', so by Fleming\'s left-hand rule the shaft turns '+d+'.';
+      if(arm<0&&f<0)t+=' Both reversed together, so the torque direction is unchanged.'}
+    if(S.plug>0){cls='explain bad';t='Reversed while running. The back EMF added to the supply and the current rose to '+S.peak.toFixed(0)+' A, about twice the 14 A starting current. Stop the motor before reversing it.'}}
+  ex.className=cls;ex.textContent=t}
+function reads(){const {arm,f,open}=signs(),live=S.on&&!open,rpm=S.w*9.5493;
+  $('#rIa').textContent=Math.abs(S.ia).toFixed(1)+' A';
+  $('#rF').textContent=S.type==='pm'?'Permanent':(live?(f>0?'Normal':'Reversed'):'Off');
+  $('#rDir').textContent=rot();$('#rN').textContent=Math.round(Math.abs(rpm))+' rpm';
+  $('#rPk').textContent=S.peak.toFixed(1)+' A';$('#rE').textContent=Math.abs(P.k*S.w).toFixed(1)+' V';
+  const pw=$('#pw');pw.textContent=S.on?'Power on':'Power off';pw.className='chip '+(S.on?'ok':'n')}
+function rows(){$('#rowA').hidden=S.type==='split';$('#rowF').hidden=S.type==='split'||S.type==='pm';$('#rowS').hidden=S.type!=='split'}
+function table(){const tb=$('#tb'),nm={shunt:'Shunt',series:'Series',split:'Split-field',pm:'Perm. magnet'};
+  tb.innerHTML=S.recs.length?S.recs.map((r,i)=>'<tr><td class="n">'+(i+1)+'</td><td>'+nm[r.type]+'</td><td>'+(r.sup>0?'Normal':'Reversed')+'</td><td>'+(r.type==='split'?'Fixed':(r.as>0?'Normal':'Interchanged'))+'</td><td>'+(r.type==='split'?'Field '+(r.sel>0?1:2):r.type==='pm'?'Magnets':(r.fs>0?'Normal':'Interchanged'))+'</td><td><b>'+r.rot+'</b></td><td>'+r.rpm+' rpm</td></tr>').join(''):'<tr><td class="empty" colspan="7">No readings yet.</td></tr>';
+  const has=fn=>S.recs.some(fn),w=r=>r.type==='shunt'||r.type==='series';
+  const done={t1:has(r=>w(r)&&r.sup>0&&r.as>0&&r.fs>0),t2:has(r=>w(r)&&r.sup<0&&r.as>0&&r.fs>0),t3:has(r=>w(r)&&r.sup>0&&r.as<0&&r.fs>0),
+    t4:has(r=>w(r)&&r.sup>0&&r.as>0&&r.fs<0),t5:has(r=>w(r)&&r.sup>0&&r.as<0&&r.fs<0),t6:has(r=>r.type==='split'&&r.sel>0)&&has(r=>r.type==='split'&&r.sel<0)};
+  let all=true;$$('#chk li').forEach(li=>{li.classList.toggle('done',!!done[li.dataset.k]);if(!done[li.dataset.k])all=false});
+  $('#concl').textContent=all?'Conclusion: a DC motor reverses when either the armature current or the field current is reversed, not both. Reversing the supply to a shunt or series motor reverses both, so the direction stays the same. A split-field motor reverses by selecting the opposite field winding.':'Switch the motor on, wait for a steady speed, then press Record reading for each test in the list. The conclusion appears here when all six are done.'}
+seg($('#sType'),v=>{S.type=v;S.on=false;S.w=0;S.peak=0;S.plug=0;$('#bPow').textContent='Switch on';rows()});
+seg($('#sSup'),v=>S.sup=+v);seg($('#sArm'),v=>S.as=+v);seg($('#sFld'),v=>S.fs=+v);seg($('#sSel'),v=>S.sel=+v);
+$('#bPow').onclick=()=>{S.on=!S.on;if(S.on){S.peak=0;S.plug=0}$('#bPow').textContent=S.on?'Switch off':'Switch on'};
+$('#bRec').onclick=()=>{const {open}=signs();
+  if(!S.on||open||rot()==='Stopped'){$('#concl').textContent='Nothing to record yet. Switch the motor on and let it reach a steady speed first.';return}
+  S.recs.push({type:S.type,sup:S.sup,as:S.as,fs:S.fs,sel:S.sel,rot:rot(),rpm:Math.round(Math.abs(S.w*9.5493))});table()};
+$('#bClr').onclick=()=>{S.recs=[];table()};
+quiz($('#quiz'),[
+ {q:'The two supply leads of a running DC shunt motor are interchanged. What happens to the direction of rotation?',o:['It reverses','It stays the same','The motor stops','It depends on the load'],a:1,why:'Both the armature current and the field current reverse, so the torque keeps the same direction.'},
+ {q:'To reverse a DC motor you must reverse:',o:['Both armature and field current','Either armature current or field current, not both','The supply voltage level','The brush position only'],a:1,why:'Torque depends on the product of flux and armature current. Reversing one of them reverses the torque.'},
+ {q:'Which motor is normally used in reversible aircraft actuators such as flaps and landing gear?',o:['Shunt motor','Compound motor','Split-field series motor','Universal motor'],a:2,why:'A split-field series motor has two opposite field windings, so a simple single-pole switch selects the direction.'},
+ {q:'Which rule gives the direction of force on a current-carrying conductor in a motor?',o:['Fleming\'s right-hand rule','Fleming\'s left-hand rule','Lenz\'s law','Right-hand grip rule'],a:1,why:'The left-hand rule is for motors: first finger field, second finger current, thumb motion.'},
+ {q:'Why should a motor be stopped before it is reversed?',o:['The field would demagnetise','The back EMF adds to the supply and causes a very high current','The brushes would lift','The speed would double'],a:1,why:'Until the armature slows down its back EMF acts with the reversed supply, so the current is about twice the starting current.'}
+]);
+rows();table();
+loop(dt=>{step(dt);draw();reads();explain()});
+</script>
+
+</body></html>

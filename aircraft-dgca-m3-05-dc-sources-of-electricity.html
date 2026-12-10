@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 3.5: DC Sources of Electricity | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 3.5: DC Sources of Electricity</h1>
+  <p>DGCA AME Module 3 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m3-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=3" style="color:#fff">Module 3</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 80 old DGCA questions on DC Sources of Electricity, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "3.5-1", "name": "Lead-acid batteries", "car": "CAR 66-3.5", "qs": [{"q": "In a lead acid cell, the specific gravity of the electrolyte", "o": ["increases as the cell discharges", "stays relatively constant", "decreases as the cell discharges"], "a": 2, "l": "L1", "e": "During discharge the sulphuric acid combines with the plates to form lead sulphate and water is produced, so the electrolyte becomes weaker and its specific gravity falls."}, {"q": "In a lead acid cell, there are", "o": ["an equal number of plates", "more positive than negative plates", "more negative than positive plates"], "a": 2, "l": "L1", "e": "A lead-acid cell has one more negative plate than positive plates, so every positive plate has a negative plate on both sides."}, {"q": "The most common form of primary cell is", "o": ["the zinc carbon where carbon is positive zinc is negative and the output is 1.5V", "made from nickel cadmium with a potential of 2V between the plates", "a lead acid cell with the terminals of lead peroxide and spongy lead giving 2.1V"], "a": 0, "l": "L1", "e": "The zinc-carbon (Leclanché) dry cell is the most common primary cell: carbon rod positive, zinc case negative, about 1.5 V."}, {"q": "The specific gravity of the electrolyte in a", "o": ["lead acid battery will remain fixed despite a change in the sate of charge", "nickel-cadmium cell will increase as the state of charge increases", "nickel-cadmium cell will be unchanged with a change in the state of charge"], "a": 2, "l": "L1", "e": "In a nickel-cadmium cell the electrolyte (potassium hydroxide) takes no part in the chemical reaction, so its specific gravity does not change with state of charge."}, {"q": "There are more negative than positive plates in a lead acid battery because", "o": ["the positive plates are prone to warping if the chemical action is taking place only on one side", "it reduces the internal resistance of the cell", "it is necessary for chemical action to take place"], "a": 0, "l": "L1", "e": "With a negative plate on each side, chemical action happens equally on both faces of every positive plate, which stops the positive plates buckling (warping)."}, {"q": "When a lead acid battery is fully charged the plate material and electrolyte states are", "o": ["positive PbO2, negative Pb, electrolyte H2SO4 concentrated", "positive PbSO4, negative Pb, electrolyte H2SO4 concentrated", "positive PbO2, negative PbSO4, electrolyte H2SO4 concentrated"], "a": 0, "l": "L1", "e": "Fully charged: the positive plate is lead peroxide (PbO₂), the negative plate is spongy lead (Pb) and the sulphuric acid electrolyte is at its strongest."}, {"q": "When checking the S.G. of the electrolyte in a lead acid battery, you should", "o": ["check all cells because they may be different", "check only the no. 1 cell because it is the master cell", "check any cell because they will all be the same"], "a": 0, "l": "L1", "e": "Cells can differ in condition, so the specific gravity of every cell should be checked."}, {"q": "When making up electrolyte for lead acid batteries", "o": ["it is safest to add water to acid", "equal quantities of water and acid should be used", "it is safest to add acid to water"], "a": 2, "l": "L1", "e": "Always add acid slowly to water. Adding water to acid can make it boil violently and spit concentrated acid."}, {"q": "The negative electrode (plate) of a fully charged lead- acid cell is", "o": ["lead sulphate", "lead peroxide", "spongy lead"], "a": 2, "l": "L1", "e": "In a fully charged lead-acid cell the negative plate is spongy lead (Pb) and the positive plate is lead peroxide (PbO₂)."}, {"q": "The method of ascertaining the voltage of a standard aircraft lead-acid battery is by checking", "o": ["the voltage on open circuit", "the voltage with rated load switched ON", "the voltage off load"], "a": 1, "l": "L1", "e": "An open-circuit reading can look normal even on a weak battery. The battery voltage is checked with its rated load switched on, which shows whether it can hold its voltage."}, {"q": "The state of charge of a lead/acid battery may be determined from the electrolyte", "o": ["Specific gravity", "level", "weight"], "a": 0, "l": "L1", "e": "The specific gravity of a lead-acid battery's electrolyte changes directly with state of charge (about 1.275 to 1.300 fully charged), so a hydrometer reading shows the state of charge."}]}, {"id": "3.5-2", "name": "Nickel-cadmium & other cells", "car": "CAR 66-3.5", "qs": [{"q": "An alkaline cell has a very low internal resistance. One factor Which makes this so is the", "o": ["high density cadmium negative plate", "high conductivity of the potassium hydroxide electrolyte", "low density of the positive nickel plate"], "a": 1, "l": "L1", "e": "The potassium hydroxide electrolyte of an alkaline (nickel-cadmium) cell has very high conductivity, which keeps the internal resistance very low."}, {"q": "In a Leclanche cell the plates are made of", "o": ["mercury and lithium", "nickel and cadmium", "zinc and carbon"], "a": 2, "l": "L1", "e": "The Leclanché cell uses a zinc negative electrode and a carbon positive electrode with ammonium chloride electrolyte."}, {"q": "Potassium Hydroxide is the electrolyte used in a", "o": ["lead acid cell", "nickel cadmium cell", "zinc carbon cell"], "a": 1, "l": "L1", "e": "Nickel-cadmium (alkaline) cells use potassium hydroxide (KOH) electrolyte. Lead-acid cells use sulphuric acid."}, {"q": "The electrolyte solution used in an alkaline battery is", "o": ["Potassium Hydroxide", "Lead Sulphate", "Sulphuric Acid"], "a": 0, "l": "L1", "e": "Alkaline batteries use potassium hydroxide as the electrolyte."}, {"q": "In a mercury cell the steel casing is", "o": ["the positive terminal", "the negative terminal", "neither"], "a": 0, "l": "L1", "e": "In a mercury cell the steel case is in contact with the mercuric oxide cathode, so the case is the positive terminal."}, {"q": "Mercury cells are covered with a metal cover", "o": ["as a protective cover", "as a positive terminal", "as a negative terminal"], "a": 1, "l": "L1", "e": "The metal cover of a mercury cell is connected to the cathode and acts as the positive terminal."}, {"q": "A ni-cad battery found to be below normal capacity should", "o": ["be removed and used for ground use only", "be re-charged with a freshening charge", "have its electrolyte adjusted"], "a": 1, "l": "L1", "e": "A ni-cad battery that is below normal capacity should first be recharged (a freshening charge) and then capacity-tested before being returned to service."}, {"q": "If a nicad battery is not to be used immediately it should be stored", "o": ["fully charged", "fully dissipated", "dry"], "a": 1, "l": "L1", "e": "Nickel-cadmium batteries are normally stored discharged (often with the cells shorted out). They suffer no damage in this state, unlike lead-acid batteries, which must be stored charged."}, {"q": "The electrolyte in a nicad battery is", "o": ["cadmium hydroxide", "nickel hydroxide", "potassium hydroxide"], "a": 2, "l": "L1", "e": "The electrolyte in a ni-cad battery is potassium hydroxide (KOH) diluted with distilled water."}, {"q": "The electrolyte in a nicad battery would rise if the battery was", "o": ["discharging", "charging", "remaining at constant voltage"], "a": 1, "l": "L1", "e": "During charging the plates release electrolyte, so the level rises. During discharge the plates absorb electrolyte and the level falls. Only top up when fully charged."}, {"q": "The negative plate of a discharged NiCad battery would be coated with?", "o": ["Potassium Hydroxide", "Cadmium", "Cadmium Hydroxide"], "a": 2, "l": "L1", "e": "As a ni-cad cell discharges, the cadmium negative plate changes to cadmium hydroxide."}, {"q": "Which of the following is most likely to cause thermal runaway in a nickel-cadmium battery?", "o": ["excessive current draw from the battery", "high current charging of the battery to more than 100 percent of its capacity", "a high internal resistance condition"], "a": 1, "l": "L1", "e": "High-current overcharging heats the cells, lowering their internal resistance so they draw even more current and heat further. This self-feeding cycle is thermal runaway."}, {"q": "One property of an alkaline battery is that the", "o": ["specific gravity decreases as battery discharges", "terminal voltage decreases linearly as battery discharges", "terminal voltage remains constant until nearly discharged"], "a": 2, "l": "L1", "e": "Alkaline (ni-cad) batteries hold an almost constant terminal voltage until nearly fully discharged, then the voltage drops quickly."}]}, {"id": "3.5-3", "name": "Cells in series & parallel", "car": "CAR 66-3.5", "qs": [{"q": "Battery cells are connected in parallel to", "o": ["increase the voltage output", "increase the current capacity", "increase the internal resistance"], "a": 1, "l": "L1", "e": "Cells in parallel keep the voltage of one cell but add their capacities, so the current capacity increases."}, {"q": "Battery cells are connected in parallel to increase the", "o": ["voltage output", "current capacity", "internal resistance"], "a": 1, "l": "L1", "e": "Cells in parallel keep the voltage of one cell but add their capacities, so the current capacity increases."}, {"q": "Two 2 volt 10AH cells are connected in series, the output voltage and the capacity would be", "o": ["2 volt, 20 AH", "4 volt 10 AH", "4 volt 20 AH"], "a": 1, "l": "L2", "e": "In series the voltages add (2 + 2 = 4 V) but the capacity stays that of one cell (10 Ah)."}, {"q": "Six cells connected in parallel would provide", "o": ["High Voltage", "High Current", "High Voltage and High Current"], "a": 1, "l": "L1", "e": "Parallel cells give the voltage of one cell but can supply a much higher current (greater capacity)."}, {"q": "Two 12V, 40Ah cells in series gives", "o": ["24V 40Ah", "24V 80Ah", "12V 40Ah"], "a": 0, "l": "L2", "e": "In series the voltages add (12 + 12 = 24 V) and the capacity stays 40 Ah."}, {"q": "If four Identical cells of 2.2 volt and 15 amp/hour (A/H) capacity are connected in series the voltage and A/H will be", "o": ["8.8V 60A/H", "2.2V 15A/H", "8.8V 15A/H"], "a": 2, "l": "L2", "e": "In series: 4 × 2.2 V = 8.8 V, and the capacity stays that of one cell, 15 Ah."}, {"q": "If 2 cells of 2V are connected in parallel and one is rating 10AH and the other is 5AH, the total rating of the battery is", "o": ["4V 5AH", "2V 15AH", "2V 5AH"], "a": 1, "l": "L2", "e": "In parallel the voltage stays 2 V and the capacities add: 10 + 5 = 15 Ah."}, {"q": "In order to produce a substantial voltage and current from photovoltaic cells they should be connected in", "o": ["series with each other", "parallel with each other", "series parallel arrangement"], "a": 2, "l": "L1", "e": "Cells in series raise the voltage and parallel strings raise the current, so a series-parallel arrangement gives both."}]}, {"id": "3.5-4", "name": "Capacity, rating & internal resistance", "car": "CAR 66-3.5", "qs": [{"q": "A battery rated at 40 Ah will supply 200 mA for", "o": ["200 hours", "5 hours", "20 hours"], "a": 0, "l": "L2", "e": "Time = capacity ÷ current = 40 Ah ÷ 0.2 A = 200 hours."}, {"q": "Two 10V, 20 Ah batteries are connected in parallel and connected across a 10-ohm load. How long could they supply normal current before the voltage begins to decay?", "o": ["20 hours", "4 hours", "40 hours"], "a": 2, "l": "L2", "e": "In parallel the capacity is 20 + 20 = 40 Ah. The load current is 10 V ÷ 10 Ω = 1 A, so 40 Ah ÷ 1 A = 40 hours."}, {"q": "Two 12V 40 amp hour batteries connected in parallel will produce", "o": ["24V 80 ah", "12V 80 ah", "24V 40 ah"], "a": 1, "l": "L2", "e": "In parallel the voltage stays 12 V and the capacities add to 80 Ah."}, {"q": "Two batteries 12V and 40 Ah each are in series. What is the total capacity?", "o": ["12V 80 Ah", "24V 80Ah", "24V 40 Ah"], "a": 2, "l": "L2", "e": "In series the voltages add to 24 V and the capacity stays 40 Ah."}, {"q": "What is the ampere-hour rating of a storage battery that is designed to deliver 45 amperes for 2.5 hours?", "o": ["90.0 ampere-hour", "112.5 ampere-hour", "45.0 ampere-hour"], "a": 1, "l": "L2", "e": "Capacity = current × time = 45 A × 2.5 h = 112.5 Ah."}, {"q": "The capacity of a battery is measured in", "o": ["volts", "cubic centimeters", "ampere-hours"], "a": 2, "l": "L1", "e": "Battery capacity is the current it can deliver for a given time, measured in ampere-hours (Ah)."}, {"q": "The capacity of a cell can be increased by", "o": ["increasing the number of the plates", "increasing the amount of electrolyte", "Decreasing the area of the plates"], "a": 0, "l": "L1", "e": "Capacity depends on the total plate area in contact with the electrolyte, so adding more plates increases capacity. Voltage depends only on the plate materials."}, {"q": "Two similar 12 v batteries connected in parallel will produce", "o": ["24V e.m.f. with twice the capacity of each battery", "24v e.m.f. with the same capacity as each battery", "12V e.m.f. with twice the capacity of each battery"], "a": 2, "l": "L1", "e": "In parallel the EMF stays 12 V and the capacity is doubled."}, {"q": "A 12V battery has an internal resistance of 0.2 ohm. With a 5A load current flowing what is the potential difference of the battery?", "o": ["1V", "11V", "12V"], "a": 1, "l": "L2", "e": "Internal volt drop = I × r = 5 A × 0.2 Ω = 1 V, so terminal PD = 12 - 1 = 11 V."}, {"q": "A 24V battery has an internal resistance of 1 ohm. When connected to a load, 12 amps flows. The value of the load is", "o": ["12 ohms", "1 ohm", "1/2 ohm"], "a": 1, "l": "L2", "e": "Total resistance = 24 V ÷ 12 A = 2 Ω. Subtract the 1 Ω internal resistance: the load is 1 Ω."}, {"q": "A battery has an output of 10V on an open circuit, which drops to 5V with a load of 50mA and a load resistance of 100Ω. The internal resistance of the battery equals", "o": ["50Ω", "100Ω", "1000Ω"], "a": 1, "l": "L2", "e": "Internal volt drop = 10 - 5 = 5 V at 50 mA, so r = 5 V ÷ 0.05 A = 100 Ω."}, {"q": "A Battery has an output of 6V off load drops to 5.6V when a load is applied. This is due to", "o": ["external resistance of the circuit", "internal resistance of the battery", "load back EFM (Electromotive Force)"], "a": 1, "l": "L1", "e": "When load current flows, some voltage is dropped across the battery's internal resistance, so the terminal voltage falls below the open-circuit EMF."}, {"q": "A battery of 18V with an internal resistance of 1.5Ω is connected in a circuit with three resistors in parallel of values 6Ω, 12Ω and 12Ω. The total circuit resistance is", "o": ["31.5Ω", "12Ω", "4.5Ω"], "a": 2, "l": "L2", "e": "Parallel: 1/R = 1/6 + 1/12 + 1/12 = 1/3, so R = 3 Ω. Add the internal resistance: 3 + 1.5 = 4.5 Ω."}, {"q": "A battery's internal resistance is determined by", "o": ["IR = OCV – CCV i", "IR = OCV + CCV i", "IR = OCV - CCV V"], "a": 0, "l": "L2", "e": "Internal resistance = (open-circuit voltage - closed-circuit voltage) ÷ load current, r = (OCV - CCV) / I."}, {"q": "An aircraft battery on charge from the aircraft generators causes", "o": ["internal resistance of the battery to decrease in sympathy with the decreasing charging current", "battery voltage to increases to nominal voltage and the charge current decreases", "battery voltage to decrease to zero until it is fully charged"], "a": 1, "l": "L1", "e": "As the battery charges its voltage rises towards the generator voltage, so the voltage difference and therefore the charging current decrease."}, {"q": "If a battery has got low internal resistance, then", "o": ["on load voltage will be greater than no load voltage", "no load voltage will be greater than on load voltage", "no load voltage will be the same as on load voltage"], "a": 1, "l": "L1", "e": "Even a small internal resistance causes some volt drop on load, so the no-load voltage is (slightly) higher than the on-load voltage."}, {"q": "In the circuit shown the 24 volt battery has an internal resistance of 1 ohm and the ammeter indicates a current of 12 amperes. The value of the load resistance is", "o": ["1 ohm", "2 ohms", "6 ohms"], "a": 0, "l": "L2", "e": "Total resistance = 24 V ÷ 12 A = 2 Ω. Subtract the 1 Ω internal resistance: the load is 1 Ω."}, {"q": "The internal resistance of a battery off load compared to on load is", "o": ["same", "increased", "decreased"], "a": 0, "l": "L1", "e": "Internal resistance is a property of the cell (plates, electrolyte, separators), so it is the same on or off load. It only causes a voltage drop when current flows."}, {"q": "The PD at the terminals of an open circuit battery with a small internal resistance will be", "o": ["more than the EMF", "less than the EMF", "the same as the EMF"], "a": 2, "l": "L1", "e": "On open circuit no current flows, so there is no voltage drop across the internal resistance and the terminal PD equals the EMF."}, {"q": "Two resistors 60ohm and 30ohm are connected in parallel to a 15V battery, ignoring internal resistance the total resistance will be", "o": ["20ohm", "25ohm", "90ohm"], "a": 0, "l": "L2", "e": "R = (60 × 30) ÷ (60 + 30) = 1,800 ÷ 90 = 20 Ω."}, {"q": "What is the internal resistance of a Leclanche cell?", "o": ["6 ohms - 10 ohms", "0.02 ohms - 4 ohms", "20 ohms - 30 ohms"], "a": 1, "l": "L1", "e": "A Leclanché cell has a fairly low internal resistance, typically from a fraction of an ohm up to a few ohms as the cell ages, so 0.02 to 4 Ω is the best answer."}, {"q": "Where the resistance of the load equals the internal resistance of the battery", "o": ["power in the load is at a maximum", "voltage across the load is at maximum", "circuit losses are at a maximum"], "a": 0, "l": "L1", "e": "By the maximum power transfer theorem, the load receives maximum power when its resistance equals the source's internal resistance."}]}, {"id": "3.5-5", "name": "Primary & secondary cells, construction", "car": "CAR 66-3.5", "qs": [{"q": "Connecting two 28volt 60 Amp/Hour batteries in parallel will produce", "o": ["28V 60A/H", "56V 60A/H", "28V 120A/H"], "a": 2, "l": "L2", "e": "In parallel the voltage stays 28 V and the capacities add: 60 + 60 = 120 Ah."}, {"q": "Two 10V 20AH batteries are connected in parallel and connected across a 10Ω load. How long could they supply the required load current before the voltage began to decay?", "o": ["4 hours", "10 hours", "40 hours"], "a": 2, "l": "L2", "e": "In parallel the capacity is 40 Ah. The load current is 10 V ÷ 10 Ω = 1 A, so 40 Ah ÷ 1 A = 40 hours."}, {"q": "20 volts is applied across two resistors in series one 10Kohm the other 30Kohm. The current taken from the battery will be", "o": ["0.5A", "5mA", "0.5mA"], "a": 2, "l": "L2", "e": "Total R = 10 kΩ + 30 kΩ = 40 kΩ. I = 20 V ÷ 40,000 Ω = 0.5 mA."}, {"q": "A 10V battery supplies a resistive load of 10 ohms for 1 minute. What is the work done?", "o": ["60J", "10J", "600J"], "a": 2, "l": "L2", "e": "P = V²/R = 100/10 = 10 W. Work = P × t = 10 W × 60 s = 600 J."}, {"q": "A 3, 5 and 2 ohms resistance is connected in series with a 10 V battery. The voltage across the 2 ohms resistor is", "o": ["10V", "2 V", "4 V"], "a": 1, "l": "L2", "e": "Total R = 3 + 5 + 2 = 10 Ω, so I = 10 V ÷ 10 Ω = 1 A. V across 2 Ω = 1 A × 2 Ω = 2 V."}, {"q": "A zinc-carbon battery life depends upon", "o": ["the purity of the carbon rod", "the amount of zinc", "the amount of the electrolyte paste"], "a": 1, "l": "L1", "e": "In a zinc-carbon cell the zinc case is consumed as the cell discharges, so the cell's life depends on the amount of zinc."}, {"q": "An accumulation of hydrogen on the plates of a battery is known as", "o": ["hydration", "polarization", "ionization"], "a": 1, "l": "L1", "e": "Hydrogen bubbles collecting on the positive electrode insulate it and raise internal resistance. This is called polarization."}, {"q": "Conventional current flow inside a battery is from", "o": ["anode to cathode", "cathode to anode", "either anode to cathode or cathode to anode, depending on the active elements"], "a": 0, "l": "L1", "e": "Inside a discharging battery, conventional current flows from the anode (negative electrode) to the cathode (positive electrode). In the external circuit it flows from + to -."}, {"q": "In a primary battery", "o": ["granulated zinc is used to minimize corrosion", "plates are sintered to prevent heat build up", "manganese dioxide is used to prevent polarization"], "a": 2, "l": "L1", "e": "In a dry (primary) cell, manganese dioxide is the depolariser: it combines with the hydrogen formed at the carbon rod and so prevents polarization."}, {"q": "In cold weather a battery must be kept", "o": ["fully charged", "fully discharged", "does not matter"], "a": 0, "l": "L1", "e": "A discharged lead-acid battery has weak electrolyte (mostly water) that can freeze in cold weather and crack the case, so it must be kept fully charged."}, {"q": "What effect does hydrogen have in a battery cell?", "o": ["Polarization", "Sulphation", "Nothing"], "a": 0, "l": "L1", "e": "Hydrogen collecting on the positive electrode causes polarization, which increases internal resistance and reduces the output voltage."}, {"q": "What part of a battery is covered in hydrogen during polarization?", "o": ["Cathode", "Anode", "Both the anode and the cathode"], "a": 0, "l": "L1", "e": "During polarization hydrogen bubbles collect on the positive electrode (the cathode of the discharging cell)."}, {"q": "With a 4ohm resistor and a 2ohm resistor in series across a 6V battery the current in", "o": ["the largest resistor will be 0.5A", "both resistors is 1A", "smaller resistor is 3A"], "a": 1, "l": "L2", "e": "Total R = 4 + 2 = 6 Ω, so I = 6 V ÷ 6 Ω = 1 A. In a series circuit the same current flows through both resistors."}, {"q": "A component that produces an output voltage due to incident light is called a", "o": ["liquid crystal", "light emitting diode", "solar cell"], "a": 2, "l": "L1", "e": "A solar (photovoltaic) cell converts incident light directly into an output voltage."}, {"q": "A light / heat sensitive cell is a", "o": ["transducer", "diode", "transistor"], "a": 0, "l": "L1", "e": "A transducer converts one form of energy into another, so a cell that turns light or heat into an electrical signal is a transducer."}, {"q": "A Photovoltaic cell produces", "o": ["a light source when current flows", "emits electrons when light strikes the surface", "an EMF directly in proportion to an applied current"], "a": 1, "l": "L1", "e": "In a photovoltaic (photoelectric) cell, light striking the surface releases electrons, which produces an EMF."}, {"q": "A photozoidal cell produces electricity when subjected to", "o": ["light", "heat", "pressure"], "a": 0, "l": "L1", "e": "A photo cell (photovoltaic cell) produces electricity when light falls on it."}, {"q": "In a simple voltaic cell, polarization reduces output voltage because of the", "o": ["transfer of material between the anode and the cathode", "build up of hydrogen on the anode", "build up of hydrogen on the cathode"], "a": 2, "l": "L1", "e": "Hydrogen bubbles build up on the cathode (the positive copper plate), insulating it and raising internal resistance, so the output voltage falls."}, {"q": "In a simple voltaic cell the collection of ions on the cathode causes", "o": ["hydration", "sulphation", "polarisation"], "a": 2, "l": "L1", "e": "Hydrogen ions collecting as gas on the cathode of a simple cell cause polarisation, which reduces the cell's output."}, {"q": "In a voltaic cell, what is the build-up on the cathode called?", "o": ["Polarization", "Sulphation", "Hydration"], "a": 0, "l": "L1", "e": "The build-up of hydrogen on the cathode of a voltaic cell is called polarization."}, {"q": "The chemical process of discharging a cell is the movement of", "o": ["ions within the cell", "protons within the cell", "electrons within the cell"], "a": 0, "l": "L1", "e": "Inside a cell, charge is carried through the electrolyte by ions. Electrons flow only in the external circuit."}, {"q": "The Daniel Cell electrodes are", "o": ["copper and zinc", "carbon and zinc", "zinc and manganese dioxidePage 63"], "a": 0, "l": "L1", "e": "The Daniell cell uses a copper electrode in copper sulphate and a zinc electrode in zinc sulphate, giving about 1.1 V."}, {"q": "The voltage of a secondary cell is", "o": ["determined by the number of plates", "determined by the area of the plates", "determined by the active materials on the plates"], "a": 2, "l": "L1", "e": "Cell voltage depends only on the active materials of the plates and the electrolyte. The number or area of the plates affects capacity, not voltage."}, {"q": "To generate electricity with a fuel cell, you need a constant supply of", "o": ["Oxygen & Hydrogen", "Kerosene & Heat", "Nitrogen & Sunlight"], "a": 0, "l": "L1", "e": "A fuel cell combines hydrogen and oxygen chemically to produce electricity, with water as the by-product. It needs a constant supply of both."}, {"q": "To improve the life of a dry cell you would", "o": ["use more zinc", "use more electrolyte paste", "us a a pure carbon positive rod"], "a": 0, "l": "L1", "e": "The zinc case is used up as the dry cell discharges, so more zinc gives a longer life."}, {"q": "Photoelectric cells produce", "o": ["a light source when a current flows", "an emission of electrons when light strikes the surface", "an emf directly in proportion to applied current"], "a": 1, "l": "L1", "e": "Light striking the surface of a photoelectric cell causes it to emit electrons (the photoelectric effect)."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m3-05";
+const QUIZ_TITLE = "DGCA Questions 3.5: DC Sources of Electricity";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m3_05_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m3_05_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

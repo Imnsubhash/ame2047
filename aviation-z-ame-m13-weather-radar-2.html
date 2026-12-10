@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WXR-20 · Weather Radar Systems</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap');
+
+:root {
+  --amber: #f5a623;
+  --red: #ff2d2d;
+  --green: #00ff88;
+  --blue: #00cfff;
+  --purple: #b06aff;
+  --dark: #020810;
+  --panel: rgba(0,20,40,0.92);
+  --warn: #ff6b00;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--dark);
+  color: #cde;
+  font-family: 'Rajdhani', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ── STARFIELD ── */
+#starfield {
+  position: fixed; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse at 50% 30%, #071428 0%, #020810 70%);
+}
+.star {
+  position: absolute; border-radius: 50%;
+  background: white; animation: twinkle 3s infinite alternate;
+}
+@keyframes twinkle { from{opacity:.15} to{opacity:.9} }
+
+/* ── INTRO ── */
+#intro {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: #020810;
+  transition: opacity 1s ease;
+}
+.radar-ring {
+  position: relative; width: 160px; height: 160px;
+  margin-bottom: 24px;
+  animation: fadeUp 1s 0.2s both;
+}
+.radar-ring svg { width: 100%; height: 100%; }
+.radar-sweep {
+  transform-origin: 80px 80px;
+  animation: sweep 2s linear infinite;
+}
+@keyframes sweep { to { transform: rotate(360deg); } }
+
+#intro .badge {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(10px,1.5vw,14px);
+  letter-spacing: 8px;
+  color: var(--green);
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: fadeUp 1s 0.8s forwards;
+}
+#intro h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(34px,6vw,80px);
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 0 60px rgba(0,255,136,0.35);
+  opacity: 0;
+  animation: fadeUp 1s 1.2s forwards;
+  line-height: 1;
+  text-align: center;
+}
+#intro .sub {
+  font-size: clamp(13px,1.8vw,18px);
+  color: #88aacc;
+  letter-spacing: 4px;
+  margin-top: 12px;
+  opacity: 0;
+  animation: fadeUp 1s 1.8s forwards;
+  font-family: 'Share Tech Mono';
+  text-align: center;
+}
+.chapters-preview {
+  margin-top: 28px;
+  display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+  opacity: 0;
+  animation: fadeUp 1s 2.2s forwards;
+  max-width: 600px;
+}
+.cp-tag {
+  padding: 4px 10px;
+  border: 1px solid rgba(0,207,255,0.3);
+  border-radius: 4px;
+  font-family: 'Share Tech Mono'; font-size: 10px;
+  color: #667;
+}
+#startBtn {
+  margin-top: 36px;
+  padding: 14px 50px;
+  background: transparent;
+  border: 2px solid var(--green);
+  color: var(--green);
+  font-family: 'Orbitron', monospace;
+  font-size: 14px; letter-spacing: 4px;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeUp 1s 2.8s forwards;
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+#startBtn::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--green);
+  transform: translateX(-100%); transition: transform 0.3s; z-index: -1;
+}
+#startBtn:hover::before { transform: translateX(0); }
+#startBtn:hover { color: #020810; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(20px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ── MAIN GAME ── */
+#game {
+  position: fixed; inset: 0; z-index: 50;
+  display: none; flex-direction: column;
+}
+
+/* TOP BAR */
+#topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 18px;
+  background: rgba(0,10,25,0.95);
+  border-bottom: 1px solid rgba(0,255,136,0.15);
+  z-index: 10; gap: 10px; flex-wrap: wrap;
+}
+.flight-id {
+  font-family: 'Orbitron', monospace;
+  font-size: 16px; font-weight: 700;
+  color: var(--green);
+  text-shadow: 0 0 10px rgba(0,255,136,0.4);
+  white-space: nowrap;
+}
+.status-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  padding: 3px 10px; border-radius: 20px;
+  font-family: 'Share Tech Mono'; font-size: 10px;
+  border: 1px solid; transition: all 0.5s;
+  white-space: nowrap;
+}
+.pill.ok   { border-color:var(--green); color:var(--green); background:rgba(0,255,136,0.07); }
+.pill.warn { border-color:var(--amber); color:var(--amber); background:rgba(245,166,35,0.07); animation:blink 1s infinite; }
+.pill.fail { border-color:var(--red);   color:var(--red);   background:rgba(255,45,45,0.1);   animation:blink 0.5s infinite; }
+.pill.info { border-color:var(--blue);  color:var(--blue);  background:rgba(0,207,255,0.07); }
+@keyframes blink { 50%{ opacity:0.3 } }
+.chapter-label {
+  font-family: 'Share Tech Mono'; font-size: 11px; color: #445; white-space: nowrap;
+}
+
+/* MAIN AREA */
+#main { flex:1; display:flex; overflow:hidden; min-height:0; }
+
+/* RADAR DISPLAY (left) */
+#radarArea {
+  flex:1; position:relative; overflow:hidden;
+  background: #010a18;
+}
+
+/* PANEL (right) */
+#panel {
+  width: 300px;
+  background: var(--panel);
+  border-left: 1px solid rgba(0,255,136,0.1);
+  display: flex; flex-direction: column;
+  padding: 12px; gap: 10px;
+  overflow-y: auto;
+}
+.p-group {
+  background: rgba(0,30,60,0.6);
+  border: 1px solid rgba(0,207,255,0.1);
+  border-radius: 8px; padding: 10px;
+}
+.p-group h4 {
+  font-family: 'Share Tech Mono'; font-size: 9px;
+  color: #445; letter-spacing: 2px; margin-bottom: 8px;
+}
+.gauge-row { display:flex; gap:8px; flex-wrap:wrap; }
+.gauge { flex:1; min-width:65px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.gauge-label { font-family:'Share Tech Mono'; font-size:8px; color:#667; letter-spacing:1px; text-align:center; }
+.gauge-circle {
+  width:58px; height:58px; border-radius:50%;
+  border: 2.5px solid var(--green);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Orbitron',monospace; font-size:9px; font-weight:700;
+  color: var(--green); background: rgba(0,255,136,0.04);
+  transition: all 0.8s; position:relative; overflow:hidden;
+  text-align:center; line-height:1.2;
+}
+.gauge-circle.warn { border-color:var(--amber); color:var(--amber); background:rgba(245,166,35,0.06); animation:blink 1s infinite; }
+.gauge-circle.fail { border-color:var(--red);   color:var(--red);   background:rgba(255,45,45,0.06); animation:blink 0.5s infinite; }
+.gauge-circle.hi   { border-color:var(--blue);  color:var(--blue);  background:rgba(0,207,255,0.06); }
+
+/* FREQ BAR */
+.freq-bar-wrap { height:14px; background:rgba(0,20,40,0.9); border-radius:3px; overflow:hidden; border:1px solid rgba(0,207,255,0.1); margin-top:6px; }
+#freqBar { height:100%; width:50%; background:linear-gradient(90deg,#00ff88,#00cfff); border-radius:3px; transition:width 1.5s, background 1s; }
+.freq-labels { display:flex; justify-content:space-between; font-family:'Share Tech Mono'; font-size:9px; color:#445; margin-top:3px; }
+
+/* INFO BOX */
+.info-box {
+  background:rgba(0,30,60,0.7); border:1px solid rgba(0,207,255,0.12);
+  border-radius:8px; padding:10px;
+  font-family:'Share Tech Mono'; font-size:10px; color:#8af; line-height:1.6;
+}
+.info-box .ib-row { display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px solid rgba(255,255,255,0.04); }
+.info-box .ib-val { color:white; }
+.info-box .ib-val.hot { color:var(--red); animation:blink 1s infinite; }
+.info-box .ib-val.warm { color:var(--amber); }
+.info-box .ib-val.cool { color:var(--green); }
+.info-box .ib-val.blue { color:var(--blue); }
+
+/* BOTTOM NARRATION */
+#atcBar {
+  background: rgba(0,6,18,0.97);
+  border-top: 1px solid rgba(0,207,255,0.15);
+  padding: 10px 18px;
+  min-height: 72px; max-height: 90px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+#atcLabel { font-family:'Share Tech Mono'; font-size:9px; color:#334; letter-spacing:2px; }
+#atcText { font-family:'Share Tech Mono'; font-size:12px; color:#0f8; line-height:1.55; }
+#atcText .tag-label { color:var(--amber); }
+#atcText .tag-def   { color:var(--blue); }
+#atcText .tag-warn  { color:var(--red); }
+
+/* BOTTOM CONTROLS */
+#bottomControls {
+  display:flex; align-items:center; gap:16px; padding:8px 18px;
+  background: rgba(0,6,18,0.97);
+  border-top: 1px solid rgba(0,207,255,0.08);
+}
+.progress-track { flex:1; height:3px; background:rgba(255,255,255,0.05); border-radius:2px; overflow:hidden; }
+#progressFill { height:100%; width:0%; background:linear-gradient(90deg,var(--green),var(--blue)); border-radius:2px; transition:width 0.5s; }
+#nextBtn {
+  padding:9px 26px; background:transparent;
+  border:1px solid var(--blue); color:var(--blue);
+  font-family:'Orbitron',monospace; font-size:11px; letter-spacing:2px;
+  cursor:pointer; transition:all 0.3s;
+}
+#nextBtn:hover { background:var(--blue); color:#020810; }
+#nextBtn:disabled { opacity:0.3; cursor:default; }
+#chapterNum { font-family:'Share Tech Mono'; font-size:10px; color:#334; white-space:nowrap; }
+
+/* SPEECH BUBBLE */
+#speechBubble {
+  position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+  background:rgba(0,20,50,0.97); border:1px solid var(--green);
+  border-radius:8px; padding:10px 18px;
+  font-family:'Share Tech Mono'; font-size:11px; color:var(--green);
+  max-width:480px; text-align:center;
+  opacity:0; transition:opacity 0.5s; z-index:15; pointer-events:none;
+}
+#speechBubble.show { opacity:1; }
+
+/* ALERT */
+#alertOverlay { position:absolute; inset:0; z-index:20; pointer-events:none; border:0px solid transparent; transition:border 0.3s; }
+#alertOverlay.active { border:5px solid var(--red); box-shadow:inset 0 0 80px rgba(255,45,45,0.18); animation:alertPulse 0.5s infinite alternate; }
+@keyframes alertPulse { from{box-shadow:inset 0 0 80px rgba(255,45,45,0.1);} to{box-shadow:inset 0 0 80px rgba(255,45,45,0.3);} }
+#warningBanner {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-family:'Orbitron',monospace; font-size:clamp(18px,3.5vw,44px); font-weight:900;
+  color:var(--red); text-shadow:0 0 30px rgba(255,45,45,0.8);
+  text-align:center; opacity:0; transition:opacity 0.4s;
+  letter-spacing:4px; pointer-events:none;
+}
+#warningBanner.show { opacity:1; }
+
+/* SUCCESS OVERLAY */
+#successOverlay {
+  position:fixed; inset:0; z-index:200;
+  background:rgba(0,8,20,0.97);
+  display:none; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; padding:20px;
+}
+#successOverlay h2 {
+  font-family:'Orbitron',monospace; font-size:clamp(24px,5vw,64px);
+  color:var(--green); text-shadow:0 0 60px rgba(0,255,136,0.5);
+  animation:fadeUp 1s forwards;
+}
+#successOverlay p { font-size:clamp(13px,1.8vw,18px); color:#8af; margin-top:16px; max-width:580px; line-height:1.7; animation:fadeUp 1s 0.5s forwards; opacity:0; }
+.s-stats { margin-top:24px; display:flex; gap:20px; flex-wrap:wrap; justify-content:center; animation:fadeUp 1s 1s forwards; opacity:0; }
+.s-box { text-align:center; background:rgba(0,255,136,0.04); border:1px solid var(--green); border-radius:8px; padding:14px 20px; min-width:110px; }
+.s-box .sv { font-family:'Orbitron',monospace; font-size:22px; color:var(--green); display:block; }
+.s-box .sl { font-family:'Share Tech Mono'; font-size:9px; color:#445; letter-spacing:2px; }
+
+/* KNOWLEDGE CARD */
+#knowledgeCard {
+  position:absolute; top:16px; left:16px; z-index:18;
+  background:rgba(0,12,30,0.96); border:1px solid rgba(0,207,255,0.2);
+  border-radius:10px; padding:14px 16px;
+  max-width:260px; font-family:'Share Tech Mono'; font-size:10px;
+  color:#8af; line-height:1.7;
+  opacity:0; transition:opacity 0.5s;
+  pointer-events:none;
+}
+#knowledgeCard.show { opacity:1; }
+#knowledgeCard .kc-title { color:var(--amber); font-size:11px; margin-bottom:6px; letter-spacing:1px; }
+#knowledgeCard .kc-key { color:var(--green); }
+
+/* RADAR CANVAS */
+#radarCanvas { position:absolute; inset:0; width:100%; height:100%; }
+
+/* QUIZ PANEL */
+#quizPanel {
+  position:absolute; inset:0; z-index:25;
+  background:rgba(2,8,16,0.97);
+  display:none; flex-direction:column;
+  align-items:center; justify-content:center; padding:30px;
+  text-align:center;
+}
+#quizPanel.active { display:flex; }
+.quiz-q { font-family:'Orbitron',monospace; font-size:clamp(14px,2.5vw,22px); color:white; max-width:600px; line-height:1.5; margin-bottom:30px; }
+.quiz-opts { display:flex; flex-direction:column; gap:12px; width:100%; max-width:520px; }
+.quiz-opt {
+  padding:14px 20px; border:1px solid rgba(0,207,255,0.3);
+  background:rgba(0,20,50,0.7); border-radius:8px;
+  font-family:'Share Tech Mono'; font-size:12px; color:#8af;
+  cursor:pointer; text-align:left; transition:all 0.3s;
+}
+.quiz-opt:hover { border-color:var(--blue); color:var(--blue); background:rgba(0,207,255,0.06); }
+.quiz-opt.correct { border-color:var(--green); color:var(--green); background:rgba(0,255,136,0.08); animation:fadeUp 0.4s forwards; }
+.quiz-opt.wrong   { border-color:var(--red);   color:var(--red);   background:rgba(255,45,45,0.08); }
+.quiz-feedback { margin-top:20px; font-family:'Share Tech Mono'; font-size:12px; color:#8af; max-width:520px; line-height:1.6; opacity:0; transition:opacity 0.5s; }
+.quiz-feedback.show { opacity:1; }
+#quizNext { margin-top:20px; padding:10px 36px; background:transparent; border:1px solid var(--green); color:var(--green); font-family:'Orbitron',monospace; font-size:12px; letter-spacing:3px; cursor:pointer; transition:all 0.3s; display:none; }
+#quizNext:hover { background:var(--green); color:#020810; }
+.score-badge { position:absolute; top:20px; right:20px; font-family:'Orbitron',monospace; font-size:12px; color:var(--amber); }
+</style>
+<!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head>
+<body>
+
+<div id="starfield"></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="radar-ring">
+    <svg viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(0,255,136,0.15)" stroke-width="1"/>
+      <circle cx="80" cy="80" r="50" fill="none" stroke="rgba(0,255,136,0.12)" stroke-width="1"/>
+      <circle cx="80" cy="80" r="30" fill="none" stroke="rgba(0,255,136,0.1)" stroke-width="1"/>
+      <line x1="80" y1="10" x2="80" y2="150" stroke="rgba(0,255,136,0.1)" stroke-width="1"/>
+      <line x1="10" y1="80" x2="150" y2="80" stroke="rgba(0,255,136,0.1)" stroke-width="1"/>
+      <g class="radar-sweep">
+        <path d="M80,80 L80,10 A70,70 0 0,1 140,80 Z" fill="url(#sweepGrad)" opacity="0.6"/>
+      </g>
+      <circle cx="80" cy="80" r="4" fill="var(--green)" opacity="0.8"/>
+      <circle cx="110" cy="55" r="5" fill="rgba(255,107,0,0.8)" opacity="0.6">
+        <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="50" cy="110" r="3" fill="rgba(0,207,255,0.8)" opacity="0.5">
+        <animate attributeName="opacity" values="0.2;0.8;0.2" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <defs>
+        <radialGradient id="sweepGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80,80)">
+          <stop offset="0" stop-color="rgba(0,255,136,0)"/>
+          <stop offset="1" stop-color="rgba(0,255,136,0.4)"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="badge">CHAPTER 20 · AME TRAINING MODULE</div>
+  <h1>WEATHER<br>RADAR</h1>
+  <div class="sub">WXR SYSTEMS · AIRCRAFT MAINTENANCE ENGINEERING</div>
+  <div class="chapters-preview">
+    <span class="cp-tag">20.1 SYSTEM OVERVIEW</span>
+    <span class="cp-tag">20.2 AIRBORNE EQUIPMENT</span>
+    <span class="cp-tag">ANTENNA</span>
+    <span class="cp-tag">TRANSCEIVER</span>
+    <span class="cp-tag">DISPLAY</span>
+    <span class="cp-tag">20.3 PRECIPITATION</span>
+    <span class="cp-tag">TURBULENCE</span>
+    <span class="cp-tag">HAILSTONES</span>
+    <span class="cp-tag">WIND SHEAR</span>
+    <span class="cp-tag">QUIZ CHECKPOINTS</span>
+  </div>
+  <button id="startBtn" onclick="startGame()">▶ POWER ON RADAR</button>
+</div>
+
+<!-- GAME -->
+<div id="game">
+  <div id="topbar">
+    <div class="flight-id">◈ WXR-20 TRAINING SIM</div>
+    <div class="status-pills">
+      <div class="pill ok"  id="pill-freq">C-BAND</div>
+      <div class="pill ok"  id="pill-ant">ANTENNA OK</div>
+      <div class="pill ok"  id="pill-xcvr">TRANSCEIVER OK</div>
+      <div class="pill info" id="pill-mode">MODE: WEATHER</div>
+      <div class="pill ok"  id="pill-range">RANGE: 320 NM</div>
+    </div>
+    <div class="chapter-label" id="chapterDisplay">LESSON 1 / 12</div>
+  </div>
+
+  <div id="main">
+    <!-- RADAR AREA -->
+    <div id="radarArea">
+      <div id="alertOverlay"><div id="warningBanner"></div></div>
+      <div id="speechBubble"></div>
+      <div id="knowledgeCard"><div class="kc-title" id="kc-title">KEY CONCEPT</div><div id="kc-body">Loading...</div></div>
+
+      <!-- SVG RADAR DISPLAY -->
+      <svg id="radarCanvas" viewBox="0 0 900 480" preserveAspectRatio="xMidYMid meet">
+        <!-- Background -->
+        <rect width="900" height="480" fill="#010a18"/>
+
+        <!-- Grid lines -->
+        <line x1="0" y1="240" x2="900" y2="240" stroke="rgba(0,207,255,0.06)" stroke-width="1"/>
+        <line x1="450" y1="0" x2="450" y2="480" stroke="rgba(0,207,255,0.06)" stroke-width="1"/>
+
+        <!-- ═══ SCENE: RADAR SCREEN (PPI) ═══ -->
+        <g id="scene-ppi" opacity="0">
+          <!-- PPI scope -->
+          <circle cx="450" cy="240" r="200" fill="rgba(0,20,10,0.9)" stroke="rgba(0,255,136,0.2)" stroke-width="1.5"/>
+          <circle cx="450" cy="240" r="150" fill="none" stroke="rgba(0,255,136,0.08)" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="450" cy="240" r="100" fill="none" stroke="rgba(0,255,136,0.08)" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="450" cy="240" r="50"  fill="none" stroke="rgba(0,255,136,0.08)" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="250" y1="240" x2="650" y2="240" stroke="rgba(0,255,136,0.06)" stroke-width="1"/>
+          <line x1="450" y1="40"  x2="450" y2="440" stroke="rgba(0,255,136,0.06)" stroke-width="1"/>
+          <!-- Sweep line -->
+          <line id="ppiSweep" x1="450" y1="240" x2="450" y2="40" stroke="rgba(0,255,136,0.6)" stroke-width="2">
+            <animateTransform attributeName="transform" type="rotate" from="0 450 240" to="360 450 240" dur="3s" repeatCount="indefinite"/>
+          </line>
+          <!-- Storm cells -->
+          <ellipse cx="520" cy="160" rx="28" ry="22" fill="rgba(255,45,45,0.55)" opacity="0.8">
+            <animate attributeName="rx" values="28;32;28" dur="2s" repeatCount="indefinite"/>
+          </ellipse>
+          <ellipse cx="520" cy="160" rx="18" ry="14" fill="rgba(255,107,0,0.7)"/>
+          <ellipse cx="520" cy="160" rx="8"  ry="6"  fill="rgba(255,220,0,0.8)"/>
+          <ellipse cx="370" cy="300" rx="20" ry="16" fill="rgba(255,45,45,0.4)"/>
+          <ellipse cx="370" cy="300" rx="10" ry="8"  fill="rgba(255,107,0,0.6)"/>
+          <!-- Labels -->
+          <text x="200" y="260" font-family="'Share Tech Mono'" font-size="10" fill="rgba(0,255,136,0.4)">PPI DISPLAY</text>
+          <text x="560" y="150" font-family="'Share Tech Mono'" font-size="9"  fill="rgba(255,107,0,0.8)">STORM</text>
+          <text x="380" y="295" font-family="'Share Tech Mono'" font-size="8"  fill="rgba(255,107,0,0.6)">PRECIP</text>
+          <text x="360" y="460" font-family="'Share Tech Mono'" font-size="10" fill="rgba(0,255,136,0.3)">◀ 320 NM RANGE ▶</text>
+          <!-- Color scale -->
+          <rect x="680" y="120" width="16" height="20" fill="rgba(0,100,255,0.7)" rx="2"/>
+          <rect x="680" y="143" width="16" height="20" fill="rgba(0,255,100,0.7)" rx="2"/>
+          <rect x="680" y="166" width="16" height="20" fill="rgba(255,220,0,0.8)" rx="2"/>
+          <rect x="680" y="189" width="16" height="20" fill="rgba(255,107,0,0.8)" rx="2"/>
+          <rect x="680" y="212" width="16" height="20" fill="rgba(255,45,45,0.9)" rx="2"/>
+          <rect x="680" y="235" width="16" height="20" fill="rgba(180,0,255,0.9)" rx="2"/>
+          <text x="700" y="133" font-family="'Share Tech Mono'" font-size="9" fill="#667">BLACK</text>
+          <text x="700" y="156" font-family="'Share Tech Mono'" font-size="9" fill="#667">GREEN</text>
+          <text x="700" y="179" font-family="'Share Tech Mono'" font-size="9" fill="#667">YELLOW</text>
+          <text x="700" y="202" font-family="'Share Tech Mono'" font-size="9" fill="#667">ORANGE</text>
+          <text x="700" y="225" font-family="'Share Tech Mono'" font-size="9" fill="#667">RED</text>
+          <text x="700" y="248" font-family="'Share Tech Mono'" font-size="9" fill="#667">MAGENTA</text>
+          <text x="682" y="110" font-family="'Share Tech Mono'" font-size="9" fill="rgba(0,207,255,0.5)">RAINFALL RATE</text>
+        </g>
+
+        <!-- ═══ SCENE: AIRCRAFT + ANTENNA ═══ -->
+        <g id="scene-aircraft" opacity="0">
+          <!-- Aircraft silhouette -->
+          <text x="430" y="240" font-size="64" text-anchor="middle" dominant-baseline="middle"
+            style="filter:drop-shadow(0 0 12px rgba(0,207,255,0.7))">✈</text>
+          <!-- Antenna beam -->
+          <path id="antennaBeam" d="M450,220 L320,120 L350,135 Z" fill="rgba(0,207,255,0.15)" stroke="rgba(0,207,255,0.4)" stroke-width="1">
+            <animate attributeName="d" values="M450,220 L310,120 L340,140 Z;M450,220 L350,105 L370,125 Z;M450,220 L390,105 L400,120 Z;M450,220 L430,105 L440,120 Z;M450,220 L460,105 L450,120 Z;M450,220 L510,115 L500,130 Z;M450,220 L560,130 L545,145 Z;M450,220 L580,160 L560,170 Z;M450,220 L310,120 L340,140 Z" dur="4s" repeatCount="indefinite"/>
+          </path>
+          <!-- Nose cone label -->
+          <rect x="530" y="170" width="130" height="50" rx="6" fill="rgba(0,20,50,0.9)" stroke="rgba(0,207,255,0.2)" stroke-width="1"/>
+          <text x="595" y="189" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="rgba(0,207,255,0.5)">NOSE CONE</text>
+          <text x="595" y="203" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--amber)">FLAT-PLATE ANTENNA</text>
+          <text x="595" y="215" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">PLANAR ARRAY TYPE</text>
+          <line x1="533" y1="195" x2="490" y2="230" stroke="rgba(0,207,255,0.2)" stroke-width="1" stroke-dasharray="3 3"/>
+          <!-- Equipment bay -->
+          <rect x="100" y="180" width="150" height="90" rx="6" fill="rgba(0,20,50,0.9)" stroke="rgba(0,207,255,0.2)" stroke-width="1"/>
+          <text x="175" y="200" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="rgba(0,207,255,0.5)">EQUIPMENT BAY</text>
+          <rect x="115" y="210" width="50" height="22" rx="3" fill="rgba(0,207,255,0.08)" stroke="rgba(0,207,255,0.2)" stroke-width="1"/>
+          <text x="140" y="225" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--green)">XCVR 1</text>
+          <rect x="175" y="210" width="50" height="22" rx="3" fill="rgba(0,207,255,0.08)" stroke="rgba(0,207,255,0.2)" stroke-width="1"/>
+          <text x="200" y="225" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--green)">XCVR 2</text>
+          <text x="175" y="255" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">2× TRANSCEIVERS</text>
+          <!-- Waveguide -->
+          <path d="M430,232 Q350,232 250,222" fill="none" stroke="rgba(245,166,35,0.5)" stroke-width="3" stroke-dasharray="6 4">
+            <animate attributeName="stroke-dashoffset" values="0;-20" dur="1s" repeatCount="indefinite"/>
+          </path>
+          <text x="340" y="248" font-family="'Share Tech Mono'" font-size="9" fill="rgba(245,166,35,0.7)">WAVEGUIDE</text>
+        </g>
+
+        <!-- ═══ SCENE: PRECIPITATION ═══ -->
+        <g id="scene-precip" opacity="0">
+          <!-- Cumulonimbus cloud -->
+          <ellipse cx="450" cy="100" rx="120" ry="50" fill="rgba(40,60,120,0.7)"/>
+          <ellipse cx="390" cy="115" rx="70" ry="35" fill="rgba(30,50,100,0.8)"/>
+          <ellipse cx="510" cy="115" rx="70" ry="35" fill="rgba(30,50,100,0.8)"/>
+          <ellipse cx="450" cy="80"  rx="80" ry="40" fill="rgba(20,35,80,0.9)"/>
+          <!-- Anvil top -->
+          <ellipse cx="450" cy="55" rx="130" ry="20" fill="rgba(60,80,140,0.5)"/>
+          <text x="450" y="50" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="rgba(0,207,255,0.5)">CUMULONIMBUS (Cb) — ANVIL TOP</text>
+          <!-- Rain -->
+          <g id="raindrops">
+            <line x1="410" y1="150" x2="405" y2="175" stroke="rgba(0,150,255,0.6)" stroke-width="1.5"/>
+            <line x1="430" y1="150" x2="425" y2="178" stroke="rgba(0,150,255,0.5)" stroke-width="1.5"/>
+            <line x1="450" y1="148" x2="445" y2="173" stroke="rgba(0,150,255,0.7)" stroke-width="1.5"/>
+            <line x1="470" y1="150" x2="465" y2="176" stroke="rgba(0,150,255,0.5)" stroke-width="1.5"/>
+            <line x1="490" y1="150" x2="485" y2="175" stroke="rgba(0,150,255,0.6)" stroke-width="1.5"/>
+            <line x1="420" y1="175" x2="415" y2="200" stroke="rgba(0,150,255,0.4)" stroke-width="1.5"/>
+            <line x1="440" y1="178" x2="435" y2="205" stroke="rgba(0,150,255,0.4)" stroke-width="1.5"/>
+            <line x1="460" y1="173" x2="455" y2="200" stroke="rgba(0,150,255,0.5)" stroke-width="1.5"/>
+            <line x1="480" y1="176" x2="475" y2="202" stroke="rgba(0,150,255,0.4)" stroke-width="1.5"/>
+          </g>
+          <!-- Hailstones -->
+          <circle cx="415" cy="210" r="5" fill="rgba(200,220,255,0.7)"/>
+          <circle cx="440" cy="215" r="7" fill="rgba(200,220,255,0.7)"/>
+          <circle cx="465" cy="208" r="6" fill="rgba(200,220,255,0.7)"/>
+          <circle cx="485" cy="212" r="4" fill="rgba(200,220,255,0.7)"/>
+          <text x="450" y="240" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="rgba(200,220,255,0.6)">HAILSTONES (up to 60mm)</text>
+          <!-- Updraft/downdraft arrows -->
+          <path d="M360,150 L360,90 L370,100 M360,90 L350,100" fill="none" stroke="rgba(255,107,0,0.6)" stroke-width="2"/>
+          <text x="320" y="120" font-family="'Share Tech Mono'" font-size="9" fill="rgba(255,107,0,0.7)">UPDRAFT</text>
+          <path d="M550,90 L550,160 L560,150 M550,160 L540,150" fill="none" stroke="rgba(0,150,255,0.6)" stroke-width="2"/>
+          <text x="555" y="130" font-family="'Share Tech Mono'" font-size="9" fill="rgba(0,150,255,0.7)">DOWNDRAFT</text>
+          <!-- Aircraft + radar beam -->
+          <text x="450" y="380" font-size="36" text-anchor="middle" style="filter:drop-shadow(0 0 8px rgba(0,207,255,0.7))">✈</text>
+          <path d="M450,360 L390,220 M450,360 L450,220 M450,360 L510,220" fill="none" stroke="rgba(0,207,255,0.3)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="450" y="420" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="rgba(0,207,255,0.5)">PENCIL BEAM — SCANNING AHEAD</text>
+          <!-- Rayleigh scattering label -->
+          <rect x="80" y="280" width="180" height="55" rx="5" fill="rgba(0,20,50,0.9)" stroke="rgba(0,207,255,0.15)"/>
+          <text x="170" y="298" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--amber)">RAYLEIGH SCATTERING</text>
+          <text x="170" y="313" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#667">Return ∝ Droplet diameter⁶</text>
+          <text x="170" y="326" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#667">Larger drop = Stronger return</text>
+        </g>
+
+        <!-- ═══ SCENE: THUNDERSTORM LIFECYCLE ═══ -->
+        <g id="scene-tstorm" opacity="0">
+          <!-- Stage 1: Cumulus -->
+          <rect x="50" y="120" width="200" height="280" rx="6" fill="rgba(0,15,35,0.7)" stroke="rgba(0,207,255,0.1)"/>
+          <text x="150" y="140" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--green)">① CUMULUS STAGE</text>
+          <ellipse cx="150" cy="230" rx="55" ry="70" fill="rgba(30,60,140,0.6)"/>
+          <ellipse cx="150" cy="250" rx="40" ry="50" fill="rgba(20,45,110,0.7)"/>
+          <path d="M135,165 L135,135 L145,145 M135,135 L125,145" fill="none" stroke="rgba(255,107,0,0.7)" stroke-width="2.5"/>
+          <path d="M155,165 L155,135 L165,145 M155,135 L145,145" fill="none" stroke="rgba(255,107,0,0.7)" stroke-width="2.5"/>
+          <text x="150" y="320" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#667">~20 MIN</text>
+          <text x="150" y="335" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#667">Warm moist air rises</text>
+          <text x="150" y="348" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#667">Moisture condenses</text>
+          <text x="150" y="361" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#667">Latent heat released</text>
+          <text x="150" y="385" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="rgba(0,207,255,0.4)">15,000 ft</text>
+          <!-- Stage 2: Mature -->
+          <rect x="300" y="60" width="200" height="340" rx="6" fill="rgba(0,15,35,0.7)" stroke="rgba(255,107,0,0.2)"/>
+          <text x="400" y="80" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--warn)">② MATURE STAGE</text>
+          <ellipse cx="400" cy="195" rx="65" ry="110" fill="rgba(20,35,100,0.8)"/>
+          <ellipse cx="400" cy="105" rx="90" ry="22" fill="rgba(40,55,130,0.6)"/>
+          <text x="400" y="97" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">ANVIL</text>
+          <path d="M380,80 L380,45 L390,55 M380,45 L370,55" fill="none" stroke="rgba(255,107,0,0.7)" stroke-width="2"/>
+          <path d="M420,110 L420,280 L430,270 M420,280 L410,270" fill="none" stroke="rgba(0,150,255,0.7)" stroke-width="2"/>
+          <text x="400" y="340" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#667">Up to 40 MIN</text>
+          <text x="400" y="355" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#667">Max turbulence</text>
+          <text x="400" y="368" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#667">Lightning + hail</text>
+          <text x="400" y="393" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="rgba(0,207,255,0.4)">50,000 ft</text>
+          <!-- Stage 3: Dissipating -->
+          <rect x="560" y="120" width="200" height="280" rx="6" fill="rgba(0,15,35,0.7)" stroke="rgba(0,207,255,0.1)"/>
+          <text x="660" y="140" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="rgba(0,207,255,0.5)">③ DISSIPATING</text>
+          <ellipse cx="660" cy="235" rx="55" ry="60" fill="rgba(15,25,70,0.5)"/>
+          <path d="M645,185 L645,280 L655,270 M645,280 L635,270" fill="none" stroke="rgba(0,150,255,0.5)" stroke-width="2"/>
+          <path d="M680,185 L680,280 L690,270 M680,280 L670,270" fill="none" stroke="rgba(0,150,255,0.4)" stroke-width="2"/>
+          <text x="660" y="320" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#667">Updraughts weaken</text>
+          <text x="660" y="335" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#667">Downdraughts dominate</text>
+          <text x="660" y="348" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#667">Cell collapses</text>
+          <text x="660" y="385" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="rgba(0,207,255,0.4)">Cooling + Dissipating</text>
+          <!-- Wind shear label -->
+          <text x="450" y="455" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="rgba(255,107,0,0.5)">⚠ WIND SHEAR: Opposite air masses create turbulence — basis of WXR turbulence detection</text>
+        </g>
+
+        <!-- ═══ SCENE: WIND SHEAR / MICROBURST ═══ -->
+        <g id="scene-windshear" opacity="0">
+          <!-- Cloud -->
+          <ellipse cx="450" cy="90" rx="100" ry="45" fill="rgba(20,40,100,0.8)"/>
+          <ellipse cx="390" cy="100" rx="60" ry="30" fill="rgba(15,30,80,0.9)"/>
+          <ellipse cx="510" cy="100" rx="60" ry="30" fill="rgba(15,30,80,0.9)"/>
+          <text x="450" y="55" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="rgba(255,45,45,0.7)">MICROBURST</text>
+          <!-- Downburst arrows -->
+          <path d="M450,135 L450,220" fill="none" stroke="rgba(0,100,255,0.7)" stroke-width="3" marker-end="url(#arrowDown)"/>
+          <path d="M450,220 L350,280" fill="none" stroke="rgba(0,100,255,0.6)" stroke-width="2.5" marker-end="url(#arrowLeft)"/>
+          <path d="M450,220 L550,280" fill="none" stroke="rgba(0,100,255,0.6)" stroke-width="2.5" marker-end="url(#arrowRight)"/>
+          <!-- Plane A (approaching) -->
+          <text x="240" y="285" font-size="28" text-anchor="middle" style="filter:drop-shadow(0 0 6px rgba(0,207,255,0.8))">✈</text>
+          <text x="240" y="310" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="rgba(0,207,255,0.7)">(A) APPROACHING</text>
+          <!-- Headwind arrow -->
+          <path d="M300,280 L270,280" fill="none" stroke="var(--green)" stroke-width="2.5"/>
+          <polygon points="270,276 260,280 270,284" fill="var(--green)"/>
+          <text x="285" y="270" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--green)">HEADWIND</text>
+          <text x="285" y="298" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--green)">↑ LIFT ↑ AIRSPEED</text>
+          <!-- Plane B (exiting) -->
+          <text x="660" y="285" font-size="28" text-anchor="middle" style="filter:drop-shadow(0 0 6px rgba(255,107,0,0.8))">✈</text>
+          <text x="660" y="310" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="rgba(255,107,0,0.7)">(B) EXITING</text>
+          <!-- Tailwind -->
+          <path d="M590,280 L620,280" fill="none" stroke="var(--red)" stroke-width="2.5"/>
+          <polygon points="620,276 630,280 620,284" fill="var(--red)"/>
+          <text x="605" y="270" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--red)">TAILWIND</text>
+          <text x="605" y="298" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--red)">↓ LIFT ↓ AIRSPEED</text>
+          <!-- Doppler shift -->
+          <rect x="300" y="360" width="300" height="80" rx="6" fill="rgba(0,20,50,0.95)" stroke="rgba(0,207,255,0.2)"/>
+          <text x="450" y="380" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--blue)">DOPPLER SHIFT DETECTION</text>
+          <text x="450" y="398" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Droplets (A) → Higher freq return</text>
+          <text x="450" y="413" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Droplets (B) → Lower freq return</text>
+          <text x="450" y="428" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--amber)">Freq difference = Wind shear warning</text>
+          <defs>
+            <marker id="arrowDown" markerWidth="8" markerHeight="8" refX="4" refY="8" orient="auto">
+              <polygon points="0,0 8,0 4,8" fill="rgba(0,100,255,0.7)"/>
+            </marker>
+            <marker id="arrowLeft" markerWidth="8" markerHeight="8" refX="0" refY="4" orient="auto">
+              <polygon points="8,0 8,8 0,4" fill="rgba(0,100,255,0.6)"/>
+            </marker>
+            <marker id="arrowRight" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+              <polygon points="0,0 0,8 8,4" fill="rgba(0,100,255,0.6)"/>
+            </marker>
+          </defs>
+        </g>
+
+        <!-- ═══ SCENE: FREQ BANDS ═══ -->
+        <g id="scene-freq" opacity="0">
+          <!-- C-band side -->
+          <rect x="50" y="80" width="360" height="340" rx="8" fill="rgba(0,20,50,0.6)" stroke="rgba(0,255,136,0.15)"/>
+          <text x="230" y="108" text-anchor="middle" font-family="'Orbitron',monospace" font-size="14" fill="var(--green)">C-BAND</text>
+          <text x="230" y="126" text-anchor="middle" font-family="'Share Tech Mono'" font-size="11" fill="#8af">4 – 8 GHz</text>
+          <text x="230" y="150" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--amber)">Wavelength: ~37.5 mm</text>
+          <!-- Pro list -->
+          <text x="80" y="180" font-family="'Share Tech Mono'" font-size="10" fill="var(--green)">✓ Penetrates heavy precipitation</text>
+          <text x="80" y="200" font-family="'Share Tech Mono'" font-size="10" fill="var(--green)">✓ Better weather detection</text>
+          <text x="80" y="220" font-family="'Share Tech Mono'" font-size="10" fill="var(--green)">✓ Larger antenna → more power</text>
+          <text x="80" y="250" font-family="'Share Tech Mono'" font-size="10" fill="var(--red)">✗ Larger antenna size required</text>
+          <text x="80" y="270" font-family="'Share Tech Mono'" font-size="10" fill="var(--red)">✗ Lower image resolution</text>
+          <text x="230" y="340" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="#445">USED ON: SMALLER AIRCRAFT</text>
+          <!-- beam visual C -->
+          <path d="M230,310 L130,380 L330,380 Z" fill="rgba(0,255,136,0.05)" stroke="rgba(0,255,136,0.3)" stroke-width="1"/>
+          <text x="230" y="400" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="rgba(0,255,136,0.4)">WIDER BEAM</text>
+          <!-- X-band side -->
+          <rect x="490" y="80" width="360" height="340" rx="8" fill="rgba(0,20,50,0.6)" stroke="rgba(0,207,255,0.15)"/>
+          <text x="670" y="108" text-anchor="middle" font-family="'Orbitron',monospace" font-size="14" fill="var(--blue)">X-BAND</text>
+          <text x="670" y="126" text-anchor="middle" font-family="'Share Tech Mono'" font-size="11" fill="#8af">8 – 12.5 GHz</text>
+          <text x="670" y="150" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--amber)">Wavelength: ~25 mm</text>
+          <text x="520" y="180" font-family="'Share Tech Mono'" font-size="10" fill="var(--green)">✓ Higher image resolution</text>
+          <text x="520" y="200" font-family="'Share Tech Mono'" font-size="10" fill="var(--green)">✓ Smaller antenna required</text>
+          <text x="520" y="250" font-family="'Share Tech Mono'" font-size="10" fill="var(--red)">✗ Weather avoidance only</text>
+          <text x="520" y="270" font-family="'Share Tech Mono'" font-size="10" fill="var(--red)">✗ Cannot penetrate heavy rain</text>
+          <text x="670" y="340" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="#445">USED ON: LARGE PASSENGER JETS</text>
+          <path d="M670,310 L620,380 L720,380 Z" fill="rgba(0,207,255,0.05)" stroke="rgba(0,207,255,0.3)" stroke-width="1"/>
+          <text x="670" y="400" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="rgba(0,207,255,0.4)">NARROWER BEAM</text>
+          <!-- VS label -->
+          <text x="450" y="260" text-anchor="middle" font-family="'Orbitron',monospace" font-size="20" fill="rgba(255,255,255,0.15)">VS</text>
+        </g>
+
+        <!-- ═══ SCENE: TERRAIN MAPPING ═══ -->
+        <g id="scene-terrain" opacity="0">
+          <!-- Aircraft -->
+          <text x="450" y="100" font-size="40" text-anchor="middle" style="filter:drop-shadow(0 0 8px rgba(0,207,255,0.7))">✈</text>
+          <text x="450" y="125" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="rgba(0,207,255,0.5)">FAN-BEAM MODE: TERRAIN MAPPING</text>
+          <!-- Fan beam -->
+          <path d="M450,105 L200,300 L700,300 Z" fill="rgba(0,207,255,0.04)" stroke="rgba(0,207,255,0.2)" stroke-width="1"/>
+          <!-- Terrain profile -->
+          <path d="M80,370 Q150,340 200,300 Q230,280 250,300 Q280,340 320,340 Q360,280 400,260 Q430,240 450,300 Q480,350 520,340 Q580,280 650,250 Q720,230 820,380" fill="rgba(0,80,40,0.4)" stroke="rgba(0,255,100,0.4)" stroke-width="2"/>
+          <!-- River -->
+          <path d="M200,370 Q300,345 400,360 Q500,375 600,360 Q700,345 820,370" fill="none" stroke="rgba(0,100,255,0.5)" stroke-width="3"/>
+          <text x="400" y="415" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="rgba(0,100,255,0.5)">RIVER</text>
+          <!-- Labels -->
+          <text x="370" y="250" font-family="'Share Tech Mono'" font-size="9" fill="rgba(0,255,100,0.6)">MOUNTAIN</text>
+          <text x="150" y="295" font-family="'Share Tech Mono'" font-size="9" fill="rgba(0,255,100,0.6)">COASTLINE</text>
+          <!-- Gain info -->
+          <rect x="30" y="160" width="160" height="80" rx="5" fill="rgba(0,20,50,0.9)" stroke="rgba(0,207,255,0.15)"/>
+          <text x="110" y="180" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--amber)">GAIN CONTROL</text>
+          <text x="110" y="198" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Too low → unclear image</text>
+          <text x="110" y="213" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Too high → image saturated</text>
+          <text x="110" y="228" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--green)">Optimum → clear display</text>
+          <!-- Secondary use label -->
+          <rect x="640" y="160" width="220" height="55" rx="5" fill="rgba(0,20,50,0.9)" stroke="rgba(0,207,255,0.15)"/>
+          <text x="750" y="180" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--amber)">SECONDARY USE OF WXR</text>
+          <text x="750" y="196" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Rivers · Coastlines · Mountains</text>
+          <text x="750" y="210" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Selected on control panel by crew</text>
+        </g>
+
+        <!-- Scan line labels on all scenes -->
+        <text id="sceneTitle" x="20" y="470" font-family="'Share Tech Mono'" font-size="10" fill="rgba(0,207,255,0.25)">◈ WEATHER RADAR TRAINING SIMULATOR · WXR-20</text>
+      </svg>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div id="panel">
+      <div class="p-group">
+        <h4>SYSTEM STATUS</h4>
+        <div class="gauge-row">
+          <div class="gauge">
+            <div class="gauge-circle" id="g-ant">ANT</div>
+            <div class="gauge-label">ANTENNA</div>
+          </div>
+          <div class="gauge" >
+            <div class="gauge-circle" id="g-xcvr">XCVR</div>
+            <div class="gauge-label">TRANSCEIVER</div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-circle" id="g-disp">PPI</div>
+            <div class="gauge-label">DISPLAY</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-group">
+        <h4>OPERATING PARAMETERS</h4>
+        <div class="gauge-row">
+          <div class="gauge">
+            <div class="gauge-circle hi" id="g-freq" style="font-size:8px">C/X</div>
+            <div class="gauge-label">FREQ BAND</div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-circle" id="g-range" style="font-size:8px">320NM</div>
+            <div class="gauge-label">RANGE</div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-circle" id="g-tilt" style="font-size:8px">0°</div>
+            <div class="gauge-label">TILT</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-group">
+        <h4>TRANSMITTER POWER</h4>
+        <div class="freq-bar-wrap"><div id="freqBar"></div></div>
+        <div class="freq-labels"><span>4 GHz</span><span id="freqVal" style="color:var(--green)">5–10 kW</span><span>12.5 GHz</span></div>
+      </div>
+
+      <div class="info-box" id="infoBox">
+        <div class="ib-row"><span>MODE</span><span class="ib-val" id="ib-mode">WEATHER</span></div>
+        <div class="ib-row"><span>SCAN WIDTH</span><span class="ib-val" id="ib-scan">±90°</span></div>
+        <div class="ib-row"><span>PULSE RATE</span><span class="ib-val" id="ib-pulse">NORMAL</span></div>
+        <div class="ib-row"><span>TARGET</span><span class="ib-val" id="ib-target">PRECIP</span></div>
+        <div class="ib-row"><span>HAZARD LEVEL</span><span class="ib-val cool" id="ib-hazard">LOW</span></div>
+      </div>
+
+      <div class="p-group" id="cloudTable" style="display:none">
+        <h4>CLOUD CLASSIFICATION (TABLE 20.1)</h4>
+        <div style="font-family:'Share Tech Mono';font-size:8px;color:#8af;line-height:1.9;">
+          <div style="display:flex;justify-content:space-between;color:var(--amber)"><span>TYPE</span><span>BASE</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Cirrus (Ci)</span><span style="color:var(--blue)">&gt;20,000ft</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Altocumulus (Ac)</span><span style="color:var(--blue)">&gt;6,500ft</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Nimbostratus (Ns)</span><span style="color:var(--blue)">&lt;6,500ft</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--red)">Cumulonimbus (Cb)</span><span style="color:var(--red)">&lt;6,500ft</span></div>
+          <div style="margin-top:4px;color:var(--red)">⚠ Cb = Maximum hazard</div>
+        </div>
+      </div>
+
+      <div class="p-group" id="targetTable" style="display:none">
+        <h4>RADAR TARGET SIZES (TABLE 20.2)</h4>
+        <div style="font-family:'Share Tech Mono';font-size:8px;color:#8af;line-height:1.9;">
+          <div style="display:flex;justify-content:space-between;color:var(--amber)"><span>TARGET</span><span>DIAMETER</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Hail (large)</span><span style="color:var(--red)">&gt;20mm</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Hail (medium)</span><span style="color:var(--warn)">&gt;7.5mm</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Snowflake (large)</span><span style="color:var(--blue)">&gt;10mm</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Rain (droplets)</span><span style="color:var(--green)">&lt;5mm</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Rain (drizzle)</span><span style="color:var(--green)">0.5mm</span></div>
+          <div style="margin-top:4px;color:var(--amber)">WXR λ=25mm &gt; all targets</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ATC BAR -->
+  <div id="atcBar">
+    <div id="atcLabel">◈ LESSON BRIEFING</div>
+    <div id="atcText">Initializing weather radar training...</div>
+  </div>
+
+  <!-- BOTTOM CONTROLS -->
+  <div id="bottomControls">
+    <div id="chapterNum">LESSON 1 OF 12</div>
+    <div class="progress-track"><div id="progressFill"></div></div>
+    <button id="nextBtn" onclick="advance()">NEXT ▶</button>
+  </div>
+
+  <!-- QUIZ PANEL (overlays radar area) -->
+  <div id="quizPanel">
+    <div class="score-badge">SCORE: <span id="scoreVal">0</span>/4</div>
+    <div class="quiz-q" id="quizQ">Question...</div>
+    <div class="quiz-opts" id="quizOpts"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <button id="quizNext" onclick="closeQuiz()">CONTINUE ▶</button>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div id="successOverlay">
+  <h2>✈ TRAINING COMPLETE</h2>
+  <p>You have successfully completed the Chapter 20 Weather Radar module. All 12 lessons and 4 knowledge checks passed. You are now cleared to work on weather radar systems!</p>
+  <div class="s-stats">
+    <div class="s-box"><span class="sv" id="finalScore">0/4</span><span class="sl">QUIZ SCORE</span></div>
+    <div class="s-box"><span class="sv">12</span><span class="sl">LESSONS</span></div>
+    <div class="s-box"><span class="sv">320 NM</span><span class="sl">RANGE</span></div>
+    <div class="s-box"><span class="sv">WXR-20</span><span class="sl">MODULE</span></div>
+  </div>
+</div>
+
+<script>
+// ── STARFIELD ──
+const sf = document.getElementById('starfield');
+for(let i=0;i<100;i++){
+  const s=document.createElement('div'); s.className='star';
+  const sz=Math.random()*2+0.4;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;
+  sf.appendChild(s);
+}
+
+// ── AUDIO ──
+function beep(freq=880,dur=0.3,type='sine'){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const osc=ctx.createOscillator(); const gain=ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type=type; osc.frequency.value=freq;
+    gain.gain.setValueAtTime(0.25,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);
+    osc.start(); osc.stop(ctx.currentTime+dur);
+  }catch(e){}
+}
+function warningBeep(){beep(1000,0.12,'square');setTimeout(()=>beep(700,0.12,'square'),180);setTimeout(()=>beep(1000,0.12,'square'),360);}
+function successChime(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,0.35,'sine'),i*150));}
+function clickBeep(){beep(400,0.08,'sine');}
+
+// ── SPEECH ──
+function speak(text,rate=0.88,pitch=0.95){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.rate=rate; u.pitch=pitch; u.volume=0.8;
+  const voices=window.speechSynthesis.getVoices();
+  const v=voices.find(v=>v.lang.startsWith('en'))||voices[0];
+  if(v)u.voice=v;
+  window.speechSynthesis.speak(u);
+}
+window.addEventListener('load',()=>{if(window.speechSynthesis){window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();}});
+
+// ── GAME STATE ──
+let lesson=0; let score=0; let quizAnswered=false;
+const TOTAL=12;
+
+// ── LESSONS DATA ──
+const lessons = [
+  // 0 — Introduction
+  {
+    scene:'ppi',
+    title:'WHAT IS WEATHER RADAR?',
+    text:`<span class="tag-label">WXR</span> = Weather Radar. Introduced in the <span class="tag-def">1950s</span> on passenger aircraft. Uses <span class="tag-def">microwave energy pulses</span> to detect precipitation ahead. Approximately <span class="tag-warn">33% of aircraft accidents</span> are weather related.`,
+    narration:'Weather radar sends microwave pulses forward. Reflected energy from precipitation returns to the antenna. The system measures time-of-flight to determine range and displays it as a coloured image.',
+    speak:'Weather Radar was introduced in the 1950s. It sends microwave energy pulses and detects energy reflected back from precipitation. 33% of all aircraft accidents are weather-related. This is why W-X-R is critical.',
+    kc:{title:'KEY FACT',body:'Primary use: <span class="kc-key">Detect precipitation & avoid severe weather</span>\nSecondary use: <span class="kc-key">Terrain mapping</span> (rivers, coastlines, mountains)'},
+    pills:{freq:'C-BAND',ant:'ANT OK',xcvr:'XCVR OK',mode:'MODE: WEATHER',range:'RANGE: 320NM'},
+    pillStates:{freq:'ok',ant:'ok',xcvr:'ok',mode:'info',range:'ok'},
+    gauges:{ant:{cls:'',txt:'ANT'},xcvr:{cls:'',txt:'XCVR'},disp:{cls:'',txt:'PPI'},freq:{cls:'hi',txt:'C/X'},range:{cls:'',txt:'320NM'},tilt:{cls:'',txt:'0°'}},
+    info:{mode:'WEATHER',scan:'±90°',pulse:'NORMAL',target:'PRECIP',hazard:{txt:'LOW',cls:'cool'}},
+    freqPct:50, freqLabel:'5–10 kW',
+    extras:[],
+    alert:false,
+  },
+  // 1 — Frequencies
+  {
+    scene:'freq',
+    title:'FREQUENCY BANDS: C vs X',
+    text:`WXR operates in <span class="tag-label">C-Band (4–8 GHz)</span> or <span class="tag-def">X-Band (8–12.5 GHz)</span>. C-band <span class="tag-def">penetrates heavy precipitation</span> — better weather detection. X-band gives <span class="tag-def">higher image resolution</span> but is for weather avoidance only. Larger jets use <span class="tag-warn">X-band</span> (smaller antenna).`,
+    narration:'C-band microwave pulses can penetrate heavy precipitation giving better weather detection. X-band provides good image resolution but cannot penetrate heavy rain. Higher frequencies require a smaller antenna.',
+    speak:'C-band frequencies between 4 and 8 gigahertz penetrate heavy precipitation well. X-band between 8 and 12 point 5 gigahertz gives sharper images but only for weather avoidance. Larger aircraft use X-band because the smaller antenna fits in the nose.',
+    kc:{title:'BAND COMPARISON',body:'C-band → <span class="kc-key">Penetration</span>, Bigger antenna\nX-band → <span class="kc-key">Resolution</span>, Smaller antenna\nLarge jets = <span class="kc-key">X-band</span>'},
+    pills:{freq:'X-BAND'},pillStates:{freq:'info'},
+    gauges:{freq:{cls:'hi',txt:'X-BAND'},range:{cls:'',txt:'320NM'},tilt:{cls:'',txt:'0°'}},
+    info:{mode:'WEATHER',scan:'±90°',pulse:'NORMAL',target:'PRECIP',hazard:{txt:'LOW',cls:'cool'}},
+    freqPct:75, freqLabel:'X-BAND',
+    extras:[],alert:false,
+  },
+  // 2 — Antenna
+  {
+    scene:'aircraft',
+    title:'20.2.1 — ANTENNA',
+    text:`Modern antenna: <span class="tag-def">Flat-plate planar array</span> (replaced parabolic dish). Mounted on <span class="tag-label">forward pressure bulkhead behind the radome</span>. Projects a <span class="tag-def">more focused beam</span> — less side-lobes. Scans left-right (azimuth) and tilts in pitch. Motor-driven. Stabilised by the <span class="tag-def">IRS (Inertial Reference System)</span>.`,
+    narration:'The flat-plate antenna projects a more focused beam than the old parabolic type due to reduction in side-lobes. It is a flat steerable plate with large numbers of radiating slots, each equivalent to a half-wave dipole. The radome must be kept in good condition — delamination will increase signal attenuation.',
+    speak:'The modern weather radar antenna is a flat-plate planar array. It replaced the old parabolic dish. It projects a much more focused beam with fewer side-lobes. The antenna is mounted behind the radome on the forward pressure bulkhead and is stabilised by the aircraft inertial reference system.',
+    kc:{title:'ANTENNA TYPES',body:'Old: <span class="kc-key">Parabolic dish</span> — wide side-lobes\nNew: <span class="kc-key">Flat-plate array</span> — focused beam\n⚠ Radome delamination = <span class="kc-key">signal loss</span>'},
+    pills:{ant:'ANTENNA',mode:'MODE: WEATHER'},pillStates:{ant:'ok',mode:'info'},
+    gauges:{ant:{cls:'',txt:'ANT'},xcvr:{cls:'',txt:'XCVR'},disp:{cls:'',txt:'PPI'}},
+    info:{mode:'WEATHER',scan:'±90°',pulse:'NORMAL',target:'PRECIP',hazard:{txt:'LOW',cls:'cool'}},
+    freqPct:75, freqLabel:'X-BAND',
+    extras:[],alert:false,
+  },
+  // 3 — Transceiver
+  {
+    scene:'aircraft',
+    title:'20.2.2 — TRANSCEIVER',
+    text:`Combined transmitter + receiver. Power output: <span class="tag-label">5–10 kW</span>. Modern units are <span class="tag-def">solid-state</span> with video processing. The transceiver uses <span class="tag-def">automatic gain control</span> to compensate for range — closer targets produce stronger returns. Pulses transmitted repetitively; interval depends on <span class="tag-def">selected range</span>.`,
+    narration:'The transceiver automatically compensates for returns from targets near or far. Gain is altered as a function of time after each pulse is transmitted. The pulse repetition interval must be long enough for energy to travel to the maximum selected range and return before the next pulse.',
+    speak:'The transceiver is a combined transmitter and receiver. It outputs 5 to 10 kilowatts of microwave power. Modern transceivers are solid-state and automatically adjust gain based on target range. The time between pulses must allow energy to reach the selected range and return.',
+    kc:{title:'TRANSCEIVER',body:'Output: <span class="kc-key">5–10 kW</span>\nType: <span class="kc-key">Solid-state</span>\nAGC: compensates for <span class="kc-key">range variation</span>'},
+    pills:{xcvr:'XCVR'},pillStates:{xcvr:'ok'},
+    gauges:{xcvr:{cls:'',txt:'XCVR'},ant:{cls:'',txt:'ANT'}},
+    info:{mode:'WEATHER',scan:'±90°',pulse:'REPETITIVE',target:'PRECIP',hazard:{txt:'LOW',cls:'cool'}},
+    freqPct:75, freqLabel:'5–10 kW',
+    extras:[],alert:false,
+  },
+  // 4 — Waveguide + Display
+  {
+    scene:'aircraft',
+    title:'20.2.3 — WAVEGUIDE + DISPLAY (PPI)',
+    text:`Energy travels between antenna and transceiver via <span class="tag-warn">waveguide</span> — NOT coaxial cable. Coaxial cable losses too high above 3 GHz. Waveguides are <span class="tag-def">hollow aluminium alloy tubes</span>, rectangular cross-section, matched to the wavelength. Display: <span class="tag-label">Plan-Position Indicator (PPI)</span>. Colour coded: Black→Green→Yellow→Orange→<span class="tag-warn">Red</span>→Magenta (increasing rainfall).`,
+    narration:'Waveguides are used because coaxial cable losses are prohibitively high at microwave frequencies. They are hollow rectangular aluminium tubes with dimensions matched to the wavelength. The PPI display sweeps in synchrony with the antenna, building up a radial scan image. Colour coding indicates rainfall intensity and hence turbulence level.',
+    speak:'Energy is carried between the antenna and transceiver by a waveguide, not a coaxial cable. Coaxial cable losses are too high above 3 gigahertz. Waveguides are hollow rectangular aluminium tubes. The display is a Plan Position Indicator: colour-coded from black for no rain, through green, yellow, orange, red, to magenta for the most severe turbulence.',
+    kc:{title:'WAVEGUIDE vs COAX',body:'Coax → <span class="kc-key">High loss</span> above 3 GHz\nWaveguide → <span class="kc-key">Low attenuation</span>\nColours: Black/Green/Yellow/Orange/<span class="kc-key">Red/Magenta</span>'},
+    pills:{xcvr:'WAVEGUIDE',mode:'PPI DISPLAY'},pillStates:{xcvr:'ok',mode:'info'},
+    gauges:{disp:{cls:'',txt:'PPI'},ant:{cls:'',txt:'ANT'}},
+    info:{mode:'WEATHER',scan:'±90°',pulse:'REPETITIVE',target:'PRECIP',hazard:{txt:'MOD',cls:'warm'}},
+    freqPct:75, freqLabel:'5–10 kW',
+    extras:['cloudTable'],alert:false,
+  },
+  // 5 — QUIZ 1
+  {
+    scene:'ppi',
+    title:'KNOWLEDGE CHECK 1',
+    quiz:{
+      q:'Why are waveguides used instead of coaxial cable in weather radar systems?',
+      opts:[
+        {t:'Waveguides are lighter and cheaper', ok:false, fb:'Incorrect. Waveguides are actually bulky, expensive and require more maintenance.'},
+        {t:'Coaxial cable has unacceptably high signal losses above 3 GHz', ok:true,  fb:'Correct! Coaxial cable losses are prohibitively high above 3 GHz, and peak power handling is also limited. Waveguides solve both problems.'},
+        {t:'Coaxial cable cannot handle the high voltage from the antenna', ok:false, fb:'The issue is signal attenuation and power handling at microwave frequencies, not voltage specifically.'},
+        {t:'Waveguides provide better weather detection range', ok:false, fb:'The waveguide is just a transmission medium — it does not affect detection range directly.'},
+      ],
+    },
+    pills:{}, pillStates:{},
+    gauges:{},
+    info:{mode:'QUIZ',scan:'—',pulse:'—',target:'—',hazard:{txt:'—',cls:''}},
+    freqPct:75, freqLabel:'',
+    speak:'Knowledge check one. Why are waveguides used instead of coaxial cable in weather radar systems?',
+    extras:[],alert:false,
+  },
+  // 6 — Precipitation & Cloud
+  {
+    scene:'precip',
+    title:'20.3 — PRECIPITATION & CLOUD TYPES',
+    text:`Precipitation: water vapour <span class="tag-def">condensing in the atmosphere</span> that falls to earth. Forms: rain, freezing rain, snow, sleet, hail. Clouds most hazardous to aircraft: <span class="tag-warn">Cumulonimbus (Cb)</span> — lightning, thunder, hail, heavy rain. The <span class="tag-label">Rayleigh Scattering</span> principle: return intensity varies as the <span class="tag-def">6th power</span> of droplet diameter.`,
+    narration:'For weather radar purposes we want to detect the turbulence resulting from precipitation that leads to severe weather — thunderstorms. Cumulonimbus formations present the greatest hazard. The intensity of radar returns follows the Rayleigh scattering equation: return varies as the sixth power of droplet diameter. Larger droplets mean much stronger returns.',
+    speak:'Precipitation is water vapour condensing in the atmosphere. The most hazardous cloud type is Cumulonimbus. Rayleigh scattering tells us that the radar return intensity varies as the sixth power of the droplet diameter. Bigger droplets mean much stronger radar echoes.',
+    kc:{title:'RAYLEIGH SCATTERING',body:'Return ∝ <span class="kc-key">diameter⁶</span>\nBig droplet → <span class="kc-key">Strong return</span>\nFog/cloud → <span class="kc-key">Weak return</span>\nWXR λ=25mm &gt; all droplet sizes'},
+    pills:{mode:'PRECIP DETECT'},pillStates:{mode:'warn'},
+    gauges:{disp:{cls:'warn',txt:'HIGH'},ant:{cls:'',txt:'ANT'},xcvr:{cls:'',txt:'XCVR'}},
+    info:{mode:'WEATHER',scan:'±90°',pulse:'NORMAL',target:'Cb CLOUD',hazard:{txt:'HIGH',cls:'hot'}},
+    freqPct:75, freqLabel:'5–10 kW',
+    extras:['targetTable'],alert:false,
+  },
+  // 7 — Thunderstorm lifecycle
+  {
+    scene:'tstorm',
+    title:'20.3.2 — THUNDERSTORM LIFECYCLE',
+    text:`<span class="tag-def">3 Conditions</span> to create thunderstorms: instability, high moisture, catalyst (rising air). <span class="tag-label">Stage 1 — Cumulus</span>: warm moist air rises, moisture condenses, latent heat released. (~20 min). <span class="tag-warn">Stage 2 — Mature</span>: updrafts + downdrafts, wind shear = turbulence, max hazard. <span class="tag-def">Stage 3 — Dissipating</span>: updrafts weaken, cell collapses.`,
+    narration:'Three conditions create thunderstorms: atmospheric instability, high moisture content, and a catalyst like frontal or convective or orographic lifting. The life cycle has three stages. First the towering cumulus stage lasts about 20 minutes. The mature stage with severe turbulence and wind shear can last 40 minutes. Then the dissipating stage as the cell collapses.',
+    speak:'Thunderstorms develop through three stages. First, the cumulus stage: warm moist air rises, moisture condenses, latent heat is released — this takes about 20 minutes. Second, the mature stage: severe updrafts and downdrafts create wind shear and maximum turbulence, with hail and lightning. Third, the dissipating stage as updraughts weaken and the cell collapses.',
+    kc:{title:'3 CONDITIONS FOR T-STORM',body:'1. Atmospheric <span class="kc-key">instability</span>\n2. High <span class="kc-key">moisture content</span>\n3. Catalyst: Frontal / Convective / <span class="kc-key">Orographic</span>'},
+    pills:{mode:'STORM TRACK',range:'RANGE: 160NM'},pillStates:{mode:'warn',range:'warn'},
+    gauges:{disp:{cls:'warn',txt:'STORM'},ant:{cls:'',txt:'ANT'},xcvr:{cls:'warn',txt:'XCVR'}},
+    info:{mode:'WEATHER',scan:'±90°',pulse:'HIGH PRF',target:'Cb STORM',hazard:{txt:'SEVERE',cls:'hot'}},
+    freqPct:75, freqLabel:'5–10 kW',
+    extras:[],alert:true,alertText:'⚠ STORM CELL',
+  },
+  // 8 — Hailstones
+  {
+    scene:'precip',
+    title:'20.3.4 — HAILSTONES',
+    text:`Formed in <span class="tag-warn">Cumulonimbus clouds</span> with strong updrafts. Super-cooled water hits dust/ice particles — ice crystals form and grow in layers. When heavy enough → falls from updraft. Size approaching WXR wavelength (<span class="tag-def">25mm at 12 GHz</span>). Recorded up to <span class="tag-warn">60mm</span> diameter. Acts as a <span class="tag-def">lens</span> — focuses energy onto concave surface → <span class="tag-warn">higher energy returns than raindrops</span>.`,
+    narration:'Hailstones form in cumulonimbus clouds. Super-cooled water makes contact with a nucleus and ice forms. It grows by adding layers. When too heavy for the updraft, it falls. At large sizes the hailstone acts as a lens, focusing microwave energy onto its concave internal surface, creating higher energy returns than water droplets.',
+    speak:'Hailstones are formed in cumulonimbus clouds with strong updraughts. Super-cooled water freezes on dust or ice particles and grows in layers. Hailstones up to 60 millimetres in diameter have been recorded. At this size they approach the radar wavelength and act as a lens, reflecting higher energy levels back to the antenna than water droplets.',
+    kc:{title:'HAILSTONE HAZARD',body:'Max size recorded: <span class="kc-key">60mm</span>\nWXR wavelength: <span class="kc-key">25mm (12 GHz)</span>\nHail acts as: <span class="kc-key">Lens</span> → amplifies return\nCause: structural damage'},
+    pills:{mode:'HAIL DETECT',range:'RANGE: 80NM'},pillStates:{mode:'fail',range:'warn'},
+    gauges:{disp:{cls:'fail',txt:'HAIL'},ant:{cls:'',txt:'ANT'},xcvr:{cls:'warn',txt:'XCVR'}},
+    info:{mode:'WEATHER',scan:'±90°',pulse:'HIGH PRF',target:'HAIL',hazard:{txt:'EXTREME',cls:'hot'}},
+    freqPct:75, freqLabel:'5–10 kW',
+    extras:['targetTable'],alert:true,alertText:'⚠ HAIL DETECTED',
+  },
+  // 9 — QUIZ 2
+  {
+    scene:'ppi',
+    title:'KNOWLEDGE CHECK 2',
+    quiz:{
+      q:'According to Rayleigh Scattering, if a water droplet diameter doubles, the radar return intensity increases by what factor?',
+      opts:[
+        {t:'2× (doubles)', ok:false, fb:'Incorrect. Rayleigh scattering says intensity varies as the 6th power — so doubling the diameter multiplies return by 2⁶.'},
+        {t:'6× (six times)', ok:false, fb:'Not quite — 6 is the exponent, not the multiplier. Doubling the diameter gives 2 to the power 6.'},
+        {t:'64× (2 to the power 6)', ok:true,  fb:'Correct! Return intensity ∝ diameter⁶. So 2⁶ = 64. Larger droplets (heavier rain) produce dramatically stronger radar returns.'},
+        {t:'12× (two times the frequency)', ok:false, fb:'This is not how Rayleigh scattering works. The relationship is diameter to the power of 6, not frequency.'},
+      ],
+    },
+    pills:{},pillStates:{},
+    gauges:{},
+    info:{mode:'QUIZ',scan:'—',pulse:'—',target:'—',hazard:{txt:'—',cls:''}},
+    freqPct:75, freqLabel:'',
+    speak:'Knowledge check two. According to Rayleigh scattering, if a water droplet diameter doubles, by what factor does radar return increase?',
+    extras:[],alert:false,
+  },
+  // 10 — Wind Shear / Microburst
+  {
+    scene:'windshear',
+    title:'20.3.5/6 — TURBULENCE & WIND SHEAR',
+    text:`<span class="tag-def">Wind shear</span>: relative movement of opposing air masses. Basis of turbulence. <span class="tag-warn">Microburst</span>: short-lived, rapid air movement toward the ground — hazardous on take-off and landing. Phase (A) entering microburst: <span class="tag-def">↑ headwind = ↑ airspeed + lift</span>. Phase (B) exiting: <span class="tag-warn">↓ tailwind = ↓ airspeed + lift</span> → risk of stall. Detected using <span class="tag-label">Doppler shift</span>.`,
+    narration:'Wind shear is characterised by the relative speed and direction of two air masses. A microburst causes a short-lived rapid downflow reaching the ground and spreading in all directions. As an aircraft enters it gets a temporary headwind increasing airspeed and lift. Exiting the microburst, the downdraught becomes a tailwind, reducing airspeed and lift — extremely dangerous near the ground.',
+    speak:'Wind shear is the relative movement between two air masses, and is the basis of turbulence. A microburst forces air rapidly downward, then outward. Entering a microburst gives a headwind — increased airspeed and lift. Exiting gives a tailwind — sudden loss of airspeed and lift. This is critical during take-off and landing. The Doppler shift in returned radar energy detects the wind direction difference.',
+    kc:{title:'MICROBURST DANGER',body:'Entering: <span class="kc-key">↑ headwind</span> → false sense of safety\nExiting: <span class="kc-key">↓ tailwind</span> → loss of lift\n⚠ Most dangerous: <span class="kc-key">below 50ft AGL</span>\nDetected by: <span class="kc-key">Doppler WXR</span>'},
+    pills:{mode:'WIND SHEAR',freq:'DOPPLER'},pillStates:{mode:'fail',freq:'warn'},
+    gauges:{disp:{cls:'fail',txt:'SHEAR'},ant:{cls:'',txt:'ANT'},xcvr:{cls:'warn',txt:'XCVR'}},
+    info:{mode:'PREDICTIVE WS',scan:'FORWARD',pulse:'DOPPLER',target:'DROPLETS',hazard:{txt:'CRITICAL',cls:'hot'}},
+    freqPct:75, freqLabel:'DOPPLER',
+    extras:[],alert:true,alertText:'⚠ WIND SHEAR',
+  },
+  // 11 — Terrain Mapping + QUIZ 3
+  {
+    scene:'terrain',
+    title:'20.3.7 — TERRAIN MAPPING + SAFETY',
+    text:`<span class="tag-label">Secondary use</span> of WXR: terrain mapping. Fan-shaped beam provides wider ground coverage vs pencil beam. Crew selects on control panel. Gain control critical — too low or too high → unclear image. <span class="tag-warn">KEY SAFETY:</span> The energy radiated from a weather radar system is <span class="tag-warn">hazardous and could cause injury</span>. Turbulence can be felt up to <span class="tag-def">10–20 nm</span> from storm centre.`,
+    narration:'Terrain mapping is a secondary use of the weather radar. The crew selects this mode on the control panel. Returns from ground features differ from precipitation returns. A fan-shaped beam provides better terrain coverage than the pencil beam. Important safety note: the energy radiated from an operating weather radar is hazardous and could cause serious injury — maintenance personnel must never stand in the beam.',
+    speak:'Terrain mapping is the secondary use of weather radar. A fan-shaped beam replaces the pencil beam for better ground coverage. Pilots identify rivers, coastlines and mountains this way. Critical safety warning: the microwave energy from an operating weather radar is hazardous and can cause serious injury. Maintenance personnel must never stand in front of an operating radar.',
+    kc:{title:'⚠ SAFETY WARNING',body:'WXR energy is <span class="kc-key">HAZARDOUS</span>\nNever stand in front of operating WXR\nTurbulence: up to <span class="kc-key">10-20nm</span> from storm\nFan-beam for terrain, <span class="kc-key">pencil-beam</span> for weather'},
+    pills:{mode:'TERRAIN MAP',freq:'C-BAND'},pillStates:{mode:'info',freq:'ok'},
+    gauges:{ant:{cls:'',txt:'ANT'},xcvr:{cls:'',txt:'XCVR'},disp:{cls:'',txt:'MAP'}},
+    info:{mode:'TERRAIN',scan:'FAN BEAM',pulse:'NORMAL',target:'GROUND',hazard:{txt:'HAZARDOUS',cls:'hot'}},
+    freqPct:50, freqLabel:'C-BAND',
+    extras:['cloudTable'],alert:false,
+  },
+];
+
+// ── QUIZ STATE ──
+const quizLessons=[5,9]; // indices that are quizzes
+const QUIZ_DATA = {
+  5: {answered:false},
+  9: {answered:false},
+};
+
+let chapter=0; // synonym for lesson
+const totalLessons = lessons.length;
+
+function startGame(){
+  window.speechSynthesis && window.speechSynthesis.getVoices();
+  const intro=document.getElementById('intro');
+  intro.style.opacity='0';
+  setTimeout(()=>{
+    intro.style.display='none';
+    document.getElementById('game').style.display='flex';
+    renderLesson(0);
+  },1000);
+}
+
+function advance(){
+  clickBeep();
+  if(chapter>=totalLessons-1){ showSuccess(); return; }
+  chapter++;
+  renderLesson(chapter);
+}
+
+function showSuccess(){
+  successChime();
+  document.getElementById('finalScore').textContent=score+'/4';
+  document.getElementById('successOverlay').style.display='flex';
+  speak('Training complete. You have finished the Chapter 20 Weather Radar module. Well done!');
+}
+
+function setScene(name){
+  const scenes=['ppi','aircraft','precip','tstorm','windshear','freq','terrain'];
+  scenes.forEach(s=>{
+    const el=document.getElementById('scene-'+s);
+    if(el) el.style.opacity= s===name? '1':'0';
+  });
+}
+
+function renderLesson(idx){
+  const l=lessons[idx];
+  if(!l)return;
+
+  // Progress
+  document.getElementById('progressFill').style.width=((idx/(totalLessons-1))*100)+'%';
+  document.getElementById('chapterNum').textContent=`LESSON ${idx+1} OF ${totalLessons}`;
+  document.getElementById('chapterDisplay').textContent=`LESSON ${idx+1} / ${totalLessons}`;
+
+  // Next button
+  const nb=document.getElementById('nextBtn');
+  nb.disabled=false;
+  nb.textContent= idx>=totalLessons-1 ? '— COMPLETE —' : 'NEXT ▶';
+
+  // Scene
+  setScene(l.scene);
+
+  // Narration bar
+  document.getElementById('atcText').innerHTML=l.text;
+
+  // Knowledge card
+  if(l.kc){
+    document.getElementById('kc-title').textContent=l.kc.title;
+    document.getElementById('kc-body').innerHTML=l.kc.body.replace(/\n/g,'<br>');
+    setTimeout(()=>{document.getElementById('knowledgeCard').className='show';},800);
+    setTimeout(()=>{document.getElementById('knowledgeCard').className='';},5500);
+  }
+
+  // Pills
+  const pillMap={freq:'pill-freq',ant:'pill-ant',xcvr:'pill-xcvr',mode:'pill-mode',range:'pill-range'};
+  const pillLabels={freq:'C-BAND',ant:'ANTENNA OK',xcvr:'XCVR OK',mode:'MODE: WEATHER',range:'RANGE: 320NM'};
+  Object.entries(l.pillStates).forEach(([k,state])=>{
+    const el=document.getElementById(pillMap[k]); if(!el)return;
+    el.className='pill '+state;
+    if(l.pills[k]) el.textContent=l.pills[k];
+  });
+
+  // Gauges
+  const gMap={ant:'g-ant',xcvr:'g-xcvr',disp:'g-disp',freq:'g-freq',range:'g-range',tilt:'g-tilt'};
+  const defaults={ant:{cls:'',txt:'ANT'},xcvr:{cls:'',txt:'XCVR'},disp:{cls:'',txt:'PPI'},freq:{cls:'hi',txt:'C/X'},range:{cls:'',txt:'320NM'},tilt:{cls:'',txt:'0°'}};
+  const gData = Object.assign({},defaults,l.gauges||{});
+  Object.entries(gData).forEach(([k,v])=>{
+    const el=document.getElementById(gMap[k]); if(!el)return;
+    el.className='gauge-circle '+(v.cls||'');
+    el.textContent=v.txt||'';
+  });
+
+  // Info box
+  const ib=l.info;
+  document.getElementById('ib-mode').textContent=ib.mode;
+  document.getElementById('ib-scan').textContent=ib.scan;
+  document.getElementById('ib-pulse').textContent=ib.pulse;
+  document.getElementById('ib-target').textContent=ib.target;
+  const hz=document.getElementById('ib-hazard');
+  hz.textContent=ib.hazard.txt; hz.className='ib-val '+(ib.hazard.cls||'');
+
+  // Freq bar
+  document.getElementById('freqBar').style.width=l.freqPct+'%';
+  if(l.freqLabel) document.getElementById('freqVal').textContent=l.freqLabel;
+
+  // Extra panels
+  ['cloudTable','targetTable'].forEach(id=>{
+    document.getElementById(id).style.display= (l.extras&&l.extras.includes(id)) ? 'block':'none';
+  });
+
+  // Alert
+  const ao=document.getElementById('alertOverlay');
+  const wb=document.getElementById('warningBanner');
+  if(l.alert){
+    ao.className='active'; wb.textContent=l.alertText; wb.className='show';
+    warningBeep();
+    setTimeout(()=>{ wb.className=''; ao.className=''; },2200);
+  } else { ao.className=''; wb.className=''; }
+
+  // Speech bubble (narration)
+  const sb=document.getElementById('speechBubble');
+  sb.textContent=l.narration||'';
+  sb.className='show';
+  setTimeout(()=>sb.className='',5000);
+
+  // Voice
+  if(l.speak) setTimeout(()=>speak(l.speak),600);
+
+  // Quiz?
+  if(l.quiz) setTimeout(()=>openQuiz(l.quiz),1200);
+}
+
+// ── QUIZ ──
+function openQuiz(q){
+  const qp=document.getElementById('quizPanel');
+  qp.classList.add('active');
+  document.getElementById('quizQ').textContent=q.q;
+  document.getElementById('quizFeedback').className='quiz-feedback';
+  document.getElementById('quizNext').style.display='none';
+  document.getElementById('scoreVal').textContent=score;
+  const opts=document.getElementById('quizOpts');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.textContent=(i===0?'A. ':i===1?'B. ':i===2?'C. ':'D. ')+o.t;
+    btn.onclick=()=>answerQuiz(o,q,btn);
+    opts.appendChild(btn);
+  });
+}
+
+function answerQuiz(opt,q,btn){
+  // Disable all
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.onclick=null);
+  if(opt.ok){
+    btn.classList.add('correct');
+    score++; document.getElementById('scoreVal').textContent=score;
+    successChime();
+  } else {
+    btn.classList.add('wrong');
+    warningBeep();
+    // Show correct
+    document.querySelectorAll('.quiz-opt').forEach((b,i)=>{if(q.opts[i].ok) b.classList.add('correct');});
+  }
+  const fb=document.getElementById('quizFeedback');
+  fb.textContent=opt.fb; fb.classList.add('show');
+  document.getElementById('quizNext').style.display='inline-block';
+}
+
+function closeQuiz(){
+  clickBeep();
+  document.getElementById('quizPanel').classList.remove('active');
+}
+</script>
+</body>
+</html>

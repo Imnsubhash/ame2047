@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 3.8: Power | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 3.8: Power</h1>
+  <p>DGCA AME Module 3 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m3-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=3" style="color:#fff">Module 3</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 43 old DGCA questions on Power, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "3.8-1", "name": "Power calculations (P = VI, I²R, V²/R)", "car": "CAR 66-3.8", "qs": [{"q": "Static charges remaining in an aircraft are dissipated by", "o": ["the use of a conducting type nose wheel", "bonding the aircraft to a refuel tanker", "earthing the aircraft as soon as possible"], "a": 0, "l": "L1", "e": "Conductive (static-dissipating) nose wheel tyres let static charge left on the aircraft leak to the ground once it lands."}, {"q": "5 amps passes through a 4ohm resistor, the amount of power the resistor has to dissipate is", "o": ["100 watts", "20 watts", "6.25 watts"], "a": 0, "l": "L2", "e": "P = I²R = 5² × 4 = 100 W."}, {"q": "A 10 ohm resistor has a 14.14 V peak drop across it. What power is dissipated?", "o": ["19.99 W", "10 W", "1.414 W"], "a": 1, "l": "L2", "e": "RMS voltage = 0.707 × 14.14 = 10 V, so P = V²/R = 100 ÷ 10 = 10 W."}, {"q": "A 10 V battery supplies a resistive load of 10 ohms for 1 minute. What is the power supplied", "o": ["100 W", "10 VA", "10 W"], "a": 2, "l": "L2", "e": "P = V²/R = 10² ÷ 10 = 10 W. The 1 minute only matters for energy (600 J), not power."}, {"q": "A 10V battery supplies a resistive load of 10Ω. What is the power supplied?", "o": ["100W", "10VA", "10W"], "a": 2, "l": "L2", "e": "P = V²/R = 100 ÷ 10 = 10 W. In a DC resistive circuit power is in watts, not VA."}, {"q": "A 40ohm resistor is connected to a 200 volt supply. The resultant power dissipated is", "o": ["800 watts", "1000 watts", "8000 watts"], "a": 1, "l": "L2", "e": "P = V²/R = 200² ÷ 40 = 40,000 ÷ 40 = 1,000 W."}, {"q": "A 500 ohm resistor carries a 3 amp current. What is the power dissipated?", "o": ["5 kW", "4.5 kW", "500 W"], "a": 1, "l": "L2", "e": "P = I²R = 3² × 500 = 4,500 W = 4.5 kW."}, {"q": "A DC circuit containing a total resistance of 100 ohms has a current flow of 250 mA. The power dissipated in the circuit is", "o": ["0.4 watts", "6.25 watts", "5 watts"], "a": 1, "l": "L2", "e": "P = I²R = 0.25² × 100 = 0.0625 × 100 = 6.25 W."}, {"q": "A direct current of 12 milliamperes flows through a circuit which has a resistance of 1000 ohms. The power dissipated by the circuit is", "o": ["12 milliwatts", "12 watts", "144 milliwatts"], "a": 2, "l": "L2", "e": "P = I²R = 0.012² × 1,000 = 0.144 W = 144 mW."}, {"q": "A volt can be considered to be a", "o": ["unit of electrical pressure", "quantity of electrical energy", "unit of electrical power"], "a": 0, "l": "L1", "e": "The volt is the unit of potential difference, the electrical \"pressure\" that drives current."}, {"q": "An alternating current series circuit has 2 amps through a 100ohm resistor and a 173 ohm inductor. The real power is", "o": ["400 watts", "200 watts", "150 watts"], "a": 0, "l": "L2", "e": "Real power is dissipated only in the resistance: P = I²R = 2² × 100 = 400 W."}, {"q": "How much power must a 24-volt generator furnish to a system which contains the following series loads? 5 ohm, 3 ohm and 12 ohm", "o": ["450 watts", "402 watts", "28.8 watts"], "a": 2, "l": "L2", "e": "Series total R = 5 + 3 + 12 = 20 Ω. P = V²/R = 24² ÷ 20 = 576 ÷ 20 = 28.8 W."}, {"q": "In a purely resistive circuit with an alternating voltage applied the power curve is", "o": ["the same frequency as the applied voltage extending above and below the axis", "the same frequency as the applied current extending above and below the axis", "twice the frequency as the applied voltage and current extending only above axis"], "a": 2, "l": "L1", "e": "p = v × i; in a resistor v and i always have the same sign, so power is always positive. Multiplying two in-phase sine waves gives a curve at twice the supply frequency."}, {"q": "In an inductive resistive circuit, 1 amp flows from a supply of 100V dissipating 50 Watts of power. The phase angle is", "o": ["60o", "90o", "45o"], "a": 0, "l": "L2", "e": "Apparent power = 100 V × 1 A = 100 VA. Power factor = 50 ÷ 100 = 0.5 = cos φ, so φ = 60°."}, {"q": "One advantage of using Ac electrical power in aircraft is", "o": ["the greater ease in stepping the voltage up or down", "AC electrical motors can be reversed while dc motors cannot", "the effective voltage is 1.41 times the maximum instantaneous voltage; therefore, less power input is required"], "a": 0, "l": "L1", "e": "A big advantage of AC is that transformers can easily step the voltage up or down."}, {"q": "One of the chief advantages of alternating current is that it can be transmitted at a high voltage with a low power loss; the voltage can then be changed to any desired value of", "o": ["AC by means of transformers", "DC by means of transformers", "DC by means of inverters"], "a": 0, "l": "L1", "e": "AC can be transmitted at high voltage and low current (low I²R loss) and then changed to any required AC voltage with transformers. Transformers do not work on DC."}, {"q": "Power in a DC circuit is found by", "o": ["multiplying current by resistance", "multiplying the voltage by itself and dividing by the current", "multiplying the resistance by the current squared"], "a": 2, "l": "L1", "e": "For DC, P = VI = I²R = V²/R, so power is the resistance multiplied by the current squared."}, {"q": "Power is the rate of doing work. It is measured in", "o": ["joules/second", "watts/second", "joules x seconds"], "a": 0, "l": "L1", "e": "Power is the rate of doing work, so its unit is joules per second (the watt)."}, {"q": "The 'A' phase of a three phase power system is colour coded", "o": ["blue", "yellow", "red"], "a": 2, "l": "L1", "e": "In aircraft three-phase systems phase A is coded red, B yellow and C blue."}, {"q": "The amount of electrical power for a given generator weight is", "o": ["determined by the size of the aircraft", "greater for DC generator", "greater for AC generator"], "a": 2, "l": "L1", "e": "AC generators give more power for a given weight: they have no commutator, can run faster, and can generate higher voltages (lower current, lighter cables)."}, {"q": "The earth lead of a 24 V equipment is 0.5 ohm resistance and carries 80A. How much power does it dissipate?", "o": ["3.2 kW", "1.152 kW", "1.92 kW"], "a": 0, "l": "L2", "e": "P = I²R = 80² × 0.5 = 6,400 × 0.5 = 3,200 W = 3.2 kW."}, {"q": "The frequency of a power wave in an AC resistance circuit is", "o": ["the same as the frequency for voltage and current", "half the frequency for voltage and current", "twice the frequency for voltage and current"], "a": 2, "l": "L1", "e": "In a resistive AC circuit p = v × i, and v and i are always the same sign, so power pulses twice per cycle: twice the supply frequency."}, {"q": "The power dissipated in a 10 Kilo Ohm resistor that has 50 milli amps flowing through it is", "o": ["2.5 microwatts", "25 watts", "500 watts"], "a": 1, "l": "L2", "e": "P = I²R = 0.05² × 10,000 = 0.0025 × 10,000 = 25 W."}, {"q": "The power in a circuit when voltage and resistance is given can be found by", "o": ["VxR", "VxV / R", "VxVxR"], "a": 1, "l": "L1", "e": "P = VI and I = V/R, so P = V × V ÷ R = V²/R."}, {"q": "The power output of a similar sized 3 phase compared to a single phase generator is", "o": ["less", "same", "more"], "a": 2, "l": "L1", "e": "For the same size and weight, a three-phase generator delivers more power than a single-phase one because it uses its windings more efficiently."}, {"q": "The power output of an AC parallel generator system is measured in", "o": ["KVA", "KW / KVARS", "amperes"], "a": 1, "l": "L1", "e": "In a paralleled AC system the real load (kW) and reactive load (kVAR) are shared and monitored separately, so output is measured in kW and kVAR."}, {"q": "The unit for power is equal to", "o": ["N/m", "Joules per second", "Volts/Amps"], "a": 1, "l": "L1", "e": "The watt equals one joule per second."}, {"q": "Two equal value resistors connected in series to a supply are removed, and connected instead, in parallel to the same supply. The power consumed by the resistors will", "o": ["stay the same", "double", "quadruple"], "a": 2, "l": "L2", "e": "In series the total is 2R, so P = V²/2R. In parallel it is R/2, so P = 2V²/R. The power is four times greater."}, {"q": "Wattless power is seen in", "o": ["capacitors and resistors", "inductors and resistors", "capacitors and inductors"], "a": 2, "l": "L1", "e": "Pure capacitors and inductors store energy and return it to the supply every cycle, consuming no real power. Their reactive power is called wattless power."}, {"q": "What is the power dissipated in a 500 ohm resistor with a 3A flow?", "o": ["1.5 kW", "4.5 kW", "750 kW"], "a": 1, "l": "L2", "e": "P = I²R = 3² × 500 = 4,500 W = 4.5 kW."}, {"q": "When using 3 phase power the angle between the phases should be", "o": ["60°", "90°", "120°"], "a": 2, "l": "L1", "e": "In a three-phase system the three phases are 120° apart (360° ÷ 3)."}, {"q": "Wire wound resistors are usually", "o": ["used in low current circuits but have high wattage rating", "in the range 10 ohm to 1 Mega ohm and have a maximum power rating of 1 watt", "of low resistance value but have high wattage rating"], "a": 2, "l": "L1", "e": "Wire-wound resistors are usually low in resistance value but can dissipate high power (high wattage rating)."}, {"q": "The Watt can be expressed as", "o": ["Joules per second", "Joules x seconds", "Seconds per Joule"], "a": 0, "l": "L1", "e": "One watt equals one joule of energy per second."}, {"q": "A 24-volt source is required to furnish 48 watts to a parallel circuit consisting of four resistors of equal value. What is the voltage drop across each resistor?", "o": ["12 volts", "24 volts", "3 volts"], "a": 1, "l": "L1", "e": "Each parallel branch is connected across the supply, so each resistor drops the full 24 V."}, {"q": "A 3 ohm resistor dissipates 27 Watts. How much current flows through it?", "o": ["3 A", "9 A", "0.15 A"], "a": 0, "l": "L2", "e": "P = I²R, so I² = 27 ÷ 3 = 9 and I = 3 A."}, {"q": "A 48-volt source is required to furnish 192 watts to a parallel circuit consisting of three resistors of equal value. What is the value of each resistor?", "o": ["12 ohm", "4 ohm", "36 ohm"], "a": 2, "l": "L2", "e": "Total R = V²/P = 48² ÷ 192 = 2,304 ÷ 192 = 12 Ω. Three equal resistors in parallel give R/3, so each is 36 Ω."}, {"q": "A piece of equipment is rated at 750 watts and the applied voltage is 30 volts. The value of the protection fuse should be", "o": ["20 amps", "30 amps", "15 amps"], "a": 1, "l": "L2", "e": "Normal current = P ÷ V = 750 ÷ 30 = 25 A. The fuse must be rated above the normal current, so 30 A is chosen."}, {"q": "A resistor dissipates 80 Watts. If it runs for 4 hours 15 minutes, how much energy is dissipated in total?", "o": ["1.224 MJ", "20.4 kJ", "191.25 J"], "a": 0, "l": "L2", "e": "Energy = P × t = 80 W × (4.25 × 3,600 s) = 80 × 15,300 = 1,224,000 J = 1.224 MJ."}, {"q": "Doubling the running time of an electrical machine would", "o": ["double the joules used", "double the watts used", "double the current used"], "a": 0, "l": "L1", "e": "Energy (joules) = power × time, so doubling the running time doubles the energy used. Power and current are unchanged."}, {"q": "The filament of a lamp measures 2.5ohm when cold. With 120 volts applied across the filament, the lamp dissipates 60 Watts. What is the hot resistance of the lamp?", "o": ["2ohms", "240ohms", "300ohms"], "a": 1, "l": "L2", "e": "Hot resistance R = V²/P = 120² ÷ 60 = 14,400 ÷ 60 = 240 Ω. The cold value is much lower because tungsten's resistance rises with temperature."}, {"q": "What is the phase difference in a circuit with 100V, drawing 0.5 amps, consuming 50 Watts?", "o": ["45°", "90°", "0°"], "a": 2, "l": "L2", "e": "Apparent power = 100 V × 0.5 A = 50 VA, which equals the true power of 50 W. Power factor = 1, so the phase angle is 0°."}]}, {"id": "3.8-2", "name": "Work, energy & efficiency", "car": "CAR 66-3.8", "qs": [{"q": "If the energy supplied to a circuit for 4hrs 15 mins at 800 j/sec what would be the energy consumed?", "o": ["3.4 KW Hrs", "3400 KW Hrs", "340 KW Hrs"], "a": 0, "l": "L2", "e": "800 J/s = 0.8 kW. Energy = 0.8 kW × 4.25 h = 3.4 kWh."}]}, {"id": "3.8-3", "name": "Maximum power transfer", "car": "CAR 66-3.8", "qs": [{"q": "For maximum power transfer from a battery to a load of 10 ohms, the internal resistance must be", "o": ["zero ohms", "10 ohms", "5 ohms"], "a": 1, "l": "L1", "e": "Maximum power is transferred when the source's internal resistance equals the load resistance, so it must be 10 Ω."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m3-08";
+const QUIZ_TITLE = "DGCA Questions 3.8: Power";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m3_08_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m3_08_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 4.2: Printed Circuit Boards | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 4.2: Printed Circuit Boards</h1>
+  <p>DGCA AME Module 4 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m4-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=4" style="color:#fff">Module 4</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 75 old DGCA questions on Printed Circuit Boards, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "4.2-1", "name": "Multilayer, flexible and surface-mount boards", "car": "CAR 66-4.2", "qs": [{"q": "A Printed Circuit Board (PCS) is constructed of a plastic laminate which has bonded to one or both sides", "o": ["a thin sheet of copper", "various thicknesses of copper", "a thick sheet of copper"], "a": 0, "l": "L1", "e": "A thin copper foil is bonded to the laminate and etched to form tracks."}, {"q": "A multi-layer PCB has", "o": ["two or more layers on one or both sides", "one layer on either side", "two or more layers connected in series"], "a": 0, "l": "L1", "e": "CAIPs MMC/1-1 Para 15."}, {"q": "In a multilayer PCB, the holes should be?", "o": ["Conductive", "Insulative", "Either conductive or insulative"], "a": 0, "l": "L2", "e": "Holes in multilayer boards are plated through with copper so they connect the conductor layers together electrically."}, {"q": "A multilayer PCB has?", "o": ["Circuits and components on both sides", "Multiple layers of circuits", "Circuits on one side, components on the other"], "a": 1, "l": "L1", "e": "A multilayer board is a stack of several conductor layers separated by insulation and connected by plated-through holes."}, {"q": "Surface mount components are designed to be?", "o": ["Mounted on one side only", "Mounted on both sides", "Both A and B", "None"], "a": 2, "l": "L2", "e": "Surface mount devices sit on pads instead of going through holes, so a board can carry them on one side or on both sides. That flexibility is one reason SMT gives higher component density."}, {"q": "Flexible PCBs are made using?", "o": ["Die cutting", "Bonding fusion", "Etching", "All the above"], "a": 3, "l": "L2", "e": "Flexible circuits are made by etching copper on a polyimide film, laminating (bonding) the cover layers and die-cutting the outline, so all these processes are used."}, {"q": "Removal of surface mount components from a PCB?", "o": ["Special tools for soldering and de-soldering are vital", "No special tools are needed for soldering and de-soldering", "SMC removal is impossible"], "a": 0, "l": "L1", "e": "Surface mount components need special tools such as hot-air rework stations or tweezer irons to remove and replace them without damaging the board."}, {"q": "The layers of a multilayer PCB are connected?", "o": ["Electrically", "By hot glue", "Not connected in solder"], "a": 0, "l": "L1", "e": "The conductor layers of a multilayer board are joined electrically through plated-through holes (vias)."}, {"q": "Surface mount components on a PCB are fitted?", "o": ["On one side of the PCB", "On both sides of the PCB", "Both A and B are correct"], "a": 2, "l": "L2", "e": "Surface mount components can be fitted on one side or on both sides of a board. Both statements are correct."}, {"q": "PCB assembly technology includes:", "o": ["Through-hole only", "Through-hole and surface mount", "Through-hole, plated-through and surface mount"], "a": 2, "l": "L1", "e": "All three methods are used."}, {"q": "Components on a surface-mount PCB can be mounted on:", "o": ["One side only", "Both sides only", "Either one or both sides", "None"], "a": 2, "l": "L1", "e": "SMD boards may be single- or double-sided."}, {"q": "_____ soldering is most common method of attaching surface mount components to a circuit board.", "o": ["Dip soldering", "Wave soldering", "Reflow soldering", "Both a & b"], "a": 2, "l": "L1", "e": "Surface-mount parts are normally attached by reflow soldering of solder paste."}, {"q": "In single layer PCB component mounting is done on ____ to the conductor track.", "o": ["Opposite side", "Same side", "Both a & b", "Top side"], "a": 0, "l": "L2", "e": "On a single-sided board, components sit on the side opposite the copper tracks."}, {"q": "In Double side PCB", "o": ["The circuit is etched on both sides", "Space is not important than the cost of PCB", "It has less cost", "None of these"], "a": 0, "l": "L1", "e": "A double-sided board has tracks etched on both sides."}, {"q": "Flexible PCB is used in___", "o": ["Cameras", "Satellites", "Only b is correct", "Both a & b"], "a": 3, "l": "L1", "e": "Flexible circuits are used in cameras, satellites and many compact assemblies."}]}, {"id": "4.2-2", "name": "Testing, inspection and protection", "car": "CAR 66-4.2", "qs": [{"q": "How is a PCB protected after manufacture?", "o": ["By conformal coating", "With non-conductive varnish", "With wax"], "a": 0, "l": "L1", "e": "Although varnish is often used on PCBs, 'conformal coating' is the name of the process usually applied to aircraft use PCBs. Aircraft Electricity and Electronics 5th Edition Eismin Page 120."}, {"q": "When removing a microprocessor", "o": ["ensure the power is OFF to avoid static discharge", "no damage is done by static discharge", "considerable damage can be done by static discharge"], "a": 2, "l": "L1", "e": "MOS devices such as microprocessors are easily damaged by static discharge."}, {"q": "In a printed circuit board , the surface resistance testing is", "o": ["insulation resistance between adjacent printed conductor", "the resistance between the tow inductors", "between the board and the conductor"], "a": 0, "l": "L1", "e": "CAIPs MMC/1-1 para 4.1.7."}, {"q": "Which is the most commonly used coating film (conductive layer) on a PCB?", "o": ["Semiconductor", "Aluminium foil", "Copper foil"], "a": 2, "l": "L1", "e": "PCB conductors are etched from copper foil bonded to the insulating laminate. Copper is used for its low resistance and ease of etching and soldering."}, {"q": "During inspection of a PCB?", "o": ["Copper flakes should be removed", "It should be free from dust, nicks and dirt", "Both"], "a": 2, "l": "L1", "e": "A finished PCB must be clean and free of loose copper slivers, dirt, dust and damage, any of which could cause short circuits or later failure."}, {"q": "When a PCB is fully assembled it is coated with?", "o": ["Insulating varnish", "Wax", "Conformal coating"], "a": 2, "l": "L1", "e": "Assembled aircraft PCBs get a conformal coating (acrylic, polyurethane, silicone or similar) that follows the board shape and protects it from moisture, dust and fungus."}, {"q": "Which coating protects a PCB from moisture?", "o": ["Protective (conformal) coating", "Anodising coating", "None of the above"], "a": 0, "l": "L1", "e": "A conformal protective coating seals the assembled board against moisture, dust and fungus. Anodising is a treatment for aluminium, not for PCBs."}, {"q": "Electrical tests generally carried out on PCB materials are?", "o": ["Surface resistance", "Loss tangent", "Foil resistance", "All the above"], "a": 3, "l": "L2", "e": "Electrical tests on PCB laminates include surface and volume resistivity, dielectric loss tangent and the resistance of the copper foil."}, {"q": "ESD is the transfer of electrostatic charges between bodies at ____ potentials, caused by direct contact or induced by an electrostatic field.", "o": ["Same", "Zero", "Different"], "a": 2, "l": "L1", "e": "Charge only transfers between bodies at different potentials."}, {"q": "The surface of a PCB is coated with a conformal coating:", "o": ["To protect it from moisture, oxidation and contamination", "To protect it from structural damage", "To give a smooth surface finish"], "a": 0, "l": "L1", "e": "Conformal coating seals the board against moisture and contaminants."}, {"q": "The permissible limits of PCB bow and twist depend on the:", "o": ["Board thickness", "Weight of copper foil", "Type of assembly", "All of the above"], "a": 3, "l": "L2", "e": "All three affect how flat the board must be."}, {"q": "The loss tangent of a PCB material is also known as:", "o": ["Dissipation factor", "Power factor", "Both (1) and (2)", "None"], "a": 2, "l": "L2", "e": "For low-loss dielectrics loss tangent, dissipation factor and power factor are practically the same."}, {"q": "Regarding the loss tangent of a material:", "o": ["The lower the loss tangent", "the smaller the power wasted as heat", "Both (1) and (2) (lower loss tangent means smaller power wasted as heat)"], "a": 2, "l": "L2", "e": "Loss tangent measures dielectric loss, which appears as heat."}, {"q": "Discolouration or contamination of a PCB surface should be removed by:", "o": ["An aqueous solution of hydrochloric acid", "A suitable organic solvent", "Either (a) or (b)"], "a": 2, "l": "L2", "e": "CAAIP: an aqueous solution of hydrochloric acid or a suitable organic solvent may be used."}, {"q": "Electrical testing of PCBs should be carried out on:", "o": ["Every batch of PCBs", "None of the batch", "One PCB only"], "a": 0, "l": "L2", "e": "Each batch of boards is electrically tested."}, {"q": "The PCB plating material used for low-resistance edge (finger) contacts is:", "o": ["Gold", "Silver", "Copper"], "a": 0, "l": "L2", "e": "Gold gives a durable, low-resistance, corrosion-resistant contact finish."}, {"q": "The PCB contact material particularly suited to power switching where low contact resistance is required is:", "o": ["Gold", "Silver", "Copper"], "a": 1, "l": "L2", "e": "CAAIP: silver is particularly suitable for power switching where low contact resistance is important."}, {"q": "Mark the INCORRECT statement:", "o": ["In PCB work, ESD control can eliminate static electricity", "ESD control cannot eliminate static electricity, but it can be reduced", "ESD signage should be placed outside the ESD control area"], "a": 0, "l": "L2", "e": "Static cannot be eliminated, only controlled and reduced."}, {"q": "The peel strength of a PCB is the:", "o": ["Minimum load required to pull a strip of foil from the base material", "Maximum load required to pull a strip of foil from the base material"], "a": 0, "l": "L2", "e": "Peel strength is specified as the minimum load needed to peel a foil strip of given width from the laminate."}, {"q": "The noble and cheapest metal used for plating (coating) PCB contacts is:", "o": ["Palladium", "Rhodium", "Copper"], "a": 0, "l": "L2", "e": "Palladium is a noble metal cheaper than rhodium or gold; copper is not a noble metal."}, {"q": "How PCB is protected after manufacture?", "o": ["It has non conductive varnish", "With the help of wax", "Conformal coating/Solder mask", "Both a & b"], "a": 2, "l": "L1", "e": "Boards are protected by solder mask and conformal coating."}]}, {"id": "4.2-3", "name": "Manufacturing: etching, plating, drilling and soldering", "car": "CAR 66-4.2", "qs": [{"q": "What are printed circuit boards made of?", "o": ["Fibreglass board coated with copper in which circuits are etched", "Synthetic resin board etched with copper", "Matrix board with components soldered on"], "a": 0, "l": "L1", "e": "Common boards are glass-fibre (epoxy) laminate clad with copper that is etched into tracks."}, {"q": "The purpose of plating on a PCB is?", "o": ["Decoration and strength", "The choice of finish is governed strictly by the functional and environmental conditions in which the circuit will be used", "Plating finishes for printed wiring circuits are used as aids to the performance of circuits under specific conditions of use, and are not intended to be decorative", "Both B and C"], "a": 3, "l": "L2", "e": "PCB plating (for example tin-lead, nickel or gold) protects the copper and improves solderability and contact performance. It is chosen for the working conditions and is not decorative, so both B and C are true."}, {"q": "On a PCB the wiring circuit is printed?", "o": ["By hand", "Typically by computer (artwork) on copper foil", "Both"], "a": 1, "l": "L1", "e": "PCB track patterns are produced from computer-generated artwork, then printed or photo-imaged onto the copper foil and etched."}, {"q": "To replace components on a PCB?", "o": ["Special soldering and de-soldering equipment is used", "The entire board is replaced"], "a": 0, "l": "L1", "e": "Components are replaced with proper soldering and de-soldering equipment (such as desoldering stations and wick) so the board and tracks are not damaged."}, {"q": "What is guillotining (in PCB manufacture)?", "o": ["A method of testing", "A method of cutting sheets of copper-clad laminate", "A method of insulation", "None"], "a": 1, "l": "L1", "e": "Copper-clad sheets are cut to board size with a guillotine."}, {"q": "The hardest metal commonly used as a PCB (contact) plating material is:", "o": ["Copper", "Rhodium"], "a": 1, "l": "L2", "e": "Rhodium is very hard and resists wear and corrosion, so it is used on switching contact surfaces (CAAIP)."}, {"q": "Phenolic paper-base PCBs should be drilled with:", "o": ["Sharp-pointed, slow-spiral, HSS drills", "Sharp-pointed, high-spiral, HSS drills", "Sharp-pointed, slow-spiral, carbide drills"], "a": 0, "l": "L2", "e": "CAAIP: phenolic paper boards are drilled with sharp, slow-spiral high-speed steel drills."}, {"q": "Epoxy glass-base PCBs should be drilled with:", "o": ["Solid HSS drills", "Solid stainless steel drills", "Solid tungsten carbide drills"], "a": 2, "l": "L2", "e": "Glass fibre is very abrasive, so solid tungsten carbide drills are used."}, {"q": "Cupric chloride, chromic acid, alkaline ammonia are the example of _____.", "o": ["Etchant", "Flux", "Only b is correct", "Both a & b"], "a": 0, "l": "L1", "e": "These chemicals dissolve unwanted copper: they are etchants."}, {"q": "____ gives green or brown colour to PCB.", "o": ["Etching", "Solder mask", "Silk screen", "Both b & c"], "a": 1, "l": "L1", "e": "The solder mask (resist) gives the usual green (or other) colour."}, {"q": "What is the ratio of tin & lead in soldering metal alloy?", "o": ["50% & 50%", "20% & 80%", "10% & 90%", "60% & 40%"], "a": 3, "l": "L1", "e": "Common electronic solder is 60% tin, 40% lead."}]}, {"id": "4.2-4", "name": "PCB materials and construction", "car": "CAR 66-4.2", "qs": [{"q": "When compared to a system that is constructed on one board, a modular system using Printed Circuit Boards (PCBs) is", "o": ["harder to fault find", "more expensive for spares", "easier to fault find"], "a": 2, "l": "L1", "e": "Faults can be traced to a module and the plug-in board replaced."}, {"q": "A decoupling capacitor in a PCB is used to", "o": ["minimise transient currents", "pass DC only", "pass AC only"], "a": 0, "l": "L1", "e": "A decoupling capacitor decouples the AC from the DC in a signal, and blocks the DC."}, {"q": "What is the base material of a PCB?", "o": ["Insulator", "Semiconductor", "Conductor"], "a": 0, "l": "L1", "e": "Insulator. Aircraft Electricity and Electronics 5th Edition Eismin Page 122."}, {"q": "After construction, PCBs (base material) are stored at?", "o": ["High temperature", "Low temperature", "High temperature as per condition A", "Low temperature as per condition B"], "a": 3, "l": "L2", "e": "Pre-preg laminate material is kept partly cured in the \"B-stage\". It must be stored at low temperature so that it does not continue curing before it is used."}, {"q": "The PCB base is made of?", "o": ["A layer of phenolic paper", "Epoxy resin fibre glass", "Both"], "a": 2, "l": "L1", "e": "Common PCB substrates are paper-based phenolic laminate (cheaper, for simple boards) and woven glass fibre with epoxy resin (FR-4, used in aircraft equipment)."}, {"q": "For conduction (PCB tracks), the commonly used material is?", "o": ["Semiconductor", "Copper foil", "Aluminium"], "a": 1, "l": "L1", "e": "PCB conductive tracks are made from copper foil bonded to the board and etched to shape."}, {"q": "PCB materials are?", "o": ["Epoxy resin impregnated paper", "As in (A), and epoxy resin impregnated fibre glass cloth (pre-preg)"], "a": 1, "l": "L1", "e": "PCB laminates include resin-impregnated paper and epoxy-impregnated woven glass cloth. Glass cloth pre-preg is used to bond the layers of multilayer boards."}, {"q": "On a PCB, the wiring circuit is printed?", "o": ["By hand or computer", "Typically by computer on copper foil", "Only by computer"], "a": 1, "l": "L1", "e": "PCB track patterns are produced from computer-generated artwork and transferred onto the copper foil for etching."}, {"q": "Which of the following is correct?", "o": ["PCBs are the building blocks of nearly all electronic devices", "PCBs are used for simple items such as a computer mouse as well as the computer itself", "Very complex avionic radio and navigation equipment is also constructed with PCB technology", "All the above"], "a": 3, "l": "L1", "e": "PCBs are used in almost every electronic device, from a simple mouse to complex avionics, so all the statements are true."}, {"q": "The insulating thickness of a PCB board is typically?", "o": ["1/16 inch", "1/6 inch", "1/4 inch"], "a": 0, "l": "L1", "e": "The standard PCB thickness is about 1/16 inch (1.6 mm)."}, {"q": "The PCB base material used is?", "o": ["Resin impregnated paper", "As in (A), or epoxy resin impregnated glass cloth"], "a": 1, "l": "L1", "e": "PCB laminates are made from resin-impregnated paper (phenolic) or epoxy-impregnated woven glass cloth (FR-4). Both are used."}, {"q": "PCB wiring circuits can include?", "o": ["Finger contacts", "Edge contacts", "Both"], "a": 2, "l": "L2", "e": "PCB conductor patterns can end in finger or edge contacts (gold-plated tabs along the board edge) that plug into an edge connector."}, {"q": "The printing of circuits is carried out using either an?", "o": ["Etching process", "Additive process", "Both A and B; in the additive process copper is deposited only where conductors are required"], "a": 2, "l": "L2", "e": "In the subtractive (etching) process unwanted copper is removed from a fully clad board. In the additive process copper is plated only where the conductors are wanted."}, {"q": "On some equipment, the PCB is also known as a?", "o": ["Card", "Card cage", "Foil"], "a": 0, "l": "L1", "e": "A plug-in printed circuit board is often called a card. The card cage is the rack that holds the cards."}, {"q": "PCBs are designed and manufactured:", "o": ["As per individual circuit requirements and specification", "As per current rating only", "As per voltage rating only"], "a": 0, "l": "L1", "e": "Each board is laid out to suit the circuit it carries and its specification."}, {"q": "The base material used for manufacturing PCBs is:", "o": ["Phenolic resin-impregnated paper", "Epoxy resin-impregnated glass fibre", "Both (1) and (2)"], "a": 2, "l": "L1", "e": "Both phenolic paper (FR-2) and epoxy glass (FR-4) laminates are used."}, {"q": "The thickness of a PCB depends upon the:", "o": ["Strength and stiffness required", "Load taken", "Current and voltage rating"], "a": 0, "l": "L2", "e": "Board thickness is chosen for the mechanical strength and stiffness needed; copper thickness sets current rating."}, {"q": "The most commonly used conductive film (cladding) on PCBs is:", "o": ["Copper foil", "Semiconductor", "Aluminium foil"], "a": 0, "l": "L1", "e": "Copper foil is bonded to the laminate and etched to form tracks."}, {"q": "The thickness of PCB base material depends on the:", "o": ["Strength required", "Stiffness required", "Size of components", "Both (1) and (2)"], "a": 3, "l": "L2", "e": "Base thickness is chosen for mechanical strength and stiffness."}, {"q": "B-stage (prepreg) PCB base material is normally stored at:", "o": ["Low temperature", "High temperature", "Any temperature"], "a": 0, "l": "L2", "e": "Partly cured B-stage resin is kept cool to stop it curing before lamination."}, {"q": "The minimum purity of copper conductor material for PCBs is:", "o": ["90%", "95%", "99.5%", "50%"], "a": 2, "l": "L2", "e": "Copper foil for PCBs must be at least 99.5% pure."}, {"q": "A typical PCB thickness range is:", "o": ["0.031 to 0.125 in", "0.31 to 0.21 in", "0.30 to 0.32 in", "0.125 to 0.3 in"], "a": 0, "l": "L2", "e": "Boards are typically 0.8 to 3.2 mm (1/32 to 1/8 in) thick."}, {"q": "Which materials are used in LEDs?", "o": ["Silicon, germanium, aluminium", "Gallium, arsenic, phosphorus", "Sodium, phosphorus, rhodium"], "a": 1, "l": "L1", "e": "LEDs use compounds such as GaAs, GaAsP and GaP."}, {"q": "PCB base material (prepreg) is stored in the:", "o": ["A-stage", "B-stage, at low temperature", "C-stage"], "a": 1, "l": "L2", "e": "B-stage (partly cured) material is kept at low temperature until laminated (CAAIP)."}, {"q": "A PCB base is made from:", "o": ["Epoxy resin-impregnated glass fibre or phenolic paper", "Nickel", "Copper"], "a": 0, "l": "L1", "e": "The insulating substrate is a resin-impregnated laminate."}, {"q": "Instead of copper sometimes the conducting material used for PCB is ____.", "o": ["Aluminium", "Silicon", "Germanium", "Only b is correct"], "a": 0, "l": "L2", "e": "Aluminium is occasionally used instead of copper as the conductor."}, {"q": "To save the space on PCB ____ mounting is to be carried out.", "o": ["Vertical", "Horizontal", "Axial", "Center"], "a": 0, "l": "L2", "e": "Mounting components vertically (upright) saves board area."}, {"q": "PCB stands for", "o": ["Printed circuit board", "Proper circuit board", "Prepare circuit board", "Both a & b"], "a": 0, "l": "L1", "e": "PCB = printed circuit board."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m4-04";
+const QUIZ_TITLE = "DGCA Questions 4.2: Printed Circuit Boards";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m4_04_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m4_04_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

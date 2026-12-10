@@ -1,0 +1,707 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head><body>
+<title>DC Motor Workshop TC-05</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: workshop bench. Motor principle and characteristics on top, mystery-motor terminal test, strip-down parts figure, inspection tools and record below. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --panel-2:#f3f6f9; --ink:#15202b; --muted:#56626f; --line:#ccd4dc;
+  --accent:#1d4f91; --accent-soft:#dfe8f5; --on-accent:#ffffff; --hl:#e0a100;
+  --ok:#1d7f46; --ok-soft:#dff2e6; --mid:#a8670f; --mid-soft:#fbefd9; --bad:#b8322a; --bad-soft:#fbe6e3;
+  --steel:#9aa5b0; --steel-d:#5f6b77; --copper:#c46a2b; --copper-2:#a4561f; --carbon:#34363c; --alu:#cdd4db; --mica:#d9b45a; --flux:#3b7dd8; --brass:#c9a227; --force:#c0392b;
+  --t-ser:#c0392b; --t-shu:#1d4f91; --t-cmp:#7d3cb5; --t-pm:#1d7f46;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --copper-2:#b8662c; --carbon:#202226; --alu:#8b97a3; --mica:#d8b55e; --flux:#6aa6ff; --brass:#d8b23a; --force:#ff7a6b;
+  --t-ser:#ff7a6b; --t-shu:#7fb0ec; --t-cmp:#c597f0; --t-pm:#5fd08f;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --copper-2:#b8662c; --carbon:#202226; --alu:#8b97a3; --mica:#d8b55e; --flux:#6aa6ff; --brass:#d8b23a; --force:#ff7a6b;
+  --t-ser:#ff7a6b; --t-shu:#7fb0ec; --t-cmp:#c597f0; --t-pm:#5fd08f;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.15rem;font-weight:600;letter-spacing:.02em}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:68ch;color:var(--muted);margin:6px 0 0}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.gridIPL{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px}
+@media (max-width:960px){.grid2,.gridIPL{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted)}
+.note{font-size:.78rem;color:var(--muted);font-style:italic;margin:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:.74rem;padding:6px 10px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn:disabled{opacity:.45;cursor:default}
+canvas{display:block;width:100%;max-width:100%}
+#xs{aspect-ratio:1/1;max-width:420px;margin:0 auto}
+#st{aspect-ratio:16/10}
+.ctrl{display:grid;grid-template-columns:120px minmax(0,1fr) 84px;align-items:center;gap:12px}
+.ctrl label{font-family:var(--f-display);font-weight:600;font-size:1.02rem}
+.ctrl label span{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+.ctrl output{font-family:var(--f-mono);font-size:.9rem;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:480px){.ctrl{grid-template-columns:90px minmax(0,1fr) 72px;gap:8px}}
+.reads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0}
+.reads div{background:var(--panel);padding:8px 10px;min-width:0}
+.reads dt{font-family:var(--f-mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.reads dd{margin:2px 0 0;font-family:var(--f-mono);font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:520px){.reads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.explain{background:var(--accent-soft);border-radius:6px;padding:12px 14px;font-size:.93rem}
+.explain.bad{background:var(--bad-soft);color:var(--bad);font-weight:500}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.n{background:var(--panel-2);color:var(--muted)}
+.lhr{display:grid;grid-template-columns:180px minmax(0,1fr);gap:12px;align-items:center}
+.lhr svg{width:180px;height:auto;display:block}
+@media (max-width:480px){.lhr{grid-template-columns:minmax(0,1fr)}}
+
+/* mystery motor */
+.mm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.mm{grid-template-columns:minmax(0,1fr)}}
+.tb{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.tb svg{display:block;width:100%;min-width:300px;height:auto}
+.tb .term{cursor:pointer}
+.tb .term:hover circle{stroke:var(--accent);stroke-width:3}
+.ohm{font-family:var(--f-mono);font-size:1.6rem;font-weight:600;background:#1e2a24;color:#b8f5c8;border-radius:6px;padding:8px 14px;text-align:right;font-variant-numeric:tabular-nums}
+.mini{border-collapse:collapse;width:100%;font-family:var(--f-mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+.mini th,.mini td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
+.mini th{color:var(--muted);font-weight:600;font-size:.66rem;text-transform:uppercase}
+.answer{display:flex;flex-wrap:wrap;gap:6px}
+.answer button,.conds button,.opts button{font:inherit;font-size:.86rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer}
+.answer button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.answer button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.conds button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+
+/* IPL */
+.fig{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:640px;height:auto}
+.fig .part{cursor:pointer}
+.fig .part:hover>*:not(.bal){filter:brightness(1.12)}
+.fig .mv{transition:transform .9s cubic-bezier(.6,.05,.25,1),opacity .9s}
+.fig .sel>*:not(.bal){stroke:var(--accent);stroke-width:3}
+.fig .hl>*:not(.bal){stroke:var(--hl);stroke-width:3;animation:pulse 1.1s ease-in-out infinite}
+.fig .good>*:not(.bal){stroke:var(--ok);stroke-width:3.5}
+.fig .badc>*:not(.bal){stroke:var(--bad);stroke-width:3.5}
+@keyframes pulse{50%{stroke-opacity:.25}}
+.fig .bal circle{fill:var(--panel);stroke:var(--ink);stroke-width:1.3}
+.fig .bal text{font-family:var(--f-mono);font-size:11px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.fig.nobal .bal{display:none}
+.fig .marks{opacity:0;transition:opacity .6s}
+.fig .marks.on{opacity:1}
+.fig text.cap{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.stepper{display:grid;gap:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.stepper .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stepper .num{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.stepper p{margin:0;font-weight:500}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots span{width:18px;height:5px;border-radius:3px;background:var(--line)}
+.dots span.on{background:var(--accent)}
+.info{display:grid;gap:10px}
+.info .nm{font-family:var(--f-display);font-size:1.6rem;font-weight:700;line-height:1.05}
+.info dl{margin:0;display:grid;gap:8px}
+.info dt{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.info dd{margin:0;font-size:.94rem}
+.findbox{border:1px dashed var(--accent);border-radius:6px;padding:12px;background:var(--accent-soft)}
+.findbox .prompt{font-family:var(--f-display);font-size:1.4rem;font-weight:700}
+.ipl-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;font-size:.84rem}
+.ipl-list li{display:flex;gap:8px;cursor:pointer;padding:2px 4px;border-radius:4px}
+.ipl-list li:hover{background:var(--panel-2)}
+.ipl-list b{font-family:var(--f-mono);font-size:.78rem;min-width:22px;color:var(--muted)}
+
+/* tools */
+.tool svg{display:block;width:100%;max-width:100%;height:auto}
+.dmm{font-family:var(--f-mono);font-size:1.6rem;font-weight:600;background:#1e2a24;color:#b8f5c8;border-radius:6px;padding:8px 14px;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.verdict{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.bb path{cursor:pointer}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:6px;max-height:520px}
+table.rec{border-collapse:collapse;width:100%;font-size:.86rem}
+table.rec th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-family:var(--f-mono);font-weight:600;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
+table.rec td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{font-family:var(--f-mono);color:var(--muted)}
+.sus{display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.sus button{font-family:var(--f-mono);font-size:.7rem;padding:4px 8px;border:0;background:var(--panel-2);color:var(--muted);cursor:pointer}
+.sus button.s[aria-pressed="true"]{background:var(--ok);color:var(--panel)}
+.sus button.u[aria-pressed="true"]{background:var(--bad);color:var(--panel)}
+.q{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0;padding-bottom:0}
+.q p{margin:0;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.fb{font-size:.84rem;color:var(--muted);margin:0}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.safety{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 6px 6px 0;padding:12px 16px}
+.safety h3{color:var(--bad);margin-bottom:6px}
+.safety ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.92rem}
+@media (prefers-reduced-motion: reduce){.fig .mv{transition:none}.fig .hl>*{animation:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Task Card TC-05 · 4.2.3.1P Electrical Fundamental-II</div>
+    <h1>DC Motor Workshop</h1>
+    <p class="lede">See why the armature turns and how series, shunt, compound and permanent-magnet motors behave under load. Identify a motor’s type from its terminal resistances, then strip it down part by part and inspect the brushes, commutator, windings and bearings.</p>
+    <div class="badge-row"><span class="tag">F = B I L</span><span class="tag">Eb = V − Ia Ra</span><span class="tag">T ∝ Φ Ia</span><span class="tag">N ∝ Eb / Φ</span></div>
+  </header>
+
+  <!-- principle -->
+  <section class="grid2">
+    <div class="panel">
+      <div class="phead"><h2>Why the armature turns</h2><span class="hint">Slow-motion cross-section</span></div>
+      <canvas id="xs" aria-label="Animated cross-section of a DC motor showing current direction and force on armature conductors"></canvas>
+      <div class="legend"><span><i style="background:var(--flux)"></i>Field flux N → S</span><span><i style="background:var(--force)"></i>Force on conductor</span><span>⊙ current out of page · ⊗ into page</span></div>
+      <div class="lhr">
+        <svg viewBox="0 0 190 140" role="img" aria-label="Fleming's left-hand rule">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs>
+          <line x1="60" y1="80" x2="60" y2="16" stroke="var(--force)" stroke-width="4" marker-end="url(#ar)"/><text x="68" y="22" font-family="var(--f-mono)" font-size="10" fill="var(--force)">thuMb: Motion</text>
+          <line x1="60" y1="80" x2="130" y2="80" stroke="var(--flux)" stroke-width="4" marker-end="url(#ar)"/><text x="72" y="72" font-family="var(--f-mono)" font-size="10" fill="var(--flux)">First: Field</text>
+          <line x1="60" y1="80" x2="26" y2="114" stroke="var(--copper)" stroke-width="4" marker-end="url(#ar)"/><text x="40" y="134" font-family="var(--f-mono)" font-size="10" fill="var(--copper)">seCond: Current</text>
+        </svg>
+        <p style="margin:0;font-size:.92rem"><b>Fleming’s left-hand rule</b> gives the direction of force on a current-carrying conductor in a magnetic field. The commutator reverses the current in each conductor as it passes the neutral axis, so the force on both sides of the armature always turns it the same way.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Run the motor</h2><button class="btn ghost sm" id="play">Pause</button></div>
+      <div class="tools"><span class="hint">Field connection</span><div class="seg" id="typeSeg"><button data-t="series" aria-pressed="true">Series</button><button data-t="shunt" aria-pressed="false">Shunt</button><button data-t="compound" aria-pressed="false">Compound</button><button data-t="pm" aria-pressed="false">PM</button></div></div>
+      <div class="ctrl"><label for="sV">Supply<span>volts DC</span></label><input type="range" id="sV" min="0" max="28" step="0.5" value="28"><output id="oV"></output></div>
+      <div class="ctrl"><label for="sL">Load torque<span>N·m on shaft</span></label><input type="range" id="sL" min="0" max="3" step="0.05" value="1.5"><output id="oL"></output></div>
+      <div class="tools"><span class="hint">Leads</span><div class="seg"><button id="revA" aria-pressed="false">Reverse armature</button></div><div class="seg"><button id="revS" aria-pressed="false">Reverse supply polarity</button></div><button class="btn ghost sm" id="restart">Stop &amp; restart</button></div>
+      <dl class="reads"><div><dt>Speed</dt><dd id="rN">–</dd></div><div><dt>Armature I</dt><dd id="rI">–</dd></div><div><dt>Back EMF</dt><dd id="rE">–</dd></div><div><dt>Torque</dt><dd id="rT">–</dd></div></dl>
+      <canvas id="st" aria-label="Speed against torque for series, shunt, compound and PM motors"></canvas>
+      <div class="legend"><span><i style="background:var(--t-ser)"></i>Series</span><span><i style="background:var(--t-shu)"></i>Shunt</span><span><i style="background:var(--t-cmp)"></i>Compound</span><span><i style="background:var(--t-pm)"></i>PM</span><span>● operating point</span></div>
+      <div class="explain" id="mExplain"></div>
+    </div>
+  </section>
+
+  <!-- mystery motor -->
+  <section class="panel" id="mystery">
+    <div class="phead"><h2>Identify the motor type from its terminals</h2><span class="hint">Procedure step 2 · the terminal markings have worn off</span></div>
+    <div class="mm">
+      <div style="display:grid;gap:10px">
+        <div class="tb" id="tbBox"></div>
+        <p class="note">Click two terminals to put the ohmmeter across them. Each winding has two ends: find the pairs and compare their resistance.</p>
+      </div>
+      <div style="display:grid;gap:10px">
+        <div class="ohm" id="ohm">-- Ω</div>
+        <div class="hint" id="ohmPair">Click a terminal for the red lead.</div>
+        <table class="mini"><thead><tr><th>Pair</th><th>Resistance</th><th>Meaning</th></tr></thead><tbody id="ohmLog"></tbody></table>
+        <div><b style="font-family:var(--f-display);font-size:1.05rem">What type of motor is it?</b>
+          <div class="answer" id="answer" style="margin-top:6px"><button data-a="pm">Permanent magnet</button><button data-a="series">Series</button><button data-a="shunt">Shunt</button><button data-a="compound">Compound</button></div></div>
+        <div class="explain" id="mmRes" hidden></div>
+        <div class="tools"><button class="btn ghost sm" id="mmNew">New mystery motor</button></div>
+      </div>
+    </div>
+    <p class="note">Typical values for a small 28 V aircraft motor: armature through brushes 0.2–0.5 Ω, series field under 0.1 Ω (use a low-resistance ohmmeter), shunt field tens to hundreds of ohms. Always check the manufacturer’s figures.</p>
+  </section>
+
+  <!-- IPL -->
+  <section class="gridIPL">
+    <div class="panel">
+      <div class="phead"><h2>Strip-down: illustrated parts figure</h2>
+        <div class="tools">
+          <div class="seg" role="group" aria-label="Mode"><button id="modeE" aria-pressed="true">Explore</button><button id="modeF" aria-pressed="false">Find the part</button></div>
+          <div class="seg"><button id="balBtn" aria-pressed="true">Item numbers</button></div>
+        </div>
+      </div>
+      <div class="fig" id="fig">
+<svg viewBox="-200 0 960 360" role="img" aria-label="Longitudinal section of a DC motor">
+  <defs>
+    <pattern id="lam" width="6" height="10" patternUnits="userSpaceOnUse"><rect width="6" height="10" fill="var(--steel)"/><line x1="0" y1="0" x2="0" y2="10" stroke="var(--steel-d)" stroke-width="1"/></pattern>
+    <pattern id="wind" width="10" height="5" patternUnits="userSpaceOnUse"><rect width="10" height="5" fill="var(--copper)"/><line x1="0" y1="4.5" x2="10" y2="4.5" stroke="var(--copper-2)" stroke-width="1"/></pattern>
+    <pattern id="bars" width="10" height="7" patternUnits="userSpaceOnUse"><rect width="10" height="7" fill="var(--copper)"/><rect y="5.5" width="10" height="1.5" fill="var(--mica)"/></pattern>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--alu)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--steel-d)" stroke-width="1"/></pattern>
+  </defs>
+  <line x1="-200" y1="180" x2="760" y2="180" stroke="var(--line)" stroke-dasharray="10 4 2 4"/>
+  <text class="cap" x="-190" y="350">OUTPUT (DRIVE) END ◀</text><text class="cap" x="660" y="350">▶ COMM. END</text>
+  <g class="part" data-part="yoke"><rect x="162" y="70" width="398" height="22" fill="var(--steel)" stroke="var(--ink)" stroke-width=".8"/><rect x="162" y="268" width="398" height="22" fill="var(--steel)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(205 81)"><circle r="11"/><text>1</text></g></g>
+  <g class="part" data-part="pole"><rect x="262" y="92" width="116" height="30" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><rect x="246" y="122" width="148" height="9" fill="var(--steel-d)" stroke="var(--ink)" stroke-width=".8"/><rect x="262" y="238" width="116" height="30" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><rect x="246" y="229" width="148" height="9" fill="var(--steel-d)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(320 107)"><circle r="11"/><text>2</text></g></g>
+  <g class="part" data-part="field"><rect x="232" y="94" width="30" height="26" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".8"/><rect x="378" y="94" width="30" height="26" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".8"/><rect x="232" y="240" width="30" height="26" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".8"/><rect x="378" y="240" width="30" height="26" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(247 107)"><circle r="11"/><text>3</text></g></g>
+  <g class="part" data-part="holder"><path d="M486 100 V150 M520 100 V150 M486 100 H520" fill="none" stroke="var(--steel-d)" stroke-width="3"/><path d="M486 260 V210 M520 260 V210 M486 260 H520" fill="none" stroke="var(--steel-d)" stroke-width="3"/><g class="bal" transform="translate(533 104)"><circle r="11"/><text>8</text></g></g>
+  <g class="part mv" data-part="brush" id="brushT"><path d="M492 104 l6 4 l-6 4 l6 4 l-6 4" fill="none" stroke="var(--steel-d)" stroke-width="1.6"/><rect x="491" y="124" width="24" height="26" fill="var(--carbon)" stroke="var(--ink)" stroke-width=".8"/><path d="M515 128 q14 -4 10 -20" fill="none" stroke="var(--copper)" stroke-width="1.5"/><g class="bal" transform="translate(503 137)"><circle r="11"/><text>7</text></g></g>
+  <g class="part mv" data-part="brush" id="brushB"><rect x="491" y="210" width="24" height="26" fill="var(--carbon)" stroke="var(--ink)" stroke-width=".8"/><path d="M492 256 l6 -4 l-6 -4 l6 -4 l-6 -4" fill="none" stroke="var(--steel-d)" stroke-width="1.6"/></g>
+  <g class="part mv" data-part="band" id="bandT"><rect x="468" y="62" width="74" height="36" rx="3" fill="url(#hatch)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(455 72)"><circle r="11"/><text>9</text></g></g>
+  <g class="part mv" data-part="band" id="bandB"><rect x="468" y="262" width="74" height="36" rx="3" fill="url(#hatch)" stroke="var(--ink)" stroke-width=".8"/></g>
+  <g class="part" data-part="cef"><rect x="560" y="78" width="40" height="204" fill="var(--alu)" stroke="var(--ink)" stroke-width=".8"/><rect x="600" y="148" width="16" height="64" rx="3" fill="var(--alu)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(580 250)"><circle r="11"/><text>11</text></g></g>
+  <g class="part" data-part="term"><rect x="292" y="36" width="96" height="34" rx="3" fill="var(--carbon)" stroke="var(--ink)" stroke-width=".8"/><circle cx="306" cy="53" r="6" fill="var(--brass)"/><circle cx="328" cy="53" r="6" fill="var(--brass)"/><circle cx="350" cy="53" r="6" fill="var(--brass)"/><circle cx="372" cy="53" r="6" fill="var(--brass)"/><text x="306" y="31" class="cap" text-anchor="middle">A</text><text x="328" y="31" class="cap" text-anchor="middle">F</text><text x="350" y="31" class="cap" text-anchor="middle">S</text><text x="372" y="31" class="cap" text-anchor="middle">E</text><g class="bal" transform="translate(404 50)"><circle r="11"/><text>15</text></g></g>
+  <g class="part" data-part="plate"><rect x="350" y="294" width="100" height="24" rx="2" fill="var(--alu)" stroke="var(--ink)" stroke-width=".8"/><text x="400" y="310" text-anchor="middle" class="cap" style="font-size:9px;fill:var(--ink)">27V 40A 6000rpm</text><g class="bal" transform="translate(465 306)"><circle r="11"/><text>17</text></g></g>
+  <g class="part mv" data-part="bolt" id="bolts"><rect x="116" y="73" width="490" height="5" fill="var(--steel-d)"/><rect x="606" y="69" width="10" height="13" fill="var(--steel-d)"/><rect x="116" y="282" width="490" height="5" fill="var(--steel-d)"/><rect x="606" y="278" width="10" height="13" fill="var(--steel-d)"/><g class="bal" transform="translate(430 76)"><circle r="11"/><text>16</text></g></g>
+  <g class="marks" id="marks"><line x1="160" y1="56" x2="168" y2="100" stroke="var(--bad)" stroke-width="3"/><line x1="556" y1="56" x2="564" y2="100" stroke="var(--bad)" stroke-width="3"/><text x="150" y="50" class="cap" style="fill:var(--bad)">mark</text><text x="546" y="50" class="cap" style="fill:var(--bad)">mark</text></g>
+  <g class="mv" id="armasm">
+    <g class="part" data-part="shaft"><rect x="20" y="172" width="592" height="16" fill="var(--steel-d)" stroke="var(--ink)" stroke-width=".8"/><rect x="30" y="172" width="44" height="5" fill="var(--panel-2)"/><g class="bal" transform="translate(52 156)"><circle r="11"/><text>14</text></g></g>
+    <g class="part" data-part="def"><rect x="108" y="56" width="14" height="248" fill="var(--alu)" stroke="var(--ink)" stroke-width=".8"/><rect x="122" y="78" width="40" height="204" fill="var(--alu)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(142 250)"><circle r="11"/><text>10</text></g></g>
+    <g class="part" data-part="brg"><rect x="128" y="160" width="26" height="40" rx="2" fill="var(--steel)" stroke="var(--ink)" stroke-width=".8"/><circle cx="141" cy="167" r="5" fill="var(--panel)" stroke="var(--ink)"/><circle cx="141" cy="193" r="5" fill="var(--panel)" stroke="var(--ink)"/><rect x="568" y="160" width="26" height="40" rx="2" fill="var(--steel)" stroke="var(--ink)" stroke-width=".8"/><circle cx="581" cy="167" r="5" fill="var(--panel)" stroke="var(--ink)"/><circle cx="581" cy="193" r="5" fill="var(--panel)" stroke="var(--ink)"/><g class="bal" transform="translate(141 138)"><circle r="11"/><text>12</text></g></g>
+    <g class="part" data-part="fan"><path d="M168 108 h16 v144 h-16 z" fill="var(--alu)" stroke="var(--ink)" stroke-width=".8"/><path d="M168 120 l16 10 M168 145 l16 10 M168 205 l16 10 M168 230 l16 10" stroke="var(--steel-d)" stroke-width="1.5"/><g class="bal" transform="translate(176 96)"><circle r="11"/><text>13</text></g></g>
+    <g class="part" data-part="core"><rect x="232" y="138" width="176" height="84" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(320 180)"><circle r="11"/><text>4</text></g></g>
+    <g class="part" data-part="arm"><rect x="208" y="144" width="26" height="72" rx="10" fill="url(#wind)" stroke="var(--ink)" stroke-width=".8"/><rect x="406" y="144" width="28" height="72" rx="10" fill="url(#wind)" stroke="var(--ink)" stroke-width=".8"/><path d="M434 156 H470 M434 168 H470 M434 192 H470 M434 204 H470" stroke="var(--copper)" stroke-width="2.5"/><g class="bal" transform="translate(221 180)"><circle r="11"/><text>5</text></g></g>
+    <g class="part" data-part="comm"><rect x="470" y="150" width="66" height="60" rx="2" fill="url(#bars)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(503 180)"><circle r="11"/><text>6</text></g></g>
+  </g>
+</svg>
+      </div>
+      <div class="stepper">
+        <div class="row"><span class="num" id="stNum">Ready</span><div class="dots" id="stDots"></div></div>
+        <p id="stText"></p>
+        <div class="tools"><button class="btn ghost" id="stPrev">Previous step</button><button class="btn" id="stNext">Next step</button><button class="btn ghost" id="stReset">Reset</button></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div id="findBox" class="findbox" hidden>
+        <div class="eyebrow">Find the part · round <span id="fRound">1</span> of 8</div>
+        <div class="prompt" id="fPrompt">–</div>
+        <p class="hint" id="fMsg" style="margin:4px 0 0">Click it on the figure.</p>
+        <div class="tools" style="margin-top:8px"><span class="score" id="fScore">Score 0</span><button class="btn ghost" id="fAgain" hidden>Play again</button></div>
+      </div>
+      <div class="info" id="info"></div>
+      <div><h3 style="margin-bottom:6px">Parts list</h3><ul class="ipl-list" id="iplList"></ul></div>
+    </div>
+  </section>
+
+  <!-- tools -->
+  <section class="grid2">
+    <div class="panel tool">
+      <div class="phead"><h2>Brush wear check</h2><span class="hint">Procedure step 6</span></div>
+      <div class="grid2" style="gap:14px;align-items:center">
+        <svg viewBox="0 0 170 210" id="brushSvg" aria-label="Brush in holder with minimum length line"></svg>
+        <div style="display:grid;gap:10px">
+          <div class="ctrl" style="grid-template-columns:minmax(0,1fr) 70px"><input type="range" id="sBL" min="6" max="18" step="0.5" value="13" aria-label="Measured brush length in mm"><output id="oBL"></output></div>
+          <div class="verdict" id="vBL"></div>
+          <p class="note">Measure with a vernier caliper. Example limits: new 18 mm, minimum 9 mm. Use the figures in the component maintenance manual.</p>
+        </div>
+      </div>
+    </div>
+    <div class="panel tool">
+      <div class="phead"><h2>Commutator condition</h2><span class="hint">Procedure step 5</span></div>
+      <div class="conds" id="conds" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+      <svg viewBox="0 0 260 120" id="commSvg" aria-label="Commutator surface"></svg>
+      <div id="vCM" style="display:grid;gap:6px;font-size:.92rem"></div>
+    </div>
+    <div class="panel tool">
+      <div class="phead"><h2>Bar-to-bar test</h2><span class="hint">Procedure step 7</span></div>
+      <div class="grid2" style="gap:14px;align-items:center">
+        <svg viewBox="-110 -110 220 220" id="bbSvg" class="bb" aria-label="Commutator end view with 12 bars. Click a bar to measure to the next bar."></svg>
+        <div style="display:grid;gap:10px">
+          <div class="dmm" id="dmm">-- Ω</div>
+          <div class="hint" id="bbPair">Click a bar to measure between it and the next bar.</div>
+          <div class="verdict" id="vBB"></div>
+          <div class="tools"><button class="btn ghost sm" id="bbNew">New armature</button></div>
+        </div>
+      </div>
+      <p class="note">All adjacent pairs should read the same low value. OL means an open coil; 0 Ω means shorted turns.</p>
+    </div>
+    <div class="panel tool">
+      <div class="phead"><h2>Insulation test (500 V)</h2><span class="hint">Procedure steps 7–8</span></div>
+      <div class="seg" role="group" aria-label="Insulation test" id="irSeg"><button data-k="0" aria-pressed="true">Field – frame</button><button data-k="1" aria-pressed="false">Armature – frame</button><button data-k="2" aria-pressed="false">Brush gear – frame</button></div>
+      <svg viewBox="0 0 260 140" id="irSvg" aria-label="Insulation tester dial"></svg>
+      <div class="ctrl" style="grid-template-columns:110px minmax(0,1fr) 84px"><label for="sIR">Reading<span>log scale</span></label><input type="range" id="sIR" min="0" max="1000"><output id="oIR"></output></div>
+      <div class="verdict" id="vIR"></div>
+      <p class="note">Example minimum 2 MΩ. Discharge each winding after the test.</p>
+    </div>
+    <div class="panel tool" style="grid-column:1/-1">
+      <div class="phead"><h2>Bearing check</h2><span class="hint">Procedure step 5 · spin by hand, then check play</span></div>
+      <div class="grid2" style="gap:16px;align-items:start">
+        <div style="display:grid;gap:10px">
+          <div class="tools"><span class="hint">Bearing</span><div class="seg" id="brgSeg"><button data-b="0" aria-pressed="true">Drive end</button><button data-b="1" aria-pressed="false">Commutator end</button></div><button class="btn sm" id="spin">Spin by hand</button><button class="btn ghost sm" id="play2">Check radial play</button></div>
+          <svg viewBox="0 0 300 150" id="brgSvg" aria-label="Bearing spin test and dial indicator"></svg>
+        </div>
+        <div style="display:grid;gap:10px">
+          <div class="explain" id="brgObs">Spin the bearing by hand and feel for roughness, then check radial play with a dial indicator.</div>
+          <div class="answer" id="brgAns"><button data-v="s">Serviceable</button><button data-v="u">Replace bearing</button></div>
+          <div id="brgRes" class="verdict"></div>
+          <div class="tools"><button class="btn ghost sm" id="brgNew">New motor bearings</button></div>
+          <p class="note">Example limit: radial play 0.05 mm. A good bearing spins freely and smoothly and coasts down gradually.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <div class="phead"><h2>Inspection record</h2><span class="chip n" id="recSum">0 inspected</span></div>
+      <div class="tablewrap"><table class="rec"><thead><tr><th>Item</th><th>Part</th><th>Function</th><th>Condition</th></tr></thead><tbody id="recBody"></tbody></table></div>
+      <p class="hint" style="margin:0">Mark each part as you inspect it, then copy the result into section 8 of your task card.</p>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Quick check</h2><span class="score" id="score">0 / 7</span></div>
+      <div id="quiz" style="display:grid;gap:12px"></div>
+      <div class="safety"><h3>Safety precautions</h3><ul>
+        <li>Isolate supply and tag the equipment.</li>
+        <li>Do not use emery cloth on the commutator.</li>
+        <li>Wear goggles when cleaning with solvent or air.</li>
+        <li>Handle the armature carefully to protect the windings.</li>
+        <li>Never run a series motor without a load: it can overspeed and burst.</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function fit(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return d}
+
+/* ================= MOTOR MODEL ================= */
+const K=0.0382,RA=0.15,RS=0.05,RF=85,J=0.003,WMAX=20000*Math.PI/30;
+const phiOf=(type,Ia)=>type==='series'?1.2*Math.tanh(Math.abs(Ia)/48)+0.02:type==='compound'?0.7+0.5*Math.tanh(Math.abs(Ia)/48):1;
+const Rtot=t=>t==='series'||t==='compound'?RA+RS:RA;
+function iaAt(type,V,w){ // solve V = K*phi(Ia)*w + Ia*R  (w>=0, V>=0)
+  const R=Rtot(type);if(type==='shunt'||type==='pm')return(V-K*w)/R;
+  let lo=-V/R-50,hi=V/R;for(let i=0;i<50;i++){const m=(lo+hi)/2,f=V-K*phiOf(type,m)*w-m*R;if(f>0)lo=m;else hi=m}return(lo+hi)/2}
+const M={type:'series',V:28,TL:1.5,w:0,Ia:0,dirA:1,dirS:1,th:0,play:!reduce,over:false};
+function motorStep(dt){
+  const V=M.V,Ia=iaAt(M.type,V,M.w),phi=phiOf(M.type,Ia),T=K*phi*Ia;
+  const Tf=0.015+2e-5*M.w,load=M.TL+Tf;
+  M.w=Math.max(0,M.w+(T-load)/J*dt);
+  M.over=M.w>=12000*Math.PI/30;if(M.w>WMAX)M.w=WMAX;
+  M.Ia=Ia;M.T=T;M.phi=phi;M.Eb=K*phi*M.w;
+}
+function steadyCurve(type,T){ // speed (rpm) for given torque at V
+  const V=M.V,R=Rtot(type);
+  let Ia;if(type==='shunt'||type==='pm')Ia=T/K;else{let lo=0,hi=400;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(K*phiOf(type,m)*m<T)lo=m;else hi=m}Ia=(lo+hi)/2}
+  const w=(V-Ia*R)/(K*phiOf(type,Ia));return Math.max(0,w*30/Math.PI)}
+
+/* ================= CROSS-SECTION ================= */
+const xs=$('#xs');
+function drawXS(){
+  const d=fit(xs),g=xs.getContext('2d'),s=xs.width,c=s/2;g.clearRect(0,0,s,s);
+  const ink=css('--ink'),steel=css('--steel'),steelD=css('--steel-d'),cu=css('--copper'),panel=css('--panel'),flux=css('--flux'),force=css('--force'),carbon=css('--carbon'),mica=css('--mica');
+  const fsgn=M.type==='pm'?1:M.dirS;              // field polarity: wound fields reverse with the supply, magnets do not
+  const isgn=M.dirA*M.dirS;                         // armature current polarity
+  const rot=fsgn*isgn;
+  g.save();g.translate(c,c);
+  g.beginPath();g.arc(0,0,.47*s,0,7);g.arc(0,0,.40*s,0,7,true);g.fillStyle=steel;g.fill('evenodd');g.strokeStyle=ink;g.lineWidth=d;g.stroke();
+  const fieldOn=M.V>0&&(M.type==='pm'||M.type==='shunt'||Math.abs(M.Ia)>0.5);
+  const pole=(ang,lab)=>{g.save();g.rotate(ang);const bw=.16*s;
+    g.fillStyle=M.type==='pm'?(lab==='N'?'#c94c4c':'#3d6fc4'):steelD;g.fillRect(.29*s,-bw/2,.115*s,bw);g.strokeRect(.29*s,-bw/2,.115*s,bw);
+    g.beginPath();g.arc(0,0,.29*s,-.72,.72);g.arc(0,0,.265*s,.72,-.72,true);g.closePath();g.fill();g.stroke();
+    if(M.type!=='pm'){g.fillStyle=cu;const cw=M.type==='shunt'?.03*s:.05*s;g.fillRect(.305*s,-bw/2-cw,.085*s,cw);g.fillRect(.305*s,bw/2,.085*s,cw);if(M.type==='compound'){g.fillStyle=css('--copper-2');g.fillRect(.305*s,-bw/2-cw-.02*s,.085*s,.02*s);g.fillRect(.305*s,bw/2+cw,.085*s,.02*s)}}
+    g.restore();g.fillStyle=panel;g.font=`700 ${16*d}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(lab,Math.cos(ang)*.345*s,Math.sin(ang)*.345*s)};
+  pole(Math.PI,fsgn>0?'N':'S');pole(0,fsgn>0?'S':'N');
+  if(fieldOn){const nl=Math.round(4+4*clamp(M.phi,0,1.2)/1.2);g.strokeStyle=flux;g.lineWidth=1.6*d;g.setLineDash([6*d,6*d]);g.lineDashOffset=fsgn*(-(performance.now()*0.03*d)%(12*d));
+    for(let i=0;i<nl;i++){const y=(-.16+.32*(nl===1?.5:i/(nl-1)))*s;g.globalAlpha=.7;g.beginPath();g.moveTo(-.265*s,y);g.bezierCurveTo(-.1*s,y*.85,.1*s,y*.85,.265*s,y);g.stroke()}g.setLineDash([]);g.globalAlpha=1}
+  g.beginPath();g.arc(0,0,.245*s,0,7);g.fillStyle=steel;g.fill();g.stroke();
+  for(let i=0;i<16;i++){const a=M.th+i*Math.PI/8;g.save();g.rotate(a);g.fillStyle=steelD;g.fillRect(.215*s,-.008*s,.03*s,.016*s);g.restore()}
+  const Ifrac=clamp(Math.abs(M.Ia)/60,0,1.6);
+  for(let k=0;k<4;k++){const a=M.th+k*Math.PI/4,x=Math.cos(a)*.2*s,y=Math.sin(a)*.2*s,r=.022*s;
+    const side=Math.cos(a)<0?1:-1,cur=Math.abs(M.Ia)>0.3?side*isgn:0,mag=Math.abs(Math.cos(a));
+    g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=cu;g.fill();g.strokeStyle=ink;g.lineWidth=d;g.stroke();
+    g.fillStyle=ink;g.lineWidth=1.4*d;
+    if(cur>0&&mag>.15){g.beginPath();g.arc(x,y,r*.3,0,7);g.fill()}else if(cur<0&&mag>.15){const q=r*.5;g.beginPath();g.moveTo(x-q,y-q);g.lineTo(x+q,y+q);g.moveTo(x+q,y-q);g.lineTo(x-q,y+q);g.stroke()}
+    if(cur&&fieldOn&&mag>.15){const L=(.03+.08*Ifrac*mag)*s,dir=-cur*fsgn; // screen y
+      g.strokeStyle=force;g.fillStyle=force;g.lineWidth=3*d;g.beginPath();g.moveTo(x,y);g.lineTo(x,y+dir*L);g.stroke();
+      g.beginPath();g.moveTo(x,y+dir*(L+8*d));g.lineTo(x-5*d,y+dir*L);g.lineTo(x+5*d,y+dir*L);g.fill()}}
+  const rc=.085*s;for(let j=0;j<8;j++){const a0=M.th+j*Math.PI/4,a1=a0+Math.PI/4;g.beginPath();g.moveTo(0,0);g.arc(0,0,rc,a0+.05,a1-.05);g.closePath();g.fillStyle=j%2?cu:css('--copper-2');g.fill()}
+  g.beginPath();g.arc(0,0,.02*s,0,7);g.fillStyle=steelD;g.fill();
+  g.fillStyle=carbon;g.fillRect(-.025*s,-rc-.06*s,.05*s,.06*s);g.fillRect(-.025*s,rc,.05*s,.06*s);
+  g.fillStyle=panel;g.font=`700 ${12*d}px "JetBrains Mono",monospace`;g.fillText(M.dirS>0?'+':'−',0,-rc-.03*s);g.fillText(M.dirS>0?'−':'+',0,rc+.03*s);
+  g.restore();
+  // rotation arrow
+  if(M.w>5){g.strokeStyle=css('--accent');g.lineWidth=3*d;const r=.43*s,a0=-Math.PI*.35,a1=-Math.PI*.15,cw=rot>0;
+    g.beginPath();g.arc(c,c,r,cw?a0:a1,cw?a1:a0,!cw);g.stroke();const ae=cw?a1:a0,ex=c+Math.cos(ae)*r,ey=c+Math.sin(ae)*r,tx=-Math.sin(ae)*(cw?1:-1),ty=Math.cos(ae)*(cw?1:-1);
+    g.fillStyle=css('--accent');g.beginPath();g.moveTo(ex+tx*10*d,ey+ty*10*d);g.lineTo(ex-ty*6*d,ey+tx*6*d);g.lineTo(ex+ty*6*d,ey-tx*6*d);g.fill();
+    g.font=`600 ${11*d}px "JetBrains Mono",monospace`;g.textAlign='left';g.fillText(cw?'clockwise':'anticlockwise',c+r*.25,c-r*.92)}
+  M.rot=rot;
+}
+
+/* ================= SPEED–TORQUE CHART ================= */
+const st=$('#st');
+function drawST(){
+  const d=fit(st),g=st.getContext('2d'),W=st.width,H=st.height,l=48*d,r=10*d,t=10*d,b=28*d,pw=W-l-r,ph=H-t-b;
+  const X=T=>l+T/3*pw,Y=n=>t+(1-clamp(n,0,16000)/16000)*ph;
+  g.clearRect(0,0,W,H);g.strokeStyle=css('--line');g.lineWidth=d;g.beginPath();
+  for(let n=0;n<=16000;n+=4000){g.moveTo(l,Y(n));g.lineTo(l+pw,Y(n))}for(let T=0;T<=3;T+=0.5){g.moveTo(X(T),t);g.lineTo(X(T),t+ph)}g.stroke();
+  g.fillStyle=css('--muted');g.font=`${10*d}px "JetBrains Mono",monospace`;g.textAlign='right';for(let n=0;n<=16000;n+=4000)g.fillText(n/1000+'k',l-5*d,Y(n)+4*d);
+  g.textAlign='center';for(let T=0;T<=3;T+=0.5)g.fillText(T.toFixed(1),X(T),t+ph+14*d);g.fillText('torque N·m',l+pw/2,H-3*d);
+  g.save();g.translate(12*d,t+ph/2);g.rotate(-Math.PI/2);g.fillText('speed rpm',0,0);g.restore();
+  const cols={series:'--t-ser',shunt:'--t-shu',compound:'--t-cmp',pm:'--t-pm'};
+  for(const tp of['series','shunt','compound','pm']){g.strokeStyle=css(cols[tp]);g.lineWidth=(tp===M.type?3:1.4)*d;g.globalAlpha=tp===M.type?1:.55;g.beginPath();
+    for(let i=0;i<=120;i++){const T=0.02+i/120*2.98,n=steadyCurve(tp,T),x=X(T),y=Y(n);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+  g.globalAlpha=1;
+  const n=M.w*30/Math.PI;g.fillStyle=css('--hl');g.strokeStyle=css('--ink');g.lineWidth=1.5*d;g.beginPath();g.arc(X(clamp(M.TL+0.015,0,3)),Y(n),6*d,0,7);g.fill();g.stroke();
+  if(M.type==='series'){g.fillStyle=css('--bad');g.textAlign='left';g.font=`600 ${10*d}px "JetBrains Mono",monospace`;g.fillText('series: speed soars at light load',X(0.08),Y(15200))}
+}
+function motorText(){
+  const n=M.w*30/Math.PI;$('#oV').textContent=M.V.toFixed(1)+' V';$('#oL').textContent=M.TL.toFixed(2)+' N·m';
+  $('#rN').textContent=n>=WMAX*30/Math.PI*0.98?'>20000 rpm':Math.round(n)+' rpm';$('#rI').textContent=M.Ia.toFixed(1)+' A';$('#rE').textContent=M.Eb.toFixed(1)+' V';$('#rT').textContent=M.T.toFixed(2)+' N·m';
+  const ex=$('#mExplain');ex.classList.toggle('bad',M.over);
+  if(!M.over&&M.msg&&performance.now()-M.msgT<7000){ex.textContent=M.msg;return}
+  if(M.over){ex.textContent='Overspeed! A series motor with no load has nothing to limit its speed: its field weakens as current falls, so it speeds up further. In service it could burst the armature. Never run a series motor off load.';return}
+  if(M.V===0){ex.textContent='No supply, no armature current and no torque.';return}
+  const startI=M.V/Rtot(M.type);let s='';
+  if(n<200)s=`At standstill there is no back EMF, so the armature current is limited only by resistance: up to ${startI.toFixed(0)} A. This is why starting current is high. `;
+  s+={series:'Series: field current is the armature current, so torque rises roughly with I². This gives very high starting torque (engine starters, landing gear, flap actuators), but speed falls sharply with load. ',
+      shunt:'Shunt: the field is across the supply, so flux is constant. Speed stays almost constant as load changes (fans, pumps, instruments). ',
+      compound:'Compound: shunt and series fields together give good starting torque with a limited no-load speed. ',
+      pm:'Permanent magnet: constant flux like a shunt motor. It needs no field winding and reverses with supply polarity. '}[M.type];
+  s+=`Back EMF ${M.Eb.toFixed(1)} V opposes the ${M.V} V supply, so Ia = (V − Eb) / R = ${M.Ia.toFixed(1)} A.`;
+  ex.textContent=s;
+}
+$$('#typeSeg button').forEach(b=>b.onclick=()=>{M.type=b.dataset.t;$$('#typeSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#sV').oninput=e=>M.V=+e.target.value;$('#sL').oninput=e=>M.TL=+e.target.value;
+$('#revA').onclick=e=>{M.dirA*=-1;e.target.setAttribute('aria-pressed',M.dirA<0);M.w=0;flashRev()};
+$('#revS').onclick=e=>{M.dirS*=-1;e.target.setAttribute('aria-pressed',M.dirS<0);M.w=0;flashRev()};
+function flashRev(){
+  let t;
+  if(M.type==='pm')t=M.dirA*M.dirS<0?'PM motor: the magnets cannot reverse, so reversing the armature current (by supply polarity or armature leads) reverses the motor.':'PM motor: armature current is back to its original direction, so rotation is back to normal.';
+  else if(M.dirA<0&&M.dirS>0)t='Armature leads reversed: armature current reverses but the field does not, so the motor turns the other way.';
+  else if(M.dirA>0&&M.dirS<0)t='Supply polarity reversed: armature AND field current both reverse, so the force direction is unchanged and the motor turns the same way. To reverse a wound-field motor, reverse either the field or the armature, not both.';
+  else if(M.dirA<0&&M.dirS<0)t='Supply reversed and armature leads reversed: only the field current has reversed overall, so the motor turns the other way.';
+  else t='Normal connections.';
+  M.msg=t;M.msgT=performance.now();$('#mExplain').textContent=t}
+$('#restart').onclick=()=>{M.w=0};
+const playBtn=$('#play');function setPlay(v){M.play=v;playBtn.textContent=v?'Pause':'Play'}playBtn.onclick=()=>setPlay(!M.play);setPlay(M.play);
+
+/* ================= MYSTERY MOTOR ================= */
+const WIND={A:{lab:'Armature',ends:['A1','A2'],r:0.32},S:{lab:'Series field',ends:['S1','S2'],r:0.035},F:{lab:'Shunt field',ends:['F1','F2'],r:86}};
+const TYPES={pm:['A'],series:['A','S'],shunt:['A','F'],compound:['A','S','F']};
+let MM={type:'series',terms:[],sel:null,log:[],done:false};
+function mmNew(){const k=Object.keys(TYPES)[Math.floor(Math.random()*4)];const ends=[];TYPES[k].forEach(w=>WIND[w].ends.forEach(e=>ends.push({w,e})));
+  ends.sort(()=>Math.random()-.5);MM={type:k,terms:ends,sel:null,log:[],done:false,r:Object.fromEntries(TYPES[k].map(w=>[w,WIND[w].r*(0.95+Math.random()*0.1)]))};
+  $('#ohm').textContent='-- Ω';$('#ohmPair').textContent='Click a terminal for the red lead.';$('#mmRes').hidden=true;$$('#answer button').forEach(b=>b.className='');mmDraw();mmLog()}
+function mmDraw(reveal){
+  const n=MM.terms.length,w=Math.max(300,n*70+40);let s=`<svg viewBox="0 0 ${w} 190" role="img" aria-label="Motor terminal block with ${n} unmarked terminals">
+   <rect x="10" y="40" width="${w-20}" height="80" rx="8" fill="var(--carbon)"/><text x="${w/2}" y="28" text-anchor="middle" font-family="var(--f-mono)" font-size="11" fill="var(--muted)">terminal block · markings worn</text>`;
+  MM.terms.forEach((t,i)=>{const x=40+i*((w-80)/Math.max(1,n-1));const sel=MM.sel===i;
+    s+=`<g class="term" data-i="${i}" role="button" aria-label="Terminal ${i+1}"><circle cx="${x}" cy="80" r="16" fill="var(--brass)" stroke="${sel?'var(--accent)':'var(--ink)'}" stroke-width="${sel?4:1.5}"/><circle cx="${x}" cy="80" r="5" fill="var(--steel-d)"/><text x="${x}" y="142" text-anchor="middle" font-family="var(--f-mono)" font-size="13" font-weight="600" fill="var(--ink)">${i+1}</text>
+      ${reveal?`<text x="${x}" y="162" text-anchor="middle" font-family="var(--f-mono)" font-size="12" font-weight="600" fill="var(--accent)">${t.e}</text>`:''}</g>`});
+  if(reveal){const pos={};MM.terms.forEach((t,i)=>{(pos[t.w]=pos[t.w]||[]).push(40+i*((w-80)/Math.max(1,n-1)))});
+    Object.entries(pos).forEach(([wd,[a,b]],k)=>{const y=172+k*0;s+=`<path d="M${a} 96 V${110+k*6} H${b} V96" stroke="${wd==='A'?'var(--accent)':wd==='S'?'var(--t-ser)':'var(--t-cmp)'}" stroke-width="2.5" fill="none" opacity=".8"/>`})}
+  s+=`</svg>`;$('#tbBox').innerHTML=s;
+  $$('#tbBox .term').forEach(t=>t.onclick=()=>mmClick(+t.dataset.i));
+}
+function mmClick(i){
+  if(MM.sel===null){MM.sel=i;$('#ohmPair').textContent=`Red lead on ${i+1}. Click another terminal for the black lead.`;mmDraw(MM.done);return}
+  if(MM.sel===i){MM.sel=null;mmDraw(MM.done);return}
+  const a=MM.terms[MM.sel],b=MM.terms[i],pair=[MM.sel+1,i+1].sort((x,y)=>x-y).join('–');
+  let r=null;if(a.w===b.w)r=MM.r[a.w];
+  const txt=r===null?'OL':r<1?r.toFixed(3)+' Ω':r.toFixed(1)+' Ω';$('#ohm').textContent=txt;
+  const mean=r===null?'Not the same winding':r<0.1?'Very low: series field':r<1?'Low: armature (through brushes)':'High: shunt field';
+  if(!MM.log.find(x=>x.p===pair))MM.log.push({p:pair,t:txt,m:mean});
+  $('#ohmPair').textContent=`Measured ${pair}. Click a terminal for the red lead.`;MM.sel=null;mmDraw(MM.done);mmLog();
+}
+function mmLog(){$('#ohmLog').innerHTML=MM.log.length?MM.log.map(l=>`<tr><td>${l.p}</td><td>${l.t}</td><td>${l.m}</td></tr>`).join(''):'<tr><td colspan="3" class="hint">No measurements yet</td></tr>'}
+$$('#answer button').forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.a===MM.type;$$('#answer button').forEach(x=>x.className=x.dataset.a===MM.type?'right':x===b?'wrong':'');
+  MM.done=true;mmDraw(true);
+  const desc={pm:'two terminals only: the armature. The field comes from permanent magnets.',series:'an armature (about 0.3 Ω) and a very low-resistance series field (a few hundredths of an ohm, heavy wire, few turns).',shunt:'an armature (about 0.3 Ω) and a high-resistance shunt field (many turns of fine wire, tens of ohms).',compound:'an armature, a low-resistance series field and a high-resistance shunt field: six terminals.'}[MM.type];
+  const r=$('#mmRes');r.hidden=false;r.innerHTML=`<b>${ok?'Correct.':'Not quite.'}</b> This is a ${MM.type==='pm'?'permanent-magnet':MM.type} motor: ${desc} The terminal markings are now shown on the block.`;
+});
+$('#mmNew').onclick=mmNew;
+
+/* ================= PARTS / IPL ================= */
+const P={
+ yoke:{n:1,name:'Yoke (frame)',mat:'Steel',fn:'Holds the field poles and gives mechanical support. It is also the return path for magnetic flux.',chk:'Cracks, corrosion, loose pole screws, damaged mounting.'},
+ pole:{n:2,name:'Field poles & pole shoes',mat:'Laminated soft steel',fn:'Carry the field windings and spread the flux evenly across the air gap.',chk:'Pole screw security, rub marks on pole faces (worn bearings).'},
+ field:{n:3,name:'Field windings',mat:'Enamelled copper',fn:'Produce the main magnetic field. Series field: few turns of heavy wire. Shunt field: many turns of fine wire. Split-field motors have two series windings for reversing.',chk:'Continuity and resistance against the manual, insulation to frame, burnt insulation.'},
+ core:{n:4,name:'Armature core',mat:'Laminated silicon steel',fn:'Carries the armature conductors in its slots and gives a low-reluctance flux path. Laminations reduce eddy-current loss.',chk:'Rub marks, loose laminations, slot damage.'},
+ arm:{n:5,name:'Armature winding',mat:'Copper conductors, slot insulation',fn:'Current-carrying conductors in the field. The force on them (Fleming’s left-hand rule) produces torque.',chk:'Burn marks, thrown solder, open or shorted coils (bar-to-bar), insulation to frame.'},
+ comm:{n:6,name:'Commutator',mat:'Copper bars insulated with mica',fn:'Reverses the current in each armature coil as it passes the neutral axis, so torque is always in the same direction.',chk:'Glazing, pitting, burnt bars, high mica, out-of-round. Clean with a commutator stone, never emery cloth.'},
+ brush:{n:7,name:'Brushes',mat:'Carbon / graphite',fn:'Sliding contacts that feed current into the commutator.',chk:'Length against minimum, chipping, free movement, pigtail security.'},
+ holder:{n:8,name:'Brush holders & springs',mat:'Brass holders, spring steel springs',fn:'Hold the brushes in position and press them on the commutator with the correct pressure.',chk:'Spring tension, cracked holders, carbon dust build-up.'},
+ band:{n:9,name:'Brush cover band',mat:'Aluminium or steel strip',fn:'Covers the brush inspection openings.',chk:'Dents, clamp screw, correct fitting.'},
+ def:{n:10,name:'Drive-end frame (mounting flange)',mat:'Aluminium alloy',fn:'Mounts the motor to the actuator or gearbox and carries the drive-end bearing.',chk:'Cracks at flange and bolt holes, bearing housing wear.'},
+ cef:{n:11,name:'Commutator-end frame',mat:'Aluminium alloy',fn:'Closes the commutator end, carries the second bearing and often the brush gear.',chk:'Cracks, bearing housing wear.'},
+ brg:{n:12,name:'Bearings',mat:'Ball bearings, hardened steel',fn:'Support the armature shaft at each end with minimum friction.',chk:'Rough or notchy rotation, radial play, discolouration, grease leakage.'},
+ fan:{n:13,name:'Cooling fan',mat:'Aluminium alloy or plastic',fn:'Draws cooling air through the motor.',chk:'Cracked or bent blades, security on the shaft.'},
+ shaft:{n:14,name:'Output shaft',mat:'Alloy steel',fn:'Delivers torque to the load through a key, spline or pinion.',chk:'Spline or keyway wear, straightness, seal surface.'},
+ term:{n:15,name:'Terminal block (A, F, S, E)',mat:'Insulating moulding with brass studs',fn:'External connections: A = armature, F = shunt field, S = series field, E = earth / negative.',chk:'Burning or tracking, cracks, stud tightness, legible markings.'},
+ bolt:{n:16,name:'Through-bolts',mat:'Steel',fn:'Clamp the end frames to the yoke.',chk:'Thread condition, correct torque on reassembly.'},
+ plate:{n:17,name:'Nameplate',mat:'Aluminium plate',fn:'Voltage, current, power, speed, duty rating, type, part and serial number. Recorded at step 1.',chk:'Legible and secure.'}
+};
+const ORDER=Object.keys(P);
+const fig=$('#fig');let mode='explore';
+function info(k){const p=P[k];$$('.fig .part').forEach(e=>e.classList.toggle('sel',e.dataset.part===k));
+  $('#info').innerHTML=`<div class="eyebrow">Item ${p.n}</div><div class="nm">${p.name}</div><dl><div><dt>Material</dt><dd>${p.mat}</dd></div><div><dt>Function</dt><dd>${p.fn}</dd></div><div><dt>Inspect for</dt><dd>${p.chk}</dd></div></dl>`}
+function infoDefault(){$('#info').innerHTML=`<div class="eyebrow">How to use</div><div class="nm">Click any part</div><p class="hint" style="margin:0">Use <b>Next step</b> to strip the motor down in task-card order, then switch to <b>Find the part</b> to test yourself.</p>`}
+$('#iplList').innerHTML=ORDER.map(k=>`<li data-k="${k}"><b>${P[k].n}</b>${P[k].name}</li>`).join('');
+$$('#iplList li').forEach(li=>li.onclick=()=>{if(mode==='explore')info(li.dataset.k)});
+$('#balBtn').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);fig.classList.toggle('nobal',!on)};
+const STEPS=[
+ ['Motor on the bench, supply isolated and tagged. Press Next step to begin.',[]],
+ ['Record nameplate details (voltage, current, power, rpm, type).',['plate']],
+ ['Identify external terminals (A, F, S) and measure resistance between them to identify field type: series field low resistance, shunt field high resistance. Try the mystery motor above.',['term']],
+ ['Remove brush cover; lift and mark brushes.',['band','brush']],
+ ['Mark end frames; remove through-bolts and withdraw armature.',['bolt','def','cef']],
+ ['Identify and inspect: yoke, field poles, field windings, armature core, armature windings, commutator, brushes, brush springs and holders, bearings.',['yoke','pole','field','core','arm','comm','holder','brg']],
+ ['Measure brush length and compare with minimum wear limit.',['brush']],
+ ['Check armature for open/short (bar-to-bar resistance) and insulation to frame.',['arm','comm']],
+ ['Check field windings for continuity and insulation.',['field']],
+ ['Prepare a labelled sketch of the motor. Item numbers are switched on.',[]],
+ ['Reassemble and check free rotation.',['bolt','shaft']]
+];
+let step=0;
+$('#stDots').innerHTML=STEPS.slice(1).map(()=>'<span></span>').join('');
+function applyStep(){
+  const open=step>=3&&step<10,out=step>=4&&step<10;
+  $('#bandT').style.transform=open?'translate(0px,-58px)':'';$('#bandB').style.transform=open?'translate(0px,58px)':'';$('#bandT').style.opacity=$('#bandB').style.opacity=open?.35:1;
+  $('#brushT').style.transform=open?'translate(0px,-22px)':'';$('#brushB').style.transform=open?'translate(0px,22px)':'';
+  $('#marks').classList.toggle('on',step>=4);
+  $('#bolts').style.transform=out?'translate(260px,0px)':'';$('#bolts').style.opacity=out?0:1;
+  $('#armasm').style.transform=out?'translate(-195px,0px)':'';
+  $$('.fig .part').forEach(e=>e.classList.toggle('hl',STEPS[step][1].includes(e.dataset.part)));
+  if(step===9){fig.classList.remove('nobal');$('#balBtn').setAttribute('aria-pressed',true)}
+  $('#stNum').textContent=step===0?'Ready':`Step ${step} of 10`;$('#stText').textContent=STEPS[step][0];
+  $$('#stDots span').forEach((s,i)=>s.classList.toggle('on',i<step));
+  $('#stPrev').disabled=step===0;$('#stNext').disabled=step===10;
+  const first=STEPS[step][1][0];if(first&&mode==='explore')info(first);
+}
+$('#stNext').onclick=()=>{step=Math.min(10,step+1);applyStep()};
+$('#stPrev').onclick=()=>{step=Math.max(0,step-1);applyStep()};
+$('#stReset').onclick=()=>{step=0;applyStep();infoDefault()};
+let fq=[],fi=0,fs=0,fLock=false;
+function startFind(){fq=[...ORDER].sort(()=>Math.random()-.5).slice(0,8);fi=0;fs=0;nextFind();$('#fAgain').hidden=true}
+function nextFind(){$('#fRound').textContent=fi+1;$('#fPrompt').textContent=P[fq[fi]].name;$('#fMsg').textContent='Click it on the figure.';$('#fScore').textContent='Score '+fs}
+function setMode(m){mode=m;$('#modeE').setAttribute('aria-pressed',m==='explore');$('#modeF').setAttribute('aria-pressed',m==='find');
+  $('#findBox').hidden=m!=='find';$('#info').hidden=m==='find';fig.classList.toggle('nobal',m==='find'||$('#balBtn').getAttribute('aria-pressed')!=='true');
+  if(m==='find'){step=0;applyStep();$$('.fig .part').forEach(e=>e.classList.remove('hl','sel'));startFind()}else{$$('.fig .part').forEach(e=>e.classList.remove('sel'));infoDefault()}}
+$('#modeE').onclick=()=>setMode('explore');$('#modeF').onclick=()=>setMode('find');$('#fAgain').onclick=startFind;
+$$('.fig .part').forEach(el=>el.addEventListener('click',async()=>{
+  const k=el.dataset.part;if(mode==='explore'){info(k);return}
+  if(fLock||fi>=fq.length)return;fLock=true;const target=fq[fi],ok=k===target;
+  $$(`.fig .part[data-part="${k}"]`).forEach(e=>e.classList.add(ok?'good':'badc'));
+  if(ok){fs++;$('#fMsg').textContent='Correct.'}else{$('#fMsg').textContent=`That is the ${P[k].name.toLowerCase()}. The correct part is outlined.`;$$(`.fig .part[data-part="${target}"]`).forEach(e=>e.classList.add('good'))}
+  $('#fScore').textContent='Score '+fs;await sleep(ok?700:1500);$$('.fig .part').forEach(e=>e.classList.remove('good','badc'));
+  fi++;fLock=false;if(fi<fq.length)nextFind();else{$('#fPrompt').textContent=`Finished: ${fs} / ${fq.length}`;$('#fMsg').textContent=fs===8?'All parts identified.':'Switch to Explore to review the ones you missed.';$('#fAgain').hidden=false}
+}));
+
+/* ================= BRUSH ================= */
+function brush(){const L=+$('#sBL').value,px=7,base=176,top=base-L*px,minY=base-9*px;$('#oBL').textContent=L.toFixed(1)+' mm';
+  let sp='';const n=7,y0=26,y1=top-2,h=(y1-y0)/n;for(let i=0;i<=n;i++)sp+=`${i?'L':'M'}${i%2?100:70} ${y0+h*i} `;
+  $('#brushSvg').innerHTML=`<path d="M20 196 Q85 170 150 196 L150 210 L20 210 Z" fill="url(#bars)" stroke="var(--ink)"/>
+   <rect x="52" y="20" width="66" height="160" fill="none" stroke="var(--steel-d)" stroke-width="4"/><path d="${sp}" fill="none" stroke="var(--steel-d)" stroke-width="2"/>
+   <rect x="58" y="${top}" width="54" height="${L*px}" fill="var(--carbon)" stroke="var(--ink)"/>
+   <line x1="40" x2="130" y1="${minY}" y2="${minY}" stroke="var(--bad)" stroke-width="2" stroke-dasharray="5 3"/><text x="132" y="${minY+4}" font-family="var(--f-mono)" font-size="10" fill="var(--bad)">min</text>
+   <line x1="30" x2="30" y1="${top}" y2="${base}" stroke="var(--accent)" stroke-width="1.5"/>`;
+  const v=L<9?['bad','U/S: replace brush','Below minimum. Replace all brushes as a set and bed them in.']:L<11?['mid','Serviceable, near limit','Within limits but close to minimum. Record it.']:['ok','Serviceable','Brush length is within limits.'];
+  $('#vBL').innerHTML=`<span class="chip ${v[0]}">${v[1]}</span><span>${v[2]}</span>`}
+$('#sBL').oninput=brush;
+
+/* ================= COMMUTATOR ================= */
+const CM=[['Normal film','ok','Serviceable','Even chocolate-brown film on all bars. Normal running surface: leave it.'],['Glazed','mid','Clean','Mirror-bright bars from light load or the wrong brush grade. Clean lightly with a commutator stone, never emery cloth.'],['Pitted / burnt','bad','U/S','Burn marks from heavy sparking. Skim the commutator and find the cause.'],['High mica','mid','Undercut','Mica stands above worn copper and lifts the brushes. Undercut the mica.'],['Two burnt bars','bad','U/S','Burnt bars about 180° apart suggest an open armature coil. Confirm with a bar-to-bar test.']];
+let cmSel=0;$('#conds').innerHTML=CM.map((c,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${c[0]}</button>`).join('');
+$$('#conds button').forEach(b=>b.onclick=()=>{cmSel=+b.dataset.i;$$('#conds button').forEach(x=>x.setAttribute('aria-pressed',x===b));comm()});
+function comm(){const c=CM[cmSel];let bars='';for(let i=0;i<12;i++){const x=26+i*18.5;let fill=cmSel===0||cmSel===4?'#7a4a2a':'var(--copper)';if(cmSel===4&&(i===3||i===9))fill='#1d1410';if(cmSel===3)fill='var(--copper-2)';
+  bars+=`<rect x="${x}" y="${cmSel===3?30:24}" width="17" height="${cmSel===3?64:70}" fill="${fill}"/><rect x="${x+17}" y="${cmSel===3?20:24}" width="1.5" height="${cmSel===3?80:70}" fill="var(--mica)"/>`;
+  if(cmSel===1)bars+=`<path d="M${x+3} 30 l8 50" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>`;
+  if(cmSel===2)for(let j=0;j<3;j++)bars+=`<circle cx="${x+4+((i*7+j*5)%10)}" cy="${34+((i*13+j*19)%52)}" r="${1.5+((i+j)%3)}" fill="#2a1a10"/>`}
+  $('#commSvg').innerHTML=`<rect x="20" y="16" width="226" height="86" rx="6" fill="var(--steel-d)"/>${bars}`;
+  $('#vCM').innerHTML=`<div class="verdict"><span class="chip ${c[1]}">${c[2]}</span><b>${c[0]}</b></div><div>${c[3]}</div>`}
+
+/* ================= BAR-TO-BAR ================= */
+let fault=0,ftype='open',tested=new Set();
+function newArm(){fault=Math.floor(Math.random()*12);ftype=Math.random()<.6?'open':'short';tested=new Set();$('#dmm').textContent='-- Ω';$('#vBB').innerHTML='';bbDraw(-1)}
+function wedge(a0,a1,r0,r1){const p=(r,a)=>`${(r*Math.cos(a)).toFixed(2)} ${(r*Math.sin(a)).toFixed(2)}`;return `M${p(r0,a0)} L${p(r1,a0)} A${r1} ${r1} 0 0 1 ${p(r1,a1)} L${p(r0,a1)} A${r0} ${r0} 0 0 0 ${p(r0,a0)}Z`}
+function bbDraw(sel){let s='';const stp=2*Math.PI/12;
+  for(let i=0;i<12;i++){const a0=-Math.PI/2+i*stp+.03,a1=a0+stp-.06,on=i===sel||(sel>=0&&i===(sel+1)%12);
+    s+=`<path data-i="${i}" d="${wedge(a0,a1,48,90)}" fill="${on?'var(--hl)':tested.has(i)?'var(--copper-2)':'var(--copper)'}" stroke="var(--ink)" stroke-width=".6"/>`;
+    const am=a0+stp/2-.03;s+=`<text x="${(100*Math.cos(am)).toFixed(1)}" y="${(100*Math.sin(am)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="var(--f-mono)" font-size="10" fill="var(--muted)">${i+1}</text>`}
+  s+=`<circle r="44" fill="var(--steel)"/><circle r="10" fill="var(--steel-d)"/>`;$('#bbSvg').innerHTML=s;$$('#bbSvg path').forEach(p=>p.onclick=()=>measure(+p.dataset.i))}
+function measure(i){tested.add(i);bbDraw(i);const j=(i+1)%12;$('#bbPair').textContent=`Probes on bars ${i+1} and ${j+1}`;
+  if(i===fault){$('#dmm').textContent=ftype==='open'?'OL':'0.000 Ω';$('#vBB').innerHTML=`<span class="chip bad">Fault found</span><span>${ftype==='open'?'Open coil':'Shorted coil'} between bars ${i+1} and ${j+1} after ${tested.size} test${tested.size>1?'s':''}. Armature U/S.</span>`}
+  else{$('#dmm').textContent=(0.031+((i*37)%5)*0.001).toFixed(3)+' Ω';if(!$('#vBB').innerHTML.includes('Fault'))$('#vBB').innerHTML=`<span class="chip ok">Normal</span><span>${tested.size} of 12 pairs tested.</span>`}}
+$('#bbNew').onclick=newArm;
+
+/* ================= MEGGER ================= */
+const IRT=[['Field winding to frame',150],['Armature winding to frame',0.7],['Brush gear to frame',45]];let irK=0;
+const irFrom=s=>parseFloat((0.05*Math.pow(200/0.05,s/1000)).toPrecision(2)),irTo=v=>Math.round(1000*Math.log(v/0.05)/Math.log(200/0.05));
+function ir(){const v=irFrom(+$('#sIR').value),txt=v>=1?String(v):v.toFixed(2);$('#oIR').textContent=txt+' MΩ';
+  const fr=x=>Math.log(x/0.05)/Math.log(200/0.05),cx=130,cy=120,R=96,ang=Math.PI*(1-fr(v));let ticks='';
+  [[0.05,'0'],[0.5,'0.5'],[2,'2'],[10,'10'],[50,'50'],[200,'∞']].forEach(([m,l])=>{const a=Math.PI*(1-fr(m));ticks+=`<line x1="${cx+Math.cos(a)*(R-8)}" y1="${cy-Math.sin(a)*(R-8)}" x2="${cx+Math.cos(a)*R}" y2="${cy-Math.sin(a)*R}" stroke="var(--ink)" stroke-width="1.5"/><text x="${cx+Math.cos(a)*(R+10)}" y="${cy-Math.sin(a)*(R+10)+3}" text-anchor="middle" font-family="var(--f-mono)" font-size="9" fill="var(--muted)">${l}</text>`});
+  const aM=Math.PI*(1-fr(2));
+  $('#irSvg').innerHTML=`<path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+Math.cos(aM)*R} ${cy-Math.sin(aM)*R}" fill="none" stroke="var(--bad)" stroke-width="6" stroke-opacity=".45"/><path d="M${cx+Math.cos(aM)*R} ${cy-Math.sin(aM)*R} A${R} ${R} 0 0 1 ${cx+R} ${cy}" fill="none" stroke="var(--ok)" stroke-width="6" stroke-opacity=".45"/>${ticks}
+   <line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ang)*(R-12)}" y2="${cy-Math.sin(ang)*(R-12)}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--ink)"/><text x="${cx}" y="${cy-30}" text-anchor="middle" font-family="var(--f-display)" font-weight="700" font-size="16" fill="var(--muted)">MΩ</text>`;
+  $('#vIR').innerHTML=v>=2?`<span class="chip ok">Pass</span><span>${IRT[irK][0]}: ${txt} MΩ, above the minimum.</span>`:`<span class="chip bad">Fail</span><span>${IRT[irK][0]}: ${txt} MΩ. Clean, dry out and retest; if still low the winding is U/S.</span>`}
+$$('#irSeg button').forEach(b=>b.onclick=()=>{irK=+b.dataset.k;$$('#irSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#sIR').value=irTo(IRT[irK][1]);ir()});$('#sIR').oninput=ir;
+
+/* ================= BEARINGS ================= */
+const BC=[{k:'good',play:0.018,spin:'Spins freely and smoothly and coasts down gradually. No noise or notchiness.'},{k:'rough',play:0.03,spin:'Feels rough and gritty, with a grinding noise. It stops quickly.'},{k:'notchy',play:0.022,spin:'Catches at regular points (notchy) as it turns: brinelled or damaged races.'},{k:'loose',play:0.12,spin:'Spins, but you can feel the shaft rock in the bearing.'}];
+let brg=[],bSel=0,bAng=0,bVel=0,bSpinT=0,bChecked=[{},{}];
+function brgNew(){brg=[BC[Math.random()<.5?0:1+Math.floor(Math.random()*3)],BC[Math.random()<.5?0:1+Math.floor(Math.random()*3)]];bChecked=[{},{}];bSel=0;$$('#brgSeg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b==='0'));brgUI();brgDraw(0)}
+function brgDraw(play){const balls=Array.from({length:9},(_,i)=>{const a=bAng+i*2*Math.PI/9;return`<circle cx="${(80+Math.cos(a)*38).toFixed(1)}" cy="${(75+Math.sin(a)*38).toFixed(1)}" r="8" fill="var(--steel)" stroke="var(--ink)"/>`}).join('');
+  const p=play||0,needle=-60+clamp(p/0.15,0,1)*240;
+  $('#brgSvg').innerHTML=`<circle cx="80" cy="75" r="58" fill="var(--steel-d)" stroke="var(--ink)"/><circle cx="80" cy="75" r="48" fill="var(--panel)"/>${balls}<circle cx="80" cy="75" r="28" fill="var(--steel)" stroke="var(--ink)"/><circle cx="80" cy="75" r="12" fill="var(--panel-2)" stroke="var(--ink)"/>
+   <line x1="80" y1="75" x2="${80+Math.cos(bAng)*26}" y2="${75+Math.sin(bAng)*26}" stroke="var(--bad)" stroke-width="3"/>
+   <text x="80" y="146" text-anchor="middle" font-family="var(--f-mono)" font-size="10" fill="var(--muted)">${bSel?'Commutator':'Drive'}-end bearing</text>
+   <circle cx="230" cy="70" r="48" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>${Array.from({length:16},(_,i)=>{const a=(i/16)*2*Math.PI;return`<line x1="${230+Math.cos(a)*40}" y1="${70+Math.sin(a)*40}" x2="${230+Math.cos(a)*46}" y2="${70+Math.sin(a)*46}" stroke="var(--ink)" stroke-width="${i%4?1:2}"/>`}).join('')}
+   <line x1="230" y1="70" x2="${230+Math.sin(needle*Math.PI/180)*38}" y2="${70-Math.cos(needle*Math.PI/180)*38}" stroke="var(--bad)" stroke-width="2.5" style="transition:all .5s"/><circle cx="230" cy="70" r="4" fill="var(--ink)"/>
+   <text x="230" y="134" text-anchor="middle" font-family="var(--f-mono)" font-size="11" font-weight="600" fill="var(--ink)">${play!=null&&play>0?play.toFixed(3)+' mm':'dial indicator'}</text>`}
+function brgUI(){const c=bChecked[bSel];const parts=[];if(c.spin)parts.push('<b>Spin:</b> '+brg[bSel].spin);if(c.play)parts.push(`<b>Radial play:</b> ${brg[bSel].play.toFixed(3)} mm (example limit 0.05 mm).`);
+  $('#brgObs').innerHTML=parts.length?parts.join('<br>'):'Spin the bearing by hand and feel for roughness, then check radial play with a dial indicator.';$('#brgRes').innerHTML='';$$('#brgAns button').forEach(b=>b.className='')}
+$$('#brgSeg button').forEach(b=>b.onclick=()=>{bSel=+b.dataset.b;$$('#brgSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));brgUI();brgDraw(bChecked[bSel].play?brg[bSel].play:0)});
+$('#spin').onclick=()=>{bChecked[bSel].spin=true;const k=brg[bSel].k;bVel=k==='good'?14:k==='loose'?11:6;bSpinT=0;brgUI()};
+$('#play2').onclick=()=>{bChecked[bSel].play=true;brgDraw(brg[bSel].play);brgUI()};
+$$('#brgAns button').forEach(b=>b.onclick=()=>{const c=bChecked[bSel];if(!c.spin||!c.play){$('#brgRes').innerHTML='<span class="chip mid">Check first</span><span>Do both the spin test and the radial play check before deciding.</span>';return}
+  const good=brg[bSel].k==='good',ok=(b.dataset.v==='s')===good;$$('#brgAns button').forEach(x=>x.className=(x.dataset.v==='s')===good?'right':x===b?'wrong':'');
+  $('#brgRes').innerHTML=`<span class="chip ${ok?'ok':'bad'}">${ok?'Correct':'Not quite'}</span><span>${good?'This bearing is serviceable.':brg[bSel].k==='loose'?'Radial play is over the limit: replace the bearing.':'Roughness or notchiness means a damaged bearing: replace it.'}</span>`});
+$('#brgNew').onclick=brgNew;
+function brgAnim(dt){if(bVel<=0.01)return;const k=brg[bSel].k;bSpinT+=dt;let dec=k==='good'?2.5:k==='loose'?4:9;bVel=Math.max(0,bVel-dec*dt);
+  let v=bVel;if(k==='notchy')v*=0.4+0.6*Math.abs(Math.sin(bAng*4.5));if(k==='rough')v*=0.75+0.25*Math.random();bAng+=v*dt;brgDraw(bChecked[bSel].play?brg[bSel].play:0)}
+
+/* ================= RECORD ================= */
+const rec={};
+$('#recBody').innerHTML=ORDER.map(k=>`<tr><td class="n">${P[k].n}</td><td>${P[k].name}</td><td class="hint">${P[k].fn.split('. ')[0]}.</td><td><span class="sus" data-k="${k}"><button class="s" aria-pressed="false">S</button><button class="u" aria-pressed="false">U/S</button></span></td></tr>`).join('');
+$$('.sus').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.classList.contains('s')?'s':'u',k=g.dataset.k;rec[k]=rec[k]===v?null:v;
+  g.querySelector('.s').setAttribute('aria-pressed',rec[k]==='s');g.querySelector('.u').setAttribute('aria-pressed',rec[k]==='u');
+  const done=Object.values(rec).filter(Boolean).length,us=Object.values(rec).filter(x=>x==='u').length;const c=$('#recSum');c.textContent=`${done} of ${ORDER.length} inspected`+(us?` · ${us} U/S`:'');c.className='chip '+(us?'bad':done===ORDER.length?'ok':'n')}));
+
+/* ================= QUIZ ================= */
+const QZ=[
+ ['In Fleming’s left-hand rule, the thumb shows:',['Field','Current','Motion (force)','Voltage'],2,'First finger = Field, seCond finger = Current, thuMb = Motion.'],
+ ['Why must a series motor never be run without load?',['It will not start','Its speed can rise without limit and the armature can burst','It draws no current','It reverses'],1,'At light load, current and therefore flux fall, so speed rises further.'],
+ ['V = 28 V, back EMF = 25 V, Ra = 0.15 Ω. What is the armature current?',['186 A','20 A','166 A','3 A'],1,'Ia = (V − Eb) / Ra = 3 / 0.15 = 20 A.'],
+ ['A field winding measures 86 Ω between its ends. It is most likely a:',['Series field','Shunt field','Armature','Commutator'],1,'Shunt fields have many turns of fine wire, so high resistance. Series fields measure a small fraction of an ohm.'],
+ ['Which motor type is used for engine starters?',['Shunt','Series','Permanent magnet','Induction'],1,'Series motors give very high starting torque.'],
+ ['Why is starting current high in a DC motor?',['Field is strongest','There is no back EMF at standstill','Brushes are cold','Commutator is clean'],1,'At zero speed Eb = 0, so only the small armature resistance limits current.'],
+ ['Reversing the supply polarity of a shunt motor will:',['Reverse rotation','Not change rotation','Stop the motor','Double the speed'],1,'Both field and armature current reverse, so the force direction is unchanged. Reverse either the field or the armature, not both.']
+];
+let score=0,ans=0;
+$('#quiz').innerHTML=QZ.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><p class="fb" hidden></p></div>`).join('');
+$$('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.dataset.done)return;q.dataset.done=1;ans++;const d=QZ[+q.dataset.i],ok=+b.dataset.j===d[2];if(ok)score++;
+  b.classList.add(ok?'right':'wrong');q.querySelectorAll('button')[d[2]].classList.add('right');const fb=q.querySelector('.fb');fb.hidden=false;fb.textContent=(ok?'Correct. ':'Not quite. ')+d[3];
+  $('#score').textContent=`${score} / ${QZ.length}`+(ans===QZ.length?(score===QZ.length?' · Excellent':' · Review and retry'):'')}));
+
+/* ================= BOOT ================= */
+mmNew();applyStep();infoDefault();brush();comm();newArm();$('#sIR').value=irTo(IRT[0][1]);ir();brgNew();
+let last=performance.now(),tt=0;
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  for(let i=0;i<10;i++)motorStep(dt/10);
+  if(M.play)M.th+=dt*M.w*0.004*(M.rot||1);
+  drawXS();tt+=dt;if(tt>0.15){tt=0;drawST();motorText()}
+  brgAnim(dt);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>

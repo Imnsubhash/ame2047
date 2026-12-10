@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 3.7: Resistance / Resistor | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 3.7: Resistance / Resistor</h1>
+  <p>DGCA AME Module 3 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m3-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=3" style="color:#fff">Module 3</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 70 old DGCA questions on Resistance / Resistor, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "3.7-1", "name": "Factors affecting resistance & resistivity", "car": "CAR 66-3.7", "qs": [{"q": "A component is required to give a negative temperature coefficient value. It is likely to be made of", "o": ["carbon", "aluminium", "copper"], "a": 0, "l": "L1", "e": "Carbon has a negative temperature coefficient: its resistance falls as temperature rises. Copper and aluminium have positive coefficients."}, {"q": "Copper is an inferior conductor to aluminum when comparing", "o": ["weight for weight", "load for load", "CSA with CSA"], "a": 0, "l": "L1", "e": "Aluminium is lighter, so weight for weight it conducts better than copper. For the same cross-sectional area, copper is the better conductor."}, {"q": "The resistance to electrical flow in a wire depends on", "o": ["the diameter, length, material of wire and temperature", "the material only - copper or aluminum", "the length and material of the wire only"], "a": 0, "l": "L1", "e": "R = ρL/A: resistance depends on the material (resistivity), length, cross-sectional area (diameter) and temperature."}, {"q": "In a wire wound resistor the length of wire is increased by four times and its cross sectional area is doubled. The resistance value is effectively", "o": ["increased eight times", "decreased by half", "doubled"], "a": 2, "l": "L2", "e": "R = ρL/A. Four times the length multiplies R by 4 and twice the area divides it by 2, so R doubles."}, {"q": "In general, increasing the cross sectional area of an electrical cable", "o": ["enables it to carry more current", "enables it to carry more voltage", "increases its resistance"], "a": 0, "l": "L1", "e": "A larger cross-sectional area lowers resistance and heating, so the cable can carry more current safely."}, {"q": "If the cross-sectional area of a conductor is doubled, with voltage constant, the current will", "o": ["halve", "double", "remain constant"], "a": 1, "l": "L2", "e": "Doubling the area halves the resistance (R = ρL/A), so with the same voltage the current doubles."}, {"q": "Which of these will cause the resistance of a conductor to decrease?", "o": ["Decrease the length or the cross-sectional area", "Decrease the length or increase the cross-sectional area", "Increase the length or decrease the cross-sectional area"], "a": 1, "l": "L1", "e": "R = ρL/A: resistance falls if the length is reduced or the cross-sectional area is increased."}, {"q": "If a length of wire is cut in half and the two halves connected in parallel the resistance is”", "o": ["The same as the original", "Half the original", "Quarter of the original"], "a": 2, "l": "L2", "e": "Each half has resistance R/2. Two R/2 in parallel give (R/2) ÷ 2 = R/4, a quarter of the original."}, {"q": "Which wave form is stepped positive and negative with unequal length sides?", "o": ["Trapezoidal wave", "Rectangular wave", "Saw tooth wave"], "a": 1, "l": "L1", "e": "A rectangular wave switches between positive and negative levels (stepped edges), with the two parts lasting different lengths of time. A square wave has equal halves."}, {"q": "What happens to the resistance of a copper conductor when the temperature increases?", "o": ["It increases", "It decreases", "It remains the same"], "a": 0, "l": "L1", "e": "Copper has a positive temperature coefficient: as it heats, atomic vibration increases and obstructs electron flow, so resistance rises."}, {"q": "A material with a high value of resistivity", "o": ["will be a good conductor if kept cold", "will not allow a current to flow through it", "would not be suitable as a conductor"], "a": 2, "l": "L1", "e": "High resistivity means high resistance for a given size, so the material would make a poor conductor (it may be useful for resistors or insulators)."}, {"q": "Resistance is", "o": ["Inversely proportional to the product of length and resistivity", "Inversely proportional to the cross sectional area", "Proportional to the cross sectional area"], "a": 1, "l": "L1", "e": "R = ρL/A, so resistance is directly proportional to length and resistivity and inversely proportional to cross-sectional area."}, {"q": "The factors which govern a materials resistance are", "o": ["length in inches Diameter in inches2 and resistivity in ohms/inch2", "length and cross sectional area in meters and resistivity in Siemens", "length in meters cross sectional area in meters2 and resistivity in ohm/meter"], "a": 2, "l": "L1", "e": "R = ρL/A, with length in metres, area in square metres and resistivity in ohm-metres (the option's \"ohm/meter\" is meant as ohm-metre)."}, {"q": "What is the SI unit of resistivity?", "o": ["Ohm metre", "Ohms/metre", "Ohms"], "a": 0, "l": "L1", "e": "From R = ρL/A, ρ = RA/L, so the unit of resistivity is Ω × m² ÷ m = ohm-metre (Ω·m)."}, {"q": "A 10 centimeter rod of specific resistance 0.5 and a cross sectional area of 1 centimeter, has a resistive value of", "o": ["5 Ω", "2 Ω", "1 Ω"], "a": 0, "l": "L2", "e": "R = ρL/A = 0.5 × 10 ÷ 1 = 5 Ω (using the units given)."}, {"q": "A 10M rod of specific resistance of 5ohm/M and a cross sectional area of 10cm has a resistance value of", "o": ["2000ohm", "1000ohm", "500ohm"], "a": 2, "l": "L2", "e": "R = ρL/A = 5 × 10 ÷ 0.1 = 500 Ω, taking the 10 cm area as 0.1 in the units of the question."}, {"q": "A component is required to have a positive temperature coefficient value. It is likely to be made of", "o": ["Carbon", "Silicon", "Copper"], "a": 2, "l": "L1", "e": "Metals such as copper have a positive temperature coefficient: resistance rises with temperature. Carbon and silicon have negative coefficients."}, {"q": "Carbon has a", "o": ["negative temperature coefficient", "positive temperature coefficient", "temperature coefficient of zero Page 44"], "a": 0, "l": "L1", "e": "Carbon has a negative temperature coefficient: its resistance decreases as temperature rises."}, {"q": "The 5th colored band on a resistor represents the", "o": ["tolerance", "multiplier", "reliability or temperature coefficient"], "a": 2, "l": "L1", "e": "On six-band (or some five-band) resistors the extra band after the tolerance shows reliability or the temperature coefficient."}, {"q": "Tungsten is a metal with a positive temperature coefficient. Other positive examples are.", "o": ["Carbon and Rubber", "copper and iron", "manganin and glass"], "a": 1, "l": "L1", "e": "Pure metals such as copper and iron have positive temperature coefficients. Carbon has a negative one; manganin is almost zero."}, {"q": "If the temperature of a pure metal is reduced to absolute zero, its resistance will be", "o": ["infinity", "practically zero", "unaffected"], "a": 1, "l": "L1", "e": "As temperature falls, atomic vibration falls and resistance drops. Near absolute zero a pure metal's resistance is practically zero (some become superconductors)."}]}, {"id": "3.7-2", "name": "Colour code, tolerance & preferred values", "car": "CAR 66-3.7", "qs": [{"q": "A 47K resistor has the following color code", "o": ["Yellow, Violet, Orange", "Orange, Violet, Red", "Red, Orange, Yellow"], "a": 0, "l": "L1", "e": "47 kΩ = 47 × 1,000: yellow (4), violet (7), orange (× 1,000)."}, {"q": "A 300 ohm resistor would have a colour code of", "o": ["orange, orange, brown", "orange, brown, black", "orange, black brown"], "a": 2, "l": "L1", "e": "300 Ω = 30 × 10: orange (3), black (0), brown (× 10)."}, {"q": "A 47kΩ/±1% resistor would have the colour code", "o": ["Yellow, violet, red, gold", "Yellow, violet, black, red, brown", "Yellow, violet, black, orange, brown"], "a": 1, "l": "L1", "e": "Five-band code: yellow (4), violet (7), black (0) gives 470, red multiplier (× 100) gives 47 kΩ, and brown tolerance is ±1%."}, {"q": "A resistor colour coded Brown, Red, Red, Silver the value is", "o": ["23Kohm", "1.2Kohm", "120Kohm"], "a": 1, "l": "L1", "e": "Brown (1), red (2), red (× 100) = 1,200 Ω = 1.2 kΩ, with silver tolerance ±10%."}, {"q": "If a resistor is too small or misshapen to fit the colour code bands, how else is it's value indicated?", "o": ["Dots", "Letter code", "Number code"], "a": 1, "l": "L1", "e": "Small or awkward resistors use a printed letter code (BS 1852), for example 4K7 for 4.7 kΩ, where the letter shows the multiplier and decimal point."}, {"q": "The resistance and tolerance for a resistor colour coded with yellow, violet, brown and gold bands is", "o": ["4.7KΩ ± 10%", "470 Ω ± 5%", "47Ω ± 5%"], "a": 1, "l": "L1", "e": "Yellow (4), violet (7), brown (× 10) = 470 Ω, and gold tolerance is ±5%."}, {"q": "What is the resistance and tolerance value of a resistor colour coded, yellow, Violet and brown", "o": ["4.7ohm 10%", "470ohm 20%", "47ohm 20%"], "a": 1, "l": "L1", "e": "Yellow (4), violet (7), brown (× 10) = 470 Ω. With no fourth band the tolerance is ±20%."}, {"q": "What is the resistance value of a resistor colour coded, yellow, violet, brown and brown?", "o": ["4.7K Ω", "470 Ω", "47 Ω"], "a": 1, "l": "L1", "e": "Yellow (4), violet (7), brown (× 10) = 470 Ω, and the fourth brown band is ±1% tolerance."}, {"q": "The dots are called, and indicate", "o": ["quadrature dots, points are 90o out of phase", "phasing dots, point that have the same polarity at the same moment in time", "phasing dots, point that have the opposite polarity at the same moment in time"], "a": 1, "l": "L1", "e": "Phasing (polarity) dots on a transformer show winding ends that have the same polarity at the same instant."}, {"q": "A resistor of value 68KQ ±1% may have the following coloured bands", "o": ["Blue Grey Yellow Brown", "Blue Grey Red Brown", "Blue Grey Black Red Brown"], "a": 2, "l": "L1", "e": "Five-band code: blue (6), grey (8), black (0) gives 680, red multiplier (× 100) gives 68 kΩ, and brown tolerance is ±1%."}, {"q": "A 2 Megohm resistor can be written", "o": ["M20F", "2M0F", "20MF"], "a": 1, "l": "L1", "e": "In the BS 1852 code the letter M (mega) marks the decimal point and the last letter is the tolerance (F = ±1%), so 2M0F = 2.0 MΩ ±1%."}, {"q": "The resistor in the following with a preferred value in the 20% range is", "o": ["36 Ω", "47 Ω", "520 Ω"], "a": 1, "l": "L1", "e": "The E6 (20%) preferred values are 10, 15, 22, 33, 47 and 68 (times powers of 10), so 47 Ω is a preferred value."}, {"q": "If 2 resistors, one red, yellow, black, gold and the other violet, blue, black, silver were replaced by a single resistor. Ignoring tolerance, what would the color coding be?", "o": ["Brown, black, brown", "Brown, black, black", "Black, brown, black"], "a": 0, "l": "L2", "e": "Red, yellow, black = 24 Ω and violet, blue, black = 76 Ω. In series 24 + 76 = 100 Ω, which is brown (1), black (0), brown (× 10)."}]}, {"id": "3.7-3", "name": "Resistors in series & parallel", "car": "CAR 66-3.7", "qs": [{"q": "What is the combined value of resistances of 4 ohm and 6 ohm connected in parallel?", "o": ["24 ohm", "2.4 ohm", "0.24 ohm"], "a": 1, "l": "L2", "e": "R = (4 × 6) ÷ (4 + 6) = 24 ÷ 10 = 2.4 Ω."}, {"q": "A circuit consists of 3 ohm, 5 ohm and 12 ohm resistors in series, the current flowing in the 5 ohm resistor is 10 amps. What is the applied voltage?", "o": ["100v", "10v", "200v"], "a": 2, "l": "L2", "e": "In series the current is 10 A everywhere and R = 3 + 5 + 12 = 20 Ω, so V = 10 × 20 = 200 V."}, {"q": "Six resistors each of 6 ohms would be", "o": ["36 ohms in parallel", "1 ohm in series", "1 ohm in parallel"], "a": 2, "l": "L2", "e": "n equal resistors in parallel give R/n = 6 ÷ 6 = 1 Ω. In series they would give 36 Ω."}, {"q": "In a parallel circuit containing resistors", "o": ["the voltage is the same in all parts of the circuit", "the sum of the voltage drops equals applied voltage", "resistance is determined by value of current flow"], "a": 0, "l": "L1", "e": "Each parallel branch is connected across the same two points, so the voltage is the same across every branch."}, {"q": "In a parallel network of resistors which are unequal the current is", "o": ["the same through all resistances", "highest through the highest R", "highest through the lowest R"], "a": 2, "l": "L1", "e": "Every branch has the same voltage, so by I = V/R the lowest resistance takes the highest current."}, {"q": "The formula for resistance in series is", "o": ["RT = R1 + R2 + R3...RN", "RT = R1 x R2 x R3...RN", "1/RT = 1/ (R1 x R2 x R3 ...RN)"], "a": 0, "l": "L1", "e": "Resistances in series add: RT = R1 + R2 + R3 + ... + Rn."}, {"q": "With a 4Ω and 2 Ω resistance In series across a 6 volt dc supply the current in", "o": ["both resistances is 1 amp", "the larger resistance is 113 amp", "the smaller resistance is 3 amps"], "a": 0, "l": "L2", "e": "Total R = 4 + 2 = 6 Ω, I = 6 V ÷ 6 Ω = 1 A, and the same current flows through both series resistors."}, {"q": "A circuit is made of two parallel paths, each having 10Ω resistor in series. The total circuit resistance is", "o": ["20 Ω", "10 Ω", "5 Ω"], "a": 2, "l": "L2", "e": "Each path has 10 Ω. Two equal paths in parallel give 10 ÷ 2 = 5 Ω."}, {"q": "If the resistance of a resistor which is in series with two other resistors is doubled", "o": ["the current in that resistance is doubled", "the current in that resistance is halved", "the volts drop across that resistor increases"], "a": 2, "l": "L1", "e": "Doubling one series resistance reduces the total current only a little, but that resistor now takes a larger share of the supply voltage, so its volt drop increases."}, {"q": "If a number of resistors are connected in parallel, the total resistance is", "o": ["the same as the lowest", "smaller than the lowest", "greater than the lowest"], "a": 1, "l": "L1", "e": "Adding parallel paths always gives the current more routes, so the total resistance is less than the smallest individual resistor."}, {"q": "If two equal resistors are connected in parallel draw a current of 5 amp from a 20 volt supply, each resistor is", "o": ["4ohm", "8ohm", "10ohm"], "a": 1, "l": "L2", "e": "Total R = 20 V ÷ 5 A = 4 Ω. Two equal resistors in parallel give R/2, so each is 8 Ω."}, {"q": "When two resistors are connected in series", "o": ["They must both have the same resistance value", "the voltage across each will be the same", "the current through each will be the same"], "a": 2, "l": "L1", "e": "In series there is only one path, so the same current flows through each resistor."}, {"q": "When resistors are in parallel the total current is equal to", "o": ["the current through one resistor", "the sum of the currents", "the reciprocal of all the currents"], "a": 1, "l": "L1", "e": "By Kirchhoff's current law the total current equals the sum of the branch currents."}, {"q": "When resistors are in parallel, the total resistance is", "o": ["smaller than the smallest resistor", "the sum of all the resistors", "larger than the smallest resistor"], "a": 0, "l": "L1", "e": "The total resistance of parallel resistors is always smaller than the smallest resistor."}, {"q": "Two resistors in parallel. If they are of unequal value it is true that", "o": ["The highest ohmic value takes the largest current", "The both ohmic values takes the same current", "The lowest ohmic value takes the largest current"], "a": 2, "l": "L1", "e": "Both have the same voltage across them, so by I = V/R the lower resistance takes the larger current."}, {"q": "Determine the current flowing through three resistors in series of values R1=30ohm R2=10ohm R3=8ohm when a voltage of 24V is applied?", "o": ["5A", "0.5A", "0.05A"], "a": 1, "l": "L2", "e": "Total R = 30 + 10 + 8 = 48 Ω, so I = 24 V ÷ 48 Ω = 0.5 A."}, {"q": "If an EMF (Electromotive Force) of 120V is applied to a circuit of three equal value resistors in series and a current of 2A flows, the value of total resistance is", "o": ["20ohm", "60ohm", "80ohm"], "a": 1, "l": "L2", "e": "Total R = V ÷ I = 120 V ÷ 2 A = 60 Ω."}, {"q": "The total resistance of three resistors in series of values R1=60ohm R2=20ohm R3=10ohm is", "o": ["90ohm", "48ohm", "6ohm"], "a": 0, "l": "L2", "e": "Series resistances add: 60 + 20 + 10 = 90 Ω."}, {"q": "If two resistors of 5 and 10 ohm respectively are connected in series and the current in the 5 ohm resistor is 1A. What is the current in the 10 ohm resistor?", "o": ["1/3 amp", "it cannot be found without knowing the applied voltage", "1 amp"], "a": 2, "l": "L1", "e": "In a series circuit the same current flows through every component, so the 10 Ω resistor also carries 1 A."}, {"q": "In a circuit containing three resistors of equal value connected in parallel, one resistor goes open circuit. The current in the other two resistors will", "o": ["increase", "decrease", "remain the same"], "a": 2, "l": "L1", "e": "Each parallel branch is connected straight across the supply, so the remaining resistors keep the same voltage and the same current. Only the total current falls."}, {"q": "Three resistors of equal value connected in parallel in a circuit. If one of the resistors becomes an open circuit, the current through the circuit will", "o": ["Stay the same", "Decrease", "Increase"], "a": 1, "l": "L1", "e": "Losing one parallel branch increases the total resistance, so the total circuit current decreases (by one third)."}, {"q": "In a circuit containing three resistors of equal value connected in series and one of the resistors short circuits, the effect is for the current in the other two resistors to", "o": ["increase", "remain the same", "decrease"], "a": 0, "l": "L1", "e": "A short-circuited resistor reduces the total resistance from 3R to 2R, so the current through the other two increases."}, {"q": "If 4 equal resistance conductors are connected in parallel their total resistance is", "o": ["half the resistance of one wire", "a quarter the of one wire", "an eighth of one wire"], "a": 1, "l": "L2", "e": "n equal resistances in parallel give R/n, so four in parallel give one quarter of one wire's resistance."}, {"q": "Total resistance in parallel for R1 and R2 is", "o": ["1/RT = (R1 x R2) ÷ (R1 + R2)", "RT = 1/R1 + 1/R2", "1/RT = 1/R1 + 1/R2"], "a": 2, "l": "L1", "e": "For resistors in parallel the reciprocals add: 1/RT = 1/R1 + 1/R2 (or RT = R1R2 ÷ (R1 + R2) for two)."}]}, {"id": "3.7-4", "name": "Potentiometers, rheostats & Wheatstone bridge", "car": "CAR 66-3.7", "qs": [{"q": "A potentiometer has", "o": ["Two terminals with ends connected across the voltage source", "three terminals with the ends connected across the voltage source", "three terminals in series with the load and voltage source"], "a": 1, "l": "L1", "e": "A potentiometer has three terminals: the two ends of the track go across the voltage source and the wiper gives a variable output voltage."}, {"q": "A potentiometer has which of the following properties?", "o": ["3 terminals", "preset values", "wire wound"], "a": 0, "l": "L1", "e": "A potentiometer is a three-terminal device: two fixed ends and a moving wiper."}, {"q": "A potentiometer is a", "o": ["3 terminal device used to vary voltage", "Terminal device used to vary current", "2 terminal device used to vary voltage"], "a": 0, "l": "L1", "e": "A potentiometer is a three-terminal voltage divider used to vary voltage. A rheostat uses two terminals to vary current."}, {"q": "A potentiometer varies", "o": ["voltage", "current", "resistance"], "a": 0, "l": "L1", "e": "Connected as a voltage divider, a potentiometer varies the output voltage taken from its wiper."}, {"q": "Potentiometers are used as a", "o": ["variable voltage source", "variable resistor", "variable current source"], "a": 0, "l": "L1", "e": "A potentiometer acts as a variable voltage source (adjustable voltage divider)."}, {"q": "A Wheatstone bridge has how many pairs of terminals?", "o": ["1", "2", "3"], "a": 1, "l": "L1", "e": "A Wheatstone bridge has two pairs of terminals: one pair for the supply and one pair across which the detector (galvanometer) is connected."}, {"q": "in a balanced Wheatstone bridge, across the centre of the bridge there is", "o": ["no current flow", "no voltage present at either end", "current and voltage at maximum"], "a": 0, "l": "L1", "e": "At balance both ends of the centre (galvanometer) branch are at the same potential, so no current flows through it."}]}, {"id": "3.7-5", "name": "Thermistors, VDRs & special resistors", "car": "CAR 66-3.7", "qs": [{"q": "A 24V source is connected across a 30Kohm resistor. In order to achieve a current flow of 6mA the resistor must be changed to", "o": ["144mohm", "4Kohm", "7.5Kohm"], "a": 1, "l": "L2", "e": "R = V ÷ I = 24 V ÷ 0.006 A = 4,000 Ω = 4 kΩ."}, {"q": "A resistor has a 4 amp current flow. If the voltage is doubled the current will be", "o": ["16A", "8A", "2A"], "a": 1, "l": "L2", "e": "Current is proportional to voltage, so doubling the voltage doubles the current: 4 × 2 = 8 A."}, {"q": "If the voltage across a resistor is doubled", "o": ["the current is doubled", "the resistance is halved", "the current is halved"], "a": 0, "l": "L1", "e": "The resistance stays the same, so by Ohm's law doubling the voltage doubles the current."}, {"q": "Five different value resistors all have the same voltage dropped across them, how are the resistors connected?", "o": ["In Series", "In Parallel", "In Series/Parallel"], "a": 1, "l": "L1", "e": "Components in parallel all have the same voltage across them, whatever their values."}, {"q": "An increase in operating temperature in most electrical devices carrying current results in", "o": ["an increase in resistance and a decrease in current", "a decrease in resistance and an increase in current", "no effect on the resistance and current"], "a": 0, "l": "L1", "e": "Most conductors have a positive temperature coefficient, so heating increases resistance and, for the same voltage, reduces current."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m3-07";
+const QUIZ_TITLE = "DGCA Questions 3.7: Resistance / Resistor";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m3_07_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m3_07_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

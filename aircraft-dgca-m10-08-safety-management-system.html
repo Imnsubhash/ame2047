@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 10.8: Safety Management System | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 10.8: Safety Management System</h1>
+  <p>DGCA AME Module 10 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m10-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=10" style="color:#fff">Module 10</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 56 old DGCA questions on Safety Management System, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "10.8-1", "name": "Hazards, risk and findings", "car": "CAR 66-10.8", "qs": [{"q": "A condition or an object with the potential to cause or contribute to an aircraft incident or accident", "o": ["Errors", "Hazard", "Defences"], "a": 1, "l": "L1", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual) and CAR Section 1 Series C Part I (SMS) definitions: a hazard is a condition or an object with the potential to cause or contribute to an aircraft incident or accident. An error is a human action/inaction; defences are the safeguards."}, {"q": "A ‘consequence’ is defined as the", "o": ["Potential outcome (or outcomes) of a hazard", "Potential outcome (or outcomes) of an error due to overruling the safety measures", "Potential outcome (or outcomes) of a human error"], "a": 0, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual): a consequence is the potential outcome (or outcomes) of a hazard; safety risk is the predicted probability and severity of those consequences."}, {"q": "Aim of occurance reporting is to", "o": ["Encourage free and frank reporting", "Should be closed loop, ensuring that action are taken internally to address safety hazards", "Both (a) and (b)", "None"], "a": 2, "l": "L2", "e": "Occurrence reporting aims to encourage free and frank reporting (a just culture, with reporters protected) and should be a closed-loop process so that actions are taken internally to address hazards and feedback is given. CAR-145 (Issue 3, Rev 2, Nov 2026) 145.A.60 and 145.A.202 (internal safety reporting scheme) and CAR-M (Issue 3, Rev 1) M.A.202 set this out."}, {"q": "An action or inaction by an operational person that leads to deviations from organizational or the operational person's intentions or expectations", "o": ["Hazard", "Defences", "Errors"], "a": 2, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual): an error is an action or inaction by an operational person that leads to deviations from organisational or the person's intentions or expectations."}, {"q": "A systematic approach to managing safety, including the necessary organizational structures, accountabilities, policies and procedures", "o": ["SMS", "Safety risk", "Safety information"], "a": 0, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual) and CAR Section 1 Series C Part I (SMS): SMS is a systematic approach to managing safety, including the necessary organisational structures, accountabilities, policies and procedures."}, {"q": "Definition SMS", "o": ["Is a management tool for the management of safety of an org., reflecting an organized and orderly approach", "Potential out/come of hazard", "Safety arrangement of an organization", "ATA"], "a": 0, "l": "L2", "e": "CAR Section 1 Series C Part I (SMS): SMS is a management tool for the management of safety by an organisation, reflecting an organised and orderly approach (structures, accountabilities, policies, procedures)."}, {"q": "Definition SSP (state safety program me)", "o": ["Min deg of safety that must be assured by a system", "Hazard identification and safety risk", "Integrated set of requirements and activity aimed at improving safety", "ATA"], "a": 2, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual): the State Safety Programme (SSP) is an integrated set of regulations and activities aimed at improving safety. India's SSP is established by DGCA/MoCA."}, {"q": "Hazard identification", "o": ["Reporting of hazard ,events or safety concern", "Collecting and storage of safety data", "Analysis of safety data", "ATA"], "a": 3, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual): hazard identification draws on reporting of hazards, events and safety concerns, the collection and storage of safety data, and analysis of that data. CAR-145 (Issue 3, Rev 2, Nov 2026) 145.A.200(a)(3) requires identification of hazards and management of the associated risks."}, {"q": "Hazard identification is based on", "o": ["Proactive methods", "Reactive methods", "Both"], "a": 2, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual): hazard identification is based on a combination of reactive (past occurrences) and proactive (present conditions, audits, reports) methods, and also predictive methods."}, {"q": "Hazard identification shall be", "o": ["Based on a combination of reactive and proactive methods", "Also include predictive methods of safety data analysis", "Both A and B"], "a": 2, "l": "L2", "e": "CAR Section 1 Series C Part I (SMS) / ICAO Annex 19 and Doc 9859 (Safety Management Manual): the formal hazard identification process is based on a combination of reactive and proactive methods and includes predictive methods of safety data collection and analysis."}, {"q": "Operator shall implement safety management system to", "o": ["Intimate TC holder for identified safety hazard", "Provides for continuous monitoring and regular assessment of safety", "As in (a) & ensures the implementation of remedial action necessary to maintain agreed safety performance"], "a": 1, "l": "L2", "e": "CAR Section 1 Series C Part I (SMS): the SMS provides for continuous monitoring and regular assessment of the level of safety achieved, identifying hazards and ensuring remedial action. Informing the TC holder is part of occurrence reporting, not the purpose of the SMS."}, {"q": "The decision or actions, the consequences of which may remain dormant for a long time is:", "o": ["Active failure", "Latent failure", "Reform failure", "All the above"], "a": 1, "l": "L2", "e": "Reason model / ICAO Doc 9859: latent conditions (failures) are decisions or actions whose consequences may remain dormant for a long time until combined with active failures and triggering factors. Active failures have an immediate effect."}, {"q": "What are included in SMS", "o": ["Identify the safety hazards", "Assesses the impact of these safety hazards and mitigates risks", "Ensure that remedial action necessary to maintain as acceptable level of safety is implemented", "ATA"], "a": 3, "l": "L2", "e": "CAR Section 1 Series C Part I (SMS): an SMS identifies safety hazards, assesses their impact and mitigates the risks, and ensures that remedial action needed to maintain an acceptable level of safety performance is implemented, with continuous monitoring."}, {"q": "What is the root cause of breakdowns in system safety defense?", "o": ["Major component failures or operational personnel errors", "The consequence of human decision making failures with in managerial sectors", "Either 1 or 2", "Both 1 and 2"], "a": 1, "l": "L2", "e": "ICAO Doc 9859 (organisational accident model): breakdowns in safety defences are rooted in decision-making failures at the managerial/organisational level (latent conditions), not just component failures or operator errors."}, {"q": "Incorporating defences, preventive controls or recovery measures to lower the severity or likelihood of a hazard's projected consequence is:", "o": ["Risk mitigation", "SMS", "Safety information", "Hazard identification"], "a": 0, "l": "L1", "e": "ICAO Annex 19 / Doc 9859 definition: safety risk mitigation is the process of incorporating defences, preventive controls or recovery measures to lower the severity and/or likelihood of a hazard's projected consequence."}, {"q": "Which of these is an example of a hazard?", "o": ["A tool left in the cockpit", "An engineer working overtime with no consequence", "Improper crew rest area that has been rectified", "A completed audit"], "a": 0, "l": "L1", "e": "ICAO Doc 9859: a hazard is a condition or object with the potential to cause or contribute to an incident or accident; a tool left in the cockpit is such a condition."}]}, {"id": "10.8-2", "name": "Safety policy, accountabilities and implementation", "car": "CAR 66-10.8", "qs": [{"q": "A gap analysis is defined as", "o": ["An analysis of the safety arrangements implementation within the organization as compared to those necessary for the SMS to function", "An analysis of the safety arrangements already existing within the organization as compared to those necessary for the SMS to function", "An analysis of the safety arrangements to investigate the incidents/accidents within the organization keeping in view the aspect of SMS"], "a": 1, "l": "L2", "e": "Updated answer. ICAO Annex 19 and Doc 9859 (Safety Management Manual): a gap analysis is an analysis of the safety arrangements already existing within the organisation compared with those necessary for the SMS to function. It is the basis of the SMS implementation plan (Phase 1)."}, {"q": "An integrated set of regulations and activities aimed at improving safety is known as", "o": ["Safety policy", "State safety program", "Quality policy"], "a": 1, "l": "L1", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual): an integrated set of regulations and activities aimed at improving safety is the State Safety Programme."}, {"q": "Any overall safety statement, as well as the safety policy and safety objectives, is to be signed and dated by the", "o": ["Accountable Executive", "Safety manager", "DGCA"], "a": 0, "l": "L2", "e": "CAR Section 1 Series C Part I (SMS): the safety policy, the overall safety statement and the safety objectives are signed and dated by the Accountable Executive (the accountable manager in CAR-145). Note: CAR Section 1 Series C Part I (SMS) itself was not among the downloaded CARs; for maintenance organisations CAR-145 (Issue 3, Rev 2, Nov 2026) 145.A.200 now builds these SMS elements into the organisation's management system."}, {"q": "A service provider shall ensure that the organization .......................policy is consistent with and support the fulfillment of activities of SMS", "o": ["Safety", "Quality", "Both A and B"], "a": 1, "l": "L1", "e": "CAR Section 1 Series C Part I (SMS): the service provider ensures the organisation's quality policy is consistent with, and supports, the SMS activities. CAR-145 (Issue 3, Rev 2, Nov 2026) 145.A.200 now integrates compliance monitoring (quality) with safety management."}, {"q": "A single, identifiable person having responsibility for the effective and efficient performance of the State's SSP or of the service provider's SMS", "o": ["Accountable executive", "Service provider", "Senior management system", "All"], "a": 0, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual): the Accountable Executive is the single, identifiable person having responsibility for the effective and efficient performance of the State's SSP or the service provider's SMS."}, {"q": "______ is responsible for providing guidance and direction for the planning, implementation and operation of the organisation’s safety management system", "o": ["Accountable Executive", "The safety manager", "Either 1 or 2"], "a": 1, "l": "L2", "e": "CAR Section 1 Series C Part I (SMS) / Doc 9859: the safety manager is responsible for providing guidance and direction for the planning, implementation and operation of the SMS; accountability stays with the Accountable Executive."}, {"q": "Mark the correct statement", "o": ["Accountable Executive is responsible and accountable on behalf of the service provider", "Service provider is responsible and accountable on behalf of the Accountable Executive", "Accountable Executive shall establish the necessary organizational arrangements for the implementation of, adherence to and maintenance of the Organization’s SMS"], "a": 0, "l": "L2", "e": "CAR Section 1 Series C Part I (SMS): the Accountable Executive has ultimate responsibility and accountability, on behalf of the service provider, for the implementation and maintenance of the SMS. CAR-145 (Issue 3, Rev 2, Nov 2026) 145.A.200(a)(1) also requires direct safety accountability of the accountable manager."}, {"q": "PHASE-1 SMS", "o": ["Establish SMS implementation team", "Define scope of the SMS", "Perform SMS gap analysis", "All"], "a": 3, "l": "L2", "e": "ICAO Doc 9859 phased SMS implementation, Phase 1: identify the Accountable Executive, establish the SMS implementation team, define the scope of the SMS, perform the gap analysis and develop the implementation plan."}, {"q": "Regarding safety matters, the safety manager has direct access to the", "o": ["Accountable Executive", "Service provider", "Both 1) & 2)"], "a": 0, "l": "L2", "e": "CAR Section 1 Series C Part I (SMS) / Doc 9859: on safety matters the safety manager has direct access to the Accountable Executive."}, {"q": "Safety assurance included", "o": ["The Management of change", "Training and education", "Coordination of emergency response planning"], "a": 0, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual) SMS framework: Safety Assurance comprises safety performance monitoring and measurement, the management of change, and continuous improvement of the SMS. Training and education are Safety Promotion; emergency response planning is under Safety Policy."}, {"q": "Safety policy and objectives are included", "o": ["Management commitment", "Safety accountability and responsibilities", "Appointment of key safety personnel", "All"], "a": 3, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual) SMS framework, component 1 'Safety policy and objectives': management commitment, safety accountability and responsibilities, appointment of key safety personnel, coordination of emergency response planning, and SMS documentation."}, {"q": "Safety policy signed by", "o": ["Accountable executive", "Safety manager", "Service provider"], "a": 0, "l": "L1", "e": "CAR Section 1 Series C Part I (SMS): the safety policy is signed by the Accountable Executive."}, {"q": "______ shall establish safety objectives for the SMS", "o": ["Accountable Executive", "Safety manager", "Service provider"], "a": 2, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual) Appendix 2: 'The service provider shall establish safety objectives for the SMS', linked to safety performance indicators and targets."}, {"q": "The guidance for composition and functions of SRC/SAG and selection of safety manager are provided in", "o": ["SMDS", "O/p manual", "ICAO doc 9859", "ICAO doc 9685"], "a": 2, "l": "L2", "e": "Guidance on the composition and functions of the Safety Review Committee and Safety Action Group, and on selection of the safety manager, is in ICAO Doc 9859 (Safety Management Manual). Doc 9685 is not the SMS manual."}, {"q": "The safety objectives should be linked to the", "o": ["Safety performance indicators", "Safety Audit system", "Annual report of safety audit"], "a": 0, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual): safety objectives should be linked to the safety performance indicators (SPIs) and targets, so their achievement can be measured."}, {"q": "The safety policy shall be reviewed", "o": ["Six monthly", "Yearly", "Periodically"], "a": 2, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual) / CAR Section 1 Series C Part I (SMS): the safety policy is periodically reviewed to ensure it remains relevant and appropriate to the organisation."}, {"q": "The safety policy shall be signed by whom....................", "o": ["Service provider", "Accountable executive", "Operator"], "a": 1, "l": "L1", "e": "CAR Section 1 Series C Part I (SMS): the safety policy is signed by the Accountable Executive."}, {"q": "The safety policy shall includes the responsibilities of......................with respect to safety performance of the SMS", "o": ["Management", "Employee", "Management and employee"], "a": 2, "l": "L1", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual): the safety policy includes the safety responsibilities of management and employees with respect to the safety performance of the SMS."}, {"q": "The SMS implementation plan shall be endorsed by", "o": ["Service provide", "Series management org", "Accountable executive"], "a": 2, "l": "L1", "e": "ICAO Doc 9859: the SMS implementation plan is endorsed by the senior management and the Accountable Executive."}, {"q": "The top-level short statement describing the organisation's commitment to achieving safety is the:", "o": ["Safety policy", "Safety objectives", "Safety oversight", "Safety target"], "a": 0, "l": "L1", "e": "CAR-145 (Issue 3, Rev 2, Nov 2026) 145.A.200(a)(2) and ICAO Annex 19 component 1: the safety policy, signed by the accountable manager, states the organisation's commitment to safety."}]}, {"id": "10.8-3", "name": "SMS and SSP general", "car": "CAR 66-10.8", "qs": [{"q": "A service provider shall identify the safety accountability and responsibilities", "o": ["Management", "Employees", "Management and employees"], "a": 2, "l": "L1", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual) Appendix 2, element 1.2: the service provider shall identify the safety accountabilities of management and employees, irrespective of other functions."}, {"q": "It shall be the responsibility of the custodian of safety information to apply all possible protection regarding the disclosure of the information, unless:", "o": ["There is a consent of the originator of the information for disclosure; or", "There is a reason that release of safety information is in accordance with the principles of exception", "Both"], "a": 2, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual) Appendix 3 (protection of safety information): the custodian of safety information applies all possible protection against disclosure unless the originator consents to it, or the release is in accordance with the principles of exception (e.g. gross negligence, or necessary for safety)."}, {"q": "The internal reporting process should be", "o": ["Closed loop", "Open loop", "As in (a) satisfactory flight test is carried out", "As in (b) satisfactory flight test is carried out"], "a": 0, "l": "L2", "e": "The internal reporting process should be closed loop, ensuring actions are taken internally to address safety hazards. CAR-145 (Issue 3, Rev 2, Nov 2026) 145.A.202 internal safety reporting scheme and CAR-M (Issue 3, Rev 1) AMC M.A.202 say the same."}, {"q": "Acceptable level of safety (ALoS) means", "o": ["The minimum degree of safety that must be assured by a system in actual practice;", "The utmost degree of safety that must be assured by a system in actual practice;", "The highest degree of safety that must be assured by a system in actual practice;"], "a": 0, "l": "L2", "e": "Acceptable level of safety means the minimum degree of safety that must be assured by a system in actual practice (older ICAO term; now expressed as acceptable level of safety performance, ALoSP, in ICAO Annex 19 and Doc 9859 (Safety Management Manual))."}, {"q": "Develop and maintain SMS operational records by", "o": ["Service provider", "AE", "Senior management personnel"], "a": 0, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual): the service provider develops and maintains SMS documentation, including SMS operational records (hazard logs, risk assessments, SRC/SAG minutes, training records)."}, {"q": "ERP is made for", "o": ["Accident", "Incident", "BOTH", "None"], "a": 2, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual): the emergency response plan provides for the orderly and efficient transition from normal to emergency operations; it covers accidents and serious incidents (any emergency arising from the organisation's activities)."}, {"q": "MTCS", "o": ["Safety management system shall be approved by DGCA", "The safety management system shall be accepted by DGCA", "None is correct"], "a": 1, "l": "L2", "e": "CAR Section 1 Series C Part I (SMS): the SMS of a service provider is accepted by DGCA, not approved. Under CAR-145 (Issue 3, Rev 2, Nov 2026) the SMS is part of the management system described in the MOE."}, {"q": "“Safety Management System” is a", "o": ["Management tool for the management of safety by an organization, reflecting an organized and orderly approach", "Management tool for the management of safety by an organization for systematically adherence of safety rules", "Management tool for the management of safety by an organization for forcing the employees for adherence of safety rules"], "a": 0, "l": "L2", "e": "CAR Section 1 Series C Part I (SMS): a management tool for the management of safety by an organisation, reflecting an organised and orderly approach."}, {"q": "Safety Management System (SMS) of an organization is issued in accordance with", "o": ["Rule 133A of the Aircraft Rules, 1937", "Rule 133 B of the Aircraft Rules, 1937", "Rule 133C of the Aircraft Rules, 1937"], "a": 0, "l": "L2", "e": "CAR Section 1 Series C Part I (SMS) is issued under Rule 133A of the Aircraft Rules, 1937. Note: from 1 Jan 2027 the Bharatiya Vayuyan Niyam 2026 replace the 1937 Rules; CARs carried forward still cite the old rule numbers until revised."}, {"q": "Safety program includes", "o": ["The legislative and regulatory provisions", "Provisions relating to activities such as incident reporting , safety investigations", "Safety audit and safety promotions", "ATA"], "a": 3, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual): a safety programme includes the legislative and regulatory provisions, and activities such as incident reporting, safety investigations, safety audits and safety promotion."}, {"q": "Safety promotion include", "o": ["Training and education, including safety competency", "Safety communication", "Both 1) & 2)"], "a": 2, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual) SMS framework, component 4 'Safety promotion': training and education (including safety competency) and safety communication."}, {"q": "SMS is applicable to", "o": ["An Aerodrome licence", "1+ an air operator’s permit issued in accordance with rule 134", "2 +An air traffic services provider"], "a": 2, "l": "L2", "e": "CAR Section 1 Series C Part I (SMS) applicability: holders of an aerodrome licence, air operator permits under Rule 134, air traffic services providers, approved maintenance organisations, approved training organisations and others. Option C (cumulative) is the fullest."}, {"q": "SSP establish by", "o": ["DGCA", "Airline", "Organisation"], "a": 0, "l": "L2", "e": "ICAO Annex 19 and Doc 9859 (Safety Management Manual) Chapter 3: each State establishes an SSP; for India it is established by DGCA (MoCA)."}, {"q": "The organization which is involved in maintenance carry out SMS according to which CAR", "o": ["Section 1 series C part I", "CAR section 1 series C p-II", "CAR section 2 series C p-I", "CAR section 2 series C p- II"], "a": 0, "l": "L2", "e": "Maintenance organisations implement SMS per CAR Section 1 Series C Part I (SMS) (CAR-M (Issue 3, Rev 1) M.A.201(k) also refers operators to it). Note: CAR Section 1 Series C Part I (SMS) itself was not among the downloaded CARs; for maintenance organisations CAR-145 (Issue 3, Rev 2, Nov 2026) 145.A.200 now builds these SMS elements into the organisation's management system."}, {"q": "Safety risk management includes:", "o": ["Hazard identification", "Safety risk assessment and mitigation", "Both A and B", "Safety promotion"], "a": 2, "l": "L1", "e": "CAR-145 (Issue 3, Rev 2, Nov 2026) 145.A.200 (management system / SMS) and ICAO Annex 19: SMS component 2, Safety risk management, comprises hazard identification and safety risk assessment and mitigation."}, {"q": "Safety assurance includes:", "o": ["Safety performance monitoring and measurement", "The management of change", "Continuous improvement of the SMS", "All of the above"], "a": 3, "l": "L1", "e": "ICAO Annex 19 / Doc 9859 SMS framework (CAR Section 1 Series C Part I, not among the downloaded CARs): component 3 Safety assurance = 3.1 monitoring and measurement, 3.2 management of change, 3.3 continuous improvement."}, {"q": "A data-based safety parameter used for monitoring and assessing safety performance is a:", "o": ["Safety information datum", "Safety performance indicator (SPI)", "Safety target", "Safety objective"], "a": 1, "l": "L1", "e": "ICAO Annex 19 definitions: a safety performance indicator is a data-based parameter used for monitoring and assessing safety performance."}, {"q": "Training and safety communication within the organisation is covered under:", "o": ["Safety assurance", "Safety promotion", "Safety communication only", "Safety policy"], "a": 1, "l": "L1", "e": "ICAO Annex 19 SMS component 4, Safety promotion: 4.1 training and education, 4.2 safety communication."}, {"q": "Which is NOT a component of SMS?", "o": ["Safety assurance", "Safety risk management", "Safety observation", "Safety promotion"], "a": 2, "l": "L1", "e": "ICAO Annex 19 SMS components: safety policy and objectives, safety risk management, safety assurance, safety promotion. \"Safety observation\" is not one."}, {"q": "An occurrence (condition of aircraft or component that has resulted or may result in an unsafe condition seriously hazarding flight safety) shall be reported by the organisation to:", "o": ["DGCA, the State of Registry and the organisation responsible for design", "The accountable manager and CAMO only", "The accountable manager and quality manager only", "The operator only"], "a": 0, "l": "L2", "e": "CAR-145 (Issue 3, Rev 2, Nov 2026) 145.A.60(a) and CAR-M (Issue 3, Rev 1, Jul 2026) M.A.202: occurrences are reported to DGCA, the State of Registry, the design organisation and, where relevant, the operator/CAMO, within 72 hours of identifying the condition."}]}];
+const L = "ABCDE";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m10-08";
+const QUIZ_TITLE = "DGCA Questions 10.8: Safety Management System";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m10_08_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m10_08_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 4.1.3: Integrated Circuits | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 4.1.3: Integrated Circuits</h1>
+  <p>DGCA AME Module 4 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m4-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=4" style="color:#fff">Module 4</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 156 old DGCA questions on Integrated Circuits, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "4.1.3-1", "name": "Op-amp circuits", "car": "CAR 66-4.1.3", "qs": [{"q": "A non-inverting op-amp", "o": ["has an inverting input and a non-inverting output", "a non-inverting input connection only", "has a non-inverting input and an inverting output"], "a": 1, "l": "L1", "e": "In a non-inverting amplifier the signal goes to the non-inverting input; the inverting input takes the feedback."}, {"q": "When you use an op amp as a buffer it has", "o": ["low input impedance and high output impedance", "high input impedance and low output impedance", "the same input an output impedance"], "a": 1, "l": "L1", "e": "An op amp is characterised by its high input impedance and low output impedance. Aircraft Electricity and Electronics 5th Edition Eismin Page 288."}, {"q": "Pin 3 on an op-amp has a + symbol. This designates", "o": ["positive input DC pin", "non-inverting input", "positive offset null"], "a": 1, "l": "L1", "e": "741 Op-Amp (for example) is the non-inverting input."}, {"q": "The negative feedback for an op-amp integrator is connected across a", "o": ["resistor", "inductor", "capacitor"], "a": 2, "l": "L1", "e": "An integrator has a capacitor in its feedback path."}, {"q": "The input resistance to an inverting op-amp is 100 Ohms. The feedback resistance is 100 kilohms. What is the amplifier gain?", "o": ["1000", "1/1000", "-1000"], "a": 2, "l": "L2", "e": "Gain = Feedback/input resistance = 100,000/100 = 1000 (minus because it is inverting)."}, {"q": "An operational amplifier has?", "o": ["An inverting terminal", "As in (A), and a non-inverting terminal", "None of the above"], "a": 1, "l": "L1", "e": "An op-amp has two inputs: inverting (-) and non-inverting (+). It amplifies the difference between them."}, {"q": "ICs that contain as few as 10 logic gates and eight terminals are:", "o": ["Small scale integration", "Medium scale integration", "Large scale integration", "Very large scale integration"], "a": 0, "l": "L1", "e": "SSI chips hold fewer than about 12 gates."}, {"q": "For an op-amp with negative feedback, the output is:", "o": ["Equal to the input", "Increased", "Fed back to the inverting input"], "a": 2, "l": "L1", "e": "Negative feedback returns part of the output to the inverting input."}, {"q": "What is gain formula for inverting amplifier?", "o": ["-RF/R1", "RF/R1", "1-RF/R1", "1+RF/R1"], "a": 0, "l": "L1", "e": "Inverting gain = −Rf/R1."}, {"q": "What is gain formula for Non- inverting amplifier?", "o": ["-RF/R1", "RF/R1", "1-RF/R1", "1+RF/R1"], "a": 3, "l": "L1", "e": "Non-inverting gain = 1 + Rf/R1."}, {"q": "In unity follower what is value of Rf", "o": ["1", "0", "2", "5"], "a": 1, "l": "L2", "e": "In a voltage follower the output is joined directly to the inverting input (Rf = 0)."}, {"q": "In unity follower what is value of Ri", "o": ["infinite", "0", "2", "5"], "a": 0, "l": "L2", "e": "In a voltage follower R1 is absent (open, i.e. infinite)."}, {"q": "For inverting amplifier R1=1K and Rf=1M, AV=", "o": ["-1000", "1000", "-1100", "10"], "a": 0, "l": "L2", "e": "Av = −Rf/R1 = −1 MΩ/1 kΩ = −1000."}, {"q": "For non- inverting amplifier R1=1K and Rf=1M, AV=", "o": ["1001", "1000", "-1100", "10"], "a": 0, "l": "L2", "e": "Av = 1 + Rf/R1 = 1 + 1000 = 1001."}, {"q": "What is pin number of two in IC 741", "o": ["Inverting pin", "Non inverting pin", "positive", "negative"], "a": 0, "l": "L1", "e": "On the 741, pin 2 is the inverting input."}, {"q": "What is pin number of three in IC 741", "o": ["Inverting pin", "Non inverting pin", "positive", "negative"], "a": 1, "l": "L1", "e": "On the 741, pin 3 is the non-inverting input."}, {"q": "In inverting Amplifier output signal is", "o": ["In phase with input signal", "Out of phase with input signal", "Equal to input signal", "All of the above"], "a": 1, "l": "L1", "e": "The inverting amplifier output is 180° out of phase."}, {"q": "In Non-inverting Amplifier output signal is", "o": ["In phase with input signal", "Out of phase with input signal", "Equal to input signal", "All of the above"], "a": 0, "l": "L1", "e": "The non-inverting amplifier output is in phase."}, {"q": "The two input of op-amp is called as", "o": ["High and low", "Positive and negative", "Inverting and Non-inverting", "Differential and Non-differential"], "a": 2, "l": "L1", "e": "The inputs are inverting (−) and non-inverting (+)."}, {"q": "The feedback path in an op-amp integrator consist of", "o": ["Capacitor", "Resistance", "Inductor", "Led"], "a": 0, "l": "L1", "e": "An integrator has a capacitor in the feedback path."}, {"q": "The most popular application of op-amp integrator is", "o": ["Produce sine signal", "Produce ramp signal", "Produce cosine signal", "Produce dc signal"], "a": 1, "l": "L1", "e": "Integrating a constant (square) input gives a ramp."}, {"q": "Differentiator is used to produce a rectangular wave from ___.", "o": ["Sine wave input", "Ramp input", "Both a & b"], "a": 1, "l": "L2", "e": "Differentiating a ramp gives a constant, so a triangular (ramp) input gives a rectangular output."}, {"q": "The Subtraction amplifier consist of input voltage V1 and V2 then VOUT=", "o": ["V1/V2", "V2-V1", "V1+V2", "V1 * V2"], "a": 1, "l": "L1", "e": "A subtractor (difference amplifier) gives V2 − V1."}, {"q": "Feedback element in the integrator is ____", "o": ["capacitor", "resistor", "inductor", "only b is correct"], "a": 0, "l": "L1", "e": "The integrator uses a capacitor as its feedback element."}, {"q": "____ circuit is called as unity gain buffer.", "o": ["Inverting amplifier", "Voltage follower", "Non inverting amplifier", "Summing Amplifier"], "a": 1, "l": "L1", "e": "The voltage follower is the unity-gain buffer."}, {"q": "The voltage follower has a", "o": ["Closed-loop voltage gain of unity", "Small open-loop voltage gain", "Closed-loop bandwidth of zero", "Large closed-loop output impedance"], "a": 0, "l": "L1", "e": "A voltage follower has unity closed-loop gain."}, {"q": "An instrumentation amplifier has a high", "o": ["Output impedance", "Power gain", "CMRR", "Supply voltage"], "a": 2, "l": "L2", "e": "Instrumentation amplifiers have very high CMRR."}, {"q": "The input signal for an instrumentation amplifier usually comes from", "o": ["An inverting amplifier", "A resistor", "A differential amplifier", "A wheat- stone bridge"], "a": 3, "l": "L2", "e": "Instrumentation amplifiers commonly amplify the small output of a Wheatstone bridge."}, {"q": "To detect when the input is greater than a particular value, use a", "o": ["Comparator", "Clamper", "Limiter", "Relaxation"], "a": 0, "l": "L1", "e": "A comparator detects when input exceeds a reference."}, {"q": "The voltage out of a Schmitt trigger is", "o": ["A low voltage", "A high voltage", "Either a low or a high voltage", "A sine wave"], "a": 2, "l": "L1", "e": "A Schmitt trigger output is either high or low."}, {"q": "Hysteresis prevents false triggering associated with", "o": ["A sinusoidal input", "Noise voltages", "Stray capacitances", "Trip points"], "a": 1, "l": "L1", "e": "Hysteresis prevents noise causing false switching."}, {"q": "If the input is a rectangular pulse, the output of an integrator is a", "o": ["Sine wave", "Square wave", "Ramp", "Rectangular pulse"], "a": 2, "l": "L1", "e": "Integrating a rectangular pulse gives a ramp."}, {"q": "When a large sine wave drives a Schmitt trigger, the output is a", "o": ["Rectangular wave", "Triangular wave", "Rectified sine wave", "Series of ramps"], "a": 0, "l": "L1", "e": "A Schmitt trigger squares up a sine wave."}, {"q": "A comparator with a trip point of zero is sometimes called a", "o": ["Threshold detector", "Zero-crossing detector", "Positive limit detector", "Half-wave detector"], "a": 1, "l": "L1", "e": "A zero trip point gives a zero-crossing detector."}, {"q": "The trip point of a comparator is the input voltage that causes", "o": ["The circuit to oscillate", "Peak detection of the input signal", "The output to switch states", "Clamping to occur"], "a": 2, "l": "L1", "e": "At the trip point the output switches state."}, {"q": "In an active peak detector, the discharging time constant is", "o": ["Much longer than the period", "Much shorter than the period", "Equal to the period", "The same as the charging time constant"], "a": 0, "l": "L2", "e": "The discharge time constant must be much longer than the signal period to hold the peak."}, {"q": "A window comparator", "o": ["Has only one usable threshold", "Uses hysteresis to speed up response", "Clamps the input positively", "Detects an input voltage between two limits"], "a": 3, "l": "L1", "e": "A window comparator detects when input lies between two limits."}]}, {"id": "4.1.3-2", "name": "Op-amp characteristics", "car": "CAR 66-4.1.3", "qs": [{"q": "What are the ideal characteristics of an Op Amp?", "o": ["Infinite gain, infinite input Impedance and infinite output impedance", "Infinite gain, infinite input Impedance and zero output impedance", "Low gain, infinite input Impedance and zero output impedance"], "a": 1, "l": "L1", "e": "The ideal op-amp has infinite gain and input impedance, and zero output impedance."}, {"q": "In an operational amplifier, the two input waves are the same amplitude, same frequency, but exactly anti-phase. What would the output be?", "o": ["Double", "Zero", "Half"], "a": 0, "l": "L1", "e": "Although the input waves are anti-phase, the inverter input of the op amp inverts one of the inputs, so the two waves actually add to each other."}, {"q": "Infinite gain, infinite input impedance and zero output impedance is characteristic of a", "o": ["Class B amp", "Class A amp", "Op amp"], "a": 2, "l": "L1", "e": "impedance and zero output impedance are characteristics of the ideal op amp."}, {"q": "What does the output voltage of an op-amp depend upon?", "o": ["The op amp bandwidth", "The gain of the op-amp", "The resistors in the circuit"], "a": 2, "l": "L1", "e": "The output of an op-amp is controlled by the external resistor circuit."}, {"q": "How are the pins numbered on an op-amp IC?", "o": ["from left to right from the dot", "counter clockwise from the dot", "clockwise from the dot"], "a": 1, "l": "L1", "e": "Pins on an IC are always numbered counter-clockwise from the dot. Aircraft Electricity and Electronics 5th Edition Eismin Page 140."}, {"q": "A single integrated circuit Op Amp has how many pins?", "o": ["7", "8", "4"], "a": 1, "l": "L1", "e": "Inverting and non-inverting input, output, positive and negative supply, two offset null connections (for a potentiometer) plus one leg not used = 8. Aircraft Electricity and Electronics 5th Edition Eismin Page 140."}, {"q": "Op amps use what power supply?", "o": ["26 VAC", "5-15 VDC", "26 VDC"], "a": 1, "l": "L1", "e": "Power supplies vary from op-amp to op-amp (manufacturer to manufacturer) but most are +/- 5v to +/- 15v."}, {"q": "A device which has a high input impedance, low output impedance and high voltage gain is a", "o": ["Op-Amp", "Class A amp", "Class B amp"], "a": 0, "l": "L1", "e": "This is the definition of an Op-Amp."}, {"q": "In an electronic circuit with an operational amplifier connected in the push-pull configuration, the circuit", "o": ["utilizes both sides of the input signal", "decreases impedance", "blocks half of the input signal"], "a": 0, "l": "L1", "e": "During the positive portion of the AC input signal, the NPN follower drives the output, and during the negative half, the PNP drives the output."}, {"q": "Op amps use what power supply?", "o": ["26v a.c", "5v - 15v d.c", "26v d.c"], "a": 1, "l": "L1", "e": "Power supplies vary from op-amp to op-amp (manufacturer to manufacturer) but most are +/- 5v to +/- 15v"}, {"q": "In an ideal differential amplifier there is?", "o": ["High voltage gain for the differential signal and zero gain for the common-mode signal", "Low voltage gain for the differential signal and high gain for the common-mode signal", "High gain for both differential and common-mode signals"], "a": 0, "l": "L2", "e": "A differential amplifier amplifies the difference between its two inputs and rejects signals common to both. Ideally the common-mode gain is zero (infinite common-mode rejection ratio)."}, {"q": "The input stage of an op-amp is a?", "o": ["Class B push-pull amplifier", "Differential amplifier", "Class A multistage amplifier"], "a": 1, "l": "L2", "e": "An op-amp has a differential amplifier input stage (giving its inverting and non-inverting inputs), a high-gain middle stage and a push-pull output stage."}, {"q": "The input impedance of an operational amplifier is?", "o": ["Higher", "Lower", "Both"], "a": 0, "l": "L1", "e": "An op-amp has a very high input impedance (megohms, ideally infinite), so it draws almost no current from the source."}, {"q": "An operational amplifier has?", "o": ["High input impedance and low output impedance", "Low input impedance and low output impedance", "Low input impedance and high output impedance"], "a": 0, "l": "L1", "e": "An ideal op-amp has very high (infinite) input impedance and very low (zero) output impedance."}, {"q": "Operational amplifier characteristics are:", "o": ["High input impedance", "High output impedance", "Low output impedance", "Both (1) and (3)"], "a": 3, "l": "L1", "e": "An ideal op-amp has very high Zin and very low Zout."}, {"q": "Operational amplifiers are:", "o": ["Linear ICs", "Digital ICs", "Both linear and digital ICs"], "a": 0, "l": "L1", "e": "An op-amp is a linear IC."}, {"q": "An operational amplifier has:", "o": ["Very high open-loop voltage gain", "Very high closed-loop voltage gain", "Very low open-loop voltage gain"], "a": 0, "l": "L1", "e": "Open-loop gain is typically 100,000 or more."}, {"q": "An op-amp can amplify:", "o": ["AC signals", "DC signals", "Both", "None"], "a": 2, "l": "L1", "e": "Op-amps are direct-coupled, so they amplify DC and AC."}, {"q": "What is the IC no. of OP-AMP", "o": ["IC 742", "IC741", "IC743", "IC744"], "a": 1, "l": "L1", "e": "The IC 741 is the standard general-purpose op-amp."}, {"q": "IDEAL Open loop gain of OP-AMP is", "o": ["Infinite", "0", "1"], "a": 0, "l": "L1", "e": "An ideal op-amp has infinite open-loop gain."}, {"q": "IDEAL Input impedance of OP-AMP is", "o": ["Infinite", "0", "1", "5"], "a": 0, "l": "L1", "e": "Ideal input impedance is infinite."}, {"q": "IDEAL Output impedance of OP-AMP is", "o": ["Infinite", "0", "1", "5"], "a": 1, "l": "L1", "e": "Ideal output impedance is zero."}, {"q": "IDEAL Bandwidth of OP-AMP is", "o": ["Infinite", "0", "1", "5"], "a": 0, "l": "L1", "e": "Ideal bandwidth is infinite."}, {"q": "The common-mode gain is", "o": ["Very high", "Very low", "Always unity", "Unpredictable"], "a": 1, "l": "L1", "e": "An op-amp rejects common-mode signals, so common-mode gain is very low."}, {"q": "Practical Input impedance of OP-AMP is", "o": ["2Mohm", "5mohm", "1Mohm", "5mohm"], "a": 0, "l": "L2", "e": "The 741 has an input impedance of about 2 MΩ."}, {"q": "How much supply required for op-amp is", "o": ["+15v", "12v", "-45v", "5 V"], "a": 0, "l": "L1", "e": "Op-amps typically use a dual ±15 V supply."}, {"q": "What is ideal value of Bandwidth in OP-AMP is", "o": ["Infinite", "0", "1", "5"], "a": 0, "l": "L1", "e": "Ideal bandwidth is infinite."}, {"q": "When a three of OP-amp stages are connected in series with voltage gain A1 , A2 & A3, the overall voltage gain is equal to", "o": ["A1+A2+A3", "A1*A2*A3", "A1-A2-A3", "A1*A2+A3"], "a": 1, "l": "L1", "e": "Cascaded voltage gains multiply."}, {"q": "An OP-AMP can be classified as ____ amplifier", "o": ["Linear", "Low -rin", "Positive feedback", "RC-coupled"], "a": 0, "l": "L1", "e": "An op-amp is a linear IC amplifier."}, {"q": "Since input resistance of an ideal op-amp is infinite", "o": ["Its output resistance is zero", "Its output voltage becomes independent of load resistance", "Its input current is zero", "It becomes a current -controlled device."], "a": 2, "l": "L1", "e": "Infinite input resistance means zero input current."}, {"q": "The gain of an op-amp is around", "o": ["1,000,000", "1000", "100", "10,000"], "a": 0, "l": "L2", "e": "Open-loop gain is very high, of the order of 10^5 to 10^6."}, {"q": "When an input voltage of 1V is applied to an op-amp having Av=106 and bias supply of +15V,the output voltage is", "o": ["15*106 V", "106 V", "15 uV", "15 V"], "a": 3, "l": "L2", "e": "The output cannot exceed the supply; the op-amp saturates near 15 V."}, {"q": "Which signals are rejected by Differential amplifier___.", "o": ["Differential mode signals", "Common mode signals", "Both a & b", "Out off phase signal"], "a": 1, "l": "L1", "e": "A differential amplifier rejects common-mode signals."}, {"q": "The input offset current equals the", "o": ["Difference between the two base currents", "Average of the two base currents", "Collector current divided by current gain", "Difference between the two base-emitter voltages"], "a": 0, "l": "L2", "e": "Input offset current = difference between the two input (base) bias currents."}, {"q": "A common-mode signal is applied to", "o": ["The non- inverting input", "The inverting input", "Both inputs", "The top of the tail resistor"], "a": 2, "l": "L1", "e": "A common-mode signal is applied equally to both inputs."}, {"q": "The common-mode voltage gain is", "o": ["Smaller than the voltage gain", "Equal to the voltage gain", "Greater than the voltage gain", "None of the above"], "a": 0, "l": "L2", "e": "Common-mode gain is much smaller than the differential voltage gain."}, {"q": "The input stage of an op amp is usually a", "o": ["Differential amp", "Class B push-pull amplifier", "CE amplifier", "Swamped amplifier"], "a": 0, "l": "L1", "e": "The op-amp input stage is a differential amplifier."}, {"q": "The common-mode rejection ratio is", "o": ["Very low", "As high as possible", "Equal to the voltage gain", "Equal to the common-mode voltage gain"], "a": 1, "l": "L1", "e": "CMRR should be as high as possible."}, {"q": "The typical input stage of an op amp has a", "o": ["Single-ended input and single-ended output", "Single-ended input and differential output", "Differential input and single-ended output", "Differential input and differential output"], "a": 2, "l": "L2", "e": "The input stage takes a differential input and its output feeds the next stage single-ended."}, {"q": "The input offset current is usually", "o": ["Less than the input bias current", "Equal to zero", "Less than the input offset voltage", "Unimportant when a base resistor is used"], "a": 0, "l": "L2", "e": "Offset current is typically much less than bias current."}, {"q": "With both bases grounded, the only offset that produces an error is the", "o": ["Input offset current", "Input bias current", "Input offset voltage", "?"], "a": 2, "l": "L2", "e": "With both inputs grounded, the input offset voltage causes the output error."}, {"q": "The voltage gain of a loaded differential amp is", "o": ["Large than the unloaded voltage gain", "Equal to RC / re", "Smaller than the unloaded voltage gain", "Impossible to determine"], "a": 2, "l": "L2", "e": "Loading reduces voltage gain."}, {"q": "At the unity-gain frequency, the open-loop voltage gain is", "o": ["1", "AV(mid)", "Zero", "Very large"], "a": 0, "l": "L2", "e": "By definition, open-loop gain falls to 1 at the unity-gain frequency."}, {"q": "If the cutoff frequency is 20 Hz and the mid-band open-loop voltage gain is 1,000,000 the unity-gain frequency is", "o": ["20 Hz", "1 MHz", "2 MHz", "20 MHz"], "a": 3, "l": "L2", "e": "funity = Av × fc = 1,000,000 × 20 Hz = 20 MHz."}, {"q": "When the initial slope of a sine wave is greater than the slew rate.", "o": ["Distortion occurs", "Linear operation occurs", "Voltage gain is maximum", "The op amp works best"], "a": 0, "l": "L2", "e": "If the signal changes faster than the slew rate, the output distorts."}, {"q": "A 741 C contains", "o": ["Distortion resistors", "Inductors", "Active-load resistors", "A large coupling capacitor"], "a": 2, "l": "L2", "e": "The 741 uses active-load resistors (transistors) instead of large resistors."}, {"q": "The input impedance of a BIFET op amp is", "o": ["Low", "Medium", "High", "Extremely high"], "a": 3, "l": "L2", "e": "BIFET op-amps have JFET inputs, giving extremely high input impedance."}, {"q": "The 741 C has a unity-gain frequency of", "o": ["10 Hz", "20 Hz", "1 MHz", "15 MHz"], "a": 2, "l": "L2", "e": "The 741C unity-gain frequency is about 1 MHz."}, {"q": "An op amp has a voltage gain of 200,000. If the output voltage is 1 V, the input voltage is", "o": ["2 µV", "5 µV", "10 V", "1 V"], "a": 1, "l": "L2", "e": "Vin = Vout / A = 1 / 200,000 = 5 µV."}, {"q": "A 741 C has", "o": ["A voltage gain of 100,000", "An input impedance of 2 MΩ", "An output impedance of 75 Ω", "All of the above"], "a": 3, "l": "L2", "e": "The 741C has gain about 100,000, Zin about 2 MΩ and Zout about 75 Ω."}, {"q": "In a differential amplifier, the CMRR is limited mostly by the", "o": ["CMRR of the op amp", "Gain-bandwidth product", "Supply voltages", "Tolerance of the resistors"], "a": 3, "l": "L2", "e": "Resistor mismatch limits the CMRR of a discrete differential amplifier."}, {"q": "In a nonlinear op-amp circuit, the", "o": ["Op amp never saturates", "Feedback loop is never opened", "Output shape is the same as the input shape", "Op amp may saturate"], "a": 3, "l": "L2", "e": "In non-linear circuits (comparators etc.) the op-amp may saturate."}]}, {"id": "4.1.3-3", "name": "Logic and digital ICs", "car": "CAR 66-4.1.3", "qs": [{"q": "What gate does the following Boolean expression represent F = A.B.C", "o": ["AND", "OR", "NOT"], "a": 0, "l": "L1", "e": "A.B.C means A AND B AND C."}, {"q": "In the following Boolean algebra statement, which gate is described?. F = A + B + C", "o": ["And", "Or", "Not"], "a": 1, "l": "L1", "e": "A+B+C represents an OR gate."}, {"q": "What type of gate is an OR gate with both inverted inputs and inverted outputs?", "o": ["NAND gate", "NOR gate", "AND gate"], "a": 2, "l": "L1", "e": "An AND gate can be made by inverting both the inputs and the output of an OR gate."}, {"q": "The voltage supply to a Complimentary Metal Oxide Semiconductor (CMOS) integrated circuit must be", "o": ["0 V is 5 V DC", "3V to 18V DC", "3V to 15V AC"], "a": 1, "l": "L1", "e": "CMOS logic operates from about 3 V to 18 V DC."}, {"q": "A logic circuit with more than one gate will have", "o": ["2 or more outputs", "one of 2 states of logic output", "an analogue output"], "a": 1, "l": "L1", "e": "Logic circuit outputs are either 0 or 1, regardless of the number of gates in the circuit."}, {"q": "A VLS IC has", "o": ["more than 10,000 gates", "less than 1000 gates", "more than 1000 gates"], "a": 0, "l": "L1", "e": "http://en.wikipedia.org/wiki/Very-large-scale_integration, http://en.wikipedia.org/wiki/Intergrated_circuit"}, {"q": "A momentary input at the reset input of a flip flop will", "o": ["reset the true output to 0", "clock in new data from the data inputs", "reset the true output to 1"], "a": 0, "l": "L1", "e": "When the value on reset (R) is 1, the value of Q is set to 0 and vice versa."}, {"q": "Which type of flip flop has only 1 data input?", "o": ["JK", "D", "RS"], "a": 1, "l": "L1", "e": "The D type Flip Flop has only 1 input (besides the clock input)."}, {"q": "A type of IC which has more than 1000 integrated gates is?", "o": ["LSI", "VLSI", "NLSI"], "a": 1, "l": "L1", "e": "Scales of integration: SSI up to about 10 gates, MSI 10 to 100, LSI 100 to 1000 and VLSI over 1000 gates on one chip."}, {"q": "ICs used in computers are?", "o": ["Digital", "Linear", "Both"], "a": 0, "l": "L1", "e": "Computers process binary data, so they use digital ICs (logic gates, microprocessors and memory). Linear ICs such as op-amps handle analogue signals."}, {"q": "TTL operating voltage is?", "o": ["5 V DC", "6 V DC", "4 V DC"], "a": 0, "l": "L1", "e": "TTL logic runs from a regulated 5 V DC supply (within about 4.75 to 5.25 V)."}, {"q": "An LED?", "o": ["Has a viewing angle of 60 to 80 degrees", "Requires a high voltage", "Requires little current to operate"], "a": 2, "l": "L1", "e": "An LED needs only a small forward current (typically 10 to 20 mA) at a low voltage (about 1.5 to 3 V), so it uses little power."}, {"q": "If the supply voltage exceeds the break-over voltage of an SCR (gate open), the SCR:", "o": ["Stays OFF", "Turns ON", "Is destroyed"], "a": 1, "l": "L2", "e": "Exceeding forward break-over voltage switches the SCR on even without gate current."}, {"q": "The minimum forward voltage, with the gate open, at which the SCR turns ON is called the:", "o": ["Break-over voltage", "Peak reverse voltage", "Circuit fusing rating"], "a": 0, "l": "L1", "e": "This is the forward break-over voltage."}, {"q": "The monolithic technique is ideally suited for fabricating ____ ICs.", "o": ["Thin film", "Digital", "Linear", "Thick film"], "a": 1, "l": "L2", "e": "Digital ICs need many identical transistors and few passive parts, which suits monolithic fabrication."}, {"q": "ICs are used in:", "o": ["Linear devices only", "Digital devices only", "Both linear and digital devices"], "a": 2, "l": "L1", "e": "There are both linear and digital ICs."}, {"q": "Digital ICs process:", "o": ["Linear signals only", "Digital signals only", "Both digital and linear signals"], "a": 1, "l": "L1", "e": "Digital ICs handle two-level (binary) signals. (The handwritten key marked \"both\", which is wrong.)"}, {"q": "The operating supply voltage of TTL logic ICs is:", "o": ["3 V DC", "5 V DC", "15 V DC"], "a": 1, "l": "L1", "e": "TTL runs from a 5 V ± 5% supply; CMOS works over about 3 to 18 V."}, {"q": "An SCR is triggered into conduction by ____ to the gate.", "o": ["Voltage alone", "A current pulse", "None"], "a": 1, "l": "L1", "e": "A gate current pulse switches the SCR on."}, {"q": "We use ____ ICs in computers", "o": ["Digital", "Linear", "Both digital and linear", "None of the above"], "a": 0, "l": "L1", "e": "Computers use digital ICs."}]}, {"id": "4.1.3-4", "name": "IC types and fabrication", "car": "CAR 66-4.1.3", "qs": [{"q": "What is meant by a bistable circuit?", "o": ["The circuit has 2 stable states and will stay in which one it is put", "The circuit has 1 stable state and it can be negative or positive", "The circuit has 2 stable states and will stay in both at the same time"], "a": 0, "l": "L1", "e": "A bistable circuit has 2 stable states and it will be in only one at a time."}, {"q": "On an integrated circuit the hole in the top left corner is pin 1. The pins are counted", "o": ["clockwise", "from left to right", "anticlockwise"], "a": 2, "l": "L2", "e": "On an IC the pins are counted anti-clockwise. Aircraft Electricity and Electronics 5th Edition Eismin Page 140."}, {"q": "Components on an integrated circuit are", "o": ["on the surface", "in the solid", "don't need them"], "a": 0, "l": "L1", "e": "Components on an integrated circuit are on the surface of the substrate."}, {"q": "What is required for the switching of a monostable multivibrator?", "o": ["One trigger pulse to both switch on and off", "One trigger pulse to switch on and two trigger pulses to switch off", "One trigger pulse to switch on and another to switch off"], "a": 0, "l": "L1", "e": "Monostable multivibrators can remain only in one state permanently. When an external trigger pulse is applied, the circuit moves from its permanent stable state then drops back after a short while."}, {"q": "An astable multivibrator is a", "o": ["one which requires no input whatsoever", "one which requires an input to switch on and off", "free running vibrator"], "a": 2, "l": "L1", "e": "An astable multivibrator flips on/off continuously providing it has a power supply."}, {"q": "In an integrated circuit, the components are inserted", "o": ["automatically", "by doping in successive layers", "manually"], "a": 1, "l": "L1", "e": "An integrated circuit is produced by masking and doping each P and N component successively. Aircraft Electricity and Electronics 5th Edition Eismin Page 121."}, {"q": "The semiconductor substrate used in 'chips' is most commonly", "o": ["silicon", "phiidide", "germanium"], "a": 0, "l": "L1", "e": "Silicon is most commonly used."}, {"q": "An integrated circuit is manufactured by", "o": ["doping impurities into layers of intrinsic material", "etching copper tracks onto an insulating board", "computer hardware, which use individual circuits on ribbon"], "a": 0, "l": "L1", "e": "Aircraft Instruments and Integrated Systems Pallett Page 149/150."}, {"q": "A monostable vibrator", "o": ["is switched on by a trigger pulse then within a pre-set time will eventually return to its original state", "uses a trigger pulse to turn on and the same pulse to turn off", "uses one pulse to turn on and another to turn off"], "a": 0, "l": "L1", "e": "A monostable vibrator is switched on by a trigger pulse then within a pre-set time will eventually return to its original state."}, {"q": "In an integrated circuit, active, passive and connecting components are", "o": ["connected by fine gold wires", "mounted on the outside of the solid block", "embedded within the solid block"], "a": 2, "l": "L1", "e": "Hence the term 'integrated circuit'."}, {"q": "ICs are comparatively?", "o": ["Large", "Very large", "Extra small"], "a": 2, "l": "L1", "e": "An integrated circuit puts a complete circuit on one tiny silicon chip, so it is extremely small compared with the same circuit built from discrete parts."}, {"q": "The most commonly used IC is?", "o": ["Thin film", "Monolithic", "Thick film"], "a": 1, "l": "L1", "e": "Monolithic ICs, where every component is formed in one silicon chip, are by far the most common type. Thin and thick film ICs are used for special hybrid circuits."}, {"q": "Which is very difficult to make in an IC?", "o": ["Capacitor", "Resistor", "FET", "Diode"], "a": 0, "l": "L2", "e": "Large capacitors (and inductors) take too much chip area, so only small capacitors can be formed in an IC. Resistors, diodes and transistors are easy to form. Of the options given, the capacitor is the hardest."}, {"q": "The size of an IC is?", "o": ["Extremely small", "Large", "Extra large"], "a": 0, "l": "L1", "e": "An IC puts a complete circuit on one tiny chip of silicon, so it is extremely small."}, {"q": "An advantage of an IC is that ICs are?", "o": ["Less reliable, low cost and high power consumption", "More reliable, low cost and low power consumption", "More reliable, high cost and low power consumption"], "a": 1, "l": "L1", "e": "ICs have fewer external connections, so they are more reliable. Mass production makes them cheap, and their small size means low power consumption."}, {"q": "A linear IC relates?", "o": ["Input current and output voltage", "Input voltage and output voltage", "Input current and output current"], "a": 1, "l": "L2", "e": "In a linear (analogue) IC such as an op-amp, the output voltage is proportional to the input voltage over its working range."}, {"q": "In IC circuits static charge is prevented by?", "o": ["Material is grounded", "Person is grounded", "Both"], "a": 2, "l": "L1", "e": "ESD protection grounds both the work (benches, mats and containers) and the person, by a wrist strap."}, {"q": "Semiconductors are manufactured:", "o": ["As diodes only", "As transistors only", "As diodes and transistors only", "Both as single discrete devices (diodes, transistors) and as fully integrated circuits"], "a": 3, "l": "L1", "e": "Semiconductor devices are made as discrete components and also as integrated circuits."}, {"q": "Tunnel diodes are used as:", "o": ["High speed switches", "Microwave oscillators", "Logic memory storage devices", "All the above"], "a": 3, "l": "L2", "e": "The negative-resistance region and very fast switching suit all three uses."}, {"q": "The SiO2 layer in an IC acts as:", "o": ["An insulating layer", "A mechanical output", "A DIL package"], "a": 0, "l": "L1", "e": "Silicon dioxide insulates and masks areas during diffusion."}, {"q": "If any component of an IC goes out of order, then:", "o": ["The pins have to be repaired", "The whole IC has to be replaced", "Both (1) and (2)"], "a": 1, "l": "L1", "e": "IC components cannot be repaired individually."}, {"q": "An integrated circuit is:", "o": ["A complicated circuit", "An integrated device", "Much costlier than a single transistor", "Fabricated on a tiny silicon chip"], "a": 3, "l": "L1", "e": "All components are formed on one small silicon chip."}, {"q": "The most commonly used ICs are:", "o": ["Monolithic", "Bilithic", "Both (1) and (2)"], "a": 0, "l": "L1", "e": "Most ICs are monolithic: all components on one silicon chip."}, {"q": "Which of the following are difficult to manufacture in an IC?", "o": ["Inductors and transformers", "Resistors and capacitors", "Both (1) and (2)"], "a": 0, "l": "L1", "e": "Inductors and transformers need coils and magnetic cores, which cannot be made on a chip."}, {"q": "ICs are generally made of:", "o": ["Silicon", "Germanium", "Copper", "None"], "a": 0, "l": "L1", "e": "Silicon is the standard IC substrate."}, {"q": "Which of these is difficult to build in an IC?", "o": ["Diodes", "Capacitors (of large value)", "Resistors", "Transistors"], "a": 1, "l": "L1", "e": "Large capacitors take too much chip area."}, {"q": "Which is an INCORRECT statement about the advantages of ICs?", "o": ["Suitable for extreme temperature conditions", "They require more power", "They are small and reliable"], "a": 1, "l": "L1", "e": "ICs consume less power than equivalent discrete circuits."}, {"q": "The most important advantage of an IC is its:", "o": ["Easy replacement in case of circuit failure", "Extremely high reliability", "Reduced cost", "Low power consumption"], "a": 1, "l": "L2", "e": "VK Mehta: the chief advantage of ICs is extremely high reliability."}, {"q": "In monolithic ICs, all components are fabricated by the ____ process.", "o": ["Evaporation", "Sputtering", "Diffusion", "Oxidation"], "a": 2, "l": "L2", "e": "Impurities are diffused into the silicon chip to form all components."}, {"q": "The foundation on which an IC is built is called the:", "o": ["Insulator", "Base", "Wafer", "Plate"], "a": 2, "l": "L1", "e": "ICs are built on a silicon wafer."}, {"q": "As compared to monolithic ICs, film ICs have the advantage of:", "o": ["Better high-frequency response", "Much reduced cost", "Smaller size", "Less flexibility in circuit design"], "a": 0, "l": "L2", "e": "Film components are better isolated, giving better high-frequency response."}, {"q": "An IC has ____ size.", "o": ["Very large", "Large", "Extremely small", "None of the above"], "a": 2, "l": "L1", "e": "An entire circuit is on a tiny chip."}, {"q": "____ ICs are the most commonly used.", "o": ["Thin film", "Monolithic", "Hybrid", "None of the above"], "a": 1, "l": "L1", "e": "Monolithic ICs are cheapest in volume and most widely used."}, {"q": "The most popular form of IC package is the:", "o": ["DIL", "Flat pack", "TO-5", "None of the above"], "a": 0, "l": "L1", "e": "The dual-in-line (DIL) package is the most popular."}, {"q": "____ cannot be fabricated on an IC.", "o": ["Transistors", "Diodes", "Resistors", "Large inductors and transformers"], "a": 3, "l": "L1", "e": "Large inductors and transformers need coils and cores."}, {"q": "An audio amplifier is an example of a:", "o": ["Digital IC", "Linear IC", "Transistors and diodes", "Both digital and linear IC"], "a": 1, "l": "L1", "e": "Audio amplifiers handle continuously varying (linear) signals."}, {"q": "The active components in an IC are:", "o": ["Resistors", "Capacitors", "Transistors and diodes"], "a": 2, "l": "L1", "e": "Active components can amplify or switch: transistors and diodes."}, {"q": "A transistor takes ____ an inductor on a silicon IC chip.", "o": ["Less space than", "More space than", "The same space as", "None of the above"], "a": 0, "l": "L1", "e": "Inductors take a lot of area; transistors are tiny."}, {"q": "The most popular type of IC is the:", "o": ["Thin film", "Hybrid", "Thick film", "Monolithic"], "a": 3, "l": "L1", "e": "Monolithic ICs dominate."}, {"q": "Which of the following is most difficult to fabricate in an IC?", "o": ["Diode", "Transistor", "FET", "Capacitor"], "a": 3, "l": "L1", "e": "Capacitors need large area; only small values are practical."}, {"q": "Types of field effect transistor (FET) are:", "o": ["JUGFET and flip-flop", "MOSFET and JUGFET", "Flip-flop and push-pull"], "a": 1, "l": "L1", "e": "The two FET families are the junction-gate FET (JFET/JUGFET) and the MOSFET."}, {"q": "A transistor or diode inside an IC:", "o": ["Can be replaced", "Cannot be replaced", "Can be replaced depending on the board"], "a": 1, "l": "L1", "e": "Faulty IC elements cannot be replaced; the whole IC is changed."}, {"q": "A main advantage of ICs is that they:", "o": ["Work at extreme temperatures", "Have a high power requirement", "Have a high cost"], "a": 0, "l": "L1", "e": "ICs operate over wide temperature ranges with low power and cost."}, {"q": "What is value of V1 in virtual ground concept", "o": ["0", "1", "5", "1"], "a": 0, "l": "L2", "e": "Virtual ground: the inverting input sits at practically 0 V."}, {"q": "Negative feedback ___", "o": ["Stabilizes gain of amplifier", "Decreases input impedance", "Increase output impedance", "Both a & b"], "a": 0, "l": "L1", "e": "Negative feedback stabilises gain."}, {"q": "With zero volt on both inputs, an OPAMP ideally should have an output____", "o": ["Equal to the positive supply voltage", "Equal to the negative supply voltage", "Equal to zero", "Equal to CMRR"], "a": 2, "l": "L1", "e": "Ideally, zero differential input gives zero output."}, {"q": "When the two input terminals of a diff amp are grounded", "o": ["The base currents are equal", "The collector currents are equal", "An output error voltage usually exists", "The ac output voltage is zero"], "a": 2, "l": "L2", "e": "Mismatches give an output error (offset) voltage."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m4-03";
+const QUIZ_TITLE = "DGCA Questions 4.1.3: Integrated Circuits";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m4_03_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m4_03_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

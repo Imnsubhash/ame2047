@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 9.1: General | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 9.1: General</h1>
+  <p>DGCA AME Module 9 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m9-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=9" style="color:#fff">Module 9</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 72 old DGCA questions on General, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "9.1-1", "name": "SHEL and PEAR models", "car": "CAR 66-9.1", "qs": [{"q": "According to the SHEL model, a store supervisor with about 16 years on the job advised the shift manager on the bolt specification to fit, but it was wrong. This is termed a", "o": ["L-L mismatch", "L-S mismatch", "L-H mismatch"], "a": 0, "l": "L2", "e": "A person-to-person (stores supervisor to shift manager) exchange is the Liveware-Liveware interface of the SHEL model."}, {"q": "From a safety view point the hardware element can be deficient due to", "o": ["Not enough tools", "Inappropriate equipment", "Poor aircraft design for maintainability", "All are correct"], "a": 3, "l": "L2", "e": "Hardware is deficient when there are too few tools, unsuitable equipment or poor design for maintainability."}, {"q": "In the SHEL model, which component covers maintenance procedures, maintenance manuals and checklist layout?", "o": ["Hardware", "Software", "Liveware", "Environment"], "a": 1, "l": "L2", "e": "In SHEL, software covers procedures, manuals, checklists and their layout."}, {"q": "In the SHEL model, which component is at the centre?", "o": ["Software", "Hardware", "Environment", "Liveware"], "a": 3, "l": "L2", "e": "Liveware (the human) is at the centre of the SHEL model."}, {"q": "Liveware-liveware interaction can be affected by", "o": ["Shortage of manpower", "Lack of supervision", "Lack of support from managers and poor relationships", "All of the above"], "a": 3, "l": "L2", "e": "Liveware interactions can suffer from staff shortages, poor supervision and poor support from managers."}, {"q": "Maintenance engineers, supervisors, planners and managers come under which component of the SHEL model?", "o": ["Hardware", "Software", "Liveware", "Environment"], "a": 2, "l": "L2", "e": "People (engineers, supervisors, planners, managers) are the liveware in SHEL."}, {"q": "In the SHEL model, the software element is affected by", "o": ["Misinterpretation of procedures", "As in (a), and badly written manuals", "As in (b), and poorly designed checklists"], "a": 2, "l": "L2", "e": "Software problems include misinterpreted procedures, badly written manuals and poorly designed checklists."}, {"q": "Tools, test equipment, the physical structure of the aircraft, flight deck design and the positioning and sense of operation of controls and instruments come under which component of SHEL?", "o": ["Software", "Hardware", "Liveware"], "a": 1, "l": "L2", "e": "Tools, test equipment, aircraft structure, flight deck design and controls are hardware in SHEL."}, {"q": "Mark the correct statement about the SHEL model", "o": ["It was modified by Edwards in 1972", "It covers the interfaces which are outside human factors", "Liveware is at the centre of the model", "All are correct"], "a": 2, "l": "L2", "e": "Liveware is at the centre of SHEL. Edwards proposed the model in 1972 (Hawkins modified it in 1975), and it covers human factors interfaces."}, {"q": "In the SHEL model, test equipment comes under", "o": ["Software", "Hardware", "Environment", "Liveware"], "a": 1, "l": "L1", "e": "Test equipment is hardware in the SHEL model."}, {"q": "The central human component of SHEL model", "o": ["Interacts directly with each of the other element", "Acts on its own always", "Interacts indirectly with each of the other element"], "a": 0, "l": "L2", "e": "Liveware at the centre of SHEL interacts directly with each of the other elements."}, {"q": "The edges of the block of the SHEL model are not simple and straight, because", "o": ["The design of SHEL model is so", "So that the other components of the system match to avoid any stress and breakdown in the system", "So that the curved edges never match and stress alongwith breakdown in the system occurs"], "a": 1, "l": "L2", "e": "The SHEL blocks have irregular edges to show that components must be matched carefully to avoid stress and breakdown."}, {"q": "The hub of the SHEL model of human factors is", "o": ["Liveware", "Hardware", "Enviroment"], "a": 0, "l": "L2", "e": "Liveware (the human) is the hub of the SHEL model."}, {"q": "The letter 'A' in the PEAR model signifies", "o": ["Aircraft", "Actions (maintenance tasks)", "Aviation"], "a": 1, "l": "L2", "e": "PEAR = People, Environment, Actions, Resources; A stands for the actions (maintenance tasks)."}, {"q": "The SHEL model of human factors takes into account", "o": ["Software, hardware, efficiency and Liveware", "Software, hardware, environment and Liveware", "Software, hardware, environment and location"], "a": 1, "l": "L1", "e": "SHEL = Software, Hardware, Environment, Liveware."}, {"q": "This encompasses humans and non-physical aspects of the systems such a procedures, manuals and checklist layout, symbology and computer programmes", "o": ["Liveware-Hardware", "Liveware-software", "Liveware-Environment", "Liveware-Liveware"], "a": 1, "l": "L2", "e": "The Liveware-Software interface covers procedures, manuals, checklist layout, symbols and computer programs."}, {"q": "Training in PEAR Model comes under", "o": ["Environment", "Resources", "Actions"], "a": 1, "l": "L2", "e": "In PEAR, training is one of the Resources."}, {"q": "What part of the SHEL model would the aircraft design fit into?", "o": ["Environment", "Hardware", "Liveware"], "a": 1, "l": "L1", "e": "Aircraft design is hardware in the SHEL model."}, {"q": "What part of the SHEL model would the writing and interpretation of maintenance manuals fit into?", "o": ["Software", "Hardware", "Environment"], "a": 0, "l": "L1", "e": "Writing and interpreting manuals is software in the SHEL model."}, {"q": "Which letter corresponds to equipment in the SHELL model?", "o": ["S", "E", "H"], "a": 2, "l": "L2", "e": "H (hardware) covers equipment in the SHELL model."}, {"q": "Which part of the SHEL model is most difficult to protect from errors by 'designing out' or 'work around?'", "o": ["Software", "Environment", "Liveware"], "a": 2, "l": "L1", "e": "Liveware (the human) is the hardest element to protect from error by design or work-arounds."}, {"q": "Work patterns, management structures and public perception of the industry come under which component of SHEL?", "o": ["Software", "Hardware", "Environment", "Liveware"], "a": 2, "l": "L2", "e": "Work patterns, management structures and public perception of the industry are part of the environment in SHEL."}]}, {"id": "9.1-2", "name": "Accidents, incidents and statistics", "car": "CAR 66-9.1", "qs": [{"q": "Accidents and engineering faults are", "o": ["Insignificant and increasing", "Insignificant and decreasing", "Significant and increasing"], "a": 2, "l": "L2", "e": "Accidents with maintenance causes are significant and the proportion has been rising (CAP 715 Ch.1)."}, {"q": "Anthropometry means", "o": ["The study of Human Factors", "The study of Human behaviour", "The study of Human body movement", "The study of Human dimensions"], "a": 3, "l": "L2", "e": "Anthropometry is the study of human body dimensions."}, {"q": "Ergonomics is a branch of science concerned with", "o": ["The study of humans and their environment", "Matching the user with equipment and their environment", "Preventing repetitive strain injuries due to faulty tools, equipment or process", "All of the above are correct"], "a": 3, "l": "L2", "e": "Ergonomics matches people with their equipment and environment, which also prevents strain injuries."}, {"q": "Several human factors contributed to the flight 5390 incident, including perceptual errors made by the", "o": ["Maintenance Manager", "Shift Maintenance Manager", "Shift supervisor"], "a": 1, "l": "L2", "e": "In the BAC 1-11 (flight 5390) windscreen incident the Shift Maintenance Manager made perceptual errors in selecting the bolts."}, {"q": "In 1998 the UK CAA carried out a similar exercise looking at the causes of", "o": ["620 global fatal accidents", "622 global fatal accidents", "623 global fatal accidents", "621 global fatal accidents"], "a": 3, "l": "L2", "e": "The CAA study (CAP 681) analysed 621 global fatal accidents from 1980 to 1996."}, {"q": "Human factors in aviation maintenance is the study of", "o": ["The structure and nature of human beings", "Human capabilities and limitations", "Human behaviour", "All are correct"], "a": 3, "l": "L2", "e": "Human factors studies the nature of people, their capabilities and limitations, and their behaviour."}, {"q": "If a 737 had both engines serviced and lost oil from both engines in flight, this", "o": ["Can be considered an acceptable probability", "Can be expected to happen statistically due to the number of aircraft in service", "Would be a direct result of human error"], "a": 2, "l": "L1", "e": "Losing oil from both engines after servicing is a direct result of human error, not chance."}, {"q": "In 1940 it was calculated that approximately 70% of all aircraft accidents were attributable to man's performance, that is to say", "o": ["Human factors", "Human error", "Ergonomics"], "a": 1, "l": "L2", "e": "By 1940 about 70% of aircraft accidents were attributed to human error (man's performance)."}, {"q": "The accident involving Aloha Flight 243 in April 1988 involved the loss of", "o": ["16 feet of the upper cabin", "17 feet of the upper cabin", "18 feet of the upper cabin"], "a": 2, "l": "L2", "e": "In the Aloha 243 accident (April 1988) about 18 feet of the upper cabin skin tore away."}, {"q": "Major factor in accidents and incidents", "o": ["Human Error", "Human Factors", "Ergonomics", "None"], "a": 0, "l": "L2", "e": "Human error is the major factor in accidents and incidents."}, {"q": "Most engineering related incidents are due to", "o": ["Dirty electrical connections", "Incorrect installations", "Worn parts"], "a": 1, "l": "L2", "e": "Incorrect installation is the most common maintenance-related cause of incidents."}, {"q": "Most engineering related incidents are due to", "o": ["Installing dirty connectors", "Installing worn or old components", "Installing components incorrectly"], "a": 2, "l": "L2", "e": "Incorrect installation of components is the most common maintenance-related cause of incidents."}, {"q": "In a 1986 US study of significant accident causes in 93 aircraft accidents, the main contributory factor was", "o": ["Pilot deviated from basic operational procedures", "Design faults", "Runway hazards", "All the above"], "a": 0, "l": "L2", "e": "The 1986 US study of 93 accidents found the main factor was pilots deviating from basic operational procedures."}, {"q": "The aim of human factors programs within an organization is", "o": ["To reduce costs by increasing efficiency, safety and quality and decreasing waste through human error", "To optimize the relationship between maintenance personnel and systems with a view to improving safety, efficiency and well-being", "To safeguard the health and safety of maintenance personnel by reducing accidents in the workplace"], "a": 1, "l": "L1", "e": "Human factors programmes optimise the relationship between people and systems to improve safety, efficiency and well-being."}, {"q": "The human sciences study", "o": ["The structure of the human being", "The nature of the human being", "Human capabilities, limitations and behaviour", "All of the above"], "a": 3, "l": "L2", "e": "The human sciences study human structure, nature, capabilities, limitations and behaviour."}, {"q": "The major forefront of Accident Statistics", "o": ["Human Error", "Human Factors", "Human attitude"], "a": 0, "l": "L2", "e": "Human error is at the forefront of accident statistics."}, {"q": "The percentage of accidents attributable to aircraft maintenance and inspection causes is", "o": ["Significant and rising", "Now less significant due to more advanced maintenance practices", "Now less significant due to the introduction of more sophisticated aircraft"], "a": 0, "l": "L2", "e": "The share of accidents linked to maintenance and inspection is significant and rising."}, {"q": "The scientific study of measurement of the human body is known as", "o": ["Ergonomics", "Physiology", "Anthropometrics", "All the above"], "a": 2, "l": "L1", "e": "Anthropometrics is the scientific measurement of the human body."}, {"q": "The study of efficiency of persons in their work environment is", "o": ["Physiology", "Human Factors", "Ergonomics", "None"], "a": 2, "l": "L1", "e": "Ergonomics is the study of the efficiency of people in their working environment."}, {"q": "The study of the movement of parts of the body and the forces which they can apply is", "o": ["Anthropometrics", "Biometrics", "Physiology", "None is correct"], "a": 3, "l": "L2", "e": "The study of body movement and the forces it can apply is biomechanics, which is not listed."}, {"q": "What do the accident prevention activities in sociotechnical systems recognize?", "o": ["That major safety issues belong to only human components", "That major safety issues belong to only technical components", "That major safety issues do not belong exclusively to human or technical components", "None of the above"], "a": 2, "l": "L2", "e": "Sociotechnical safety recognises that major safety issues belong to neither human nor technical components alone."}, {"q": "What is the most common cause of in-flight engine shutdown?", "o": ["Foreign object damage", "Improper fault isolation, inspection or test", "Incomplete installation"], "a": 2, "l": "L1", "e": "A Boeing study of in-flight shutdowns found incomplete installation was the leading maintenance cause."}, {"q": "Which of the following is least associated with the study of human factors?", "o": ["Ergonomics", "Health and Safety", "Human error"], "a": 1, "l": "L1", "e": "Of these, general health and safety is least associated with human factors."}]}, {"id": "9.1-3", "name": "Murphy's law", "car": "CAR 66-9.1", "qs": [{"q": "Murphy's law can be regarded as the notion", "o": ["\"If something can go wrong it will\"", "\"If something goes wrong I am certain to get the blame\"", "\"It can never happen to me\""], "a": 0, "l": "L1", "e": "Murphy's law: if something can go wrong, it will."}, {"q": "Murphy's law is perpetuated mainly by", "o": ["Poor aircraft design", "Violations", "Complacency"], "a": 2, "l": "L1", "e": "Murphy's law is kept alive by complacency, the \"it can never happen to me\" attitude."}]}, {"id": "9.1-4", "name": "Human factors and ergonomics", "car": "CAR 66-9.1", "qs": [{"q": "Awareness of the impact of actions or inactions is important for", "o": ["Manufacturers", "Regulatory authorities", "Corporate Management", "All of the above"], "a": 3, "l": "L2", "e": "Manufacturers, regulators and company management all need to understand how their actions or inactions affect safety."}, {"q": "Biomechanics refers to", "o": ["Strength", "Leverage", "Movement", "All"], "a": 3, "l": "L2", "e": "Biomechanics studies the movement of body parts and the forces (strength, leverage) they can apply."}, {"q": "Ergonomics is concerned with matching", "o": ["The working area and work station with human characteristics", "The living area and station with human characteristics", "Both (a) and (b)"], "a": 0, "l": "L2", "e": "Ergonomics matches the working area and work station to human characteristics."}, {"q": "Human factors is defined in terms of", "o": ["Human performance", "Human capabilities and limitations", "Both"], "a": 2, "l": "L1", "e": "Human factors covers human performance as well as human capabilities and limitations."}, {"q": "Human factors is about people in their", "o": ["Living and working situations", "Relationship with machines and people", "Relationship with the environment", "All of the above"], "a": 3, "l": "L2", "e": "Human factors is about people in their living and working situations and their relationships with machines, environment and other people."}, {"q": "Human factors is practical in nature: MTCS", "o": ["It is problem-oriented rather than discipline-centred", "It is discipline-centred rather than problem-oriented", "Both 1 and 2"], "a": 0, "l": "L2", "e": "Human factors is practical: it is problem-oriented rather than discipline-centred."}, {"q": "Human factors knowledge should be applied and integrated during the", "o": ["System design", "Certification stage", "Operational personnel processes", "All of the above"], "a": 3, "l": "L2", "e": "Human factors knowledge must be applied at system design, certification and when selecting and training operational personnel."}, {"q": "On 10 June 1990 (flight 5390) a newly replaced left windscreen was blown out by cabin pressure when it overcame the securing bolts, 84 of 90 of which were", "o": ["Larger than the specified diameter", "Smaller than the specified diameter", "Equal to the specified diameter"], "a": 1, "l": "L2", "e": "In the BAC 1-11 accident 84 of the 90 windscreen bolts were smaller in diameter than specified."}, {"q": "In aviation, human factors is concerned with", "o": ["The nature and structure of the human being", "Capabilities and limitations", "Behaviour of the individual", "All of the above"], "a": 3, "l": "L2", "e": "Human factors covers human nature, capabilities and limitations, and behaviour."}, {"q": "In sociotechnical systems, organizations have to allocate resources to", "o": ["Production", "Safety", "Both 1 and 2", "None of the above"], "a": 2, "l": "L2", "e": "An organisation must balance resources between production and safety (protection)."}, {"q": "In the aviation sector, human factors studies", "o": ["Capabilities and limitations", "Behaviour of the person", "Interaction between machine and individuals", "All of the above"], "a": 3, "l": "L2", "e": "Human factors studies human capabilities and limitations, behaviour and human-machine interaction."}, {"q": "______ is essentially concerned with solving practical problems in the real world", "o": ["Human Error", "Human Factors", "Human Discipline"], "a": 1, "l": "L2", "e": "Human factors is an applied discipline concerned with solving practical real-world problems."}, {"q": "It is not possible to redesign the human being; we must accept that humans are intrinsically unreliable. However, we can work around that unreliability by providing", "o": ["Good training", "Procedures and tools", "Duplicate inspections", "All of the above"], "a": 3, "l": "L2", "e": "We cannot redesign humans, but we can work around their unreliability with good training, procedures, tools and duplicate inspections."}, {"q": "Measurement of Human dimension is known as", "o": ["Biomechanics", "Anthropometrics", "Kinesiology"], "a": 1, "l": "L1", "e": "Anthropometrics is the measurement of human body dimensions; biomechanics studies body movement and forces."}, {"q": "Mark the correct statement(s)", "o": ["Human factors affect flight safety and human efficiency", "Motivation reflects the difference between what a person can do and what they actually will do", "Only statement 1 is correct", "Both 1 and 2 are correct"], "a": 3, "l": "L2", "e": "Human factors affects both flight safety and human efficiency, and motivation is the gap between what a person can do and what they will do."}, {"q": "The aim of human factors is to optimise the relationship between maintenance personnel and systems with a view to improving", "o": ["Safety", "Efficiency", "Well-being, as well as (a) and (b)"], "a": 2, "l": "L2", "e": "Human factors aims to optimise the relationship between personnel and systems to improve safety, efficiency and well-being."}, {"q": "The human element in maintenance is", "o": ["The most flexible", "Adaptable", "Valuable", "All of the above"], "a": 3, "l": "L2", "e": "The human element is the most flexible, adaptable and valuable part of the system."}, {"q": "The impact of human factors and human error is most important to", "o": ["Technicians and engineers", "Planners and managers", "Technicians equally, engineers, planners and managers"], "a": 2, "l": "L1", "e": "Human factors matters equally to technicians, engineers, planners and managers."}, {"q": "The primary concerns of Human Factors are", "o": ["An understanding of the predictable human capabilities and limitations", "As in 1 and the application of this understanding", "Both 1 and 2 are correct", "None is correct"], "a": 2, "l": "L2", "e": "Human factors is about understanding predictable human capabilities and limitations and applying that understanding."}, {"q": "Various factors within the system impinge on the AME, ranging from his", "o": ["Knowledge", "Skills", "Abilities", "All"], "a": 3, "l": "L2", "e": "Many factors in the system affect the AME, from knowledge to skills and abilities."}, {"q": "The term \"Ergonomics\" is derived from the Greek words 'ergon' and 'nomos'. These words stand for", "o": ["Ergon' - human, 'nomos' - factors", "Ergon' - work, 'nomos' - natural law", "Ergon' - human, 'nomos' - machines"], "a": 1, "l": "L2", "e": "Ergonomics comes from the Greek ergon (work) and nomos (natural law)."}, {"q": "The ultimate objective of all those involved in aviation is", "o": ["Self growth", "Safety", "Efficiency"], "a": 1, "l": "L2", "e": "The ultimate objective of everyone in aviation is safety."}, {"q": "What are the components of the working environment?", "o": ["Physical environment", "Social environment", "Task", "All of the above"], "a": 3, "l": "L2", "e": "The working environment has physical, social and task components."}, {"q": "What is central to the technology of human factors?", "o": ["Human performance capabilities", "Limitations", "Human behaviour", "All"], "a": 3, "l": "L2", "e": "Human performance, capabilities, limitations and behaviour are central to human factors."}, {"q": "Who is the central part of the A/C maintenance system", "o": ["Aircraft engineer", "Air hostess", "Pilot"], "a": 0, "l": "L2", "e": "The aircraft maintenance engineer is the central part of the maintenance system."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m9-01";
+const QUIZ_TITLE = "DGCA Questions 9.1: General";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m9_01_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m9_01_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

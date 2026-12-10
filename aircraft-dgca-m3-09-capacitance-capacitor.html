@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 3.9: Capacitance / Capacitor | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 3.9: Capacitance / Capacitor</h1>
+  <p>DGCA AME Module 3 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m3-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=3" style="color:#fff">Module 3</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 68 old DGCA questions on Capacitance / Capacitor, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "3.9-1", "name": "Capacitor construction & dielectrics", "car": "CAR 66-3.9", "qs": [{"q": "A capacitor with double the area and double the dielectric thickness will have", "o": ["double the capacitance", "half the capacitance", "the same capacitance"], "a": 2, "l": "L1", "e": "C = εA/d. Doubling the area doubles C and doubling the thickness halves it, so the capacitance is unchanged."}, {"q": "A material best used to store charge is a", "o": ["semi-conductor of silicon", "dielectric of plastic", "conductor of copper"], "a": 1, "l": "L1", "e": "Charge is stored in the electric field of a dielectric (insulator) between conducting plates. A plastic dielectric suits this; conductors and semiconductors would let the charge leak away."}, {"q": "A material best used to store charge is a", "o": ["semi-conductor of silicon", "dielectric of plastic", "dielectric of germanium"], "a": 1, "l": "L1", "e": "Charge is stored in the electric field of a dielectric (insulator) such as plastic. Germanium is a semiconductor and silicon is not a dielectric."}, {"q": "The dielectric constant of a capacitor is a measurement of", "o": ["the electrostatic energy storing capacity of the capacitor dielectric", "the electrical resistance of the capacitor dielectric", "the electrical repulsion of electrons within the dielectric material"], "a": 0, "l": "L1", "e": "The dielectric constant (relative permittivity) measures how well the dielectric stores electrostatic energy compared with a vacuum."}, {"q": "The dielectric in a capacitor is", "o": ["a conductor", "an insulator", "a semiconductor"], "a": 1, "l": "L1", "e": "The dielectric is the insulator between the plates. It lets an electric field form but blocks current flow."}, {"q": "The relative permittivity of a capacitor is", "o": ["the relative permittivity of the dielectric in relation to a vacuum", "the permittivity of dielectric in relation to dry air", "the permittivity of the dielectric"], "a": 0, "l": "L1", "e": "Relative permittivity εr is the permittivity of the dielectric compared with that of a vacuum (εr = ε/ε₀)."}, {"q": "The voltage rating on a capacitor is the", "o": ["voltage that the capacitor becomes saturated and will accept no more charge", "voltage at which the dielectric breaks down if exceeded", "maximum reverse voltage before the plates buckle"], "a": 1, "l": "L1", "e": "The voltage rating is the highest voltage the dielectric can withstand. Above it the dielectric breaks down and the capacitor fails."}, {"q": "What is the formula for working out the capacitance of a capacitor if K = dielectric constant, A = area of the plates, d = distance plates apart?", "o": ["c = KA/d", "c = Kd/A", "c = d/KA"], "a": 0, "l": "L1", "e": "C = KA/d (more fully C = ε₀εrA/d): capacitance rises with plate area and dielectric constant and falls as the plates move apart."}, {"q": "An electrolytic capacitor is used because it has a", "o": ["large physical size for a large capacity", "small physical size for a large capacity", "small physical size for low leakage current"], "a": 1, "l": "L1", "e": "The very thin oxide dielectric of an electrolytic capacitor gives a large capacitance in a small physical size."}, {"q": "An electrolytic capacitor is used where", "o": ["minimum losses are essential", "there is a polarized input", "high frequency AC is used"], "a": 1, "l": "L1", "e": "Electrolytic capacitors are polarised: they must be used where the applied voltage has a fixed polarity (DC), such as power supply smoothing."}, {"q": "When would you use an electrolytic capacitor?", "o": ["On a balanced circuit", "Large output compared to size required", "Low output compared to size required"], "a": 1, "l": "L1", "e": "Electrolytic capacitors are used when a large capacitance is needed in a small physical size."}, {"q": "Assuming the voltage stays constant. Deceasing the distance between the plates of a capacitor will", "o": ["decrease the amount of charge that can be stored", "have no effect on the amount of charge that can be stored", "increase the amount of charge that can be stored"], "a": 2, "l": "L1", "e": "C = εA/d, so moving the plates closer increases capacitance and, with V constant, Q = CV increases."}, {"q": "If a capacitor's plates are not fully aligned the value will be", "o": ["reduced", "increased", "the same"], "a": 0, "l": "L1", "e": "Only the overlapping area of the plates is effective, so misaligned plates reduce the capacitance."}, {"q": "The amount of electricity a capacitor can store is directly proportional to the", "o": ["distance between the plates and inversely proportional to the plate area", "plate area and is not affected by the distance between the plates", "plate area and inversely proportional to the distance between the plates"], "a": 2, "l": "L1", "e": "C = εA/d: capacitance (and charge for a given voltage) is proportional to plate area and inversely proportional to plate separation."}]}, {"id": "3.9-2", "name": "Capacitance, charge & energy (Q = CV)", "car": "CAR 66-3.9", "qs": [{"q": "The combination of two 0.02uF 500V capacitors in parallel has a capacitance and working voltage rating of", "o": ["0.01uF 1000V", "0.02uF 500V", "0.04uF 500V"], "a": 2, "l": "L2", "e": "Parallel capacitances add: 0.02 + 0.02 = 0.04 µF. Each capacitor has the full supply across it, so the working voltage stays 500 V."}, {"q": "Three capacitors of 4F, 6F and 12F connected in series will result in a total capacitance of", "o": ["22F", "2F", "1.2F"], "a": 1, "l": "L2", "e": "In series 1/C = 1/4 + 1/6 + 1/12 = (3 + 2 + 1)/12 = 1/2, so C = 2 F."}, {"q": "Three capacitors of value 4uF, 6uF and 12uF are connected in parallel. The total circuit capacitance is", "o": ["2uF", "20uF", "22uF"], "a": 2, "l": "L2", "e": "Parallel capacitances add: 4 + 6 + 12 = 22 µF."}, {"q": "Total capacitance of 3 capacitors each 12mF in a parallel circuit", "o": ["36mF", "12mF", "6mf"], "a": 0, "l": "L2", "e": "Parallel capacitances add: 3 × 12 = 36 mF."}, {"q": "When different rated capacitors are connected in parallel in a circuit, the total capacitance is", "o": ["equal to the capacitance of the highest rated capacitor", "less than the capacitance of the lowest rated capacitor", "equal to the sum of all the capacitances"], "a": 2, "l": "L1", "e": "In parallel the effective plate area adds, so the total capacitance is the sum of all the capacitances."}, {"q": "A 10 microfarad capacitor charged to 10 volts has a stored charge equal to", "o": ["1 coulomb", "10 micro coulombs", "100 micro coulombs"], "a": 2, "l": "L2", "e": "Q = CV = 10 µF × 10 V = 100 µC."}, {"q": "A 20 Pico farad capacitor with a 1MW resistor takes how long to charge?", "o": ["20 microseconds", "0.1 second", "100 microseconds"], "a": 2, "l": "L2", "e": "τ = RC = 1 MΩ × 20 pF = 20 µs. Full charge takes about 5τ = 100 µs."}, {"q": "A combination of 1 megohm and 8 microfarad would give a time constant of", "o": ["40 seconds", "8 seconds", "400 ms"], "a": 1, "l": "L2", "e": "τ = RC = 1 × 10⁶ Ω × 8 × 10⁻⁶ F = 8 s. (40 s is 5τ, the time to fully charge.)"}, {"q": "One Picofarad is", "o": ["1 x 1012 farad", "1 x 10-6 farad", "1 x 10-12 farad"], "a": 2, "l": "L1", "e": "Pico means 10⁻¹², so 1 pF = 1 × 10⁻¹² F."}, {"q": "Three 12 microfarad capacitors in parallel. The overall circuit capacitance is", "o": ["4 microfarads", "1 microfarads", "36 microfarads"], "a": 2, "l": "L2", "e": "Parallel capacitances add: 3 × 12 = 36 µF."}, {"q": "What is the total capacitance of a parallel circuit containing three capacitors with capacitance of 0.25microfarad, 0.03microfarad, and 0.12microfarad, respectively?", "o": ["0.04 µF", "0.04 pF", "0.4 µF"], "a": 2, "l": "L2", "e": "Parallel capacitances add: 0.25 + 0.03 + 0.12 = 0.40 µF."}, {"q": "A 1µF capacitor is equivalent to", "o": ["0.000,001 Farads", "1,000,000 Farads", "0.001 Farads"], "a": 0, "l": "L1", "e": "Micro means 10⁻⁶, so 1 µF = 0.000001 F."}, {"q": "A circuit has 1 mega ohm and 8 microfarads. What is the time constant?", "o": ["1 second", "8 seconds", "40 seconds"], "a": 1, "l": "L2", "e": "τ = RC = 1 × 10⁶ × 8 × 10⁻⁶ = 8 s."}, {"q": "If a capacitor of 50 microfarads has a current of 25 mA, how long does it take to charge to 100 V", "o": ["200 milliseconds", "200 seconds", "150 seconds"], "a": 0, "l": "L2", "e": "With constant current, t = CV/I = (50 × 10⁻⁶ × 100) ÷ 0.025 = 0.005 ÷ 0.025 = 0.2 s = 200 ms."}, {"q": "In a circuit C = 25 microfarads and the current flow is 40 microamps for 4 seconds. What is the voltage?", "o": ["12.8V", "6.4V", "3.2V"], "a": 1, "l": "L2", "e": "Q = It = 40 µA × 4 s = 160 µC. V = Q/C = 160 µC ÷ 25 µF = 6.4 V."}, {"q": "The multiplier color coding on a capacitor is in", "o": ["farads", "microfarads", "picofarads"], "a": 2, "l": "L1", "e": "Capacitor colour codes give the value in picofarads."}, {"q": "Three capacitors 10 microfarads, 10 nanofarads and 10 millifarads are connected in parallel. What is the total capacitance?", "o": ["10.01001mF", "111mF", "1.001001mF"], "a": 0, "l": "L2", "e": "Convert to mF: 10 mF + 10 µF (0.01 mF) + 10 nF (0.00001 mF) = 10.01001 mF."}, {"q": "Three capacitors of 4 Farads, 6 Farads and 12 Farads connected in series will result in a total capacitance of", "o": ["22 Farads", "2 Farads", "1.2 Farads"], "a": 1, "l": "L2", "e": "In series 1/C = 1/4 + 1/6 + 1/12 = 6/12 = 1/2, so C = 2 F."}, {"q": "Capacitance increases with a", "o": ["larger plates overlap area and less distance between the plates", "larger plate overlap area and greater distance between the plates", "smaller plate overlap area and greater distance between the plates"], "a": 0, "l": "L1", "e": "C = εA/d: a larger overlapping plate area and a smaller gap both increase capacitance."}, {"q": "The capacitance of a capacitor is dependant upon", "o": ["the type of material separating the plates", "the rate of change of current in the circuit", "the charge on it"], "a": 0, "l": "L1", "e": "Capacitance depends on plate area, plate spacing and the dielectric material (its permittivity). It does not depend on the charge or current."}, {"q": "A 10uF capacitance charged to 10 volts has a stored charge equal to", "o": ["1C", "10uC", "100uC"], "a": 2, "l": "L2", "e": "Q = CV = 10 µF × 10 V = 100 µC."}, {"q": "A 2uF capacitor has 50 volts applied. The stored charge is", "o": ["25 X 10-6C", "50 X 10-6C", "100 X 10-6C"], "a": 2, "l": "L2", "e": "Q = CV = 2 × 10⁻⁶ × 50 = 100 × 10⁻⁶ C."}, {"q": "A capacitor with a stored charge of 100uC will be", "o": ["100uF at 10 V", "10uF at 10V", "1 uF at 10V"], "a": 1, "l": "L2", "e": "Q = CV: 10 µF × 10 V = 100 µC."}, {"q": "Three 12 µF capacitors are in series. The total capacitance is", "o": ["12 µF", "4 µF", "36 µF"], "a": 1, "l": "L2", "e": "n equal capacitors in series give C/n = 12 ÷ 3 = 4 µF."}]}, {"id": "3.9-3", "name": "RC time constant, charging & discharging", "car": "CAR 66-3.9", "qs": [{"q": "The current in a DC circuit containing a fully charged capacitor is", "o": ["zero", "is dependent upon the size of the capacitance of the capacitor", "maximum"], "a": 0, "l": "L1", "e": "Once the capacitor is fully charged its voltage equals the supply, so no more current flows. A capacitor blocks steady DC."}, {"q": "When a capacitor is charged from a DC supply, the voltage / time curve is", "o": ["logarithmic", "exponential", "linear"], "a": 1, "l": "L1", "e": "The capacitor voltage rises exponentially: quickly at first, then more slowly, reaching 63.2% after one time constant."}, {"q": "A 50 μF capacitor is fed with a current of 25 mA. How long will it take to charge it to 100V?", "o": ["1 s", "0.2 seconds", "12 minutes"], "a": 1, "l": "L2", "e": "t = CV/I = (50 × 10⁻⁶ × 100) ÷ 0.025 = 0.2 s."}, {"q": "A charge of 100C exists when a voltage of 200V is applied to a capacitor. What value is the capacitor?", "o": ["0.5F", "2F", "20000F"], "a": 0, "l": "L2", "e": "C = Q/V = 100 C ÷ 200 V = 0.5 F."}, {"q": "The charge on a capacitor is expressed as", "o": ["the ratio Q/V", "the product Q x V", "the product C x V"], "a": 2, "l": "L1", "e": "Charge Q = C × V."}, {"q": "The charge time of a capacitor of value 3uF connected in series with a resistor of value 5kohm is", "o": ["15mS", "75mS", "750mS"], "a": 1, "l": "L2", "e": "τ = RC = 5 kΩ × 3 µF = 15 ms. Full charge takes 5τ = 75 ms."}, {"q": "What is the voltage across a fully charged capacitor?", "o": ["Same as circuit voltage", "Less than circuit voltage", "More than circuit voltage"], "a": 0, "l": "L1", "e": "A capacitor charges until its voltage equals the supply (circuit) voltage, then current stops."}, {"q": "The switch on a DC circuit containing a fully charged capacitor is opened. The voltage across the capacitor", "o": ["drops immediately to zero", "starts to fall exponentially to zero", "remains equal to the original charging voltage supply"], "a": 2, "l": "L1", "e": "With the switch open there is no discharge path, so an ideal capacitor holds its charge at the supply voltage."}, {"q": "When checking a capacitor with an ohmmeter, if the reading shows charging but the final reading is less than normal then the possible fault is a", "o": ["short circuit dielectric", "leaking dielectric capacitor", "open circuit dielectric"], "a": 1, "l": "L1", "e": "A good capacitor shows a charging kick and then a very high resistance. If the final reading is lower than normal, current is leaking through the dielectric."}, {"q": "The discharge curve of a capacitor is", "o": ["Linear", "Logarithmic", "Exponential"], "a": 2, "l": "L1", "e": "A capacitor discharges exponentially: the voltage falls to 36.8% of its starting value after each time constant."}, {"q": "When handling a high voltage capacitor in an electrical circuit, be sure it", "o": ["has a full charge before removing it from the circuit", "is fully discharged before removing it from the circuit", "has at least a residual charge before removing it from the circuit"], "a": 1, "l": "L1", "e": "High-voltage capacitors can hold a dangerous charge long after the power is off, so always make sure they are fully discharged before handling."}, {"q": "A capacitor is fully charged after 25 seconds to a battery voltage of 20 Volts. The battery is replaced with a short circuit. What will be the voltage across the capacitor after one time constant?", "o": ["12.64 volts", "7.36 volts", "0 volts"], "a": 1, "l": "L2", "e": "When discharging, after one time constant the voltage falls to 36.8% of its starting value: 0.368 × 20 = 7.36 V."}, {"q": "A capacitor is fully charged after 25 seconds to a battery voltage of 20V. The battery is replaced with a short circuit. What will be the voltage across the capacitor after 1 time constant?", "o": ["12.64 V", "7.36 V", "0 V"], "a": 1, "l": "L2", "e": "When discharging, after one time constant the voltage falls to 36.8% of its starting value: 0.368 × 20 = 7.36 V."}, {"q": "If the time constant for a capacitor is 10uS the time taken for the to reach the fully charged condition is approximately", "o": ["10 X 6.32 uS", "50uS", "10uS"], "a": 1, "l": "L2", "e": "A capacitor is considered fully charged after 5 time constants: 5 × 10 µs = 50 µs."}, {"q": "The time constant of a capacitor is the time", "o": ["for the emf to reach 36.8% of maximum", "the current to reach 70.7% of maximum", "to reach maximum current"], "a": 0, "l": "L1", "e": "One time constant (τ = RC) is the time for a charging capacitor to reach 63.2% of full voltage, or for a discharging one to fall to 36.8% of maximum."}, {"q": "When a capacitor is charged after 1 time constant the V across the capacitor.", "o": ["Vsupply", "0.707 X Vsupply", "0.632 X Vsupply"], "a": 2, "l": "L1", "e": "After one time constant a charging capacitor reaches 63.2% of the supply voltage."}]}, {"id": "3.9-4", "name": "Capacitors in series & parallel", "car": "CAR 66-3.9", "qs": [{"q": "When two capacitors are connected in series", "o": ["the charge stored on each is directly proportional to its capacitance", "the charge stored on each is the same", "the charge stored on each is inversely proportional to the voltage across it"], "a": 1, "l": "L1", "e": "In series the same charging current flows through every capacitor for the same time, so each stores the same charge (Q = It)."}, {"q": "If a capacitor 1µF and an inductor 10mH are connected in parallel what is their approximate resonant frequency?", "o": ["62Hz", "3.2MHz", "1.6kHz"], "a": 2, "l": "L2", "e": "f = 1 ÷ (2π√(LC)) = 1 ÷ (2π√(0.01 × 0.000001)) = 1 ÷ (2π × 0.0001) ≈ 1,590 Hz ≈ 1.6 kHz."}, {"q": "If a resistor and capacitor are in series the supply curmn.t is", "o": ["less than 90° to the supply", "90° out of phase with supply voltage", "in phase with the supply voltage"], "a": 0, "l": "L1", "e": "In an R-C series circuit the current leads the supply voltage by an angle between 0° and 90°."}, {"q": "A capacitor in series and inductor in parallel make what kind of filter?", "o": ["Band pass", "High pass", "Low pass"], "a": 1, "l": "L1", "e": "A series capacitor blocks low frequencies, and a parallel (shunt) inductor shorts low frequencies to earth, so the combination is a high-pass filter."}, {"q": "What must you do to make a 3 F capacitor circuit into a 2 F circuit?", "o": ["Put a 1 F capacitor in series", "Put a 2 F capacitor in parallel", "Put a 6 F capacitor in series"], "a": 2, "l": "L2", "e": "In series 1/C = 1/3 + 1/6 = 1/2, so adding a 6 F capacitor in series gives 2 F."}, {"q": "A pure capacitor, inductor and resistor are connected in series and the voltage drops across each are 10V and the total current flowing in the circuit is 1A. How much true power is the circuit consuming?", "o": ["30VA", "30W", "10W"], "a": 2, "l": "L2", "e": "True power is dissipated only in the resistor: P = V × I = 10 V × 1 A = 10 W. The L and C voltages cancel (resonance)."}, {"q": "If three capacitors of 4uF, 6uF and 12uF are connected in series across a 100V DC supply. The voltage across the 4uF capacitor is", "o": ["166.6V", "550V", "50V"], "a": 2, "l": "L2", "e": "Series total C = 2 µF, so Q = CV = 2 µF × 100 V = 200 µC. Every capacitor holds this charge, so V(4 µF) = 200 ÷ 4 = 50 V."}, {"q": "In a parallel R, L, C circuit, the value of the capacitor is quadrupled, then the value of the impedance would", "o": ["reduce", "increased", "remain the same"], "a": 0, "l": "L1", "e": "Increasing C lowers XC, so the capacitor branch draws more current and the overall impedance of the parallel circuit reduces."}]}, {"id": "3.9-5", "name": "Working voltage, ratings & codes", "car": "CAR 66-3.9", "qs": [{"q": "A capacitor is a barrier to", "o": ["both", "AC", "DC"], "a": 2, "l": "L1", "e": "A capacitor blocks DC (once charged, no current flows) but passes AC, because it charges and discharges as the voltage reverses."}, {"q": "A capacitor rating is", "o": ["the maximum continuous voltage it can take", "the voltage it will rupture at", "the voltage it will charge to"], "a": 0, "l": "L1", "e": "A capacitor's voltage rating is the maximum voltage that can be applied continuously without the dielectric breaking down."}, {"q": "If a 1mF capacitor has a potential difference across it of 5V what is the energy stored?", "o": ["12.5 J", "12.5 mJ", "25 mJ"], "a": 1, "l": "L2", "e": "Energy W = ½CV² = 0.5 × 0.001 × 5² = 0.0125 J = 12.5 mJ."}, {"q": "If the frequency to a capacitor increases, the current through it", "o": ["is zero", "increases", "decreases"], "a": 1, "l": "L1", "e": "XC = 1/(2πfC) falls as frequency rises, so the current through the capacitor increases."}, {"q": "What is the rating of a monolithic capacitor with 103 on it", "o": ["10000pf", "100000pf", "1000pf"], "a": 0, "l": "L1", "e": "The code 103 means 10 followed by 3 zeros, in picofarads: 10,000 pF (10 nF)."}, {"q": "The voltage rating of a capacitor is", "o": ["the max voltage that can be constantly applied", "the min voltage required to charge", "the normal operating voltage"], "a": 0, "l": "L1", "e": "The voltage rating is the maximum voltage that can be applied continuously without breaking down the dielectric."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m3-09";
+const QUIZ_TITLE = "DGCA Questions 3.9: Capacitance / Capacitor";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m3_09_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m3_09_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 3.13: AC Theory | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 3.13: AC Theory</h1>
+  <p>DGCA AME Module 3 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m3-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=3" style="color:#fff">Module 3</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 68 old DGCA questions on AC Theory, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "3.13-1", "name": "Sine wave values (peak, RMS, average, form factor)", "car": "CAR 66-3.13", "qs": [{"q": "The average value of a full sine wave is", "o": ["0.707", "0.637", "0"], "a": 2, "l": "L1", "e": "Over a full cycle the positive and negative halves are equal and cancel, so the average is zero. The half-cycle average is 0.637 × peak."}, {"q": "Form Factor for a sine wave AC output is", "o": ["0.707", "1.414", "1.1"], "a": 2, "l": "L1", "e": "Form factor = RMS ÷ average = 0.707 ÷ 0.637 ≈ 1.11."}, {"q": "A sine-wave voltage has a peak value of 180 volts. What is its value at 30°?", "o": ["120 volts", "90 volts", "60 volts"], "a": 1, "l": "L2", "e": "v = Vpeak × sin θ = 180 × sin 30° = 180 × 0.5 = 90 V."}, {"q": "A sinusoidal voltage with a peak-to-peak value of 18 V is applied to an RC high-pass filter. If the reactance is zero at the input frequency, the output voltage is", "o": ["18 V peak-to-peak", "zero", "9 V peak-to-peak", "12.73 V peak-to-peak"], "a": 0, "l": "L2", "e": "In a high-pass RC filter the capacitor is in series. Zero reactance means it acts as a short, so the full 18 V peak-to-peak reaches the output."}, {"q": "A sinusoidal voltage with a peak-to-peak value of 18 V is applied to an RC low-pass filter. If the reactance at the input frequency is zero, the output voltage is", "o": ["12.74 V peak-to-peak", "9 V peak-to-peak", "18 V peak-to-peak", "zero"], "a": 3, "l": "L2", "e": "In a low-pass RC filter the capacitor is across the output. Zero reactance shorts the output, so the output voltage is zero."}, {"q": "In a sine wave 1/2 peak value is reached after", "o": ["30°", "45°", "90°"], "a": 0, "l": "L2", "e": "v = Vpeak sin θ; v = ½ Vpeak when sin θ = 0.5, i.e. at θ = 30°."}, {"q": "The average value of 100 volts peak AC is", "o": ["70.7 volts", "141.4 volts", "63.7 volts"], "a": 2, "l": "L2", "e": "Average (half-cycle) = 0.637 × peak = 0.637 × 100 = 63.7 V."}, {"q": "The average Value of an \"alternating current\" voltage is calculated as", "o": ["0.637 X peak value and is measured over half a cycle", "0.707 X peak value and is measured over half a cycle", "0.637 X peak value and is measured over the whole cycle"], "a": 0, "l": "L1", "e": "Because the full-cycle average is zero, the average is quoted over half a cycle: Vavg = (2/π) × Vpeak = 0.637 × Vpeak."}, {"q": "The average value of an alternating current waveform over a complete cycle is", "o": ["0.637 X peak", "0.707 X peak", "zero"], "a": 2, "l": "L1", "e": "Over a full cycle the positive and negative half-cycles have equal areas and cancel, so the average value is zero."}, {"q": "The peak factor for a sine wave is", "o": ["0.707", "1.414", "1.11"], "a": 1, "l": "L1", "e": "Peak factor (crest factor) = peak ÷ RMS = 1 ÷ 0.707 = 1.414."}, {"q": "The peak-to-peak value of a sine wave of 150V is", "o": ["106.5V", "212.2V", "424.4V"], "a": 2, "l": "L2", "e": "Taking 150 V as the RMS value: peak = 150 × 1.414 = 212.1 V, so peak-to-peak = 2 × 212.1 ≈ 424.4 V."}, {"q": "When comparing the average values of an AC generator output, to the peak values", "o": ["average voltage = same as the peak voltage", "average voltage = 0.63 x peak voltage", "average voltage = 0.707 x peak voltage"], "a": 1, "l": "L1", "e": "The average value over a half cycle is 2/π × peak ≈ 0.637 (0.63) × peak."}, {"q": "115 volts AC (RMS) root mean square has a peak to peak value of", "o": ["162.61 volts", "230 volts", "325.22 volts"], "a": 2, "l": "L2", "e": "Peak = 115 × 1.414 = 162.6 V, so peak-to-peak = 2 × 162.6 ≈ 325.2 V."}, {"q": "115V RMS 2.5A at 60 degrees what is the power disipated?", "o": ["79 W", "143 W", "300 VA"], "a": 1, "l": "L2", "e": "True power = V × I × cos φ = 115 × 2.5 × cos 60° = 287.5 × 0.5 ≈ 143 W."}, {"q": "A sine wave has 5 amps RMS value. What is the peak value?", "o": ["6.37 amps", "7.07 amps", "10 amps"], "a": 1, "l": "L2", "e": "Peak = RMS × 1.414 = 5 × 1.414 = 7.07 A."}, {"q": "A sine wave of RMS value 7.07 volts has a peak to peak value of", "o": ["10.0 volts", "0.707 volts", "20.0 volts"], "a": 2, "l": "L2", "e": "Peak = 7.07 × 1.414 = 10 V, so peak-to-peak = 20 V."}, {"q": "If an AC sinewave has an RMS value of 5V its peak value is", "o": ["14.14 V", "6.37 V", "7.07 V"], "a": 2, "l": "L2", "e": "Peak = RMS × 1.414 = 5 × 1.414 = 7.07 V."}, {"q": "If RMS voltage of full wave bridge rectifier is 115V than peak primary voltage is equals to", "o": ["15.6V", "163V", "123V", "453V"], "a": 1, "l": "L2", "e": "Peak = RMS × 1.414 = 115 × 1.414 ≈ 163 V."}, {"q": "The Form Factor of an AC waveform can be found by", "o": ["RMS value divided by the average value", "average value divided by the RMS value", "average value times the RMS value"], "a": 0, "l": "L1", "e": "Form factor = RMS value ÷ average value (1.11 for a sine wave)."}, {"q": "The RMS value of 200 volts peak to peak is", "o": ["141.4 volts", "70.7 volts", "127.4 volts"], "a": 1, "l": "L2", "e": "200 V peak-to-peak is 100 V peak. RMS = 0.707 × 100 = 70.7 V."}, {"q": "The value of an AC sine wave that will give an equivalent heating effect in a DC resistor is the", "o": ["average value", "RMS value", "peak value"], "a": 1, "l": "L1", "e": "The RMS (effective) value is the AC value that produces the same heating effect as the same DC value in a resistor."}, {"q": "An alternating current voltage waveform has a peak value of 100 volts the root mean square voltage is", "o": ["141.4 volts", "70.7 volts", "56 Volts"], "a": 1, "l": "L2", "e": "RMS = 0.707 × peak = 0.707 × 100 = 70.7 V."}, {"q": "An alternating current voltage waveform has a root mean square value of 70.7 volts the peak voltage is", "o": ["200 volts", "100 volts", "56 Volts"], "a": 1, "l": "L2", "e": "Vpeak = Vrms/0.707 = 70.7/0.707 = 100 V."}, {"q": "The root mean square value of a sine-wave voltage is", "o": ["0.707, being the square root of the total of all the squares of the sine wave", "0.707, being the square root of the mean of all the squares of the sine values", "0.637 x peak value"], "a": 1, "l": "L1", "e": "RMS means root of the mean of the squares: square the instantaneous values, take their mean, then the square root. For a sine wave this gives 0.707 × peak."}, {"q": "What value is the same as the equivalent DC heating effect?", "o": ["Root Mean Square", "Average", "Peak"], "a": 0, "l": "L1", "e": "The root mean square (RMS) value gives the same heating effect as the equivalent DC value."}]}, {"id": "3.13-2", "name": "Frequency, period & cycle", "car": "CAR 66-3.13", "qs": [{"q": "If a motor is spinning at 50 cycles per second, how long is 1 cycle?", "o": ["0.02 seconds", "50 seconds", "0.83 seconds"], "a": 0, "l": "L2", "e": "Period T = 1/f = 1 ÷ 50 = 0.02 s."}, {"q": "A low frequency supply", "o": ["may damage inductive components", "will have no effect on inductive components", "will make the circuit operate faster due to the reduced impedance"], "a": 0, "l": "L1", "e": "At low frequency an inductive component's reactance (XL = 2πfL) falls, so it draws more current and can overheat or be damaged."}, {"q": "A sine wave has a periodic time of 0.5 milliseconds, what is its frequency?", "o": ["200 Hz", "2Khz", "20Khz"], "a": 1, "l": "L2", "e": "f = 1/T = 1 ÷ 0.0005 s = 2,000 Hz = 2 kHz."}, {"q": "A sine wave has a periodic time of 0.5 milliseconds. What is the frequency?", "o": ["200 Hz", "2 kHz", "20 kHz"], "a": 1, "l": "L2", "e": "f = 1/T = 1 ÷ 0.0005 s = 2,000 Hz = 2 kHz."}, {"q": "An eight pole generator rotates at 6,000 RPM. The frequency produced is", "o": ["400 Hz", "800 Hz", "1200 Hz"], "a": 0, "l": "L2", "e": "f = (P × N)/120 = (8 × 6000)/120 = 400 Hz."}, {"q": "Frequency (Hz) is the number of cycles per", "o": ["revolution", "minute", "second"], "a": 2, "l": "L1", "e": "One hertz is one cycle per second."}, {"q": "If the frequency is increased in an AC circuit of pure resistance, the effect is", "o": ["increased resistance", "decreased resistance", "nothing"], "a": 2, "l": "L1", "e": "Pure resistance does not depend on frequency, so changing the frequency has no effect."}, {"q": "In an AC circuit, what happens if frequency is reduced?", "o": ["Capacitive elements may be damaged", "Inductive elements may be damaged", "There will be no effect"], "a": 1, "l": "L1", "e": "Lower frequency reduces inductive reactance, so inductive components (transformers, motors) draw more current and may overheat."}, {"q": "The aircraft power supply frequency is 400 hertz. The period is", "o": ["0.006 seconds", "0.004 seconds", "0.0025 seconds"], "a": 2, "l": "L2", "e": "T = 1/f = 1 ÷ 400 = 0.0025 s."}, {"q": "The frequency of the output of a 4 pole generator is 400 Hz. The generator is turning at", "o": ["12000 RPM", "6000 RPM", "3000 RPM"], "a": 0, "l": "L2", "e": "N = 120f ÷ P = 120 × 400 ÷ 4 = 12,000 rpm."}, {"q": "The period of a sine wave of frequency 5kHz is", "o": ["20uS", "200uS", "2mS"], "a": 1, "l": "L2", "e": "T = 1/f = 1/5000 = 0.0002 s = 200 µs."}, {"q": "Which aircraft circuit would be most likely to use frequency wild 200V AC?", "o": ["windscreen heating", "hydraulic pump", "standby compass"], "a": 0, "l": "L1", "e": "Frequency-wild AC (frequency varying with engine speed) is fine for resistive loads such as windscreen and de-icing heaters, which do not depend on frequency."}, {"q": "In order to obtain 400 Hz a 6 pole ac generator must be driven at", "o": ["4000 rpm", "8000 rpm", "12000 rpm"], "a": 1, "l": "L2", "e": "N = 120f ÷ P = 120 × 400 ÷ 6 = 8,000 rpm."}, {"q": "The period of an AC waveform is from", "o": ["when the waveform passes through zero until the next time it passes through zero again", "any point on the waveform until it passes through the same point going in the same direction", "the maximum positive until the maximum negative"], "a": 1, "l": "L1", "e": "The period is the time for one complete cycle: from any point on the waveform to the same point, moving in the same direction, on the next cycle."}]}, {"id": "3.13-3", "name": "Phase angle & radians", "car": "CAR 66-3.13", "qs": [{"q": "Of the following phases, which two are 180 degrees apart?", "o": ["VL and VR", "VC and VL", "IR and IL"], "a": 1, "l": "L2", "e": "VL leads the current by 90° and VC lags it by 90°, so VL and VC are 180° apart."}, {"q": "Two Sine waves of the same frequency have a phase angle of π/2 radians . This can also be expressed as", "o": ["in phase with one another", "anti-phase with one another", "a phase angle of 90 degrees"], "a": 2, "l": "L2", "e": "π radians = 180°, so π/2 radians = 90°."}, {"q": "Two Sine waves of the same frequency have a phase angle of 90 degrees. This can also be expressed as", "o": ["2π radians", "π /2 radians", "π radians"], "a": 0, "l": "L2", "e": "180° = π radians, so 90° = π/2 radians."}, {"q": "Phase angle is", "o": ["the difference in degrees of rotation between 2 alternating voltages or currents or a voltage and a current", "the difference in degrees between the positive and negative parts of an ac sine wave", "the cosine of the peak value of an ac voltage"], "a": 0, "l": "L1", "e": "Phase angle is the difference, in degrees, between two alternating quantities of the same frequency, such as two voltages or a voltage and a current."}, {"q": "Two waveforms are 90 degrees out of phase", "o": ["both peak at the same time but one positive and one negative", "when one peaks positive while the other passes through zero", "both pass through zero at the same time but in opposite directions"], "a": 1, "l": "L1", "e": "90° is a quarter cycle: when one wave is at its peak the other is passing through zero."}, {"q": "If a sine wave starts at maximum when another is at zero the phase angle is", "o": ["0°", "90°", "180°"], "a": 1, "l": "L1", "e": "A sine wave is at maximum 90° after its zero, so one wave at maximum while the other is at zero means a 90° phase difference."}, {"q": "In a purely inductive circuit the current", "o": ["leads the voltage by pi radians", "leads the voltage by 2pi radians", "lags the voltage by pi/2 radians"], "a": 2, "l": "L1", "e": "In a pure inductance the current lags the voltage by 90°, which is π/2 radians."}]}, {"id": "3.13-4", "name": "Waveforms (sine, square, triangular, sawtooth)", "car": "CAR 66-3.13", "qs": [{"q": "A square waveform would be considered made up of a fundamental frequency and", "o": ["even harmonics", "odd harmonics", "triangular waves"], "a": 1, "l": "L1", "e": "A square wave is made of the fundamental plus an infinite series of odd harmonics (3rd, 5th, 7th…) of decreasing amplitude."}, {"q": "When an ac sine wave has its maximum value while another is at zero, the two waves are", "o": ["90° out of phase", "of opposite phases", "45° out of phase"], "a": 0, "l": "L1", "e": "One wave at maximum while the other is at zero means they are a quarter cycle (90°) apart."}, {"q": "When comparing 2 alternating current waveforms, one is at its maximum value while the other is at zero. The two waveforms are", "o": ["of opposite phase angle", "90° out of Phase", "45° out of Phase"], "a": 1, "l": "L2", "e": "When one wave is at its peak (90°) while the other is at zero (0°), they are separated by a quarter cycle, i.e. 90° out of phase."}, {"q": "A saw toothed waveform is", "o": ["often referred to as a t base because of its constant rate of change", "is instantaneously applied and reduced", "is not symmetrical either in amplitude and time"], "a": 0, "l": "L1", "e": "A sawtooth rises at a constant rate and then drops quickly, so it is used as a time base (for example the sweep of an oscilloscope)."}, {"q": "What shape is the waveform when the input pulse and the time base are unequal?", "o": ["Square", "Rectangular", "Saw tooth"], "a": 1, "l": "L1", "e": "A pulse wave whose high and low times are unequal is a rectangular wave. If they were equal it would be a square wave."}, {"q": "What type of wave is it when the vertical and horizontal distances are equal?", "o": ["Square", "Rectangular", "Sawtooth"], "a": 0, "l": "L1", "e": "A square wave has equal high and low times (and is drawn with equal sides)."}, {"q": "The rate of change of a sine wave is", "o": ["greatest when passing through zero", "greatest when passing through maximum", "greatest when passing through minimum"], "a": 0, "l": "L1", "e": "The slope of a sine wave is proportional to cos θ, which is greatest at 0° and 180°, so the rate of change is greatest as the wave passes through zero."}, {"q": "What sort of wave would be used in a CR oscilloscope to control sweep?", "o": ["Sawtooth", "Square", "Sine wave"], "a": 0, "l": "L1", "e": "The oscilloscope sweep (time base) uses a sawtooth wave: a steady rise moves the beam across the screen and the quick fall returns it."}, {"q": "Non symmetrical sinusoidal waveforms are made of a fundamental plus", "o": ["even harmonics", "odd harmonics", "square waves"], "a": 0, "l": "L1", "e": "Even harmonics make the positive and negative halves differ, so a non-symmetrical waveform contains the fundamental plus even harmonics."}, {"q": "What is the wave shape of the x-axis input of a traversing oscilloscope image?", "o": ["square", "rectangular", "triangular"], "a": 2, "l": "L1", "e": "The X (horizontal) deflection uses a ramp (sawtooth or triangular) wave so the trace moves steadily across the screen. Of these options, triangular is the one that fits."}, {"q": "Symmetrical waveforms are said to made up from", "o": ["the fundamental and even harmonics", "the fundamental and odd harmonics", "a combination of odd and even harmonics"], "a": 1, "l": "L1", "e": "In a symmetrical waveform the positive and negative halves are identical; this is only possible when it contains the fundamental plus odd harmonics."}]}, {"id": "3.13-5", "name": "Single & three phase principles", "car": "CAR 66-3.13", "qs": [{"q": "In an AC circuit, the effective voltage is", "o": ["equal to the maximum instantaneous voltage", "greater than the maximum instantaneous voltage", "less than the maximum instantaneous voltage"], "a": 2, "l": "L1", "e": "The effective (RMS) voltage is 0.707 of the maximum, so it is less than the peak instantaneous voltage."}, {"q": "The term that describes the combined resistive forces in an AC circuit is", "o": ["impedance", "resistance", "total resistance"], "a": 0, "l": "L1", "e": "Impedance (Z) is the total opposition in an AC circuit, combining resistance and reactance."}, {"q": "Unless otherwise specified, any values given for current or voltage in an AC circuit are assumed to be", "o": ["maximum values", "effective values", "instantaneous values"], "a": 1, "l": "L1", "e": "AC voltages and currents are given as effective (RMS) values unless stated otherwise."}, {"q": "Convention requires that in a symmetrical 3 phase system the", "o": ["red voltage is taken as the reference phase", "red voltage phase leads the blue phase by 120 degrees", "yellow voltage phase leads the red phase by 120 degrees"], "a": 0, "l": "L2", "e": "By convention the red phase is the reference (0°); yellow lags it by 120° and blue by 240°."}, {"q": "An alternating electromotive force is applied to a pure resistance. Current and voltage", "o": ["are in anti-phase", "are in phase", "phase angle dependent on frequency"], "a": 1, "l": "L1", "e": "In a pure resistance current follows voltage exactly, so they are in phase."}, {"q": "In a 3-phase delta wound circuit, line current is", "o": ["same as the phase current", "in phase with the phase current", "the vectorial sum of all 3 phase currents"], "a": 2, "l": "L1", "e": "In a delta connection each line current is the vector (phasor) combination of phase currents, so it is √3 times the phase current and not in phase with it."}, {"q": "In a purely resistive AC circuit, the current vector is", "o": ["in phase with the voltage vector", "+90o out of phase with the voltage vector", "-90o out of phase with the voltage vector"], "a": 0, "l": "L1", "e": "In a purely resistive circuit the current and voltage vectors are in phase."}, {"q": "AC value that can produce the same heat as DC is called", "o": ["r.m.s value", "average value", "peak value"], "a": 0, "l": "L1", "e": "The RMS (effective) value is the AC value that produces the same heating as DC."}, {"q": "In a three phase system, a negative phase sequence exists when the order is", "o": ["red, yellow, blue", "yellow, blue, red", "red, blue, yellow"], "a": 2, "l": "L1", "e": "The normal (positive) phase sequence is red–yellow–blue; the reversed order red–blue–yellow is a negative phase sequence."}, {"q": "Single phase components in a three phase system may be connected between", "o": ["phase A and B only", "phase and neutral only", "any phase and neutral OR between any two phases"], "a": 2, "l": "L1", "e": "Single-phase loads can be connected between any phase and neutral (115 V) or between any two phases (200 V)."}, {"q": "The sum of the instantaneous E.M.F's in a three phase system is", "o": ["equal to the line voltage", "three times the phase voltage", "zero"], "a": 2, "l": "L1", "e": "In a balanced three-phase system the three EMFs are equal and 120° apart, so their instantaneous sum is always zero."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m3-13";
+const QUIZ_TITLE = "DGCA Questions 3.13: AC Theory";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m3_13_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m3_13_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

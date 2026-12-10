@@ -1,0 +1,352 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head><body>
+<title>Armature Growler Bench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: tool tabs with one instruction, armature end view beside the instrument card, then the two tables. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f3f5f9; --ink:#15213a; --muted:#5a6683; --line:#d0d7e4;
+  --navy:#1f3864; --on-navy:#ffffff; --wire:#33405c; --amber:#f2a516; --copper:#c8743a; --core:#7d8794; --bar:#d08a4a;
+  --ok:#1b7a49; --ok-bg:#e3f3ea; --bad:#b3261e; --bad-bg:#fbe7e5;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --core:#5d6673; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --core:#5d6673; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:16px}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:36px;line-height:1.1} h2{font-size:22px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.lede{color:var(--muted);margin:4px 0 0;max-width:66ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px;min-width:0}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:600px){.tabs{grid-template-columns:1fr}}
+.tab{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;display:grid}
+.tab .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.tab b{font-family:var(--display);font-size:20px;line-height:1.15}
+.tab span{font-size:13px;color:var(--muted)}
+.tab[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.tab[aria-pressed="true"] span,.tab[aria-pressed="true"] .n{color:var(--on-navy);opacity:.8}
+.instr{font-size:19px;font-weight:600;line-height:1.4;padding:12px 16px;border-radius:10px;background:var(--surface-2);border-left:6px solid var(--navy);margin:0}
+.instr small{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:3px}
+
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media (max-width:840px){.bench{grid-template-columns:minmax(0,1fr)}}
+.scene-wrap{overflow-x:auto}
+#scene{width:100%;min-width:480px;height:auto;display:block;background:var(--surface-2);border-radius:10px;user-select:none;-webkit-user-select:none}
+.barp{cursor:pointer}
+.barp:hover path{filter:brightness(1.18)}
+.blade.buzz{animation:buzz .06s linear infinite}
+@keyframes buzz{0%{transform:translate(0,-2px)}50%{transform:translate(1px,2px)}100%{transform:translate(-1px,-1px)}}
+@media (prefers-reduced-motion:reduce){.blade.buzz{animation:none}}
+.arm{transition:transform .45s cubic-bezier(.3,.8,.4,1)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.say{margin:0;font-size:16px;font-weight:600;padding:10px 12px;border-radius:8px;background:var(--surface-2);min-height:2.6em}
+.say.ok{background:var(--ok-bg);color:var(--ok)}.say.bad{background:var(--bad-bg);color:var(--bad)}
+
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface-2);display:grid;gap:8px}
+.cap{font-size:13px;color:var(--muted);font-weight:600}
+.lcd{background:#b5c39f;border:2px solid #7f8b6e;border-radius:8px;padding:6px 12px;font-family:var(--mono);font-size:32px;color:#1b2316;text-align:right;font-variant-numeric:tabular-nums}
+.lcd small{font-size:14px}
+.big{font-family:var(--display);font-size:24px;font-weight:700}
+.big.bad{color:var(--bad)}.big.ok{color:var(--ok)}
+#lamp{width:90px;height:auto;display:block;margin:0 auto}
+
+.stripbox{display:grid;gap:6px}
+.striph{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.legend{font-size:12.5px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;margin-left:6px}
+.lg-u{background:var(--surface-2);border:1px solid var(--line)}.lg-g{background:var(--ok)}.lg-b{background:var(--bad)}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px}
+.cl{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:2px 0 3px;cursor:pointer;display:grid;justify-items:center;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.cl svg{width:100%;max-width:44px;height:26px}
+.cl.good{border-color:var(--ok);background:var(--ok-bg)}
+.cl.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad);font-weight:700}
+.cl.sel{box-shadow:0 0 0 2.5px var(--navy)}
+.think{background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.think b{display:block;font-family:var(--display);font-size:16px;color:var(--navy)}
+:root[data-theme="dark"] .think b{color:var(--amber)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .think b{color:var(--amber)}}
+.scale{position:relative;height:30px;margin-top:4px}
+.scale .band{position:absolute;top:8px;height:12px;border-radius:3px}
+.scale .lbl{position:absolute;top:22px;font-size:11px;color:var(--muted);transform:translateX(-50%)}
+.scale .mk{position:absolute;top:0;width:4px;height:28px;background:var(--ink);border-radius:2px;transform:translateX(-50%);transition:left .4s}
+.verdict{font-family:var(--display);font-size:26px;font-weight:700;text-align:center;border-radius:8px;padding:4px}
+.verdict.ok{background:var(--ok-bg);color:var(--ok)}.verdict.bad{background:var(--bad-bg);color:var(--bad)}
+@keyframes flowd{to{stroke-dashoffset:-23}}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th{background:var(--surface-2);font-size:13.5px;font-weight:600;padding:8px 10px;border:1px solid var(--line);text-align:left}
+td{border:1px solid var(--line);padding:8px 10px;font-variant-numeric:tabular-nums}
+td:first-child{font-weight:600}
+td.m{font-family:var(--mono)}
+.s-bad{color:var(--bad);font-weight:700}.s-ok{color:var(--ok);font-weight:600}
+.empty{color:var(--muted);font-style:italic}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Armature Growler Bench</h1>
+    <p class="lede">A DC armature has 24 copper bars on its commutator, joined by 24 coils. Find the faulty coils with three tools: the growler, the multimeter and the test lamp.</p>
+  </header>
+
+  <div class="panel">
+    <div class="tabs" id="tabs">
+      <button class="tab" data-t="growler" aria-pressed="true"><span class="n">Test 1</span><b>Growler + blade</b><span>Finds shorted coils</span></button>
+      <button class="tab" data-t="meter" aria-pressed="false"><span class="n">Test 2</span><b>Multimeter</b><span>Bar-to-bar resistance</span></button>
+      <button class="tab" data-t="lamp" aria-pressed="false"><span class="n">Test 3</span><b>Test lamp</b><span>Commutator to shaft</span></button>
+    </div>
+    <p class="instr" id="instr"></p>
+  </div>
+
+  <div class="panel">
+    <div class="bench">
+      <div style="display:grid;gap:12px;min-width:0">
+        <div class="scene-wrap"><svg id="scene" viewBox="0 0 720 440" role="img" aria-label="Armature end view on a growler"></svg></div>
+        <div class="stripbox"><div class="striph"><span class="cap">All 24 coils, unrolled like a chain · tap one to test it</span>
+          <span class="legend"><i class="lg-u"></i>not tested <i class="lg-g"></i>good <i class="lg-b"></i>faulty</span></div>
+          <div class="strip" id="strip"></div></div>
+        <div class="controls" id="ctl"></div>
+        <p class="say" id="say"></p>
+      </div>
+      <div class="card" id="inst"></div>
+    </div>
+  </div>
+
+  <div class="panel two">
+    <div style="display:grid;gap:8px;min-width:0"><h2>Short / open test</h2>
+      <div class="tbl"><table><thead><tr><th>Bar pair</th><th>Growler (blade)</th><th>Resistance (Ω)</th><th>Status</th></tr></thead><tbody id="t1"></tbody></table></div></div>
+    <div style="display:grid;gap:8px;min-width:0"><h2>Ground test</h2>
+      <div class="tbl"><table style="min-width:340px"><thead><tr><th>Test points</th><th>Lamp / meter</th><th>Result</th></tr></thead><tbody id="t2"></tbody></table></div>
+      <button class="btn ghost" id="newarm" style="justify-self:start">Practice: new armature with hidden faults</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const N=24, CX=360, CY=205;
+let coil=[], ground=false, demoG=false; const G=()=>ground||demoG;   // coil[c] for c=1..24 joins bar c and bar c+1
+function cardArmature(){coil=[];for(let c=1;c<=N;c++)coil[c]={r:c===13?0.13:0.12,f:null};coil[9]={r:0.03,f:'short'};coil[17]={r:Infinity,f:'open'};ground=false}
+function randomArmature(){coil=[];for(let c=1;c<=N;c++)coil[c]={r:Math.random()<.4?0.13:0.12,f:null};
+  const s=1+Math.floor(Math.random()*N);let o=1+Math.floor(Math.random()*N);while(o===s)o=1+Math.floor(Math.random()*N);
+  coil[s]={r:0.03,f:'short'};coil[o]={r:Infinity,f:'open'};ground=Math.random()<.5}
+cardArmature();
+const nx=c=>c%N+1, pair=c=>`${c} – ${nx(c)}`;
+let prevR=null;
+let tool='growler', top=1, gOn=false, measured=false, probes=[], lampBar=null, t1={}, t2={}, scanning=false, found={};
+
+/* geometry: bar b is centred at angle (b-1)*15° from the top; slot for coil c sits between bars c and c+1 */
+const pol=(a,r)=>{const t=(a-90)*Math.PI/180;return[CX+r*Math.cos(t),CY+r*Math.sin(t)]};
+const rot=()=>-((top-.5)*15);   // puts slot "top" at 12 o'clock
+function arc(a1,a2,r1,r2){const [x1,y1]=pol(a1,r2),[x2,y2]=pol(a2,r2),[x3,y3]=pol(a2,r1),[x4,y4]=pol(a1,r1);return `M${x1} ${y1} A${r2} ${r2} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${r1} ${r1} 0 0 0 ${x4} ${y4} Z`}
+
+function draw(){
+  const R=rot(),vib=tool==='growler'&&gOn&&coil[top].f==='short';
+  let s='';
+  // growler V-block
+  s+=`<path d="M150 330 L250 330 L${CX} 400 L470 330 L570 330 L570 425 L150 425 Z" fill="${gOn&&tool==='growler'?'#4a5262':'#3a404c'}"/>`;
+  s+=`<text x="${CX}" y="420" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" fill="#d9dee8">GROWLER · ${tool==='growler'?(gOn?'ON (mains)':'OFF'):'OFF'}</text>`;
+  if(gOn&&tool==='growler')s+=`<circle cx="550" cy="345" r="6" fill="#ff3b30"/>`;
+  // armature group (rotates)
+  s+=`<g class="arm" id="armg" style="transform:rotate(${prevR??R}deg);transform-origin:${CX}px ${CY}px">`;
+  s+=`<circle cx="${CX}" cy="${CY}" r="160" fill="var(--core)"/>`;
+  for(let c=1;c<=N;c++){const a=(c-.5)*15,[x,y]=pol(a,146);
+    const isF=found[c];
+    s+=`<rect x="${x-7}" y="${y-16}" width="14" height="32" rx="3" fill="${isF?'#e0442f':'var(--copper)'}" transform="rotate(${a} ${x} ${y})"/>`;
+    if(demoG&&c===6&&tool==='lamp'){const [bx,by]=pol(a,146);s+=`<circle cx="${bx}" cy="${by}" r="15" fill="none" stroke="#ff3b30" stroke-width="3"/><circle cx="${bx}" cy="${by}" r="5" fill="#ff3b30"/>`}}
+  s+=`<circle cx="${CX}" cy="${CY}" r="118" fill="var(--surface-2)" opacity=".35"/>`;
+  for(let b=1;b<=N;b++){const a=(b-1)*15;
+    const sel=(tool==='meter'&&(b===top||b===nx(top)))||(tool==='lamp'&&b===top);
+    s+=`<g class="barp" data-b="${b}"><path d="${arc(a-6.6,a+6.6,70,112)}" fill="${sel?'#ffcf5c':'var(--bar)'}" stroke="#6b4320" stroke-width="1"/></g>`;
+    const [tx,ty]=pol(a,92);s+=`<text x="${tx}" y="${ty+4}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#2a1a0c" transform="rotate(${-R} ${tx} ${ty})" pointer-events="none">${b}</text>`}
+  s+=`<circle cx="${CX}" cy="${CY}" r="66" fill="#3b3f47"/><circle cx="${CX}" cy="${CY}" r="34" fill="#b9c0cb" stroke="#7d8794" stroke-width="3"/>`;
+  s+=`</g>`;
+  s+=`<text x="${CX}" y="${CY+5}" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#2b2f37">shaft</text>`;
+  // blade on top slot
+  if(tool==='growler'){s+=`<g class="blade${vib?' buzz':''}"><rect x="${CX-80}" y="20" width="160" height="10" rx="2" fill="#c9ced6" stroke="#7d838c"/>`;
+    for(let i=0;i<20;i++)s+=`<path d="M${CX-78+i*8} 30 l4 5 l4 -5" fill="#9aa1ab"/>`;
+    s+=`<rect x="${CX-100}" y="16" width="22" height="18" rx="3" fill="#2f6fd2"/></g>`;
+    s+=`<text x="${CX+92}" y="30" font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="var(--muted)">hacksaw blade</text>`;
+    s+=`<path d="M${CX} 40 l-7 -0 l7 10 l7 -10 Z" fill="var(--amber)"/>`;
+    s+=`<text x="${CX-92}" y="58" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="var(--ink)">slot ${pair(top)}</text>`;
+    if(vib)s+=`<text x="${CX}" y="10" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16" fill="var(--bad)">BZZZZ! blade vibrates</text>`}
+  // probes / lamp leads
+  const tip=b=>{const a=(b-1)*15+R;return pol(a,112)};
+  if(tool==='meter'){const p1=pol(-7.5,112),p2=pol(7.5,112);
+    s+=`<line x1="${p1[0]-40}" y1="${p1[1]-70}" x2="${p1[0]}" y2="${p1[1]}" stroke="#c0261b" stroke-width="7" stroke-linecap="round"/><line x1="${p2[0]+40}" y1="${p2[1]-70}" x2="${p2[0]}" y2="${p2[1]}" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round"/>`;
+    s+=`<text x="${CX}" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="var(--ink)">probes on bars ${pair(top)}</text>`}
+  if(tool==='lamp'){const p1=pol(-7.5,112);
+    s+=`<path d="M${CX+34} ${CY} L640 ${CY} L640 380" stroke="#1d1d1f" stroke-width="5" fill="none"/><rect x="${CX+28}" y="${CY-7}" width="16" height="14" rx="3" fill="#1d1d1f"/><text x="646" y="300" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--muted)">clip on shaft</text>`;
+    s+=`<line x1="${p1[0]-30}" y1="${p1[1]-75}" x2="${p1[0]}" y2="${p1[1]}" stroke="#c0261b" stroke-width="7" stroke-linecap="round"/>`;
+    s+=`<text x="${CX}" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="var(--ink)">lamp lead on bar ${top}</text>`}
+  $('#scene').innerHTML=s;
+  if(prevR!==null&&prevR!==R){requestAnimationFrame(()=>requestAnimationFrame(()=>{const g=$('#armg');if(g)g.style.transform=`rotate(${R}deg)`}))}
+  prevR=R;
+}
+
+/* ---------- instruments ---------- */
+function inst(){
+  const box=$('#inst');
+  if(tool==='growler'){const vib=gOn&&coil[top].f==='short';
+    box.innerHTML=`<span class="cap">Blade over slot ${pair(top)}</span><div class="big ${gOn?(vib?'bad':'ok'):''}">${gOn?(vib?'VIBRATES':'Still'):'Growler off'}</div>
+    <div class="think"><b>Think of it like…</b>A shorted coil is a closed ring of wire. The growler’s magnet makes current run round that ring, and the ring then pulls the thin steel blade back and forth, so it buzzes. Good coils stay quiet.</div>`}
+  if(tool==='meter'){let v='----',u='Ω';
+    if(measured){const r=coil[top].r;v=r===Infinity?'OL':r.toFixed(2)}
+    const r=coil[top].r,pos=!measured?null:r===Infinity?94:r<.08?14:50,vd=!measured?'':r===Infinity?'OPEN':r<.08?'SHORTED':'GOOD';
+    box.innerHTML=`<span class="cap">Multimeter · bars ${pair(top)}</span><div class="lcd">${v} <small>${v==='OL'||v==='----'?'':u}</small></div>
+    ${measured?`<div class="verdict ${vd==='GOOD'?'ok':'bad'}">${vd}</div>`:''}
+    <div class="scale"><div class="band" style="left:0;width:30%;background:var(--bad);opacity:.6"></div><div class="band" style="left:31%;width:38%;background:var(--ok);opacity:.7"></div><div class="band" style="left:70%;width:30%;background:var(--bad);opacity:.6"></div>
+      ${pos!=null?`<div class="mk" style="left:${pos}%"></div>`:''}<span class="lbl" style="left:14%">too low</span><span class="lbl" style="left:50%">≈ 0.12 Ω</span><span class="lbl" style="left:86%">OL</span></div>
+    <div class="think" style="margin-top:14px"><b>Think of it like…</b>The coils are links in a chain. Normal link: about 0.12 Ω. Turns melted together: a shortcut, so resistance too low. Broken link: no path at all, so the meter says OL.</div>`}
+  if(tool==='lamp'){const on=measured&&G(),dmg=G();
+    const loop='M30 26 L190 26 L190 112 L190 160 L190 196 L140 196 L30 196 L30 70';
+    let v=`<svg viewBox="0 0 240 230" style="width:100%;height:auto">
+      <path d="M30 70 L30 196 L140 196" fill="none" stroke="#1d1d1f" stroke-width="3"/><path d="M30 46 L30 26 L190 26 L190 ${measured?100:84}" fill="none" stroke="#c0261b" stroke-width="3"/>
+      <line x1="16" y1="48" x2="44" y2="48" stroke="var(--wire)" stroke-width="3"/><line x1="23" y1="58" x2="37" y2="58" stroke="var(--wire)" stroke-width="5"/><path d="M30 58 L30 70" stroke="#1d1d1f" stroke-width="3"/>
+      <text x="50" y="57" font-size="11" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">supply</text>
+      ${on?'<circle cx="110" cy="26" r="22" fill="#ffd34d" opacity=".4"/>':''}<circle cx="110" cy="26" r="13" fill="${on?'#ffd34d':'var(--surface)'}" stroke="var(--wire)" stroke-width="2.5"/><path d="M104 30 l6 -9 l6 9" stroke="${on?'#a8641a':'var(--muted)'}" stroke-width="1.6" fill="none"/>
+      <text x="110" y="56" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">lamp</text>
+      <rect x="160" y="100" width="60" height="16" rx="2" fill="var(--bar)"/><text x="150" y="112" text-anchor="end" font-size="11" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif">bar ${top}</text>
+      <rect x="150" y="122" width="80" height="34" rx="4" fill="var(--copper)"/><text x="190" y="143" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="IBM Plex Sans, sans-serif">copper coils</text>
+      <rect x="150" y="158" width="80" height="10" fill="#e8c840"/>${dmg?'<path d="M178 158 l6 5 l-4 2 l6 3" stroke="#7a3b00" stroke-width="2" fill="none"/><rect x="183" y="155" width="10" height="16" fill="#e0442f"/>':''}
+      <text x="146" y="167" text-anchor="end" font-size="10.5" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">insulation</text>
+      <rect x="140" y="170" width="90" height="40" rx="4" fill="#8a94a1"/><text x="185" y="194" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="IBM Plex Sans, sans-serif">iron core + shaft</text>
+      <rect x="132" y="190" width="12" height="12" rx="2" fill="#1d1d1f"/>`;
+    if(measured&&!dmg)v+=`<g><circle cx="190" cy="163" r="10" fill="var(--surface)" stroke="var(--ok)" stroke-width="2.5"/><path d="M185 158 l10 10 M195 158 l-10 10" stroke="var(--ok)" stroke-width="2.5"/></g>`;
+    if(on)v+=`<path d="${loop}" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1.5 10" style="animation:flowd .6s linear infinite"/>`;
+    v+=`</svg>`;
+    box.innerHTML=`<span class="cap">Test lamp loop · bar ${top} to shaft</span>${v}
+    <div class="verdict ${measured?(on?'bad':'ok'):''}" style="${measured?'':'background:var(--surface);color:var(--muted);font-size:18px'}">${measured?(on?'LAMP ON · GROUNDED':'LAMP OFF · GOOD'):'Press Test lamp'}</div>
+    <div class="think"><b>${measured?(on?'Why is it ON?':'Why is it OFF?'):'How it works'}</b>${!measured?'The lamp only lights if current can go all the way round the loop: supply → lamp → bar → coils → iron → back to the supply.'
+      :on?'The insulation is damaged, so the copper touches the iron. The loop is complete, current flows, and the lamp lights. This is a ground fault.'
+      :'The yellow insulation keeps copper away from iron. The loop is broken there (✕), so no current flows and the lamp stays off. This is how it should be.'}</div>
+    <span class="cap">All 24 coils are joined in a ring, so testing any bar will find a ground anywhere in the winding.</span>`}
+}
+function readBars(a,b){const d=(b-a+N)%N;if(d===1)return coil[a].r;if(d===N-1)return coil[b].r;return null}
+
+/* ---------- controls ---------- */
+const INSTR={
+ growler:['Switch the growler ON and watch the blade over the top slot.','To check the next slot: switch OFF, turn the armature one slot, switch ON again. Or press “Scan all 24 slots”.'],
+ meter:['Pick a bar pair, then press Measure.','The red and black probes touch two neighbouring bars. The meter shows the resistance of the coil joining them.'],
+ lamp:['Pick a bar, then press Test lamp. Watch the loop on the right.','Then switch the insulation to “Damaged” and test again to see what a ground fault looks like.']};
+function controls(){
+  const c=$('#ctl');
+  if(tool==='growler')c.innerHTML=`<button class="btn ${gOn?'on':''}" id="gsw">${gOn?'Growler ON · switch OFF':'Switch growler ON'}</button>
+    <button class="btn ghost" id="ccw">◀ Turn one slot</button><button class="btn ghost" id="cw">Turn one slot ▶</button><button class="btn" id="scan">Scan all 24 slots</button>`;
+  else if(tool==='meter')c.innerHTML=`<span class="cap">Bar pair:</span>${[1,5,9,13,17].map(n=>`<button class="btn ghost pick" data-p="${n}" ${n===top?'style="border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)"':''}>${pair(n)}</button>`).join('')}
+    <button class="btn ghost" id="ccw">◀</button><button class="btn ghost" id="cw">▶</button><button class="btn" id="go">Measure</button>`;
+  else c.innerHTML=`<span class="cap">Bar:</span>${[1,12].map(n=>`<button class="btn ghost pick" data-p="${n}" ${n===top?'style="border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)"':''}>Bar ${n}</button>`).join('')}
+    <button class="btn ghost" id="ccw">◀</button><button class="btn ghost" id="cw">▶</button><button class="btn" id="go">Test lamp</button>
+    <span class="cap" style="flex-basis:100%"></span><span class="cap">Insulation:</span><button class="btn ghost ins" data-d="0" ${!demoG?'style="border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)"':''}>Good (card armature)</button><button class="btn ghost ins" data-d="1" ${demoG?'style="border-color:var(--bad);box-shadow:0 0 0 2px var(--bad)"':''}>Damaged (see a ground fault)</button>`;
+  const q=id=>c.querySelector(id);
+  q('#gsw')&&(q('#gsw').onclick=()=>{gOn=!gOn;if(gOn)observe();else say('Growler OFF. Now it is safe to turn the armature.');refresh()});
+  q('#cw')&&(q('#cw').onclick=()=>turn(1));q('#ccw')&&(q('#ccw').onclick=()=>turn(-1));
+  q('#scan')&&(q('#scan').onclick=scan);
+  c.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{top=+b.dataset.p;measured=false;refresh();say(tool==='meter'?`Probes on bars ${pair(top)}. Press Measure.`:`Lead on bar ${top}. Press Test lamp.`)});
+  q('#go')&&(q('#go').onclick=test);
+  c.querySelectorAll('.ins').forEach(b=>b.onclick=()=>{demoG=b.dataset.d==='1';measured=false;refresh();
+    say(demoG?'Demo: coil 6 has worn insulation and touches the iron core (red circle). Pick any bar and press Test lamp.':'Back to the card armature: insulation is good. Press Test lamp.',demoG?'bad':'')});
+  const [h,sm]=INSTR[tool];$('#instr').innerHTML=`${h}<small>${sm}</small>`;
+}
+function turn(d){
+  if(scanning)return;
+  if(tool==='growler'&&gOn){say('Switch the growler OFF before moving the armature. Keep hands clear while it is on mains.','bad');return}
+  top=((top-1+d)%N+N)%N+1;measured=false;refresh();if(tool!=='growler')say(tool==='meter'?`Probes on bars ${pair(top)}. Press Measure.`:`Lead on bar ${top}. Press Test lamp.`);if(tool==='growler')say(`Slot ${pair(top)} is now under the blade. Switch ON to test it.`);
+}
+function observe(){
+  const v=coil[top].f==='short';rec1(top,{g:v?'Vibrates':'No vibration'});
+  if(v){found[top]=true;say(`The blade vibrates over slot ${pair(top)}: that coil is SHORTED. It is marked red.`,'bad')}
+  else say(`No vibration over slot ${pair(top)}: this coil is not shorted.`,'ok');
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function scan(){
+  if(scanning)return;scanning=true;
+  for(let i=0;i<N;i++){gOn=false;refresh();await wait(140);if(i)top=top%N+1;refresh();await wait(260);gOn=true;observe();refresh();await wait(coil[top].f==='short'?1200:260)}
+  gOn=false;scanning=false;refresh();
+  const sh=coil.findIndex((c,i)=>i&&c.f==='short');
+  say(`Scan finished. Only slot ${pair(sh)} made the blade vibrate. The growler cannot find open coils: use the multimeter for those.`,'ok');
+}
+function test(){
+  measured=true;
+  if(tool==='meter'){const r=coil[top].r;rec1(top,{r});
+    if(r===Infinity){found[top]=true;say(`OL between bars ${pair(top)}: the coil is broken. OPEN circuit, marked red.`,'bad')}
+    else if(r<.08){found[top]=true;say(`Only ${r.toFixed(2)} Ω between bars ${pair(top)}: much lower than 0.12 Ω, so turns are SHORTED. Marked red.`,'bad')}
+    else say(`${r.toFixed(2)} Ω between bars ${pair(top)}: a normal, good coil.`,'ok')}
+  else{t2[top]={on:G(),demo:demoG};render();
+    say(G()?`Lamp lights between bar ${top} and the shaft: the winding is GROUNDED to the core.`:`Lamp stays OFF between bar ${top} and the shaft: the insulation is doing its job. No ground.`,G()?'bad':'ok')}
+  refresh();
+}
+
+/* ---------- tables ---------- */
+function rec1(c,o){t1[c]={...(t1[c]||{}),...o};render();strip()}
+function render(){
+  const ks=Object.keys(t1).map(Number).sort((a,b)=>a-b);
+  $('#t1').innerHTML=ks.length?ks.map(c=>{const r=t1[c];let st='–',cls='';
+    if(r.r===Infinity){st='Open circuit';cls='s-bad'}else if((r.r!=null&&r.r<.08)||r.g==='Vibrates'){st='Shorted';cls='s-bad'}else if(r.r!=null){st='Good';cls='s-ok'}else st='Measure Ω to confirm';
+    return `<tr><td>${pair(c)}</td><td>${r.g||'–'}</td><td class="m">${r.r==null?'–':r.r===Infinity?'Open (OL)':r.r.toFixed(2)}</td><td class="${cls}">${st}</td></tr>`}).join('')
+    :'<tr><td colspan="4" class="empty">Results appear as you test.</td></tr>';
+  const k2=Object.keys(t2).map(Number).sort((a,b)=>a-b);
+  $('#t2').innerHTML=k2.length?k2.map(b=>`<tr><td>Bar ${b} – Shaft</td><td>${t2[b].on?'Lamp ON':'Lamp OFF; OL'}</td><td class="${t2[b].on?'s-bad':'s-ok'}">${t2[b].on?'Grounded'+(t2[b].demo?' (demo)':''):'No ground'}</td></tr>`).join('')
+    :'<tr><td colspan="3" class="empty">Use the test lamp.</td></tr>';
+}
+function status(c){const r=t1[c];if(!r)return'';if(r.r===Infinity||(r.r!=null&&r.r<.08)||r.g==='Vibrates')return'bad';if(r.r!=null||r.g)return'good';return''}
+function strip(){
+  const sel=tool==='lamp'?[]:[top];
+  $('#strip').innerHTML=Array.from({length:N},(_,i)=>{const c=i+1,st=status(c),f=t1[c];
+    const broken=f&&f.r===Infinity,short=f&&((f.r!=null&&f.r<.08)||f.g==='Vibrates');
+    const col=st==='bad'?'var(--bad)':st==='good'?'var(--ok)':'var(--copper)';
+    const loop=broken?`<path d="M6 22 L6 10 Q6 3 14 3 L18 3 M26 3 L30 3 Q38 3 38 10 L38 22" fill="none" stroke="${col}" stroke-width="2.6"/>`
+      :`<path d="M6 22 L6 10 Q6 3 14 3 L30 3 Q38 3 38 10 L38 22" fill="none" stroke="${col}" stroke-width="2.6"/>${short?`<path d="M6 14 L38 14" stroke="${col}" stroke-width="2.6"/>`:''}`;
+    return `<button class="cl ${st}${sel.includes(c)?' sel':''}" data-c="${c}" title="Coil between bars ${pair(c)}"><svg viewBox="0 0 44 26">${loop}<rect x="2" y="20" width="8" height="6" fill="var(--bar)"/><rect x="34" y="20" width="8" height="6" fill="var(--bar)"/></svg>${pair(c).replace(' – ','–')}</button>`}).join('');
+}
+$('#strip').addEventListener('click',e=>{const b=e.target.closest('.cl');if(!b||scanning)return;
+  if(tool==='growler'&&gOn){say('Switch the growler OFF before moving the armature.','bad');return}
+  top=+b.dataset.c;measured=false;refresh();
+  say(tool==='growler'?`Slot ${pair(top)} is now under the blade. Switch ON to test it.`:tool==='meter'?`Probes on bars ${pair(top)}. Press Measure.`:`Lead on bar ${top}. Press Test lamp.`)});
+function say(t,c){const m=$('#say');m.textContent=t;m.className='say'+(c?' '+c:'')}
+function refresh(){draw();inst();controls();strip()}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||scanning)return;
+  if(gOn){gOn=false;say('Growler switched OFF before changing tools.')}else say('');
+  tool=b.dataset.t;measured=false;if(tool==='lamp'&&![1,12].includes(top))top=1;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));refresh()});
+$('#newarm').onclick=()=>{if(scanning)return;randomArmature();demoG=false;t1={};t2={};found={};measured=false;gOn=false;top=1;render();refresh();
+  say('New armature loaded. It has one shorted coil, one open coil, and maybe a ground fault. Find them!')};
+
+render();refresh();say('The armature sits on the growler with slot 1 – 2 under the blade.');
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,654 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head><body>
+<title>CRO Lab TC-02</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: an instrument bench. Scope screen beside its front panel on top; test bench and measurement sheet below; procedure, phase plot and logbook after. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --panel-2:#f3f6f9; --ink:#15202b; --muted:#56626f; --line:#ccd4dc;
+  --accent:#1d4f91; --accent-soft:#dfe8f5; --on-accent:#ffffff; --hl:#e0a100;
+  --ok:#1d7f46; --ok-soft:#dff2e6; --mid:#a8670f; --mid-soft:#fbefd9; --bad:#b8322a; --bad-soft:#fbe6e3;
+  --scope-bg:#06120f; --scope-grid:rgba(150,220,190,.15); --scope-axis:rgba(150,220,190,.38); --scope-text:#b6e4d1;
+  --tr1:#ffd23f; --tr2:#3fe0f0; --cur:#ff7ad9; --bezel:#2b3138;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --bezel:#0a0d10;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --bezel:#0a0d10;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1260px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:68ch;color:var(--muted);margin:6px 0 0}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.gridScope{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+@media (max-width:980px){.grid2,.gridScope{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted)}
+.note{font-size:.78rem;color:var(--muted);font-style:italic;margin:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:.74rem;padding:6px 9px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+canvas{display:block;width:100%;max-width:100%}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.n{background:var(--panel-2);color:var(--muted)}
+
+/* scope */
+.bezel{background:var(--bezel);border-radius:14px;padding:14px;display:grid;gap:10px}
+#scr{aspect-ratio:10/8;border-radius:6px;touch-action:none;background:var(--scope-bg)}
+.leds{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-family:var(--f-mono);font-size:.7rem;color:#9fb0a8;letter-spacing:.06em}
+.led{display:inline-flex;align-items:center;gap:6px}
+.led i{width:9px;height:9px;border-radius:50%;background:#2a3330;display:inline-block}
+.led.on i{background:#4dff8a;box-shadow:0 0 8px #4dff8a}
+.led.warn.on i{background:#ffb23f;box-shadow:0 0 8px #ffb23f}
+.curread{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#1a2420;border-radius:6px;overflow:hidden}
+.curread div{background:#0c1714;padding:6px 8px;min-width:0}
+.curread dt{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.07em;color:#7f968c;text-transform:uppercase}
+.curread dd{margin:0;font-family:var(--f-mono);font-size:.86rem;color:var(--cur);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){.curread{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.msg{font-size:.88rem;background:var(--accent-soft);border-radius:6px;padding:10px 12px}
+.msg.warn{background:var(--mid-soft);color:var(--mid)}
+
+/* front panel */
+.fp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.fp{grid-template-columns:minmax(0,1fr)}}
+.grp{border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:8px;align-content:start;background:var(--panel-2);min-width:0}
+.grp.wide{grid-column:1/-1}
+.grp h3{font-family:var(--f-mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.grp h3 b{color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.row>span{font-size:.84rem}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.stp button{width:30px;height:30px;border:0;background:var(--panel);color:var(--ink);font-size:1rem;cursor:pointer}
+.stp button:hover{background:var(--accent-soft)}
+.stp output{min-width:84px;text-align:center;font-family:var(--f-mono);font-size:.82rem;font-weight:600;font-variant-numeric:tabular-nums;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:4px 2px}
+.sl{display:grid;grid-template-columns:70px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:.82rem}
+.sl output{font-family:var(--f-mono);font-size:.78rem;text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.c1{color:#b88a00}.c2{color:#008a99}
+:root[data-theme="dark"] .c1{color:var(--tr1)} :root[data-theme="dark"] .c2{color:var(--tr2)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .c1{color:var(--tr1)} :root:not([data-theme="light"]) .c2{color:var(--tr2)}}
+.pwr{font-family:var(--f-mono);font-weight:600;font-size:.78rem;padding:6px 12px;border-radius:6px;border:1px solid var(--line);cursor:pointer;background:var(--panel);color:var(--ink)}
+.pwr[aria-pressed="true"]{background:var(--ok);color:var(--panel);border-color:var(--ok)}
+
+/* bench */
+.circs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.circs button{font-family:var(--f-display);font-size:.98rem;font-weight:600;padding:8px 4px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.circs button:last-child{border-right:0}
+.circs button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.circs small{display:block;font-family:var(--f-body);font-weight:500;font-size:.66rem;opacity:.85}
+.schem{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.schem svg{display:block;width:100%;min-width:380px;height:auto}
+.schem .w{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.schem .cmp{stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.schem text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.schem text.lb{font-family:var(--f-display);font-size:16px;font-weight:700;fill:var(--accent)}
+.gen{display:grid;gap:10px}
+.gctrl{display:grid;grid-template-columns:100px minmax(0,1fr) 84px;gap:10px;align-items:center}
+.gctrl label{font-family:var(--f-display);font-weight:600}
+.gctrl output{font-family:var(--f-mono);font-size:.86rem;text-align:right}
+
+/* measure sheet */
+.ms{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:minmax(0,1.3fr) 110px 36px minmax(0,1.3fr);gap:8px;align-items:center;font-size:.88rem}
+.mrow input,.mrow select{width:100%;font-family:var(--f-mono);font-size:.88rem;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink)}
+.mrow .u{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.mrow .r{font-size:.78rem}
+.mrow .r.ok{color:var(--ok)} .mrow .r.bad{color:var(--bad)}
+@media (max-width:520px){.mrow{grid-template-columns:minmax(0,1fr) 92px 30px}.mrow .r{grid-column:1/-1}}
+.working{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-family:var(--f-mono);font-size:.8rem;display:grid;gap:4px;overflow-x:auto}
+
+/* procedure */
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+ol.steps li{counter-increment:s}
+ol.steps button{width:100%;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:9px 10px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer}
+ol.steps button::before{content:counter(s);font-family:var(--f-mono);font-weight:600;font-size:.8rem;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--muted)}
+ol.steps button:hover{background:var(--panel-2)}
+ol.steps button[aria-current="step"]{background:var(--accent-soft);border-color:var(--accent)}
+ol.steps button[aria-current="step"]::before{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+ol.steps em{display:block;font-style:normal;font-size:.76rem;color:var(--accent);font-family:var(--f-mono);margin-top:2px}
+#phase{aspect-ratio:16/8}
+.tablewrap{overflow:auto;max-height:300px;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-family:var(--f-mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--panel-2);text-align:right;font-weight:600;font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+.empty{padding:16px;text-align:center;color:var(--muted);font-family:var(--f-body)}
+.q{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0;padding-bottom:0}
+.q p{margin:0;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{font:inherit;font-size:.86rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer}
+.opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.fb{font-size:.84rem;color:var(--muted);margin:0}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.safety{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 6px 6px 0;padding:12px 16px}
+.safety h3{color:var(--bad);margin-bottom:6px;font-size:1.15rem}
+.safety ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.92rem}
+.fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fx div{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.fx code{font-family:var(--f-mono);font-size:.9rem;font-weight:600;display:block}
+.fx span{font-size:.78rem;color:var(--muted)}
+@media (max-width:480px){.fx{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Task Card TC-02 · 4.2.3.1P Electrical Fundamental-II</div>
+    <h1>CRO Lab</h1>
+    <p class="lede">A working dual-trace oscilloscope on a virtual bench. Use the real front-panel controls, compensate the probe, measure amplitude, period and frequency, then measure phase in R-R, RC and RL circuits by time shift and by Lissajous figure.</p>
+    <div class="badge-row"><span class="tag">10 × 8 division graticule</span><span class="tag">Vpp = div × V/div</span><span class="tag">T = div × time/div</span><span class="tag">φ = Δt / T × 360°</span></div>
+  </header>
+
+  <!-- scope + front panel -->
+  <section class="gridScope">
+    <div class="panel">
+      <div class="bezel">
+        <canvas id="scr" aria-label="Oscilloscope screen"></canvas>
+        <div class="leds"><span class="led" id="ledPwr"><i></i>POWER</span><span class="led" id="ledTrig"><i></i>TRIG'D</span><span class="led warn" id="ledBurn"><i></i>BRIGHT SPOT</span><span class="led" id="ledXY"><i></i>X-Y</span></div>
+        <dl class="curread" id="curread" hidden><div><dt id="cA">Δt</dt><dd id="cAv">–</dd></div><div><dt id="cB">1/Δt</dt><dd id="cBv">–</dd></div><div><dt id="cC">Δt / T</dt><dd id="cCv">–</dd></div><div><dt id="cD">Phase</dt><dd id="cDv">–</dd></div></dl>
+      </div>
+      <div class="msg" id="scopeMsg"></div>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>Front panel</h2><button class="pwr" id="pwr" aria-pressed="true">POWER ON</button></div>
+      <div class="fp">
+        <div class="grp">
+          <h3>Display</h3>
+          <div class="sl"><label for="sInt">Intensity</label><input type="range" id="sInt" min="5" max="100" value="60"><output id="oInt"></output></div>
+          <div class="sl"><label for="sFoc">Focus</label><input type="range" id="sFoc" min="0" max="100" value="50"><output id="oFoc"></output></div>
+          <div class="row"><span>Cursors</span><div class="seg" id="curSeg"><button data-c="off" aria-pressed="true">Off</button><button data-c="time" aria-pressed="false">Time</button><button data-c="volt" aria-pressed="false">Volts</button></div></div>
+        </div>
+        <div class="grp">
+          <h3>Horizontal</h3>
+          <div class="row"><span>Time/div</span><div class="stp" id="stpT"><button aria-label="Slower sweep">−</button><output></output><button aria-label="Faster sweep">+</button></div></div>
+          <div class="row"><span>Display</span><div class="seg" id="xySeg"><button data-x="0" aria-pressed="true">Y-T</button><button data-x="1" aria-pressed="false">X-Y</button></div></div>
+          <div class="row" id="abRow" hidden><span>Lissajous a, b</span><div class="seg"><button id="abBtn" aria-pressed="false">Show</button></div></div>
+        </div>
+        <div class="grp">
+          <h3><b class="c1">CH1</b> Vertical</h3>
+          <div class="row"><span>Volts/div</span><div class="stp" id="stpV1"><button aria-label="CH1 less sensitive">−</button><output></output><button aria-label="CH1 more sensitive">+</button></div></div>
+          <div class="sl"><label for="sP1">Position</label><input type="range" id="sP1" min="-4" max="4" step="0.1" value="0"><output id="oP1"></output></div>
+          <div class="row"><span>Coupling</span><div class="seg" id="cpl1"><button data-v="DC" aria-pressed="true">DC</button><button data-v="GND" aria-pressed="false">GND</button></div></div>
+        </div>
+        <div class="grp">
+          <h3><b class="c2">CH2</b> Vertical</h3>
+          <div class="row"><span>Volts/div</span><div class="stp" id="stpV2"><button aria-label="CH2 less sensitive">−</button><output></output><button aria-label="CH2 more sensitive">+</button></div></div>
+          <div class="sl"><label for="sP2">Position</label><input type="range" id="sP2" min="-4" max="4" step="0.1" value="0"><output id="oP2"></output></div>
+          <div class="row"><span>Coupling</span><div class="seg" id="cpl2"><button data-v="DC" aria-pressed="true">DC</button><button data-v="GND" aria-pressed="false">GND</button></div></div>
+        </div>
+        <div class="grp">
+          <h3>Vertical mode</h3>
+          <div class="seg" id="modeSeg"><button data-m="ch1" aria-pressed="false">CH1</button><button data-m="ch2" aria-pressed="false">CH2</button><button data-m="dual" aria-pressed="true">DUAL</button></div>
+        </div>
+        <div class="grp">
+          <h3>Trigger</h3>
+          <div class="row"><span>Source</span><div class="seg" id="tsSeg"><button data-s="0" aria-pressed="true">CH1</button><button data-s="1" aria-pressed="false">CH2</button></div></div>
+          <div class="row"><span>Slope</span><div class="seg" id="slSeg"><button data-s="1" aria-pressed="true">↑ +</button><button data-s="-1" aria-pressed="false">↓ −</button></div></div>
+          <div class="sl"><label for="sLev">Level</label><input type="range" id="sLev" min="-4" max="4" step="0.1" value="0"><output id="oLev"></output></div>
+        </div>
+        <div class="grp wide">
+          <h3>Probes (both channels)</h3>
+          <div class="row"><span>Probe switch</span><div class="seg" id="paSeg"><button data-p="1" aria-pressed="true">×1</button><button data-p="10" aria-pressed="false">×10</button></div>
+            <span>Scope probe setting</span><div class="seg" id="psSeg"><button data-p="1" aria-pressed="true">×1</button><button data-p="10" aria-pressed="false">×10</button></div></div>
+          <div class="sl" style="grid-template-columns:120px minmax(0,1fr) 90px"><label for="sComp">Comp. trimmer</label><input type="range" id="sComp" min="0.4" max="1.6" step="0.02" value="1"><output id="oComp"></output></div>
+          <p class="note">The trimmer only matters on ×10. Set the scope's probe setting to match the probe, or every voltage reading will be out by 10.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- bench + measure -->
+  <section class="grid2">
+    <div class="panel">
+      <div class="phead"><h2>Test bench</h2><span class="hint">CH1 = supply voltage · CH2 = voltage across R (in phase with current)</span></div>
+      <div class="circs" role="group" aria-label="Circuit" id="circs">
+        <button data-c="cal" aria-pressed="false">CAL<small>Probe comp.</small></button>
+        <button data-c="gen" aria-pressed="true">Direct<small>Generator</small></button>
+        <button data-c="rr" aria-pressed="false">R-R<small>2 × 1 kΩ</small></button>
+        <button data-c="rc" aria-pressed="false">RC<small>Series</small></button>
+        <button data-c="rl" aria-pressed="false">RL<small>Series</small></button>
+      </div>
+      <div class="schem" id="schem"></div>
+      <div class="gen" id="genBox">
+        <div class="row"><span style="font-family:var(--f-display);font-weight:600;font-size:1.1rem">Function generator</span><div class="seg" id="wvSeg"><button data-w="sine" aria-pressed="true">∿ Sine</button><button data-w="square" aria-pressed="false">⊓ Square</button></div></div>
+        <div class="gctrl"><label for="sF">Frequency</label><input type="range" id="sF" min="0" max="1000"><output id="oF"></output></div>
+        <div class="gctrl"><label for="sA">Amplitude</label><input type="range" id="sA" min="0" max="20" step="0.2" value="4"><output id="oA"></output></div>
+        <div class="tools"><span class="hint">Quick set:</span><button class="btn ghost sm" data-f="100">100 Hz</button><button class="btn ghost sm" data-f="1000">1 kHz</button><button class="btn ghost sm" data-f="10000">10 kHz</button>
+          <span id="cBox" class="tools"><span class="hint">C:</span><div class="seg" id="cSeg"><button data-c="1e-7" aria-pressed="true">0.1 µF</button><button data-c="1e-6" aria-pressed="false">1 µF</button></div></span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>Measure it yourself</h2><span class="hint">Read the screen, then check your answers</span></div>
+      <div class="ms">
+        <div class="mrow"><label for="mV1">CH1 peak-to-peak</label><input id="mV1" inputmode="decimal" placeholder="e.g. 4"><span class="u">Vpp</span><span class="r" id="rV1"></span></div>
+        <div class="mrow"><label for="mVr">CH1 RMS (sine)</label><input id="mVr" inputmode="decimal"><span class="u">V</span><span class="r" id="rVr"></span></div>
+        <div class="mrow"><label for="mT">Time period T</label><input id="mT" inputmode="decimal"><span class="u">ms</span><span class="r" id="rT"></span></div>
+        <div class="mrow"><label for="mF">Frequency f = 1/T</label><input id="mF" inputmode="decimal"><span class="u">Hz</span><span class="r" id="rF"></span></div>
+        <div class="mrow"><label for="mV2">CH2 peak-to-peak</label><input id="mV2" inputmode="decimal"><span class="u">Vpp</span><span class="r" id="rV2"></span></div>
+        <div class="mrow"><label for="mDT">Time shift Δt</label><input id="mDT" inputmode="decimal"><span class="u">ms</span><span class="r" id="rDT"></span></div>
+        <div class="mrow"><label for="mPh">Phase angle φ</label><input id="mPh" inputmode="decimal"><span class="u">deg</span><span class="r" id="rPh"></span></div>
+        <div class="mrow"><label for="mLL">CH2 (current) is</label><select id="mLL"><option value="">choose</option><option value="in">in phase</option><option value="lead">leading</option><option value="lag">lagging</option></select><span></span><span class="r" id="rLL"></span></div>
+      </div>
+      <div class="tools"><button class="btn" id="chk">Check answers</button><button class="btn ghost" id="wrk">Show working</button><button class="btn ghost" id="clrM">Clear</button></div>
+      <div class="working" id="working" hidden></div>
+    </div>
+  </section>
+
+  <!-- procedure + phase -->
+  <section class="grid2">
+    <div class="panel">
+      <div class="phead"><h2>Procedure</h2><span class="hint">Click a step to set up the bench for it</span></div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Phase angle vs frequency</h2><span class="hint">Step 8: RC leads, RL lags</span></div>
+      <canvas id="phase" aria-label="Phase angle of current against frequency for the RC and RL circuits"></canvas>
+      <div class="tools"><button class="btn" id="rec">Record reading</button><button class="btn ghost" id="clrR">Clear</button><span class="hint">Recorded points appear on the graph.</span></div>
+      <div class="tablewrap"><table><thead><tr><th>#</th><th>Circuit</th><th>f</th><th>CH1 Vpp</th><th>CH2 Vpp</th><th>Δt</th><th>φ</th></tr></thead><tbody id="tb"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <div class="phead"><h2>Quick check</h2><span class="score" id="score">0 / 7</span></div>
+      <div id="quiz" style="display:grid;gap:12px"></div>
+    </div>
+    <div class="panel">
+      <div class="safety"><h3>Safety precautions</h3><ul>
+        <li>Ensure the CRO is properly earthed through a 3-pin plug; never ‘float’ the CRO by removing the earth.</li>
+        <li>Connect probe earth clips only to circuit ground. An earth clip on a live point shorts it to earth through the scope.</li>
+        <li>Do not leave a bright stationary spot on the screen (screen burn).</li>
+        <li>Check probe compensation before taking readings.</li>
+        <li>Keep input within the CRO maximum rated input voltage.</li></ul></div>
+      <h2>Key formulas</h2>
+      <div class="fx">
+        <div><code>Vpp = div × V/div</code><span>Vertical divisions peak to peak</span></div>
+        <div><code>Vrms = Vpp / (2√2)</code><span>Sine wave only (= 0.354 Vpp)</span></div>
+        <div><code>T = div × time/div</code><span>Horizontal divisions for one cycle</span></div>
+        <div><code>f = 1 / T</code><span>Frequency in Hz when T is in seconds</span></div>
+        <div><code>φ = (Δt / T) × 360°</code><span>Phase by time shift (dual trace)</span></div>
+        <div><code>sin φ = a / b</code><span>Lissajous: Y-intercept ÷ Y-max</span></div>
+        <div><code>φRC = tan⁻¹(Xc / R)</code><span>Current leads, Xc = 1/(2πfC)</span></div>
+        <div><code>φRL = tan⁻¹(XL / R)</code><span>Current lags, XL = 2πfL</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const TAU=2*Math.PI,R=1000,L=0.1,TAUP=1/(TAU*1500);
+const VDIVS=[0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5];
+const TDIVS=[1e-6,2e-6,5e-6,1e-5,2e-5,5e-5,1e-4,2e-4,5e-4,1e-3,2e-3,5e-3,1e-2,2e-2,5e-2];
+const S={power:true,warm:1,int:60,foc:50,cur:'off',t:7,xy:false,ab:false,v:[7,7],pos:[0,0],cpl:['DC','DC'],mode:'dual',ts:0,slope:1,lev:0,pa:1,ps:1,comp:1,
+  circ:'gen',wave:'sine',f:1000,amp:4,C:1e-7,t0:0,cx:{t1:2,t2:4.5,v1:2,v2:-2},rows:[]};
+let dirty=true;
+
+/* ---------- formatting ---------- */
+const sig=(v,n=3)=>String(parseFloat((+v).toPrecision(n)));
+const fV=v=>Math.abs(v)<1?sig(v*1000)+' mV':sig(v)+' V';
+const fT=s=>s<1e-3?sig(s*1e6)+' µs':s<1?sig(s*1e3)+' ms':sig(s)+' s';
+const fF=f=>f>=1e6?sig(f/1e6)+' MHz':f>=1000?sig(f/1000)+' kHz':sig(f)+' Hz';
+
+/* ---------- complex ---------- */
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+function Hc(f){const w=TAU*f;
+  if(S.circ==='rr')return[.5,0];
+  if(S.circ==='rc')return cd([0,w*R*S.C],[1,w*R*S.C]);
+  if(S.circ==='rl')return cd([R,0],[R,w*L]);
+  return null}
+function Hp(f){if(S.pa===1)return[1,0];const w=TAU*f;return cm(cd([1,w*TAUP*S.comp],[1,w*TAUP]),[.1,0])}
+
+/* ---------- signals ---------- */
+function source(){const cal=S.circ==='cal';const f0=cal?1000:S.f,A=cal?1:S.amp/2,sq=cal||S.wave==='square';
+  const terms=[];if(!sq)terms.push({n:1,a:A});else{const N=59,M=N+2;for(let n=1;n<=N;n+=2){if(n*f0>5e6)break;const x=Math.PI*n/M;terms.push({n,a:A*4/(Math.PI*n)*Math.sin(x)/x})}}
+  return{f0,terms}}
+function build(withProbe){
+  const{f0,terms}=source(),out=[[],null];
+  const h2=S.circ==='rr'||S.circ==='rc'||S.circ==='rl';if(h2)out[1]=[];
+  for(const k of terms){const f=k.n*f0,w=TAU*f,p=withProbe?Hp(f):[1,0];
+    const z1=cm([k.a,0],p);out[0].push({w,a:Math.hypot(z1[0],z1[1]),p:Math.atan2(z1[1],z1[0])});
+    if(h2){const z2=cm(cm([k.a,0],Hc(f)),p);out[1].push({w,a:Math.hypot(z2[0],z2[1]),p:Math.atan2(z2[1],z2[0])})}}
+  return{f0,ch:out}}
+const val=(T,t)=>{let s=0;for(const k of T)s+=k.a*Math.sin(k.w*t+k.p);return s};
+function pp(T,f0){if(!T)return 0;let mn=1e9,mx=-1e9;for(let i=0;i<600;i++){const v=val(T,i/600/f0);mn=Math.min(mn,v);mx=Math.max(mx,v)}return mx-mn}
+
+/* ---------- trigger ---------- */
+let SIG=null,TRIG=null;
+function compute(){
+  SIG=build(true);TRIG=null;
+  const src=SIG.ch[S.ts];
+  if(src&&S.cpl[S.ts]==='DC'&&S.amp>0){const T=1/SIG.f0,N=900,vd=VDIVS[S.v[S.ts]];let prev=val(src,-T/(2*N))/vd-S.lev;
+    for(let i=0;i<=1.5*N;i++){const t=i/N*T,cur=val(src,t)/vd-S.lev;
+      if((S.slope>0&&prev<0&&cur>=0)||(S.slope<0&&prev>0&&cur<=0)){TRIG=t-T/N*(cur/(cur-prev));break}prev=cur}}
+}
+
+/* ---------- scope drawing ---------- */
+const scr=$('#scr');
+function fit(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return d}
+function chDiv(ch,t){if(!SIG.ch[ch]||S.cpl[ch]==='GND')return S.pos[ch];return val(SIG.ch[ch],t)/VDIVS[S.v[ch]]+S.pos[ch]}
+function drawScope(){
+  const d=fit(scr),g=scr.getContext('2d'),W=scr.width,H=scr.height,dx=W/10,dy=H/8,Y=v=>H/2-v*dy,X=v=>v*dx;
+  g.fillStyle=css('--scope-bg');g.fillRect(0,0,W,H);
+  g.strokeStyle=css('--scope-grid');g.lineWidth=d;g.beginPath();
+  for(let i=1;i<10;i++){g.moveTo(i*dx,0);g.lineTo(i*dx,H)}for(let j=1;j<8;j++){g.moveTo(0,j*dy);g.lineTo(W,j*dy)}g.stroke();
+  g.strokeStyle=css('--scope-axis');g.beginPath();
+  for(let i=0;i<=50;i++){const x=i*dx/5;g.moveTo(x,H/2-3*d);g.lineTo(x,H/2+3*d)}for(let j=0;j<=40;j++){const y=j*dy/5;g.moveTo(W/2-3*d,y);g.lineTo(W/2+3*d,y)}g.stroke();
+  if(!S.power){return}
+  const bright=S.warm*(.15+.85*S.int/100),blur=Math.abs(S.foc-50)/50*5*d;
+  const tr=[css('--tr1'),css('--tr2')];
+  g.save();if(blur>0.3)g.filter=`blur(${blur.toFixed(1)}px)`;
+  g.globalAlpha=Math.min(1,bright*1.1);g.lineJoin='round';g.lineCap='round';
+  const lw=(1.6+S.int/60)*d;
+  const tdiv=TDIVS[S.t],span=10*tdiv,cyc=SIG.f0*span;
+  if(!S.xy){
+    const base=TRIG!==null?TRIG:S.t0;
+    const show=S.mode==='dual'?[0,1]:S.mode==='ch1'?[0]:[1];
+    for(const ch of show){
+      g.strokeStyle=tr[ch];g.shadowColor=tr[ch];g.shadowBlur=(4+S.int/8)*d;g.lineWidth=lw;
+      if(cyc>150&&SIG.ch[ch]&&S.cpl[ch]==='DC'){let mn=1e9,mx=-1e9;for(let i=0;i<300;i++){const v=chDiv(ch,i/300/SIG.f0);mn=Math.min(mn,v);mx=Math.max(mx,v)}
+        g.fillStyle=tr[ch];g.globalAlpha=bright*.55;g.fillRect(0,Y(mx),W,Y(mn)-Y(mx));g.globalAlpha=Math.min(1,bright*1.1);continue}
+      g.beginPath();const step=1.5*d;
+      for(let x=0;x<=W;x+=step){const v=chDiv(ch,base+x/W*span),y=Y(Math.max(-5,Math.min(5,v)));x?g.lineTo(x,y):g.moveTo(x,y)}
+      g.stroke();
+    }
+  }else{
+    const T=1/SIG.f0;let rng=0;
+    g.strokeStyle=tr[1];g.shadowColor=tr[1];g.shadowBlur=(4+S.int/8)*d;g.lineWidth=lw;g.beginPath();
+    for(let i=0;i<=720;i++){const t=i/720*T,x=W/2+X(chDiv(0,t)),y=Y(chDiv(1,t));i?g.lineTo(x,y):g.moveTo(x,y)}
+    g.stroke();
+    let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;for(let i=0;i<200;i++){const t=i/200*T,a=chDiv(0,t),b=chDiv(1,t);mnx=Math.min(mnx,a);mxx=Math.max(mxx,a);mny=Math.min(mny,b);mxy=Math.max(mxy,b)}
+    rng=Math.max(mxx-mnx,mxy-mny);
+    if(rng<0.05){g.fillStyle=tr[1];g.beginPath();g.arc(W/2+X(S.pos[0]),Y(S.pos[1]),(2+S.int/25)*d,0,7);g.fill()}
+    S._spot=rng<0.05;
+  }
+  g.restore();
+  // Lissajous a,b overlay
+  if(S.xy&&S.ab&&SIG.ch[1]){const ab=lissAB();if(ab){
+    g.strokeStyle=css('--cur');g.fillStyle=css('--cur');g.lineWidth=1.5*d;g.setLineDash([5*d,4*d]);
+    g.beginPath();g.moveTo(0,Y(ab.b+S.pos[1]));g.lineTo(W,Y(ab.b+S.pos[1]));g.stroke();g.setLineDash([]);
+    const x0=W/2+X(S.pos[0]);g.lineWidth=3*d;g.beginPath();g.moveTo(x0,Y(S.pos[1]));g.lineTo(x0,Y(ab.a+S.pos[1]));g.stroke();
+    g.font=`600 ${12*d}px "JetBrains Mono",monospace`;g.textAlign='left';
+    g.fillText('a',x0+6*d,Y(ab.a/2+S.pos[1]));g.fillText('b (Y-max)',8*d,Y(ab.b+S.pos[1])-6*d);
+    g.fillText(`sin φ = a/b = ${(ab.a/ab.b).toFixed(2)} → φ = ${(Math.asin(Math.min(1,ab.a/ab.b))*180/Math.PI).toFixed(0)}°`,8*d,H-28*d)}}
+  // trigger level marker
+  if(!S.xy){const y=Y(S.lev+S.pos[S.ts]);g.fillStyle=tr[S.ts];g.beginPath();g.moveTo(W,y);g.lineTo(W-9*d,y-5*d);g.lineTo(W-9*d,y+5*d);g.fill();
+    [0,1].forEach(ch=>{if(S.mode==='dual'||S.mode===['ch1','ch2'][ch]){g.fillStyle=tr[ch];g.font=`600 ${10*d}px "JetBrains Mono",monospace`;g.textAlign='left';g.fillText(String(ch+1)+'▸',2*d,Y(S.pos[ch])+4*d)}})}
+  // cursors
+  if(S.cur!=='off'){g.strokeStyle=css('--cur');g.lineWidth=1.3*d;g.setLineDash([6*d,4*d]);g.beginPath();
+    if(S.cur==='time'){[S.cx.t1,S.cx.t2].forEach(v=>{g.moveTo(X(v),0);g.lineTo(X(v),H)})}else{[S.cx.v1,S.cx.v2].forEach(v=>{g.moveTo(0,Y(v));g.lineTo(W,Y(v))})}
+    g.stroke();g.setLineDash([])}
+  // readout
+  g.font=`${11*d}px "JetBrains Mono",monospace`;g.textAlign='left';
+  const lab=ch=>`CH${ch+1} ${fV(VDIVS[S.v[ch]]*S.ps)}/div ${S.cpl[ch]==='GND'?'⏚':'DC'}${S.ps===10?' ×10':''}`;
+  g.fillStyle=tr[0];g.fillText(lab(0),8*d,H-10*d);g.fillStyle=tr[1];g.fillText(lab(1),W*0.36,H-10*d);
+  g.fillStyle=css('--scope-text');g.textAlign='right';g.fillText(S.xy?'X-Y':`${fT(tdiv)}/div  T:CH${S.ts+1}${S.slope>0?'↑':'↓'}`,W-8*d,H-10*d);
+  if(S.warm<1){g.fillStyle=css('--scope-text');g.textAlign='center';g.globalAlpha=1-S.warm;g.fillText('warming up…',W/2,18*d);g.globalAlpha=1}
+}
+function lissAB(){const T=1/SIG.f0;let b=0;const pts=[];for(let i=0;i<=720;i++){const t=i/720*T,x=chDiv(0,t)-S.pos[0],y=chDiv(1,t)-S.pos[1];pts.push([x,y]);b=Math.max(b,Math.abs(y))}
+  let a=null;for(let i=1;i<pts.length;i++){const[p,q]=[pts[i-1],pts[i]];if((p[0]<=0&&q[0]>0)||(p[0]>=0&&q[0]<0)){const k=p[0]/(p[0]-q[0]),y=p[1]+k*(q[1]-p[1]);a=a===null?Math.abs(y):Math.max(a,Math.abs(y))}}
+  return a===null||b===0?null:{a,b}}
+
+/* ---------- cursors (drag) ---------- */
+let drag=null;
+function toDiv(e){const r=scr.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*10,y:4-(e.clientY-r.top)/r.height*8}}
+scr.addEventListener('pointerdown',e=>{if(S.cur==='off')return;const p=toDiv(e);
+  if(S.cur==='time')drag=Math.abs(p.x-S.cx.t1)<Math.abs(p.x-S.cx.t2)?'t1':'t2';else drag=Math.abs(p.y-S.cx.v1)<Math.abs(p.y-S.cx.v2)?'v1':'v2';
+  scr.setPointerCapture(e.pointerId);move(e)});
+function move(e){if(!drag)return;const p=toDiv(e);if(drag[0]==='t')S.cx[drag]=Math.max(0,Math.min(10,p.x));else S.cx[drag]=Math.max(-4,Math.min(4,p.y));dirty=true;curRead()}
+scr.addEventListener('pointermove',move);scr.addEventListener('pointerup',()=>drag=null);
+function curRead(){
+  const box=$('#curread');box.hidden=S.cur==='off';if(S.cur==='off')return;
+  if(S.cur==='time'){const dt=Math.abs(S.cx.t2-S.cx.t1)*TDIVS[S.t],T=1/SIG.f0;
+    $('#cA').textContent='Δt';$('#cAv').textContent=fT(dt);$('#cB').textContent='1/Δt';$('#cBv').textContent=dt>0?fF(1/dt):'–';
+    $('#cC').textContent='Δt / T';$('#cCv').textContent=(dt/T).toFixed(3);$('#cD').textContent='Δt / T × 360°';$('#cDv').textContent=(dt/T*360).toFixed(1)+'°'}
+  else{const dv=Math.abs(S.cx.v1-S.cx.v2),k1=VDIVS[S.v[0]]*S.ps,k2=VDIVS[S.v[1]]*S.ps;
+    $('#cA').textContent='Δdiv';$('#cAv').textContent=dv.toFixed(2);$('#cB').textContent='ΔV (CH1 scale)';$('#cBv').textContent=fV(dv*k1);
+    $('#cC').textContent='ΔV (CH2 scale)';$('#cCv').textContent=fV(dv*k2);$('#cD').textContent='Vrms if sine (CH1)';$('#cDv').textContent=fV(dv*k1/(2*Math.SQRT2))}
+}
+
+/* ---------- messages / LEDs ---------- */
+function status(){
+  $('#ledPwr').classList.toggle('on',S.power);$('#ledXY').classList.toggle('on',S.xy&&S.power);
+  const trig=S.power&&!S.xy&&TRIG!==null;$('#ledTrig').classList.toggle('on',trig);
+  const burn=S.power&&S.xy&&S._spot&&S.int>70;$('#ledBurn').classList.toggle('on',burn);
+  const m=$('#scopeMsg');m.classList.remove('warn');let t='';
+  if(!S.power)t='The CRO is switched off. Switch it on and allow it to warm up before taking readings.';
+  else if(burn){t='A bright stationary spot can burn the phosphor coating. Turn the intensity down now.';m.classList.add('warn')}
+  else if(Math.abs(S.foc-50)>12)t='The trace is blurred. Adjust FOCUS until it is a thin, sharp line.';
+  else if(S.cpl[0]==='GND'&&S.cpl[1]==='GND')t='Both channels are on GND, which shows the zero-volt reference line. Use POSITION to set it on the centre line, then switch back to DC.';
+  else if(!S.xy&&TRIG===null&&S.amp>0&&SIG.ch[S.ts])t='Not triggered: the trace is rolling. Bring the trigger LEVEL inside the waveform, or check the trigger SOURCE.';
+  else if(!S.xy&&TRIG===null&&!SIG.ch[S.ts])t='CH2 has nothing connected in this circuit, so it cannot trigger. Set the trigger source to CH1.';
+  else if(S.circ==='cal'&&S.pa===10&&Math.abs(S.comp-1)>0.06)t=S.comp<1?'Under-compensated: rounded leading edges. Adjust the trimmer until the top is flat.':'Over-compensated: spikes on the leading edges. Adjust the trimmer until the top is flat.';
+  else if(S.circ==='cal'&&S.pa===1)t='Probe compensation only matters on ×10. Set the probe switch and the scope setting to ×10.';
+  else if(S.xy)t=SIG.ch[1]?'X-Y mode: CH1 drives the beam sideways and CH2 up and down. A sloping line means in phase, an ellipse means a phase difference, a circle means 90° with equal amplitudes.':'X-Y mode with nothing on CH2 gives a horizontal line.';
+  else{const cyc=SIG.f0*10*TDIVS[S.t];t=cyc>150?'Too many cycles on screen: they merge into a band. Choose a faster time/div.':cyc<0.6?'Less than one cycle visible. Choose a slower time/div.':`About ${cyc.toFixed(1)} cycles across the screen. Count divisions to measure.`}
+  m.textContent=t;
+}
+
+/* ---------- controls wiring ---------- */
+function stepper(id,arr,get,set,fmt,invert){const el=$('#'+id),[dn,up]=el.querySelectorAll('button'),out=el.querySelector('output');
+  const show=()=>out.textContent=fmt(arr[get()]);
+  dn.onclick=()=>{set(Math.max(0,Math.min(arr.length-1,get()+(invert?-1:1))));show();update()};
+  up.onclick=()=>{set(Math.max(0,Math.min(arr.length-1,get()+(invert?1:-1))));show();update()};
+  show();return show}
+const showT=stepper('stpT',TDIVS,()=>S.t,v=>S.t=v,v=>fT(v)+'/div',false);
+const showV1=stepper('stpV1',VDIVS,()=>S.v[0],v=>S.v[0]=v,v=>fV(v*S.ps)+'/div',false);
+const showV2=stepper('stpV2',VDIVS,()=>S.v[1],v=>S.v[1]=v,v=>fV(v*S.ps)+'/div',false);
+function seg(id,attr,fn){$$('#'+id+' button').forEach(b=>b.onclick=()=>{$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr]);update()})}
+function setSeg(id,attr,v){$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset[attr])===String(v)))}
+seg('curSeg','c',v=>{S.cur=v});
+seg('xySeg','x',v=>{S.xy=v==='1';$('#abRow').hidden=!S.xy});
+seg('cpl1','v',v=>S.cpl[0]=v);seg('cpl2','v',v=>S.cpl[1]=v);
+seg('modeSeg','m',v=>S.mode=v);seg('tsSeg','s',v=>S.ts=+v);seg('slSeg','s',v=>S.slope=+v);
+seg('paSeg','p',v=>S.pa=+v);seg('psSeg','p',v=>{S.ps=+v;showV1();showV2()});
+seg('wvSeg','w',v=>S.wave=v);seg('cSeg','c',v=>S.C=+v);
+$('#abBtn').onclick=e=>{S.ab=!S.ab;e.target.setAttribute('aria-pressed',S.ab);update()};
+const sl=(id,o,fn,fmt)=>{$('#'+id).addEventListener('input',e=>{fn(+e.target.value);update()});return()=>$('#'+o).textContent=fmt()};
+const oInt=sl('sInt','oInt',v=>S.int=v,()=>S.int+'%'),oFoc=sl('sFoc','oFoc',v=>S.foc=v,()=>S.foc);
+const oP1=sl('sP1','oP1',v=>S.pos[0]=v,()=>S.pos[0].toFixed(1)),oP2=sl('sP2','oP2',v=>S.pos[1]=v,()=>S.pos[1].toFixed(1));
+const oLev=sl('sLev','oLev',v=>S.lev=v,()=>S.lev.toFixed(1)+' div'),oComp=sl('sComp','oComp',v=>S.comp=v,()=>S.comp<0.94?'under':S.comp>1.06?'over':'correct');
+const fToS=f=>Math.round(1000*Math.log10(f/10)/5),sToF=s=>parseFloat((10*Math.pow(10,s*5/1000)).toPrecision(3));
+const oF=sl('sF','oF',v=>S.f=sToF(v),()=>fF(S.f)),oA=sl('sA','oA',v=>S.amp=v,()=>S.amp.toFixed(1)+' Vpp');
+$$('[data-f]').forEach(b=>b.onclick=()=>{S.f=+b.dataset.f;$('#sF').value=fToS(S.f);update()});
+$$('#circs button').forEach(b=>b.onclick=()=>{S.circ=b.dataset.c;update()});
+let warmT=null;
+$('#pwr').onclick=()=>{S.power=!S.power;if(S.power){S.warm=0;warmT=performance.now()}update()};
+
+function syncUI(){
+  $('#sInt').value=S.int;$('#sFoc').value=S.foc;$('#sP1').value=S.pos[0];$('#sP2').value=S.pos[1];$('#sLev').value=S.lev;$('#sComp').value=S.comp;$('#sF').value=fToS(S.f);$('#sA').value=S.amp;
+  setSeg('curSeg','c',S.cur);setSeg('xySeg','x',S.xy?1:0);setSeg('cpl1','v',S.cpl[0]);setSeg('cpl2','v',S.cpl[1]);setSeg('modeSeg','m',S.mode);setSeg('tsSeg','s',S.ts);setSeg('slSeg','s',S.slope);
+  setSeg('paSeg','p',S.pa);setSeg('psSeg','p',S.ps);setSeg('wvSeg','w',S.wave);setSeg('cSeg','c',S.C);$('#abRow').hidden=!S.xy;$('#abBtn').setAttribute('aria-pressed',S.ab);
+  showT();showV1();showV2();
+}
+function update(){
+  [oInt,oFoc,oP1,oP2,oLev,oComp,oF,oA].forEach(f=>f());
+  $('#pwr').setAttribute('aria-pressed',S.power);$('#pwr').textContent=S.power?'POWER ON':'POWER OFF';
+  $$('#circs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.circ));
+  $('#genBox').style.opacity=S.circ==='cal'?.45:1;$('#cBox').hidden=S.circ!=='rc';
+  compute();schematic();curRead();status();drawPhase();dirty=true;
+}
+
+/* ---------- schematic ---------- */
+function schematic(){
+  const zH=(x,y,w)=>{let p=`M${x} ${y}`;const n=6,s=w/n;for(let i=0;i<n;i++)p+=` L${x+s*i+s/2} ${y+(i%2?8:-8)}`;return`<path class="cmp" d="${p} L${x+w} ${y}"/>`};
+  const zV=(x,y,h)=>{let p=`M${x} ${y}`;const n=6,s=h/n;for(let i=0;i<n;i++)p+=` L${x+(i%2?8:-8)} ${y+s*i+s/2}`;return`<path class="cmp" d="${p} L${x} ${y+h}"/>`};
+  const cH=(x,y)=>`<line class="cmp" x1="${x-5}" y1="${y-13}" x2="${x-5}" y2="${y+13}"/><line class="cmp" x1="${x+5}" y1="${y-13}" x2="${x+5}" y2="${y+13}"/>`;
+  const iH=(x,y,w)=>{const r=w/8;let p=`M${x} ${y}`;for(let i=0;i<4;i++)p+=` a${r} ${r} 0 0 1 ${2*r} 0`;return`<path class="cmp" d="${p}"/>`};
+  const ln=(a,b,c,d)=>`<line class="w" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+  const probe=(x,y,ch)=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-20}" stroke="${ch===1?'var(--tr1)':'var(--tr2)'}" stroke-width="3"/><rect x="${x-20}" y="${y-36}" width="40" height="16" rx="8" fill="${ch===1?'var(--tr1)':'var(--tr2)'}"/><text x="${x}" y="${y-24}" text-anchor="middle" style="font-weight:600;fill:#10161c">CH${ch}</text>`;
+  const gnd=(x,y)=>`<path class="w" d="M${x} ${y} v10 M${x-12} ${y+10} h24 M${x-7} ${y+15} h14 M${x-3} ${y+20} h6"/>`;
+  let s='';
+  if(S.circ==='cal'){
+    s=`<rect x="40" y="40" width="150" height="90" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="115" y="62" text-anchor="middle">CRO front panel</text>
+      <circle cx="90" cy="98" r="9" fill="var(--hl)" stroke="var(--ink)"/><text x="90" y="124" text-anchor="middle">CAL 2 Vpp 1 kHz</text>
+      <circle cx="150" cy="98" r="7" fill="var(--steel,#888)" stroke="var(--ink)"/><text x="150" y="124" text-anchor="middle">⏚</text>
+      <path d="M90 89 C90 40 240 40 270 70" stroke="var(--tr1)" stroke-width="3" fill="none"/><rect x="262" y="66" width="70" height="18" rx="4" fill="var(--tr1)"/><text x="297" y="79" text-anchor="middle" style="font-weight:600;fill:#10161c">CH1 probe</text>
+      <path d="M150 105 C160 150 250 150 285 90" stroke="var(--ink)" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/><text x="240" y="150">earth clip to ⏚</text>
+      <text x="350" y="40" text-anchor="end" class="lb">square wave</text>`;
+  }else{
+    s=`<circle class="w" cx="50" cy="85" r="20"/><path class="w" d="M38 85 q6 -11 12 0 t12 0"/>${ln(50,65,50,35)}${ln(50,105,50,135)}${ln(50,135,300,135)}
+      <text x="12" y="90">Gen</text>${gnd(300,135)}`;
+    if(S.circ==='gen')s+=ln(50,35,200,35)+probe(150,35,1)+`<text x="215" y="40">to CH1 directly</text>`;
+    else{
+      s+=ln(50,35,110,35)+probe(80,35,1);
+      if(S.circ==='rr')s+=zH(110,35,70)+ln(180,35,260,35)+`<text x="128" y="20" class="lb">R1</text><text x="122" y="60">1 kΩ</text>`;
+      if(S.circ==='rc')s+=ln(110,35,140,35)+cH(145,35)+ln(150,35,260,35)+`<text x="138" y="18" class="lb">C</text><text x="126" y="64">${S.C===1e-7?'0.1 µF':'1 µF'}</text>`;
+      if(S.circ==='rl')s+=iH(110,35,64)+ln(174,35,260,35)+`<text x="134" y="18" class="lb">L</text><text x="122" y="60">100 mH</text>`;
+      s+=ln(260,35,260,55)+zV(260,55,60)+ln(260,115,260,135)+`<text x="276" y="82" class="lb">${S.circ==='rr'?'R2':'R'}</text><text x="276" y="100">1 kΩ</text>`+probe(260,35,2);
+      s+=`<text x="330" y="120">V across R</text><text x="330" y="134">∝ current</text>`;
+    }
+  }
+  $('#schem').innerHTML=`<svg viewBox="0 0 420 165" role="img" aria-label="Test circuit">${s}</svg>`;
+}
+
+/* ---------- truth values ---------- */
+function truth(){
+  const sig=build(false),f0=sig.f0,T=1/f0;
+  const v1=pp(sig.ch[0],f0),v2=pp(sig.ch[1],f0);
+  let ph=null;if(sig.ch[1]){const h=Hc(f0);ph=Math.atan2(h[1],h[0])*180/Math.PI}
+  return{f0,T,v1,v2:sig.ch[1]?v2:null,ph,dt:ph===null?null:Math.abs(ph)/360*T,rms:S.wave==='sine'&&S.circ!=='cal'?v1/(2*Math.SQRT2):v1/2}
+}
+
+/* ---------- measure sheet ---------- */
+function chk(id,res,ok,ans){const r=$('#'+res);r.className='r '+(ok?'ok':'bad');r.textContent=(ok?'✓ ':'✗ ')+ans}
+$('#chk').onclick=()=>{
+  const T=truth(),g=id=>parseFloat($('#'+id).value),near=(a,b,tol=0.06)=>isFinite(a)&&Math.abs(a-b)<=Math.max(tol*Math.abs(b),1e-9);
+  const pm=S.pa!==S.ps;
+  if($('#mV1').value)chk('mV1','rV1',near(g('mV1'),T.v1),`${sig(T.v1)} Vpp`+(pm&&!near(g('mV1'),T.v1)?' (check probe ×1/×10 setting)':''));
+  if($('#mVr').value)chk('mVr','rVr',near(g('mVr'),T.rms),`${sig(T.rms)} V`);
+  if($('#mT').value)chk('mT','rT',near(g('mT'),T.T*1000),`${sig(T.T*1000)} ms`);
+  if($('#mF').value)chk('mF','rF',near(g('mF'),T.f0),`${sig(T.f0)} Hz`);
+  const na=(id,r)=>{if($('#'+id).value){$('#'+r).className='r';$('#'+r).textContent='Not available: CH2 is not connected in this circuit.'}};
+  if(T.v2===null){na('mV2','rV2');na('mDT','rDT');na('mPh','rPh');na('mLL','rLL');return}
+  if($('#mV2').value)chk('mV2','rV2',near(g('mV2'),T.v2),`${sig(T.v2)} Vpp`);
+  if($('#mDT').value)chk('mDT','rDT',near(g('mDT'),T.dt*1000,0.1)||Math.abs(g('mDT')-T.dt*1000)<0.02*T.T*1000,`${sig(T.dt*1000)} ms`);
+  if($('#mPh').value)chk('mPh','rPh',Math.abs(Math.abs(g('mPh'))-Math.abs(T.ph))<=5,`${Math.abs(T.ph).toFixed(1)}°`);
+  const ll=Math.abs(T.ph)<1?'in':T.ph>0?'lead':'lag';
+  if($('#mLL').value)chk('mLL','rLL',$('#mLL').value===ll,{in:'in phase',lead:'leading (RC: capacitive)',lag:'lagging (RL: inductive)'}[ll]);
+};
+$('#clrM').onclick=()=>{$$('.ms input').forEach(i=>i.value='');$('#mLL').value='';$$('.mrow .r').forEach(r=>{r.textContent='';r.className='r'});$('#working').hidden=true};
+$('#wrk').onclick=()=>{
+  const T=truth(),k1=VDIVS[S.v[0]]*S.ps,k2=VDIVS[S.v[1]]*S.ps,td=TDIVS[S.t];
+  const sp1=pp(SIG.ch[0],SIG.f0)/VDIVS[S.v[0]],sp2=SIG.ch[1]?pp(SIG.ch[1],SIG.f0)/VDIVS[S.v[1]]:0;
+  const lines=[
+    `CH1: ${sp1.toFixed(2)} div × ${fV(k1)}/div = ${sig(sp1*k1)} Vpp`+(sp1>8?'  (off screen: use a larger V/div)':''),
+    S.wave==='sine'&&S.circ!=='cal'?`Vrms = Vpp ÷ 2√2 = ${sig(sp1*k1)} ÷ 2.828 = ${sig(sp1*k1/2.828)} V`:'Square wave: Vrms equals the peak value, Vpp ÷ 2.',
+    `T: ${(T.T/td).toFixed(2)} div × ${fT(td)}/div = ${fT(T.T)}`+(T.T/td>10?'  (more than the screen: use a slower time/div)':''),
+    `f = 1 / T = 1 / ${fT(T.T)} = ${fF(T.f0)}`];
+  if(SIG.ch[1]){lines.push(`CH2: ${sp2.toFixed(2)} div × ${fV(k2)}/div = ${sig(sp2*k2)} Vpp`);
+    lines.push(`Δt: ${(T.dt/td).toFixed(2)} div × ${fT(td)}/div = ${fT(T.dt)}  (peak to peak along the time axis)`);
+    lines.push(`φ = Δt / T × 360° = ${fT(T.dt)} / ${fT(T.T)} × 360° = ${Math.abs(T.ph).toFixed(1)}°, current ${Math.abs(T.ph)<1?'in phase':T.ph>0?'LEADS':'LAGS'}`);}
+  if(S.pa!==S.ps)lines.push(`⚠ The probe is ×${S.pa} but the scope is set to ×${S.ps}. Every voltage reading above is ${S.pa>S.ps?'10× too small':'10× too large'}.`);
+  $('#working').innerHTML=lines.map(l=>`<div>${l}</div>`).join('');$('#working').hidden=false;
+};
+
+/* ---------- phase plot & logbook ---------- */
+const phc=$('#phase');
+function drawPhase(){
+  const d=fit(phc),g=phc.getContext('2d'),W=phc.width,H=phc.height,l=44*d,r=10*d,t=12*d,b=26*d,pw=W-l-r,ph=H-t-b;
+  const X=f=>l+(Math.log10(f)-1)/4*pw,Y=v=>t+(90-v)/180*ph;
+  g.clearRect(0,0,W,H);g.strokeStyle=css('--line');g.lineWidth=d;g.beginPath();
+  for(let e=1;e<=5;e++)for(const m of[1,2,5]){const f=m*10**e;if(f>1e5)continue;g.moveTo(X(f),t);g.lineTo(X(f),t+ph)}
+  [-90,-45,0,45,90].forEach(v=>{g.moveTo(l,Y(v));g.lineTo(l+pw,Y(v))});g.stroke();
+  g.fillStyle=css('--muted');g.font=`${10*d}px "JetBrains Mono",monospace`;g.textAlign='right';[-90,-45,0,45,90].forEach(v=>g.fillText((v>0?'+':'')+v+'°',l-5*d,Y(v)+4*d));
+  g.textAlign='center';[[10,'10'],[100,'100'],[1e3,'1k'],[1e4,'10k'],[1e5,'100k Hz']].forEach(([f,s])=>g.fillText(s,X(f),t+ph+16*d));
+  const curve=(fn,col,label,ly)=>{g.strokeStyle=col;g.lineWidth=2.4*d;g.beginPath();for(let x=0;x<=pw;x+=2){const f=10**(1+x/pw*4),y=Y(fn(f));x?g.lineTo(l+x,y):g.moveTo(l+x,y)}g.stroke();g.fillStyle=col;g.textAlign='left';g.fillText(label,l+6*d,ly)};
+  curve(f=>Math.atan(1/(TAU*f*R*S.C))*180/Math.PI,css('--accent'),`RC (C = ${S.C===1e-7?'0.1':'1'} µF): current leads`,Y(80));
+  curve(f=>-Math.atan(TAU*f*L/R)*180/Math.PI,css('--bad'),'RL (L = 100 mH): current lags',Y(-80)+8*d);
+  g.strokeStyle=css('--ink');g.lineWidth=1.5*d;
+  S.rows.filter(rw=>rw.ph!==null).forEach(rw=>{g.beginPath();g.arc(X(rw.f),Y(rw.ph),4*d,0,7);g.stroke()});
+  if(['rc','rl','rr'].includes(S.circ)&&S.f>=10&&S.f<=1e5){const T=truth();g.fillStyle=css('--hl');g.beginPath();g.arc(X(S.f),Y(T.ph),6*d,0,7);g.fill();g.stroke()}
+}
+function rows(){const tb=$('#tb');if(!S.rows.length){tb.innerHTML='<tr><td colspan="7" class="empty">No readings yet. Set up a circuit and press Record reading.</td></tr>';return}
+  tb.innerHTML=S.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.c}</td><td>${fF(r.f)}</td><td>${sig(r.v1)}</td><td>${r.v2===null?'–':sig(r.v2)}</td><td>${r.dt===null?'–':fT(r.dt)}</td><td>${r.ph===null?'–':(r.ph>0?'+':'')+r.ph.toFixed(1)+'°'}</td></tr>`).join('')}
+$('#rec').onclick=()=>{const T=truth();S.rows.push({c:{cal:'CAL',gen:'Direct',rr:'R-R',rc:'RC',rl:'RL'}[S.circ],f:T.f0,v1:T.v1,v2:T.v2,dt:T.dt,ph:T.ph});rows();drawPhase()};
+$('#clrR').onclick=()=>{S.rows=[];rows();drawPhase()};
+
+/* ---------- procedure ---------- */
+const base=()=>({power:true,int:55,foc:50,cur:'off',xy:false,ab:false,cpl:['DC','DC'],pos:[0,0],ts:0,slope:1,lev:0,pa:1,ps:1,comp:1,wave:'sine',amp:4,C:1e-7});
+const STEPS=[
+ ['Switch on the CRO, allow warm-up, obtain a trace and adjust intensity, focus and trace rotation.','Starts with a blurred line on GND. Fix FOCUS.',()=>Object.assign(S,base(),{power:true,warm:0,foc:88,cpl:['GND','GND'],mode:'ch1',pos:[1.4,0],circ:'gen',f:1000,v:[7,7],t:7})],
+ ['Connect the probe to the CRO calibration terminal; adjust probe compensation for a flat square wave.','×10 probe, under-compensated. Turn the trimmer.',()=>Object.assign(S,base(),{circ:'cal',pa:10,ps:10,comp:0.6,mode:'ch1',v:[5,5],t:7})],
+ ['Connect function generator output (1 kHz sine) directly to CH1. Measure Vpp and time period; calculate Vrms and frequency and compare with generator and DMM readings.','Use the Measure it yourself sheet.',()=>Object.assign(S,base(),{circ:'gen',f:1000,mode:'ch1',v:[7,7],t:7})],
+ ['Build a series R-R circuit; display supply voltage on CH1 and the drop across the second resistor on CH2. Confirm both are in phase.','Two 1 kΩ resistors.',()=>Object.assign(S,base(),{circ:'rr',f:1000,mode:'dual',v:[7,7],t:7})],
+ ['Build a series RC circuit (1 kΩ, 0.1 µF). CH1 = supply voltage, CH2 = voltage across R. Measure time shift Δt and calculate phase angle.','Time cursors switched on.',()=>Object.assign(S,base(),{circ:'rc',f:1000,mode:'dual',v:[7,7],t:7,cur:'time'})],
+ ['Switch the CRO to X-Y mode and observe the Lissajous ellipse; calculate phase angle and compare.','a and b marked for sin φ = a/b.',()=>Object.assign(S,base(),{circ:'rc',f:1000,mode:'dual',v:[7,7],t:7,xy:true,ab:true})],
+ ['Replace the capacitor with a 100 mH inductor (RL circuit) and repeat steps 5–6; note that current now lags.','RL at 1 kHz.',()=>Object.assign(S,base(),{circ:'rl',f:1000,mode:'dual',v:[7,6],t:7,cur:'time'})],
+ ['Vary frequency (100 Hz, 1 kHz, 10 kHz) and record the change of phase angle for RC and RL circuits.','RC at 100 Hz. Record, then use the quick-set buttons.',()=>Object.assign(S,base(),{circ:'rc',f:100,mode:'dual',v:[7,6],t:10})],
+ ['Switch off, disconnect probes, return CRO controls to normal positions and stow equipment.','Power off.',()=>Object.assign(S,base(),{power:false,circ:'gen'})]
+];
+$('#steps').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><span>${s[0]}<em>${s[1]}</em></span></button></li>`).join('');
+$$('#steps button').forEach(b=>b.onclick=()=>{$$('#steps button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','step');
+  STEPS[+b.dataset.i][2]();if(S.power&&S.warm===0)warmT=performance.now();else S.warm=1;syncUI();update();
+  if(window.innerWidth<980)scr.scrollIntoView({behavior:'smooth',block:'center'})});
+
+/* ---------- quiz ---------- */
+const QZ=[
+ ['A sine wave spans 3.2 divisions peak to peak at 2 V/div. What is Vpp?',['3.2 V','6.4 V','1.6 V','12.8 V'],1,'Vpp = 3.2 div × 2 V/div = 6.4 V.'],
+ ['What is the RMS value of that 6.4 Vpp sine wave?',['4.53 V','3.2 V','2.26 V','6.4 V'],2,'Vrms = 6.4 ÷ 2√2 = 2.26 V.'],
+ ['One cycle spans 5 divisions at 0.5 ms/div. What is the frequency?',['200 Hz','400 Hz','2.5 kHz','100 Hz'],1,'T = 5 × 0.5 ms = 2.5 ms, so f = 1/T = 400 Hz.'],
+ ['On a Lissajous ellipse, Y-intercept a = 1.5 div and Y-max b = 3 div. What is φ?',['30°','45°','60°','90°'],0,'sin φ = 1.5/3 = 0.5, so φ = 30°.'],
+ ['In a series RC circuit, the current:',['Is in phase with voltage','Leads the voltage','Lags the voltage','Is zero'],1,'Capacitive circuits: current leads (ICE).'],
+ ['Why is probe compensation checked before readings?',['To set the frequency','So the ×10 probe gives a flat, undistorted response at all frequencies','To earth the scope','To increase brightness'],1,'An uncompensated probe rounds or spikes square edges and gives wrong amplitudes.'],
+ ['What does the trigger control do?',['Sets the brightness','Starts each sweep at the same point on the waveform so the trace stands still','Changes V/div','Switches X-Y mode'],1,'Without a stable trigger the trace rolls across the screen.']
+];
+let score=0,ans=0;
+$('#quiz').innerHTML=QZ.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><p class="fb" hidden></p></div>`).join('');
+$$('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.dataset.done)return;q.dataset.done=1;ans++;const d=QZ[+q.dataset.i],ok=+b.dataset.j===d[2];if(ok)score++;
+  b.classList.add(ok?'right':'wrong');q.querySelectorAll('button')[d[2]].classList.add('right');const fb=q.querySelector('.fb');fb.hidden=false;fb.textContent=(ok?'Correct. ':'Not quite. ')+d[3];
+  $('#score').textContent=`${score} / ${QZ.length}`+(ans===QZ.length?(score===QZ.length?' · Excellent':' · Review and retry'):'')}));
+
+/* ---------- boot ---------- */
+syncUI();update();rows();
+let last=performance.now();
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(S.power&&S.warm<1){S.warm=Math.min(1,(now-(warmT||now))/1500);dirty=true}
+  if(S.power&&!S.xy&&TRIG===null){S.t0+=dt*0.37*10*TDIVS[S.t];dirty=true}
+  if(dirty){drawScope();dirty=false;if(S.warm>=1)status()}
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+new ResizeObserver(()=>{dirty=true;drawPhase()}).observe(document.body);
+const redraw=()=>{dirty=true;drawPhase();schematic()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+
+</body></html>

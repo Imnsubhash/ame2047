@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 17.6: Propeller Maintenance | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 17.6: Propeller Maintenance</h1>
+  <p>DGCA AME Module 17 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m17-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=17" style="color:#fff">Module 17</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 65 old DGCA questions on Propeller Maintenance, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "17.6-1", "name": "Balancing, tracking and vibration", "car": "CAR 66-17.6", "qs": [{"q": "Aerodynamic Correction Factor (ACF)", "o": ["Is indicated in the form of degrees and minutes of pitch", "Corrects for dynamic balance", "Corrects for static balance"], "a": 0, "l": "L2", "e": "The aerodynamic correction factor is given in degrees and minutes of pitch."}, {"q": "Aircraft vibration is produced by propeller", "o": ["Static unbalance", "Dynamic unbalance", "Both"], "a": 2, "l": "L2", "e": "Both static and dynamic unbalance of the propeller cause vibration."}, {"q": "A metal propeller may be statically balanced by", "o": ["Removing metal from the opposite blade", "Adding varnish to the lighter blade", "Adding or removing lead wool to the hollow blade roots"], "a": 2, "l": "L2", "e": "Metal propellers are statically balanced by adding or removing lead wool in the hollow blade roots."}, {"q": "Blade tracking is adjusted by", "o": ["Reseating the propeller on the front and rear cones", "Adding lead wool tothe blade shank", "By fitting shims to the propeller shaft hub"], "a": 2, "l": "L2", "e": "Tracking may be corrected by fitting shims between the hub and shaft flange."}, {"q": "Blade tracking is carried out on a propeller to determine", "o": ["The relative position of each blade, whether they track the same path or not", "The blade angle at each station", "The static balance of the propeller"], "a": 0, "l": "L2", "e": "Tracking checks that each blade tip follows the same path relative to the others."}, {"q": "Difference between propeller vibration and engine vibration is found by", "o": ["Checking whether the propeller hub appears to swing in slight orbit", "Matching the propeller RPM with engine RPM", "Both"], "a": 0, "l": "L2", "e": "If the hub swings in a slight orbit the vibration is from the propeller, not the engine."}, {"q": "Dynamic balance is confirmed by use of", "o": ["Knife edges and mandrel", "A tracking check", "A vibration analyser"], "a": 2, "l": "L2", "e": "Dynamic balance is checked with a vibration analyser while running."}, {"q": "Engine vibration is indicated", "o": ["If the propeller hub appears to swing in slight orbit", "If the propeller hub does not appear to rotate in an orbit", "If the hub rotates on an absolutely vertical plane at improper RPM"], "a": 1, "l": "L2", "e": "If the hub does not orbit, the vibration is coming from the engine."}, {"q": "If difficulty is probably caused by propeller vibration", "o": ["Propeller hub appears to swing in slight orbit", "Propeller does not rotate in orbit", "None of the above"], "a": 0, "l": "L2", "e": "A hub swinging in a slight orbit points to propeller vibration."}, {"q": "If the propeller hub appears to swing in a slight orbit, the vibration is usually caused by the", "o": ["Propeller", "Engine", "A or B"], "a": 0, "l": "L2", "e": "A hub swinging in a slight orbit means the propeller is causing the vibration."}, {"q": "Preloading propeller blades before installation prevents", "o": ["Blade flutter", "Aerodynamic imbalance on the blades", "Blade distortion"], "a": 0, "l": "L2", "e": "Blade preload prevents blade flutter (shake) in the hub."}, {"q": "Propeller blade tracking", "o": ["Tracking shows only position of the blade", "Tracking shows actual position of the blade", "Tracking shows only the relative position of the blade"], "a": 2, "l": "L2", "e": "Tracking shows only the relative positions of the blade tips."}, {"q": "Static unbalance occurs when", "o": ["The centre of gravity of the propeller does not coincide with the axis of rotation", "The centre of gravity of similar propeller elements does not follow in the same plane of rotation", "One blade produces more thrust than the other"], "a": 0, "l": "L2", "e": "Static unbalance means the CG of the propeller is not on the axis of rotation."}, {"q": "The power output of a turbo prop engine is checked by", "o": ["Reference RPM", "Reference Torque", "Reference Thrust"], "a": 1, "l": "L2", "e": "Turboprop power is checked against a reference torque."}, {"q": "Thrust and camber faces of a propeller should be blended out to", "o": ["5 times the depth of damage", "10 times to the depth of damage", "30 times to the depth of damage"], "a": 2, "l": "L2", "e": "Thrust and camber face damage is blended out to 30 times its depth."}, {"q": "Vibration in the aircraft may be due to", "o": ["Propeller unbalance, static or dynamic", "Unbalanced tyre", "Flap assembly"], "a": 0, "l": "L2", "e": "Aircraft vibration may come from static or dynamic propeller unbalance."}, {"q": "When a propeller is removed, the hub cone seats and shaft are examined to detect", "o": ["Undue wear, galling and corrosion", "Blade track errors", "Blade angle errors"], "a": 0, "l": "L2", "e": "Hub cone seats and shaft are examined for undue wear, galling and corrosion."}, {"q": "When one propeller is producing more thrust", "o": ["Contouring / blade angle adjustment", "Static unbalancing", "Dynamic unbalancing"], "a": 0, "l": "L2", "e": "Unequal thrust between blades points to blade contour or blade angle errors, which need adjustment."}]}, {"id": "17.6-2", "name": "Damage, repair and inspection", "car": "CAR 66-17.6", "qs": [{"q": "Blades coming in contact with salt water should be washed with", "o": ["Soap with water", "Fresh water", "Nitric acid"], "a": 1, "l": "L2", "e": "After salt water contact, blades are washed with fresh water to remove salt and prevent corrosion."}, {"q": "Aluminium alloy propellers are cleaned by", "o": ["Washing with a suitable solvent", "Wire brushing", "Steam cleaning only"], "a": 0, "l": "L2", "e": "Aluminium propellers are cleaned by washing with a suitable solvent, never with wire brushes."}, {"q": "A line of indentations at one blade section can be", "o": ["Declared unserviceable", "Left for up to 12 months", "Blended within limits"], "a": 0, "l": "L2", "e": "A line of indentations at one blade section makes the blade unserviceable."}, {"q": "Any repair in propeller can be done with the instructions given by", "o": ["Propeller manufacturer", "Regulatory authority of CAA", "DGCA"], "a": 0, "l": "L2", "e": "Propeller repairs follow the propeller manufacturer's instructions."}, {"q": "A wooden propeller should be rejected for", "o": ["Elongated bolt holes", "Small nicks parallel to the grain", "Missing decals"], "a": 0, "l": "L2", "e": "Elongated bolt holes are a reason to reject a wooden propeller."}, {"q": "Blades are inspected for", "o": ["Oil and grease", "Welding or brazing faults", "Nicks, scratches and other flaws"], "a": 2, "l": "L2", "e": "Blades are inspected for nicks, scratches and other flaws."}, {"q": "Blending of propeller blade defects refers to the", "o": ["Repainting of blade tips after cropping", "Matching of paint finishes for appearances", "Conversion of rough or sharp edges into smooth depres-sions"], "a": 2, "l": "L2", "e": "Blending turns sharp nicks into smooth shallow depressions to remove stress raisers."}, {"q": "Composite propellers may have minor repairs carried outby", "o": ["The operator", "Any approved 3rd party maintenance organization", "Any approved composite repair facility"], "a": 2, "l": "L2", "e": "Composite propeller repairs must be done by an approved composite repair facility."}, {"q": "Cropping is permitted to a maximum of", "o": ["½ inch on one blade only", "½ inch on all blades", "1 inch on all blades"], "a": 2, "l": "L2", "e": "Cropping is limited to a maximum of 1 inch, applied equally to all blades."}, {"q": "Damage to a leading edge can be blended in comparison to a blade face", "o": ["By maintaining a smooth depression", "By not exceeding 25% of the chord", "At a steeper angle"], "a": 2, "l": "L2", "e": "Leading edge damage is blended at a steeper angle (10:1) than face damage (30:1)."}, {"q": "How is blending carried out on an aluminium propeller blade", "o": ["By using a needle file and finish with emery cloth", "By using a course file and peening", "By using a scraper"], "a": 0, "l": "L2", "e": "Blend with a fine (needle) file and finish with emery cloth."}, {"q": "If torque pressure fell to zero during the cruise what would indicate that the gauge had failed", "o": ["Engine would auto feather", "Engine would overspeed", "Engine would continue to run"], "a": 2, "l": "L2", "e": "If the engine keeps running normally with zero torque shown, the gauge has failed."}, {"q": "Immediately after blending out damage to to a blade the repair must be", "o": ["Reprotected against corrosion", "Balanced", "Crack checked"], "a": 2, "l": "L2", "e": "After blending, the area is crack checked (e.g. dye penetrant) before protecting it."}, {"q": "Propeller is ________ to prevent corrosion", "o": ["Anodized", "Galvanized", "Painting"], "a": 0, "l": "L2", "e": "Aluminium blades are anodized against corrosion."}, {"q": "Removal of material from the propeller blade tips, resulting in a reduction in propeller diameter is called", "o": ["Tipping", "Topping", "Cropping"], "a": 2, "l": "L2", "e": "Shortening the blades to reduce diameter is called cropping."}, {"q": "The most significant effect of stone chips on a propeller is", "o": ["Structural integrity of the propeller", "Aerodynamic capability of the propeller", "Thrust output of the propeller"], "a": 0, "l": "L2", "e": "Stone chips act as stress raisers, so their main effect is on structural integrity."}, {"q": "The shank of the propeller is permitted to have", "o": ["Minor repairs", "No repairs", "No decals fitted"], "a": 1, "l": "L2", "e": "No repairs are allowed on the blade shank."}, {"q": "Visual inspection of propeller is for", "o": ["Scratches and cracks", "Dents and bruises", "Erosion", "All the above"], "a": 3, "l": "L2", "e": "Visual inspection looks for scratches, cracks, dents, bruises and erosion."}, {"q": "When a propeller has had a report of overspeeding", "o": ["The propeller must be removed and tracked", "Procedure is dependant on the extent of overspeeding", "The propeller must be removed and sent to the manufacturer"], "a": 1, "l": "L2", "e": "What must be done after an overspeed depends on how far and how long it overspeeded."}, {"q": "Wooden propeller is rejected if", "o": ["Hub or bolt holes are deformed", "Solder is missing on the head of screw or rivet", "Protective coating is missing", "All"], "a": 3, "l": "L2", "e": "Deformed hub or bolt holes, missing solder on screw heads or missing protective coating all reject a wooden propeller."}]}, {"id": "17.6-3", "name": "Installation, clearances and ground running", "car": "CAR 66-17.6", "qs": [{"q": "After the fitting of a propeller, the correct assembly can be checked by", "o": ["Micrometer", "Thickness gauge", "Engineers blue or Prussian blue bearing transfer"], "a": 2, "l": "L2", "e": "Engineer's (Prussian) blue bearing transfer shows whether the cones and hub seats make full contact."}, {"q": "Blade angle is measured using a", "o": ["Bevel protractor", "Propeller protractor", "Clinometer"], "a": 1, "l": "L2", "e": "Blade angle is measured with a (universal) propeller protractor."}, {"q": "How is the concentricity of a propeller shaft checked", "o": ["Ring gauge", "Micrometer", "Dial Test Indicator (DTI)"], "a": 2, "l": "L2", "e": "Shaft run-out (concentricity) is checked with a dial test indicator."}, {"q": "On propeller securing plates circlips should be", "o": ["Used once only", "Used again as long as the circlip springs back first time", "Annealed and the springiness put back into the circlip before it can be used again"], "a": 0, "l": "L2", "e": "Circlips on propeller securing plates are used once only and replaced on reassembly."}, {"q": "To conduct a power check of an internal combustion engine requires", "o": ["Coarse pitch setting and advance the throttle to the target RPM", "Fine pitch setting and advance the engine to the max RPM setting", "Fine pitch setting and advance the engine to the target RPM setting"], "a": 2, "l": "L2", "e": "Power checks are done in fine pitch, advancing the throttle to the specified target rpm."}, {"q": "With a propeller defect, will the frequency be", "o": ["Higher than a turbine defect", "Higher than a auxiliary gearbox defect", "Lower than a turbine defect"], "a": 2, "l": "L2", "e": "A propeller turns much slower than a turbine, so propeller vibration has a lower frequency."}, {"q": "Prior to using the universal propeller protractor", "o": ["Check date stamp for serviceability", "Determine the reference blade station", "Ensure the propeller blade is at the horizontal"], "a": 1, "l": "L2", "e": "First find the reference blade station given in the manual, where the blade angle is measured."}, {"q": "During engine warm up the mixture should be at", "o": ["Lean, blades at superfine", "Rich, blades at superfine", "Rich, blades at feather"], "a": 1, "l": "L2", "e": "Warm up is done with mixture rich and the blades at fine (superfine) pitch."}, {"q": "When measuring RPM on a super charged engine with variable pitch", "o": ["Engine boost pressure and actual air pressure is used", "Zero boost pressure and actual air pressure is used", "Maximum boost pressure and actual air pressure is used"], "a": 1, "l": "L2", "e": "Static rpm is checked against zero boost and actual air pressure."}, {"q": "With the engine stationary the indication that the propeller is in ground fine pitch is", "o": ["Below stop warning light on", "Blade and spinner markings aligned", "Flight fine pitch stop lever withdrawn"], "a": 1, "l": "L2", "e": "With the engine stopped, aligned blade and spinner marks confirm ground fine pitch."}, {"q": "A propeller has the requirement of a", "o": ["Batch no", "Manufacturers data plate", "Type certificate or equivalent certificate"], "a": 2, "l": "L2", "e": "A propeller needs a type certificate or equivalent."}, {"q": "A splined hub is found to be loose with the retaining nut tight. The probable reason is", "o": ["Front cones bottom against the front end of the splines", "Retaining nut torque loading too low", "Excessive splines wear"], "a": 0, "l": "L2", "e": "If the front cone bottoms on the spline ends, the nut feels tight but the hub is loose."}, {"q": "Details of propeller overhaul may be found in", "o": ["Airworthiness Notice 75", "The AMM", "Airworthiness Notice 55"], "a": 0, "l": "L2", "e": "Propeller overhaul details were given in Airworthiness Notice 75."}, {"q": "Greasing and lubrication specifications are taken from", "o": ["Propeller manufacturer", "Engine manufacturer", "Aircraft manufacturer"], "a": 0, "l": "L2", "e": "Greasing specifications come from the propeller manufacturer."}, {"q": "Ground clearance for the propeller blade tips (tricycle gear)", "o": ["7 inches", "Minimum of 7 inches", "Less than 7 inches"], "a": 1, "l": "L2", "e": "Tricycle gear aircraft need a minimum of 7 inches propeller tip ground clearance."}, {"q": "Ground running an aircraft with a fixed pitch prop with its tail into wind causes the engine RPM to", "o": ["Increase", "Decrease", "Stay the same regardless of wind direction"], "a": 1, "l": "L2", "e": "With the tail into wind, the wind reduces inflow through the propeller, so a fixed pitch propeller loads up and rpm falls."}, {"q": "How is the efficiency of a turbo prop engine assessed", "o": ["By comparing compressor and propeller RPM against a reference figure", "By comparing torque meter pressure against a reference figure", "By correcting propeller RPM for ambient Air temperature and barometric pressure"], "a": 1, "l": "L2", "e": "Turboprop performance is checked by comparing torque meter pressure with a reference figure."}, {"q": "If the propeller cone or hub cone seats show evidence of galling and wear, the most likely cause is", "o": ["The propeller retaining nut was not tight enough during previous operation", "The front cone was not fully bottomed against the crankshaft splines during installation", "The pitch change stops were located incorrectly, causing the cone seats to act as the high pitch stop"], "a": 0, "l": "L2", "e": "A loose retaining nut allows movement that galls and wears the cone seats."}, {"q": "Metal removed from which place in the propeller is according to", "o": ["Propeller manufacturer", "DGCA", "Maintenance organisation"], "a": 0, "l": "L2", "e": "How much metal may be removed is set by the propeller manufacturer."}, {"q": "The minimum percentage seating on a propeller rear cone should be", "o": ["95%", "90%", "70%"], "a": 2, "l": "L2", "e": "The rear cone must show at least 70 percent seating (blue transfer)."}, {"q": "The tip clearance of a multi engine aircraft", "o": ["Is taken between the engines with the props aligned", "Is taken between the prop and the fuselage", "Is taken from the ground"], "a": 1, "l": "L2", "e": "On multi-engine aircraft tip clearance is measured between the propeller and the fuselage."}, {"q": "The tip clearance of a sea plane is", "o": ["9 inches", "1 inch", "18 inches"], "a": 2, "l": "L2", "e": "Seaplanes need at least 18 inches propeller tip clearance from the water."}, {"q": "The tip clearance of a single engine tail wheel aircraft is measured with the aircraft", "o": ["Tail wheel on the ground", "Tail wheel in the take off position", "In the rigging position"], "a": 1, "l": "L2", "e": "Tail wheel aircraft tip clearance is measured with the tail raised to the take-off position."}, {"q": "To fit a new front cone to a prop shaft firstly", "o": ["Coat in Engineers blue to ensure seating in the propeller front boss", "Etch the propeller serial number to the rear face", "Cut in half with a hacksaw and etch a unique serial number to both halves"], "a": 2, "l": "L2", "e": "A new front cone is cut in half and both halves are etched with the same serial number so they stay paired."}, {"q": "What is the ground clearance for a Tricycle Geared Aircraft", "o": ["7 inches", "1 inch", "9 inches"], "a": 0, "l": "L2", "e": "Tricycle gear aircraft need at least 7 inches of propeller ground clearance."}, {"q": "When a propeller is removed, the securing parts are kept with", "o": ["The propeller", "The engine", "All separately in cases"], "a": 0, "l": "L2", "e": "Securing parts stay with the propeller when it is removed."}, {"q": "Which propeller does not require periodic lubrication of the hub", "o": ["Hydromatic propeller", "Counterweight propeller", "Ground adjustable propeller"], "a": 0, "l": "L2", "e": "The hydromatic hub runs in engine oil, so it needs no periodic greasing."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m17-06";
+const QUIZ_TITLE = "DGCA Questions 17.6: Propeller Maintenance";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m17_06_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m17_06_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

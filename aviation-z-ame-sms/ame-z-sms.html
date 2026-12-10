@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMS-01 · Safety Management System · HAL Nashik</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap');
+
+:root {
+  --gold:    #f5c842;
+  --orange:  #ff7c2a;
+  --red:     #ff2d2d;
+  --green:   #00e676;
+  --blue:    #29b6f6;
+  --teal:    #00bfa5;
+  --dark:    #05080f;
+  --panel:   rgba(5,15,30,0.95);
+  --warn:    #ff6b00;
+  --hal:     #f5c842;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--dark);
+  color: #cde;
+  font-family: 'Rajdhani', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ── PARTICLE BG ── */
+#particles {
+  position: fixed; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse at 40% 20%, #0a1525 0%, #05080f 70%);
+}
+.particle {
+  position: absolute; border-radius: 50%;
+  background: var(--gold);
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+@keyframes floatUp {
+  0%   { opacity:0; transform:translateY(0) scale(1); }
+  10%  { opacity:0.6; }
+  90%  { opacity:0.2; }
+  100% { opacity:0; transform:translateY(-120vh) scale(0.3); }
+}
+
+/* ── INTRO ── */
+#intro {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: #05080f;
+  transition: opacity 1s ease;
+}
+
+.shield-wrap {
+  position: relative; width: 140px; height: 140px;
+  margin-bottom: 20px;
+  animation: fadeUp 1s 0.2s both;
+}
+.shield-wrap svg { width: 100%; height: 100%; }
+.shield-pulse { animation: shieldPulse 2.5s ease-in-out infinite; }
+@keyframes shieldPulse {
+  0%,100% { opacity:0.7; filter:drop-shadow(0 0 8px rgba(245,200,66,0.4)); }
+  50%     { opacity:1;   filter:drop-shadow(0 0 22px rgba(245,200,66,0.9)); }
+}
+
+#intro .org-badge {
+  font-family: 'Share Tech Mono';
+  font-size: clamp(9px,1.2vw,12px);
+  letter-spacing: 6px;
+  color: var(--gold);
+  margin-bottom: 6px;
+  opacity: 0;
+  animation: fadeUp 1s 0.7s forwards;
+}
+#intro .module-badge {
+  font-family: 'Share Tech Mono';
+  font-size: clamp(8px,1vw,11px);
+  letter-spacing: 5px;
+  color: #556;
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: fadeUp 1s 1s forwards;
+}
+#intro h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(30px,5.5vw,72px);
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 0 50px rgba(245,200,66,0.35);
+  opacity: 0;
+  animation: fadeUp 1s 1.3s forwards;
+  line-height: 1;
+  text-align: center;
+}
+#intro h1 span { color: var(--gold); }
+#intro .sub {
+  font-size: clamp(11px,1.6vw,16px);
+  color: #7a9aaa;
+  letter-spacing: 4px;
+  margin-top: 10px;
+  opacity: 0;
+  animation: fadeUp 1s 1.9s forwards;
+  font-family: 'Share Tech Mono';
+  text-align: center;
+}
+.chapters-preview {
+  margin-top: 26px;
+  display: flex; gap: 7px; flex-wrap: wrap; justify-content: center;
+  opacity: 0;
+  animation: fadeUp 1s 2.3s forwards;
+  max-width: 640px;
+}
+.cp-tag {
+  padding: 3px 10px;
+  border: 1px solid rgba(245,200,66,0.25);
+  border-radius: 4px;
+  font-family: 'Share Tech Mono'; font-size: 9px;
+  color: #556;
+}
+#startBtn {
+  margin-top: 32px;
+  padding: 13px 50px;
+  background: transparent;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Orbitron', monospace;
+  font-size: 13px; letter-spacing: 4px;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeUp 1s 2.9s forwards;
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+#startBtn::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--gold);
+  transform: translateX(-100%); transition: transform 0.3s; z-index: -1;
+}
+#startBtn:hover::before { transform: translateX(0); }
+#startBtn:hover { color: #05080f; }
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(18px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ── MAIN GAME ── */
+#game {
+  position: fixed; inset: 0; z-index: 50;
+  display: none; flex-direction: column;
+}
+
+/* TOP BAR */
+#topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 16px;
+  background: rgba(3,8,18,0.97);
+  border-bottom: 1px solid rgba(245,200,66,0.18);
+  z-index: 10; gap: 10px; flex-wrap: wrap;
+}
+.flight-id {
+  font-family: 'Orbitron', monospace;
+  font-size: 14px; font-weight: 700;
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(245,200,66,0.4);
+  white-space: nowrap;
+}
+.status-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+.pill {
+  padding: 3px 10px; border-radius: 20px;
+  font-family: 'Share Tech Mono'; font-size: 10px;
+  border: 1px solid; transition: all 0.5s;
+  white-space: nowrap;
+}
+.pill.ok   { border-color:var(--green);  color:var(--green);  background:rgba(0,230,118,0.07); }
+.pill.warn { border-color:var(--orange); color:var(--orange); background:rgba(255,124,42,0.07); animation:blink 1s infinite; }
+.pill.fail { border-color:var(--red);    color:var(--red);    background:rgba(255,45,45,0.1);  animation:blink 0.5s infinite; }
+.pill.info { border-color:var(--blue);   color:var(--blue);   background:rgba(41,182,246,0.07); }
+.pill.gold { border-color:var(--gold);   color:var(--gold);   background:rgba(245,200,66,0.07); }
+@keyframes blink { 50%{ opacity:0.3 } }
+.chapter-label { font-family:'Share Tech Mono'; font-size:10px; color:#445; white-space:nowrap; }
+
+/* MAIN AREA */
+#main { flex:1; display:flex; overflow:hidden; min-height:0; }
+
+/* SVG AREA */
+#svgArea {
+  flex:1; position:relative; overflow:hidden;
+  background: #030810;
+}
+
+/* PANEL */
+#panel {
+  width: 290px;
+  background: var(--panel);
+  border-left: 1px solid rgba(245,200,66,0.1);
+  display: flex; flex-direction: column;
+  padding: 10px; gap: 8px;
+  overflow-y: auto;
+}
+.p-group {
+  background: rgba(5,18,40,0.7);
+  border: 1px solid rgba(245,200,66,0.1);
+  border-radius: 8px; padding: 10px;
+}
+.p-group h4 {
+  font-family: 'Share Tech Mono'; font-size: 9px;
+  color: #445; letter-spacing: 2px; margin-bottom: 8px;
+}
+.gauge-row { display:flex; gap:8px; flex-wrap:wrap; }
+.gauge { flex:1; min-width:62px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.gauge-label { font-family:'Share Tech Mono'; font-size:8px; color:#556; letter-spacing:1px; text-align:center; }
+.gauge-circle {
+  width:56px; height:56px; border-radius:50%;
+  border: 2px solid var(--gold);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Orbitron',monospace; font-size:8px; font-weight:700;
+  color: var(--gold); background: rgba(245,200,66,0.04);
+  transition: all 0.8s; text-align:center; line-height:1.2;
+}
+.gauge-circle.ok   { border-color:var(--green); color:var(--green); background:rgba(0,230,118,0.05); }
+.gauge-circle.warn { border-color:var(--orange); color:var(--orange); background:rgba(255,124,42,0.06); animation:blink 1s infinite; }
+.gauge-circle.fail { border-color:var(--red);   color:var(--red);   background:rgba(255,45,45,0.06); animation:blink 0.5s infinite; }
+.gauge-circle.hi   { border-color:var(--blue);  color:var(--blue);  background:rgba(41,182,246,0.06); }
+
+/* RISK METER */
+.risk-bar-wrap { height:12px; background:rgba(0,10,25,0.9); border-radius:3px; overflow:hidden; border:1px solid rgba(245,200,66,0.1); margin-top:6px; }
+#riskBar { height:100%; width:20%; background:linear-gradient(90deg,#00e676,#f5c842,#ff2d2d); border-radius:3px; transition:width 1.5s, background 1s; }
+.risk-labels { display:flex; justify-content:space-between; font-family:'Share Tech Mono'; font-size:9px; color:#445; margin-top:3px; }
+
+/* INFO BOX */
+.info-box {
+  background:rgba(5,18,40,0.7); border:1px solid rgba(245,200,66,0.1);
+  border-radius:8px; padding:10px;
+  font-family:'Share Tech Mono'; font-size:10px; color:#8af; line-height:1.6;
+}
+.info-box .ib-row { display:flex; justify-content:space-between; padding:2px 0; border-bottom:1px solid rgba(255,255,255,0.04); }
+.info-box .ib-val { color:white; }
+.info-box .ib-val.hot  { color:var(--red);    animation:blink 1s infinite; }
+.info-box .ib-val.warm { color:var(--orange); }
+.info-box .ib-val.cool { color:var(--green); }
+.info-box .ib-val.gold { color:var(--gold); }
+.info-box .ib-val.blue { color:var(--blue); }
+
+/* NARRATION BAR */
+#atcBar {
+  background: rgba(2,5,14,0.98);
+  border-top: 1px solid rgba(245,200,66,0.12);
+  padding: 9px 16px;
+  min-height: 70px; max-height: 88px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+#atcLabel { font-family:'Share Tech Mono'; font-size:9px; color:#334; letter-spacing:2px; }
+#atcText  { font-family:'Share Tech Mono'; font-size:11.5px; color:#f5d87a; line-height:1.55; }
+#atcText .tag-label { color:var(--gold); }
+#atcText .tag-def   { color:var(--blue); }
+#atcText .tag-warn  { color:var(--red); }
+#atcText .tag-ok    { color:var(--green); }
+
+/* BOTTOM CONTROLS */
+#bottomControls {
+  display:flex; align-items:center; gap:14px; padding:7px 16px;
+  background: rgba(2,5,14,0.98);
+  border-top: 1px solid rgba(245,200,66,0.07);
+}
+.progress-track { flex:1; height:3px; background:rgba(255,255,255,0.05); border-radius:2px; overflow:hidden; }
+#progressFill { height:100%; width:0%; background:linear-gradient(90deg,var(--gold),var(--orange)); border-radius:2px; transition:width 0.5s; }
+#nextBtn {
+  padding:8px 24px; background:transparent;
+  border:1px solid var(--gold); color:var(--gold);
+  font-family:'Orbitron',monospace; font-size:11px; letter-spacing:2px;
+  cursor:pointer; transition:all 0.3s;
+}
+#nextBtn:hover { background:var(--gold); color:#05080f; }
+#nextBtn:disabled { opacity:0.3; cursor:default; }
+#chapterNum { font-family:'Share Tech Mono'; font-size:10px; color:#334; white-space:nowrap; }
+
+/* SPEECH BUBBLE */
+#speechBubble {
+  position:absolute; bottom:18px; left:50%; transform:translateX(-50%);
+  background:rgba(3,12,28,0.97); border:1px solid var(--gold);
+  border-radius:8px; padding:9px 16px;
+  font-family:'Share Tech Mono'; font-size:10.5px; color:var(--gold);
+  max-width:500px; text-align:center;
+  opacity:0; transition:opacity 0.5s; z-index:15; pointer-events:none;
+}
+#speechBubble.show { opacity:1; }
+
+/* ALERT */
+#alertOverlay { position:absolute; inset:0; z-index:20; pointer-events:none; border:0px solid transparent; transition:border 0.3s; }
+#alertOverlay.active { border:5px solid var(--red); box-shadow:inset 0 0 80px rgba(255,45,45,0.18); animation:alertPulse 0.5s infinite alternate; }
+@keyframes alertPulse { from{box-shadow:inset 0 0 80px rgba(255,45,45,0.1);} to{box-shadow:inset 0 0 80px rgba(255,45,45,0.3);} }
+#warningBanner {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-family:'Orbitron',monospace; font-size:clamp(16px,3vw,40px); font-weight:900;
+  color:var(--red); text-shadow:0 0 30px rgba(255,45,45,0.8);
+  text-align:center; opacity:0; transition:opacity 0.4s;
+  letter-spacing:4px; pointer-events:none;
+}
+#warningBanner.show { opacity:1; }
+
+/* SUCCESS */
+#successOverlay {
+  position:fixed; inset:0; z-index:200;
+  background:rgba(2,5,12,0.98);
+  display:none; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; padding:20px;
+}
+#successOverlay h2 {
+  font-family:'Orbitron',monospace; font-size:clamp(22px,4.5vw,58px);
+  color:var(--gold); text-shadow:0 0 60px rgba(245,200,66,0.5);
+  animation:fadeUp 1s forwards;
+}
+#successOverlay p { font-size:clamp(12px,1.7vw,17px); color:#8af; margin-top:14px; max-width:600px; line-height:1.7; animation:fadeUp 1s 0.5s forwards; opacity:0; }
+.s-stats { margin-top:22px; display:flex; gap:18px; flex-wrap:wrap; justify-content:center; animation:fadeUp 1s 1s forwards; opacity:0; }
+.s-box { text-align:center; background:rgba(245,200,66,0.04); border:1px solid var(--gold); border-radius:8px; padding:12px 18px; min-width:100px; }
+.s-box .sv { font-family:'Orbitron',monospace; font-size:20px; color:var(--gold); display:block; }
+.s-box .sl { font-family:'Share Tech Mono'; font-size:9px; color:#445; letter-spacing:2px; }
+
+/* KNOWLEDGE CARD */
+#knowledgeCard {
+  position:absolute; top:14px; left:14px; z-index:18;
+  background:rgba(3,10,26,0.97); border:1px solid rgba(245,200,66,0.22);
+  border-radius:10px; padding:13px 15px;
+  max-width:255px; font-family:'Share Tech Mono'; font-size:10px;
+  color:#8af; line-height:1.7;
+  opacity:0; transition:opacity 0.5s; pointer-events:none;
+}
+#knowledgeCard.show { opacity:1; }
+#knowledgeCard .kc-title { color:var(--gold); font-size:10px; margin-bottom:5px; letter-spacing:1px; }
+#knowledgeCard .kc-key   { color:var(--green); }
+#knowledgeCard .kc-warn  { color:var(--red); }
+
+/* QUIZ PANEL */
+#quizPanel {
+  position:absolute; inset:0; z-index:25;
+  background:rgba(2,6,16,0.98);
+  display:none; flex-direction:column;
+  align-items:center; justify-content:center; padding:28px; text-align:center;
+}
+#quizPanel.active { display:flex; }
+.quiz-q { font-family:'Orbitron',monospace; font-size:clamp(13px,2.2vw,20px); color:white; max-width:600px; line-height:1.5; margin-bottom:26px; }
+.quiz-opts { display:flex; flex-direction:column; gap:10px; width:100%; max-width:520px; }
+.quiz-opt {
+  padding:13px 18px; border:1px solid rgba(245,200,66,0.25);
+  background:rgba(5,18,40,0.7); border-radius:8px;
+  font-family:'Share Tech Mono'; font-size:11.5px; color:#8af;
+  cursor:pointer; text-align:left; transition:all 0.3s;
+}
+.quiz-opt:hover { border-color:var(--gold); color:var(--gold); background:rgba(245,200,66,0.06); }
+.quiz-opt.correct { border-color:var(--green); color:var(--green); background:rgba(0,230,118,0.08); }
+.quiz-opt.wrong   { border-color:var(--red);   color:var(--red);   background:rgba(255,45,45,0.08); }
+.quiz-feedback { margin-top:18px; font-family:'Share Tech Mono'; font-size:11px; color:#8af; max-width:520px; line-height:1.6; opacity:0; transition:opacity 0.5s; }
+.quiz-feedback.show { opacity:1; }
+#quizNext { margin-top:18px; padding:10px 34px; background:transparent; border:1px solid var(--gold); color:var(--gold); font-family:'Orbitron',monospace; font-size:11px; letter-spacing:3px; cursor:pointer; transition:all 0.3s; display:none; }
+#quizNext:hover { background:var(--gold); color:#05080f; }
+.score-badge { position:absolute; top:18px; right:18px; font-family:'Orbitron',monospace; font-size:12px; color:var(--gold); }
+
+/* MAIN SVG canvas */
+#smsCanvas { position:absolute; inset:0; width:100%; height:100%; }
+</style>
+<!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head>
+<body>
+
+<div id="particles"></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="shield-wrap">
+    <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+      <g class="shield-pulse">
+        <!-- Shield shape -->
+        <path d="M70,12 L118,32 L118,78 Q118,112 70,130 Q22,112 22,78 L22,32 Z"
+          fill="rgba(245,200,66,0.07)" stroke="rgba(245,200,66,0.7)" stroke-width="2"/>
+        <!-- Inner rings -->
+        <circle cx="70" cy="72" r="28" fill="none" stroke="rgba(245,200,66,0.25)" stroke-width="1" stroke-dasharray="5 4"/>
+        <circle cx="70" cy="72" r="18" fill="none" stroke="rgba(245,200,66,0.15)" stroke-width="1"/>
+        <!-- Check mark -->
+        <polyline points="55,72 65,82 88,58" fill="none" stroke="rgba(0,230,118,0.9)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Radar sweep overlay -->
+        <line x1="70" y1="72" x2="70" y2="44" stroke="rgba(245,200,66,0.5)" stroke-width="1.5">
+          <animateTransform attributeName="transform" type="rotate" from="0 70 72" to="360 70 72" dur="4s" repeatCount="indefinite"/>
+        </line>
+      </g>
+      <!-- Outer glow rings -->
+      <circle cx="70" cy="70" r="62" fill="none" stroke="rgba(245,200,66,0.07)" stroke-width="1"/>
+      <circle cx="70" cy="70" r="55" fill="none" stroke="rgba(245,200,66,0.05)" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="org-badge">HAL · NASHIK DIVISION · REFRESHER TRAINING 2026</div>
+  <div class="module-badge">MODULE SMS-01 · DGCA / ICAO REQUIREMENT</div>
+  <h1>SAFETY<br><span>MANAGEMENT</span><br>SYSTEM</h1>
+  <div class="sub">CAR SEC 1 SERIES C PART 1 · ICAO ANNEX 19 · AIRCRAFT RULE 29D</div>
+  <div class="chapters-preview">
+    <span class="cp-tag">WHAT IS SMS</span>
+    <span class="cp-tag">SAFETY POLICY</span>
+    <span class="cp-tag">4 COMPONENTS</span>
+    <span class="cp-tag">RISK MANAGEMENT</span>
+    <span class="cp-tag">RISK MATRIX</span>
+    <span class="cp-tag">HAZARD ID</span>
+    <span class="cp-tag">REPORTING</span>
+    <span class="cp-tag">JUST CULTURE</span>
+    <span class="cp-tag">QUIZ CHECKPOINTS</span>
+  </div>
+  <button id="startBtn" onclick="startGame()">▶ INITIATE SMS TRAINING</button>
+</div>
+
+<!-- GAME -->
+<div id="game">
+  <div id="topbar">
+    <div class="flight-id">◈ SMS-01 TRAINING SIM · HAL NASHIK</div>
+    <div class="status-pills">
+      <div class="pill gold" id="pill-dgca">DGCA COMPLIANT</div>
+      <div class="pill ok"   id="pill-icao">ICAO ANNEX 19</div>
+      <div class="pill ok"   id="pill-rule">RULE 29D</div>
+      <div class="pill info" id="pill-mode">COMPONENT: POLICY</div>
+      <div class="pill ok"   id="pill-status">SMS: ACTIVE</div>
+    </div>
+    <div class="chapter-label" id="chapterDisplay">LESSON 1 / 14</div>
+  </div>
+
+  <div id="main">
+    <!-- SVG AREA -->
+    <div id="svgArea">
+      <div id="alertOverlay"><div id="warningBanner"></div></div>
+      <div id="speechBubble"></div>
+      <div id="knowledgeCard"><div class="kc-title" id="kc-title">KEY CONCEPT</div><div id="kc-body">Loading...</div></div>
+
+      <svg id="smsCanvas" viewBox="0 0 900 480" preserveAspectRatio="xMidYMid meet">
+        <rect width="900" height="480" fill="#030810"/>
+        <line x1="0" y1="240" x2="900" y2="240" stroke="rgba(245,200,66,0.04)" stroke-width="1"/>
+        <line x1="450" y1="0"   x2="450" y2="480" stroke="rgba(245,200,66,0.04)" stroke-width="1"/>
+
+        <!-- ═══ SCENE: SMS OVERVIEW ═══ -->
+        <g id="scene-overview" opacity="0">
+          <!-- Central shield -->
+          <path d="M450,60 L560,100 L560,200 Q560,270 450,300 Q340,270 340,200 L340,100 Z"
+            fill="rgba(245,200,66,0.06)" stroke="rgba(245,200,66,0.5)" stroke-width="2"/>
+          <text x="450" y="175" text-anchor="middle" font-family="'Orbitron',monospace" font-size="16" fill="var(--gold)" font-weight="700">SMS</text>
+          <text x="450" y="200" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="#7a9aaa">SAFETY MANAGEMENT</text>
+          <text x="450" y="215" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="#7a9aaa">SYSTEM</text>
+          <!-- 4 orbiting nodes -->
+          <!-- Policy -->
+          <circle cx="450" cy="80" r="1" fill="none"/>
+          <rect x="120" y="50" width="160" height="55" rx="6" fill="rgba(0,230,118,0.06)" stroke="rgba(0,230,118,0.3)" stroke-width="1"/>
+          <text x="200" y="72" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--green)">① SAFETY POLICY</text>
+          <text x="200" y="88" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">&amp; OBJECTIVES</text>
+          <line x1="280" y1="77" x2="340" y2="140" stroke="rgba(0,230,118,0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+          <!-- Risk Mgmt -->
+          <rect x="620" y="50" width="160" height="55" rx="6" fill="rgba(41,182,246,0.06)" stroke="rgba(41,182,246,0.3)" stroke-width="1"/>
+          <text x="700" y="72" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--blue)">② SAFETY RISK</text>
+          <text x="700" y="88" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">MANAGEMENT</text>
+          <line x1="620" y1="77" x2="560" y2="140" stroke="rgba(41,182,246,0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+          <!-- Assurance -->
+          <rect x="620" y="330" width="160" height="55" rx="6" fill="rgba(255,124,42,0.06)" stroke="rgba(255,124,42,0.3)" stroke-width="1"/>
+          <text x="700" y="352" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--orange)">③ SAFETY</text>
+          <text x="700" y="368" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">ASSURANCE</text>
+          <line x1="620" y1="357" x2="560" y2="260" stroke="rgba(255,124,42,0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+          <!-- Promotion -->
+          <rect x="120" y="330" width="160" height="55" rx="6" fill="rgba(245,200,66,0.06)" stroke="rgba(245,200,66,0.3)" stroke-width="1"/>
+          <text x="200" y="352" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--gold)">④ SAFETY</text>
+          <text x="200" y="368" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">PROMOTION</text>
+          <line x1="280" y1="357" x2="340" y2="260" stroke="rgba(245,200,66,0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+          <!-- ICAO/Regs label -->
+          <rect x="310" y="415" width="280" height="45" rx="5" fill="rgba(5,15,35,0.9)" stroke="rgba(245,200,66,0.15)"/>
+          <text x="450" y="433" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--gold)">ICAO ANNEX 19 · CAR SEC 1 SERIES C PT 1</text>
+          <text x="450" y="450" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">AIRCRAFT RULE 29D · DGCA MANDATORY</text>
+        </g>
+
+        <!-- ═══ SCENE: DEFINITIONS ═══ -->
+        <g id="scene-defs" opacity="0">
+          <!-- Cards for each definition -->
+          <rect x="30"  y="40"  width="390" height="90"  rx="7" fill="rgba(0,230,118,0.05)" stroke="rgba(0,230,118,0.2)" stroke-width="1"/>
+          <text x="50"  y="63"  font-family="'Share Tech Mono'" font-size="10" fill="var(--green)">SAFETY</text>
+          <text x="50"  y="82"  font-family="'Share Tech Mono'" font-size="8.5" fill="#8af">State in which risk of harm to persons or property damage</text>
+          <text x="50"  y="97"  font-family="'Share Tech Mono'" font-size="8.5" fill="#8af">is reduced &amp; maintained at/below ACCEPTABLE LEVEL through</text>
+          <text x="50"  y="112" font-family="'Share Tech Mono'" font-size="8.5" fill="#8af">continuous hazard identification &amp; risk management.</text>
+
+          <rect x="480" y="40"  width="390" height="90"  rx="7" fill="rgba(41,182,246,0.05)" stroke="rgba(41,182,246,0.2)" stroke-width="1"/>
+          <text x="500" y="63"  font-family="'Share Tech Mono'" font-size="10" fill="var(--blue)">HAZARD</text>
+          <text x="500" y="82"  font-family="'Share Tech Mono'" font-size="8.5" fill="#8af">Any situation or condition that has potential</text>
+          <text x="500" y="97"  font-family="'Share Tech Mono'" font-size="8.5" fill="#8af">to cause damage or injury.</text>
+          <text x="500" y="112" font-family="'Share Tech Mono'" font-size="8.5" fill="var(--gold)">→ Precursor to risk.</text>
+
+          <rect x="30"  y="150" width="390" height="90"  rx="7" fill="rgba(255,124,42,0.05)" stroke="rgba(255,124,42,0.2)" stroke-width="1"/>
+          <text x="50"  y="173" font-family="'Share Tech Mono'" font-size="10" fill="var(--orange)">RISK</text>
+          <text x="50"  y="192" font-family="'Share Tech Mono'" font-size="8.5" fill="#8af">Potential adverse consequences of a hazard.</text>
+          <text x="50"  y="207" font-family="'Share Tech Mono'" font-size="8.5" fill="#8af">Assessed in terms of:</text>
+          <text x="50"  y="222" font-family="'Share Tech Mono'" font-size="8.5" fill="var(--gold)">SEVERITY × LIKELIHOOD = RISK LEVEL</text>
+
+          <rect x="480" y="150" width="390" height="90"  rx="7" fill="rgba(245,200,66,0.05)" stroke="rgba(245,200,66,0.2)" stroke-width="1"/>
+          <text x="500" y="173" font-family="'Share Tech Mono'" font-size="10" fill="var(--gold)">MITIGATION</text>
+          <text x="500" y="192" font-family="'Share Tech Mono'" font-size="8.5" fill="#8af">Measures/controls put in place to ERADICATE</text>
+          <text x="500" y="207" font-family="'Share Tech Mono'" font-size="8.5" fill="#8af">the hazard OR reduce severity/likelihood</text>
+          <text x="500" y="222" font-family="'Share Tech Mono'" font-size="8.5" fill="var(--green)">of the associated risk.</text>
+
+          <rect x="30"  y="260" width="390" height="90"  rx="7" fill="rgba(0,191,165,0.05)" stroke="rgba(0,191,165,0.2)" stroke-width="1"/>
+          <text x="50"  y="283" font-family="'Share Tech Mono'" font-size="10" fill="var(--teal)">PROACTIVE</text>
+          <text x="50"  y="302" font-family="'Share Tech Mono'" font-size="8.5" fill="#8af">Identifying hazards BEFORE they cause</text>
+          <text x="50"  y="317" font-family="'Share Tech Mono'" font-size="8.5" fill="#8af">an occurrence. Prevention-first approach.</text>
+          <text x="50"  y="332" font-family="'Share Tech Mono'" font-size="8.5" fill="var(--teal)">SMS is fundamentally proactive.</text>
+
+          <rect x="480" y="260" width="390" height="90"  rx="7" fill="rgba(255,45,45,0.05)" stroke="rgba(255,45,45,0.2)" stroke-width="1"/>
+          <text x="500" y="283" font-family="'Share Tech Mono'" font-size="10" fill="var(--red)">REACTIVE vs PREDICTIVE</text>
+          <text x="500" y="302" font-family="'Share Tech Mono'" font-size="8.5" fill="#8af">Reactive: action AFTER incident occurs.</text>
+          <text x="500" y="317" font-family="'Share Tech Mono'" font-size="8.5" fill="#8af">Predictive: proactive based on prediction</text>
+          <text x="500" y="332" font-family="'Share Tech Mono'" font-size="8.5" fill="var(--gold)">of possible future risk scenarios.</text>
+
+          <text x="450" y="440" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="rgba(245,200,66,0.3)">◈ SMS IS SYSTEMATIC · PRO-ACTIVE · PREDICTIVE · EXPLICIT</text>
+        </g>
+
+        <!-- ═══ SCENE: POLICY ═══ -->
+        <g id="scene-policy" opacity="0">
+          <!-- Header -->
+          <rect x="200" y="30" width="500" height="50" rx="8" fill="rgba(0,230,118,0.07)" stroke="rgba(0,230,118,0.3)" stroke-width="1.5"/>
+          <text x="450" y="55" text-anchor="middle" font-family="'Orbitron',monospace" font-size="14" fill="var(--green)" font-weight="700">COMPONENT 1: SAFETY POLICY &amp; OBJECTIVES</text>
+          <text x="450" y="72" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="#556">SIGNED BY ACCOUNTABLE MANAGER · POSTED PROMINENTLY</text>
+          <!-- 5 elements -->
+          <g transform="translate(0,90)">
+            <rect x="60"  y="20" width="240" height="70" rx="6" fill="rgba(5,18,40,0.8)" stroke="rgba(0,230,118,0.2)" stroke-width="1"/>
+            <text x="180" y="43" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--green)">1.1 MANAGEMENT</text>
+            <text x="180" y="57" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Commitment &amp; responsibilities</text>
+            <text x="180" y="71" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Accountable Manager identified</text>
+
+            <rect x="330" y="20" width="240" height="70" rx="6" fill="rgba(5,18,40,0.8)" stroke="rgba(41,182,246,0.2)" stroke-width="1"/>
+            <text x="450" y="43" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--blue)">1.2 KEY PERSONNEL</text>
+            <text x="450" y="57" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Appointment of Safety Manager</text>
+            <text x="450" y="71" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Safety accountabilities of managers</text>
+
+            <rect x="600" y="20" width="240" height="70" rx="6" fill="rgba(5,18,40,0.8)" stroke="rgba(245,200,66,0.2)" stroke-width="1"/>
+            <text x="720" y="43" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--gold)">1.3 SAFETY CULTURE</text>
+            <text x="720" y="57" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">NO COMPROMISE</text>
+            <text x="720" y="71" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Human Factors — NO COMPROMISE</text>
+
+            <rect x="180" y="115" width="240" height="70" rx="6" fill="rgba(5,18,40,0.8)" stroke="rgba(255,124,42,0.2)" stroke-width="1"/>
+            <text x="300" y="138" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--orange)">1.4 EMERGENCY PLAN</text>
+            <text x="300" y="153" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Co-ordination of Emergency</text>
+            <text x="300" y="167" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Response Plan (ERP)</text>
+
+            <rect x="480" y="115" width="240" height="70" rx="6" fill="rgba(5,18,40,0.8)" stroke="rgba(0,191,165,0.2)" stroke-width="1"/>
+            <text x="600" y="138" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--teal)">1.5 DOCUMENTATION</text>
+            <text x="600" y="153" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">SMS Manual (SMSM)</text>
+            <text x="600" y="167" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Safety policies &amp; procedures</text>
+          </g>
+          <!-- Quality policy objectives row -->
+          <rect x="60" y="340" width="780" height="80" rx="6" fill="rgba(245,200,66,0.04)" stroke="rgba(245,200,66,0.12)" stroke-width="1"/>
+          <text x="450" y="362" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--gold)">QUALITY POLICY OBJECTIVES (aligned with SMS)</text>
+          <text x="180" y="385" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">✓ Airworthiness quality system</text>
+          <text x="180" y="400" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">✓ Comply with procedures &amp; regs</text>
+          <text x="450" y="385" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">✓ Human Factors principles</text>
+          <text x="450" y="400" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">✓ Internal &amp; regulatory audits</text>
+          <text x="720" y="385" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">✓ Open error reporting system</text>
+          <text x="720" y="400" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">✓ Qualified, competent personnel</text>
+        </g>
+
+        <!-- ═══ SCENE: RISK MATRIX ═══ -->
+        <g id="scene-riskmatrix" opacity="0">
+          <!-- Title -->
+          <text x="450" y="28" text-anchor="middle" font-family="'Orbitron',monospace" font-size="13" fill="var(--gold)">ICAO RISK ASSESSMENT MATRIX (ICAO 9859)</text>
+          <!-- Severity axis label -->
+          <text x="30" y="280" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="#7a9aaa" transform="rotate(-90,30,280)">SEVERITY →</text>
+          <!-- Probability axis label -->
+          <text x="450" y="470" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="#7a9aaa">← PROBABILITY</text>
+          <!-- Column headers (Probability) -->
+          <text x="175" y="55" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#7a9aaa">5-FREQUENT</text>
+          <text x="275" y="55" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#7a9aaa">4-OCCASIONAL</text>
+          <text x="375" y="55" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#7a9aaa">3-REMOTE</text>
+          <text x="475" y="55" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#7a9aaa">2-IMPROBABLE</text>
+          <text x="580" y="48" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#7a9aaa">1-EXTREMELY</text>
+          <text x="580" y="60" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#7a9aaa">IMPROBABLE</text>
+          <!-- Row headers (Severity) -->
+          <text x="90" y="105" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#ff2d2d">A-CATASTROPHIC</text>
+          <text x="90" y="175" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#ff7c2a">B-HAZARDOUS</text>
+          <text x="90" y="245" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--gold)">C-MAJOR</text>
+          <text x="90" y="315" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--green)">D-MINOR</text>
+          <text x="90" y="385" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#7a9aaa">E-NEGLIGIBLE</text>
+          <!-- Matrix cells -->
+          <!-- Row A (Catastrophic) -->
+          <rect x="130" y="70" width="90" height="55" rx="3" fill="rgba(255,45,45,0.7)"/>
+          <text x="175" y="101" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">5A</text>
+          <rect x="230" y="70" width="90" height="55" rx="3" fill="rgba(255,45,45,0.7)"/>
+          <text x="275" y="101" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">4A</text>
+          <rect x="330" y="70" width="90" height="55" rx="3" fill="rgba(255,45,45,0.55)"/>
+          <text x="375" y="101" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">3A</text>
+          <rect x="430" y="70" width="90" height="55" rx="3" fill="rgba(255,124,42,0.6)"/>
+          <text x="475" y="101" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">2A</text>
+          <rect x="530" y="70" width="90" height="55" rx="3" fill="rgba(255,124,42,0.4)"/>
+          <text x="580" y="101" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">1A</text>
+          <!-- Row B (Hazardous) -->
+          <rect x="130" y="140" width="90" height="55" rx="3" fill="rgba(255,45,45,0.7)"/>
+          <text x="175" y="171" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">5B</text>
+          <rect x="230" y="140" width="90" height="55" rx="3" fill="rgba(255,45,45,0.55)"/>
+          <text x="275" y="171" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">4B</text>
+          <rect x="330" y="140" width="90" height="55" rx="3" fill="rgba(255,124,42,0.6)"/>
+          <text x="375" y="171" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">3B</text>
+          <rect x="430" y="140" width="90" height="55" rx="3" fill="rgba(245,200,66,0.55)"/>
+          <text x="475" y="171" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="#05080f" font-weight="700">2B</text>
+          <rect x="530" y="140" width="90" height="55" rx="3" fill="rgba(245,200,66,0.4)"/>
+          <text x="580" y="171" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="#05080f" font-weight="700">1B</text>
+          <!-- Row C (Major) -->
+          <rect x="130" y="210" width="90" height="55" rx="3" fill="rgba(255,45,45,0.55)"/>
+          <text x="175" y="241" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">5C</text>
+          <rect x="230" y="210" width="90" height="55" rx="3" fill="rgba(255,124,42,0.6)"/>
+          <text x="275" y="241" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">4C</text>
+          <rect x="330" y="210" width="90" height="55" rx="3" fill="rgba(245,200,66,0.55)"/>
+          <text x="375" y="241" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="#05080f" font-weight="700">3C</text>
+          <rect x="430" y="210" width="90" height="55" rx="3" fill="rgba(0,230,118,0.35)"/>
+          <text x="475" y="241" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">2C</text>
+          <rect x="530" y="210" width="90" height="55" rx="3" fill="rgba(0,230,118,0.25)"/>
+          <text x="580" y="241" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">1C</text>
+          <!-- Row D (Minor) -->
+          <rect x="130" y="280" width="90" height="55" rx="3" fill="rgba(255,124,42,0.45)"/>
+          <text x="175" y="311" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">5D</text>
+          <rect x="230" y="280" width="90" height="55" rx="3" fill="rgba(245,200,66,0.45)"/>
+          <text x="275" y="311" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="#05080f" font-weight="700">4D</text>
+          <rect x="330" y="280" width="90" height="55" rx="3" fill="rgba(0,230,118,0.35)"/>
+          <text x="375" y="311" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">3D</text>
+          <rect x="430" y="280" width="90" height="55" rx="3" fill="rgba(0,230,118,0.25)"/>
+          <text x="475" y="311" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">2D</text>
+          <rect x="530" y="280" width="90" height="55" rx="3" fill="rgba(0,230,118,0.18)"/>
+          <text x="580" y="311" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">1D</text>
+          <!-- Row E (Negligible) -->
+          <rect x="130" y="350" width="90" height="55" rx="3" fill="rgba(245,200,66,0.3)"/>
+          <text x="175" y="381" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">5E</text>
+          <rect x="230" y="350" width="90" height="55" rx="3" fill="rgba(0,230,118,0.3)"/>
+          <text x="275" y="381" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">4E</text>
+          <rect x="330" y="350" width="90" height="55" rx="3" fill="rgba(0,230,118,0.22)"/>
+          <text x="375" y="381" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">3E</text>
+          <rect x="430" y="350" width="90" height="55" rx="3" fill="rgba(0,230,118,0.15)"/>
+          <text x="475" y="381" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">2E</text>
+          <rect x="530" y="350" width="90" height="55" rx="3" fill="rgba(0,230,118,0.1)"/>
+          <text x="580" y="381" text-anchor="middle" font-family="'Orbitron',monospace" font-size="11" fill="white" font-weight="700">1E</text>
+          <!-- Legend -->
+          <rect x="670" y="70"  width="16" height="16" rx="2" fill="rgba(255,45,45,0.7)"/>
+          <text x="693" y="82" font-family="'Share Tech Mono'" font-size="9" fill="#8af">UNACCEPTABLE</text>
+          <rect x="670" y="95"  width="16" height="16" rx="2" fill="rgba(255,124,42,0.6)"/>
+          <text x="693" y="107" font-family="'Share Tech Mono'" font-size="9" fill="#8af">TOLERABLE</text>
+          <rect x="670" y="120" width="16" height="16" rx="2" fill="rgba(245,200,66,0.55)"/>
+          <text x="693" y="132" font-family="'Share Tech Mono'" font-size="9" fill="#8af">REVIEW</text>
+          <rect x="670" y="145" width="16" height="16" rx="2" fill="rgba(0,230,118,0.3)"/>
+          <text x="693" y="157" font-family="'Share Tech Mono'" font-size="9" fill="#8af">ACCEPTABLE</text>
+          <!-- ALARP label -->
+          <rect x="660" y="280" width="210" height="55" rx="5" fill="rgba(5,15,35,0.9)" stroke="rgba(245,200,66,0.2)"/>
+          <text x="765" y="300" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--gold)">ALARP PRINCIPLE</text>
+          <text x="765" y="315" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">As Low As Reasonably Practicable</text>
+          <text x="765" y="328" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Balance risk vs cost of control</text>
+        </g>
+
+        <!-- ═══ SCENE: HAZARD PROCESS ═══ -->
+        <g id="scene-hazard" opacity="0">
+          <!-- Flow: Identify → Assess → Mitigate → Monitor -->
+          <text x="450" y="30" text-anchor="middle" font-family="'Orbitron',monospace" font-size="13" fill="var(--gold)">HAZARD IDENTIFICATION &amp; RISK PROCESS</text>
+          <!-- Box 1 -->
+          <rect x="30" y="55" width="175" height="130" rx="8" fill="rgba(41,182,246,0.08)" stroke="rgba(41,182,246,0.4)" stroke-width="1.5"/>
+          <text x="117" y="80"  text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--blue)">① IDENTIFY</text>
+          <text x="117" y="100" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Safety Reports (ASR)</text>
+          <text x="117" y="115" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Incident Reports (MOR)</text>
+          <text x="117" y="130" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Audits &amp; inspections</text>
+          <text x="117" y="145" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Safety meetings</text>
+          <text x="117" y="160" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">FDM / FOQA data</text>
+          <text x="117" y="175" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Near-miss reports</text>
+          <!-- Arrow -->
+          <path d="M205,120 L255,120" fill="none" stroke="rgba(245,200,66,0.5)" stroke-width="2"/>
+          <polygon points="255,115 268,120 255,125" fill="var(--gold)"/>
+          <!-- Box 2 -->
+          <rect x="268" y="55" width="175" height="130" rx="8" fill="rgba(245,200,66,0.08)" stroke="rgba(245,200,66,0.4)" stroke-width="1.5"/>
+          <text x="355" y="80"  text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--gold)">② ASSESS</text>
+          <text x="355" y="100" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Severity (A→E)</text>
+          <text x="355" y="115" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Probability (1→5)</text>
+          <text x="355" y="130" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Risk = S × P matrix</text>
+          <text x="355" y="145" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Classify: Unacceptable</text>
+          <text x="355" y="160" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Review / Acceptable</text>
+          <!-- Arrow -->
+          <path d="M443,120 L493,120" fill="none" stroke="rgba(245,200,66,0.5)" stroke-width="2"/>
+          <polygon points="493,115 506,120 493,125" fill="var(--gold)"/>
+          <!-- Box 3 -->
+          <rect x="506" y="55" width="175" height="130" rx="8" fill="rgba(255,124,42,0.08)" stroke="rgba(255,124,42,0.4)" stroke-width="1.5"/>
+          <text x="593" y="80"  text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--orange)">③ MITIGATE</text>
+          <text x="593" y="100" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Avoidance: suspend activity</text>
+          <text x="593" y="115" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Reduction: lessen severity</text>
+          <text x="593" y="130" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Segregation: isolate hazard</text>
+          <text x="593" y="145" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Multiple defence layers</text>
+          <text x="593" y="160" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">ALARP principle applied</text>
+          <!-- Arrow -->
+          <path d="M681,120 L731,120" fill="none" stroke="rgba(245,200,66,0.5)" stroke-width="2"/>
+          <polygon points="731,115 744,120 731,125" fill="var(--gold)"/>
+          <!-- Box 4 -->
+          <rect x="744" y="55" width="140" height="130" rx="8" fill="rgba(0,230,118,0.08)" stroke="rgba(0,230,118,0.4)" stroke-width="1.5"/>
+          <text x="814" y="80"  text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--green)">④ MONITOR</text>
+          <text x="814" y="100" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Residual risk check</text>
+          <text x="814" y="115" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Safety assurance</text>
+          <text x="814" y="130" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Continuous review</text>
+          <text x="814" y="145" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Update hazard log</text>
+
+          <!-- Three R's -->
+          <rect x="30" y="220" width="840" height="90" rx="7" fill="rgba(5,15,35,0.8)" stroke="rgba(245,200,66,0.12)" stroke-width="1"/>
+          <text x="450" y="242" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--gold)">THE THREE R's OF HAZARDS</text>
+          <text x="200" y="268" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--orange)">REPEATED HAZARDS</text>
+          <text x="200" y="285" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Same hazard recurs — root cause not addressed</text>
+          <text x="200" y="298" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Signals systemic failure</text>
+          <text x="450" y="268" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--blue)">RESIDUAL HAZARDS</text>
+          <text x="450" y="285" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Hazard remaining after mitigation</text>
+          <text x="450" y="298" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Must be reassessed for tolerability</text>
+          <text x="700" y="268" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--teal)">REPLACEMENT HAZARDS</text>
+          <text x="700" y="285" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">New hazard introduced by the mitigation</text>
+          <text x="700" y="298" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Substitute / unintended consequence</text>
+
+          <!-- Hazard log note -->
+          <rect x="30" y="330" width="840" height="55" rx="5" fill="rgba(5,15,35,0.9)" stroke="rgba(0,230,118,0.15)" stroke-width="1"/>
+          <text x="450" y="352" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--green)">MAINTAINING AN UP-TO-DATE HAZARD/ISSUES LOG is the key SMS evidence tool</text>
+          <text x="450" y="370" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">Sources: Near-miss reports · Internal audits · Safety meetings · Industry publications · FDM data · Employee feedback</text>
+        </g>
+
+        <!-- ═══ SCENE: REPORTING ═══ -->
+        <g id="scene-reporting" opacity="0">
+          <text x="450" y="30" text-anchor="middle" font-family="'Orbitron',monospace" font-size="13" fill="var(--gold)">SAFETY REPORTING — CORNERSTONE OF SMS</text>
+          <!-- 3 Reporting types -->
+          <rect x="30"  y="55" width="250" height="200" rx="8" fill="rgba(255,45,45,0.06)" stroke="rgba(255,45,45,0.3)" stroke-width="1.5"/>
+          <text x="155" y="80"  text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--red)">MANDATORY</text>
+          <text x="155" y="95"  text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--red)">OCCURRENCE REPORTING</text>
+          <text x="155" y="118" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Incidents that MUST be reported</text>
+          <text x="155" y="133" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">to DGCA by regulation.</text>
+          <text x="155" y="155" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--red)">Serious incidents, accidents,</text>
+          <text x="155" y="170" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--red)">near-collisions, major defects.</text>
+          <text x="155" y="195" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">Ref: Aircraft Rules 1937</text>
+          <text x="155" y="210" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">CAR Section 8</text>
+          <text x="155" y="240" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--red)">NON-COMPLIANCE = OFFENCE</text>
+
+          <rect x="325" y="55" width="250" height="200" rx="8" fill="rgba(245,200,66,0.06)" stroke="rgba(245,200,66,0.3)" stroke-width="1.5"/>
+          <text x="450" y="80"  text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--gold)">VOLUNTARY REPORTING</text>
+          <text x="450" y="95"  text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--gold)">SYSTEM (VRS)</text>
+          <text x="450" y="118" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Encouraged — not compelled.</text>
+          <text x="450" y="133" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Confidential reports on safety</text>
+          <text x="450" y="148" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">concerns, procedures, hazards.</text>
+          <text x="450" y="170" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--gold)">Protected by SMS policy:</text>
+          <text x="450" y="185" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--gold)">NO PENAL ACTION for</text>
+          <text x="450" y="200" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--gold)">voluntary reporters.</text>
+          <text x="450" y="225" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">Ref: DGCA AIC 8 of 2011</text>
+          <text x="450" y="240" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">Advisory Circular 3 of 1976</text>
+
+          <rect x="620" y="55" width="250" height="200" rx="8" fill="rgba(0,191,165,0.06)" stroke="rgba(0,191,165,0.3)" stroke-width="1.5"/>
+          <text x="745" y="80"  text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--teal)">INTERNAL REPORTING</text>
+          <text x="745" y="95"  text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--teal)">SYSTEM</text>
+          <text x="745" y="118" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Organisation-internal channel.</text>
+          <text x="745" y="133" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">All staff encouraged to report</text>
+          <text x="745" y="148" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">safety concerns internally.</text>
+          <text x="745" y="170" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--teal)">Creates organizational</text>
+          <text x="745" y="185" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--teal)">learning &amp; memory.</text>
+          <text x="745" y="210" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">Findings disseminated</text>
+          <text x="745" y="225" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">across all departments.</text>
+
+          <!-- Why people don't report -->
+          <rect x="30" y="285" width="840" height="115" rx="7" fill="rgba(5,15,35,0.8)" stroke="rgba(255,45,45,0.12)"/>
+          <text x="450" y="308" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--red)">WHY PEOPLE DON'T REPORT — AND THE SMS ANSWER</text>
+          <text x="170" y="333" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--orange)">RETALIATION FEAR</text>
+          <text x="170" y="350" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Management will penalize reporter</text>
+          <text x="170" y="378" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--green)">→ SMS NO-PENAL GUARANTEE</text>
+          <text x="380" y="333" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--orange)">SELF-INCRIMINATION</text>
+          <text x="380" y="350" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Fear of being found guilty</text>
+          <text x="380" y="378" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--green)">→ CONFIDENTIAL REPORTING</text>
+          <text x="590" y="333" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--orange)">EMBARRASSMENT</text>
+          <text x="590" y="350" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Shame / loss of face</text>
+          <text x="590" y="378" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--green)">→ SAFETY CULTURE TRAINING</text>
+          <text x="790" y="333" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--orange)">APATHY</text>
+          <text x="790" y="350" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">"Why should I bother?"</text>
+          <text x="790" y="378" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--green)">→ SMS PROMOTION</text>
+        </g>
+
+        <!-- ═══ SCENE: ASSURANCE & PROMOTION ═══ -->
+        <g id="scene-assurance" opacity="0">
+          <!-- Components 3 & 4 -->
+          <text x="450" y="28" text-anchor="middle" font-family="'Orbitron',monospace" font-size="13" fill="var(--gold)">COMPONENTS 3 &amp; 4: ASSURANCE &amp; PROMOTION</text>
+
+          <!-- Comp 3 -->
+          <rect x="30" y="48" width="400" height="250" rx="8" fill="rgba(255,124,42,0.06)" stroke="rgba(255,124,42,0.3)" stroke-width="1.5"/>
+          <text x="230" y="75"  text-anchor="middle" font-family="'Orbitron',monospace" font-size="12" fill="var(--orange)">③ SAFETY ASSURANCE</text>
+          <text x="70"  y="105" font-family="'Share Tech Mono'" font-size="9" fill="#8af">3.1  Safety performance monitoring &amp; measurement</text>
+          <text x="70"  y="125" font-family="'Share Tech Mono'" font-size="9" fill="#8af">3.2  Management of change</text>
+          <text x="70"  y="145" font-family="'Share Tech Mono'" font-size="9" fill="#8af">3.3  Continuous improvement of the SMS</text>
+
+          <text x="230" y="182" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--gold)">SAFETY PERFORMANCE INDICATORS</text>
+          <rect x="55" y="193" width="100" height="42" rx="4" fill="rgba(255,124,42,0.1)" stroke="rgba(255,124,42,0.2)"/>
+          <text x="105" y="213" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--orange)">LAGGING</text>
+          <text x="105" y="228" text-anchor="middle" font-family="'Share Tech Mono'" font-size="7" fill="#8af">Accidents / incidents</text>
+          <rect x="175" y="193" width="100" height="42" rx="4" fill="rgba(0,230,118,0.1)" stroke="rgba(0,230,118,0.2)"/>
+          <text x="225" y="213" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--green)">LEADING</text>
+          <text x="225" y="228" text-anchor="middle" font-family="'Share Tech Mono'" font-size="7" fill="#8af">Audits / training rate</text>
+          <rect x="305" y="193" width="100" height="42" rx="4" fill="rgba(41,182,246,0.1)" stroke="rgba(41,182,246,0.2)"/>
+          <text x="355" y="213" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--blue)">TARGETS</text>
+          <text x="355" y="228" text-anchor="middle" font-family="'Share Tech Mono'" font-size="7" fill="#8af">SPT / SPA levels</text>
+
+          <text x="230" y="270" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">Management of change: notify Safety Manager when</text>
+          <text x="230" y="285" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">changes in operations, equipment or personnel occur.</text>
+
+          <!-- Comp 4 -->
+          <rect x="470" y="48" width="400" height="250" rx="8" fill="rgba(245,200,66,0.06)" stroke="rgba(245,200,66,0.3)" stroke-width="1.5"/>
+          <text x="670" y="75"  text-anchor="middle" font-family="'Orbitron',monospace" font-size="12" fill="var(--gold)">④ SAFETY PROMOTION</text>
+          <text x="510" y="105" font-family="'Share Tech Mono'" font-size="9" fill="#8af">4.1  Training &amp; Education</text>
+          <text x="510" y="125" font-family="'Share Tech Mono'" font-size="9" fill="#8af">4.2  Safety communication &amp; commitment</text>
+          <text x="510" y="145" font-family="'Share Tech Mono'" font-size="9" fill="#8af">4.3  Safety culture development</text>
+
+          <text x="670" y="180" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--gold)">SAFETY CULTURE PYRAMID</text>
+          <!-- Pyramid tiers -->
+          <polygon points="670,195 610,270 730,270" fill="rgba(255,45,45,0.15)" stroke="rgba(255,45,45,0.4)" stroke-width="1"/>
+          <text x="670" y="242" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--red)">GENERATIVE</text>
+          <text x="670" y="253" text-anchor="middle" font-family="'Share Tech Mono'" font-size="7" fill="#8af">Safety is how we do things</text>
+          <polygon points="670,270 580,320 760,320" fill="rgba(245,200,66,0.1)" stroke="rgba(245,200,66,0.3)" stroke-width="1"/>
+          <text x="670" y="300" text-anchor="middle" font-family="'Share Tech Mono'" font-size="7.5" fill="var(--gold)">PROACTIVE → REACTIVE → CALCULATIVE → PATHOLOGICAL</text>
+
+          <!-- Regulatory docs -->
+          <rect x="30" y="325" width="840" height="100" rx="7" fill="rgba(5,15,35,0.85)" stroke="rgba(245,200,66,0.12)"/>
+          <text x="450" y="348" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--gold)">REGULATORY DOCUMENTS</text>
+          <text x="170" y="373" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--blue)">CAR Sec 1 Series C Part 1</text>
+          <text x="170" y="387" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Establishment of SMS</text>
+          <text x="370" y="373" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--blue)">ICAO Doc 9859</text>
+          <text x="370" y="387" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Safety Management Manual</text>
+          <text x="560" y="373" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--blue)">Aircraft Rule 29D</text>
+          <text x="560" y="387" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Indian statutory requirement</text>
+          <text x="750" y="373" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="var(--blue)">State Safety Programme 2010</text>
+          <text x="750" y="387" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">India — dgca.nic.in</text>
+          <text x="450" y="412" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">SMSM (Safety Management System Manual) — form &amp; manner to be specified by DGCA per Rule 29D</text>
+        </g>
+
+        <!-- ═══ SCENE: SMS FLOWCHART ═══ -->
+        <g id="scene-flow" opacity="0">
+          <text x="450" y="28" text-anchor="middle" font-family="'Orbitron',monospace" font-size="13" fill="var(--gold)">RISK ASSESSMENT DECISION FLOW (ICAO 9859)</text>
+          <!-- Boxes in flow -->
+          <!-- Start -->
+          <rect x="340" y="45" width="220" height="48" rx="24" fill="rgba(41,182,246,0.15)" stroke="rgba(41,182,246,0.5)" stroke-width="1.5"/>
+          <text x="450" y="73" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--blue)">HAZARD IDENTIFIED</text>
+          <line x1="450" y1="93" x2="450" y2="118" stroke="rgba(245,200,66,0.4)" stroke-width="1.5"/>
+          <!-- Assess -->
+          <rect x="300" y="118" width="300" height="48" rx="6" fill="rgba(245,200,66,0.1)" stroke="rgba(245,200,66,0.4)" stroke-width="1.5"/>
+          <text x="450" y="146" text-anchor="middle" font-family="'Share Tech Mono'" font-size="10" fill="var(--gold)">RISK ASSESSMENT (Severity × Probability)</text>
+          <line x1="450" y1="166" x2="450" y2="191" stroke="rgba(245,200,66,0.4)" stroke-width="1.5"/>
+          <!-- Decision diamond -->
+          <polygon points="450,191 560,228 450,265 340,228" fill="rgba(255,124,42,0.12)" stroke="rgba(255,124,42,0.5)" stroke-width="1.5"/>
+          <text x="450" y="224" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--orange)">TOLERABLE?</text>
+          <!-- YES branch -->
+          <line x1="450" y1="265" x2="450" y2="300" stroke="rgba(0,230,118,0.5)" stroke-width="1.5"/>
+          <text x="460" y="287" font-family="'Share Tech Mono'" font-size="8" fill="var(--green)">YES</text>
+          <rect x="310" y="300" width="280" height="44" rx="6" fill="rgba(0,230,118,0.1)" stroke="rgba(0,230,118,0.3)" stroke-width="1.5"/>
+          <text x="450" y="322" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--green)">OPERATION CONTINUES</text>
+          <text x="450" y="338" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Document &amp; monitor residual risk</text>
+          <!-- NO branch right -->
+          <line x1="560" y1="228" x2="680" y2="228" stroke="rgba(255,45,45,0.5)" stroke-width="1.5"/>
+          <text x="612" y="220" font-family="'Share Tech Mono'" font-size="8" fill="var(--red)">NO</text>
+          <rect x="680" y="195" width="190" height="66" rx="6" fill="rgba(255,45,45,0.1)" stroke="rgba(255,45,45,0.35)" stroke-width="1.5"/>
+          <text x="775" y="220" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--red)">CAN HAZARD BE</text>
+          <text x="775" y="235" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--red)">ELIMINATED?</text>
+          <text x="775" y="253" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Design out the hazard</text>
+          <!-- Eliminate YES -->
+          <line x1="775" y1="261" x2="775" y2="310" stroke="rgba(0,230,118,0.4)" stroke-width="1.5"/>
+          <text x="785" y="288" font-family="'Share Tech Mono'" font-size="8" fill="var(--green)">YES</text>
+          <rect x="680" y="310" width="190" height="44" rx="6" fill="rgba(0,230,118,0.08)" stroke="rgba(0,230,118,0.25)" stroke-width="1.5"/>
+          <text x="775" y="334" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--green)">HAZARD REMOVED</text>
+          <!-- Eliminate NO -->
+          <line x1="775" y1="195" x2="775" y2="145" stroke="rgba(255,124,42,0.4)" stroke-width="1.5"/>
+          <text x="785" y="172" font-family="'Share Tech Mono'" font-size="8" fill="var(--orange)">NO</text>
+          <rect x="680" y="100" width="190" height="44" rx="6" fill="rgba(255,124,42,0.1)" stroke="rgba(255,124,42,0.3)" stroke-width="1.5"/>
+          <text x="775" y="122" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--orange)">MITIGATE RISK</text>
+          <text x="775" y="138" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#8af">Reduce severity / probability</text>
+          <!-- Cancel -->
+          <rect x="30" y="195" width="190" height="66" rx="6" fill="rgba(255,45,45,0.08)" stroke="rgba(255,45,45,0.25)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="125" y="222" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--red)">ACTIVITY</text>
+          <text x="125" y="237" text-anchor="middle" font-family="'Share Tech Mono'" font-size="9" fill="var(--red)">CANCELLED</text>
+          <text x="125" y="253" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#556">Cannot mitigate to safe level</text>
+          <line x1="340" y1="228" x2="220" y2="228" stroke="rgba(255,45,45,0.4)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="278" y="220" font-family="'Share Tech Mono'" font-size="8" fill="var(--red)">NO MITIGATION</text>
+          <!-- Feedback loop -->
+          <path d="M450,344 Q450,420 380,420 Q260,420 260,340 Q260,118 300,118" fill="none" stroke="rgba(245,200,66,0.15)" stroke-width="1" stroke-dasharray="6 4"/>
+          <text x="260" y="440" text-anchor="middle" font-family="'Share Tech Mono'" font-size="8" fill="#445">CONTINUOUS MONITORING LOOP</text>
+        </g>
+
+        <!-- Scene title watermark -->
+        <text id="sceneTitle" x="20" y="472" font-family="'Share Tech Mono'" font-size="10" fill="rgba(245,200,66,0.18)">◈ SMS TRAINING SIMULATOR · HAL NASHIK DIVISION · 2026</text>
+      </svg>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div id="panel">
+      <div class="p-group">
+        <h4>SMS COMPONENT STATUS</h4>
+        <div class="gauge-row">
+          <div class="gauge">
+            <div class="gauge-circle ok" id="g-policy">POL</div>
+            <div class="gauge-label">POLICY</div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-circle" id="g-risk">RISK</div>
+            <div class="gauge-label">RISK MGT</div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-circle" id="g-assure">SPA</div>
+            <div class="gauge-label">ASSURANCE</div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-circle" id="g-promo">SPR</div>
+            <div class="gauge-label">PROMOTION</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-group">
+        <h4>RISK LEVEL INDICATOR</h4>
+        <div class="risk-bar-wrap"><div id="riskBar"></div></div>
+        <div class="risk-labels"><span style="color:var(--green)">LOW</span><span id="riskVal" style="color:var(--gold)">ACCEPTABLE</span><span style="color:var(--red)">HIGH</span></div>
+      </div>
+
+      <div class="info-box" id="infoBox">
+        <div class="ib-row"><span>COMPONENT</span><span class="ib-val gold" id="ib-comp">OVERVIEW</span></div>
+        <div class="ib-row"><span>APPROACH</span><span class="ib-val" id="ib-approach">SYSTEMATIC</span></div>
+        <div class="ib-row"><span>REF STANDARD</span><span class="ib-val blue" id="ib-ref">ICAO ANNEX 19</span></div>
+        <div class="ib-row"><span>REPORTING</span><span class="ib-val" id="ib-report">ALL STAFF</span></div>
+        <div class="ib-row"><span>STATUS</span><span class="ib-val cool" id="ib-status">COMPLIANT</span></div>
+      </div>
+
+      <div class="p-group" id="severityTable" style="display:none">
+        <h4>SEVERITY CLASSIFICATION</h4>
+        <div style="font-family:'Share Tech Mono';font-size:8px;color:#8af;line-height:1.9;">
+          <div style="display:flex;justify-content:space-between;color:var(--gold)"><span>LEVEL</span><span>DESCRIPTION</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--red)">A-CATASTROPHIC</span><span style="color:var(--red)">Multi deaths/equip destroyed</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--orange)">B-HAZARDOUS</span><span>Serious injury/major damage</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--gold)">C-MAJOR</span><span>Reduced safety margins</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--green)">D-MINOR</span><span>Limitations/procedures used</span></div>
+          <div style="display:flex;justify-content:space-between"><span>E-NEGLIGIBLE</span><span>Little consequence</span></div>
+        </div>
+      </div>
+
+      <div class="p-group" id="probTable" style="display:none">
+        <h4>PROBABILITY LEVELS</h4>
+        <div style="font-family:'Share Tech Mono';font-size:8px;color:#8af;line-height:1.9;">
+          <div style="display:flex;justify-content:space-between;color:var(--gold)"><span>LEVEL</span><span>FREQUENCY</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--red)">5-FREQUENT</span><span>Has occurred frequently</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--orange)">4-OCCASIONAL</span><span>Has occurred infrequently</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--gold)">3-REMOTE</span><span>Has occurred rarely</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--green)">2-IMPROBABLE</span><span>Not known to have occurred</span></div>
+          <div style="display:flex;justify-content:space-between"><span>1-EXT IMPROBABLE</span><span>Almost inconceivable</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NARRATION BAR -->
+  <div id="atcBar">
+    <div id="atcLabel">◈ SMS BRIEFING — HAL NASHIK REFRESHER 2026</div>
+    <div id="atcText">Initializing Safety Management System training module...</div>
+  </div>
+
+  <!-- BOTTOM CONTROLS -->
+  <div id="bottomControls">
+    <div id="chapterNum">LESSON 1 OF 14</div>
+    <div class="progress-track"><div id="progressFill"></div></div>
+    <button id="nextBtn" onclick="advance()">NEXT ▶</button>
+  </div>
+
+  <!-- QUIZ PANEL -->
+  <div id="quizPanel">
+    <div class="score-badge">SCORE: <span id="scoreVal">0</span>/5</div>
+    <div class="quiz-q" id="quizQ">Question...</div>
+    <div class="quiz-opts" id="quizOpts"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <button id="quizNext" onclick="closeQuiz()">CONTINUE ▶</button>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div id="successOverlay">
+  <h2>✔ SMS TRAINING COMPLETE</h2>
+  <p>You have successfully completed the HAL Nashik SMS Refresher Module — SMS-01. All lessons and knowledge checks passed. Safety Management System training is now current.</p>
+  <div class="s-stats">
+    <div class="s-box"><span class="sv" id="finalScore">0/5</span><span class="sl">QUIZ SCORE</span></div>
+    <div class="s-box"><span class="sv">14</span><span class="sl">LESSONS</span></div>
+    <div class="s-box"><span class="sv">4</span><span class="sl">COMPONENTS</span></div>
+    <div class="s-box"><span class="sv">DGCA</span><span class="sl">COMPLIANT</span></div>
+  </div>
+</div>
+
+<script>
+// ── PARTICLES ──
+const pf = document.getElementById('particles');
+for(let i=0;i<60;i++){
+  const p=document.createElement('div'); p.className='particle';
+  const sz=Math.random()*2+0.5;
+  p.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${100+Math.random()*20}%;animation-duration:${8+Math.random()*14}s;animation-delay:${Math.random()*10}s;opacity:0;background:${Math.random()>0.5?'var(--gold)':'var(--orange)'};`;
+  pf.appendChild(p);
+}
+
+// ── AUDIO ──
+function beep(freq=660,dur=0.25,type='sine'){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const osc=ctx.createOscillator(); const gain=ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type=type; osc.frequency.value=freq;
+    gain.gain.setValueAtTime(0.2,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);
+    osc.start(); osc.stop(ctx.currentTime+dur);
+  }catch(e){}
+}
+function warnBeep(){beep(900,0.1,'square');setTimeout(()=>beep(650,0.1,'square'),160);setTimeout(()=>beep(900,0.1,'square'),320);}
+function successChime(){[440,554,659,880].forEach((f,i)=>setTimeout(()=>beep(f,0.3,'sine'),i*130));}
+function clickBeep(){beep(350,0.07,'sine');}
+
+// ── SPEECH ──
+function speak(text,rate=0.87,pitch=0.95){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.rate=rate; u.pitch=pitch; u.volume=0.8;
+  const voices=window.speechSynthesis.getVoices();
+  const v=voices.find(v=>v.lang.startsWith('en'))||voices[0];
+  if(v)u.voice=v;
+  window.speechSynthesis.speak(u);
+}
+window.addEventListener('load',()=>{if(window.speechSynthesis){window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();}});
+
+// ── STATE ──
+let chapter=0; let score=0;
+const TOTAL=14;
+
+// ── LESSONS ──
+const lessons = [
+  // 0 — What is SMS
+  {
+    scene:'overview',
+    title:'WHAT IS SMS?',
+    text:`<span class="tag-label">SMS</span> = Safety Management System. A <span class="tag-def">systematic approach</span> to managing safety — including organisational structures, accountabilities, policies &amp; procedures. <span class="tag-warn">DGCA &amp; ICAO requirement</span> — must be implemented &amp; maintained at all times. Reference: <span class="tag-def">ICAO Doc 9859 · Annex 19 · Aircraft Rule 29D</span>.`,
+    narration:'SMS is a systematic approach to managing safety. It helps organisations identify safety risks before they become bigger problems. ICAO Annex 19 and Aircraft Rule 29D require the aviation industry to implement SMS as an extra layer of protection.',
+    speak:'S-M-S stands for Safety Management System. It is a systematic approach to managing safety, including the necessary organisational structures, accountabilities, policies and procedures. It is mandatory under ICAO Annex 19 and Aircraft Rule 29-D. The main aim is to identify hazards and mitigate them before an accident occurs.',
+    kc:{title:'SMS PURPOSE',body:'Primary aim: <span class="kc-key">Identify hazards &amp; mitigate</span>\nGoal: Prevent accident, incident,\nor harm <span class="kc-warn">before it happens</span>\nApproach: <span class="kc-key">Proactive &amp; Predictive</span>'},
+    pills:{dgca:'DGCA COMPLIANT',icao:'ICAO ANNEX 19',rule:'RULE 29D',mode:'OVERVIEW',status:'SMS: ACTIVE'},
+    pillStates:{dgca:'gold',icao:'ok',rule:'ok',mode:'info',status:'ok'},
+    gauges:{policy:{cls:'ok',txt:'POL'},risk:{cls:'',txt:'RISK'},assure:{cls:'',txt:'SPA'},promo:{cls:'',txt:'SPR'}},
+    info:{comp:'OVERVIEW',approach:'SYSTEMATIC',ref:'ICAO ANNEX 19',report:'ALL STAFF',status:{txt:'COMPLIANT',cls:'cool'}},
+    riskPct:20, riskLabel:'ACCEPTABLE',
+    extras:[], alert:false,
+  },
+  // 1 — Definitions
+  {
+    scene:'defs',
+    title:'KEY SMS DEFINITIONS',
+    text:`<span class="tag-label">SAFETY</span>: Risk of harm reduced to &amp; maintained at an <span class="tag-def">acceptable level</span> through continuous hazard ID &amp; risk management. <span class="tag-label">HAZARD</span>: Any situation with potential to cause damage/injury. <span class="tag-label">RISK</span> = Severity × Likelihood. <span class="tag-ok">MITIGATION</span>: Controls to eradicate or reduce hazard impact. SMS approach: <span class="tag-def">Systematic · Proactive · Predictive · Explicit</span>.`,
+    narration:'Safety in SMS means risk reduced to an acceptable level. A hazard is any condition with potential to cause harm. Risk is the consequence of a hazard — assessed by severity and probability. Mitigation controls eradicate or reduce the hazard. SMS is proactive — it identifies hazards before they cause incidents.',
+    speak:'Let us review the key definitions. Safety means the state where risk is reduced to an acceptable level through continuous hazard identification and risk management. A hazard is any situation with potential to cause harm. Risk equals severity multiplied by likelihood. Mitigation is the control put in place to remove or reduce the risk. S-M-S is systematic, proactive, predictive, and explicit.',
+    kc:{title:'SMS vs TRADITIONAL',body:'Traditional: React <span class="kc-warn">AFTER</span> incident\nSMS: Identify hazards <span class="kc-key">BEFORE</span> incident\nKey: <span class="kc-key">Proactive culture</span> = fewer accidents'},
+    pills:{mode:'DEFINITIONS'},pillStates:{mode:'info'},
+    gauges:{policy:{cls:'ok',txt:'POL'},risk:{cls:'ok',txt:'RISK'},assure:{cls:'ok',txt:'SPA'},promo:{cls:'ok',txt:'SPR'}},
+    info:{comp:'DEFINITIONS',approach:'PROACTIVE',ref:'ICAO DOC 9859',report:'ALL STAFF',status:{txt:'COMPLIANT',cls:'cool'}},
+    riskPct:25, riskLabel:'LOW',
+    extras:[], alert:false,
+  },
+  // 2 — Safety Policy
+  {
+    scene:'policy',
+    title:'COMPONENT 1 — SAFETY POLICY & OBJECTIVES',
+    text:`First of <span class="tag-label">4 SMS Components</span>. Safety Policy <span class="tag-def">signed by Accountable Manager</span> — posted prominently. Key objectives: Recognise safety as <span class="tag-def">prime consideration</span>. Maintain safety standards. Provide <span class="tag-def">safety awareness training</span>. Comply with all regulatory requirements. Encourage <span class="tag-ok">open reporting culture</span>. Apply <span class="tag-def">Human Factors principles</span>.`,
+    narration:'The Safety Policy is the foundation of SMS. It is signed by the Accountable Manager and must be posted prominently in the organisation. It commits the organisation to recognising safety as the prime consideration, maintaining safety standards, encouraging open reporting, and applying human factors principles.',
+    speak:'Component 1 is Safety Policy and Objectives. The safety policy must be signed by the Accountable Manager and posted prominently. It commits the organisation to recognising safety as the prime consideration at all times, maintaining standards from maintenance data and technical literature, providing safety awareness training, complying with all regulatory requirements, and encouraging a culture of open reporting.',
+    kc:{title:'POLICY ELEMENTS',body:'1. Mgmt commitment &amp; responsibilities\n2. Key safety personnel appointed\n3. Safety accountabilities of managers\n4. Emergency Response Plan\n5. <span class="kc-key">SMS documentation</span>'},
+    pills:{mode:'COMPONENT 1',status:'POLICY ACTIVE'},pillStates:{mode:'ok',status:'ok'},
+    gauges:{policy:{cls:'ok',txt:'ACTIVE'},risk:{cls:'',txt:'RISK'},assure:{cls:'',txt:'SPA'},promo:{cls:'',txt:'SPR'}},
+    info:{comp:'1-POLICY',approach:'COMMITTED',ref:'CAR S1 C PT1',report:'ALL STAFF',status:{txt:'COMPLIANT',cls:'cool'}},
+    riskPct:20, riskLabel:'MANAGED',
+    extras:[], alert:false,
+  },
+  // 3 — Risk Management
+  {
+    scene:'hazard',
+    title:'COMPONENT 2 — SAFETY RISK MANAGEMENT',
+    text:`Second SMS component. Two elements: <span class="tag-label">Hazard Identification</span> + <span class="tag-def">Safety Risk Assessment &amp; Mitigation</span>. If risk is <span class="tag-warn">UNACCEPTABLE</span> → major mitigation required. If <span class="tag-def">REVIEW</span> → reduce to ALARP. If <span class="tag-ok">ACCEPTABLE</span> → tolerable, monitor. The <span class="tag-label">Three R's</span>: Repeated · Residual · Replacement hazards.`,
+    narration:'Component 2 is Safety Risk Management. Hazard identification uses safety reports, audits, safety meetings, flight data monitoring, and near-miss data. Risk is classified as unacceptable, requiring major mitigation; review, needing ALARP measures; or acceptable. The Three Rs — Repeated, Residual, and Replacement hazards — must all be tracked.',
+    speak:'Component 2 is Safety Risk Management. First, identify hazards using reports, audits, safety meetings, and flight data monitoring. Then assess each hazard for severity and probability using the ICAO risk matrix. Classify the risk as unacceptable, review, or acceptable. Apply mitigation using avoidance, reduction, or segregation. Remember the Three Rs: Repeated hazards, Residual hazards, and Replacement hazards.',
+    kc:{title:'RISK CLASSIFICATION',body:'UNACCEPTABLE → <span class="kc-warn">Major mitigation needed</span>\nREVIEW → Reduce to <span class="kc-key">ALARP</span>\nACCEPTABLE → Monitor &amp; document\nAll residual risks → <span class="kc-key">Reassess</span>'},
+    pills:{mode:'COMPONENT 2',status:'RISK MGT'},pillStates:{mode:'warn',status:'warn'},
+    gauges:{policy:{cls:'ok',txt:'POL'},risk:{cls:'warn',txt:'ACTIVE'},assure:{cls:'',txt:'SPA'},promo:{cls:'',txt:'SPR'}},
+    info:{comp:'2-RISK MGT',approach:'PROACTIVE',ref:'ICAO 9859',report:'ALL STAFF',status:{txt:'MONITORING',cls:'gold'}},
+    riskPct:55, riskLabel:'REVIEW',
+    extras:[], alert:false,
+  },
+  // 4 — QUIZ 1
+  {
+    scene:'overview',
+    title:'KNOWLEDGE CHECK 1',
+    quiz:{
+      q:'According to ICAO Doc 9859, which of the following BEST describes "Safety" in the SMS context?',
+      opts:[
+        {t:'Complete absence of hazards and accidents', ok:false, fb:'Incorrect. Complete absence of hazards is impossible in aviation. SMS defines safety as maintaining risk at or BELOW an ACCEPTABLE LEVEL.'},
+        {t:'Risk of harm reduced to and maintained at or below an acceptable level through continuous hazard identification and risk management', ok:true, fb:'Correct! This is the exact ICAO definition. Safety is not zero risk — it is MANAGED risk below an acceptable threshold, continuously maintained.'},
+        {t:'Following all DGCA regulations and procedures', ok:false, fb:'Compliance is necessary but not sufficient. SMS goes beyond compliance — it proactively manages risk even when all rules are followed.'},
+        {t:'Having a signed Safety Policy posted on the noticeboard', ok:false, fb:'The Safety Policy is an element of SMS Component 1, but "safety" itself refers to the state of managed risk, not the document.'},
+      ],
+    },
+    pills:{},pillStates:{},
+    gauges:{},
+    info:{comp:'QUIZ',approach:'—',ref:'—',report:'—',status:{txt:'—',cls:''}},
+    riskPct:20, riskLabel:'',
+    speak:'Knowledge check one. According to ICAO Doc 9859, which best describes Safety in the SMS context?',
+    extras:[], alert:false,
+  },
+  // 5 — Risk Matrix
+  {
+    scene:'riskmatrix',
+    title:'ICAO RISK ASSESSMENT MATRIX',
+    text:`Severity levels: <span class="tag-warn">A-Catastrophic</span> (multiple deaths/equip destroyed) → B-Hazardous → C-Major → D-Minor → <span class="tag-def">E-Negligible</span>. Probability levels: <span class="tag-warn">5-Frequent</span> → 4-Occasional → 3-Remote → 2-Improbable → <span class="tag-ok">1-Extremely Improbable</span>. Cell codes e.g. <span class="tag-warn">5A = UNACCEPTABLE</span>. ALARP principle governs tolerable risk region.`,
+    narration:'The ICAO risk matrix combines severity on the vertical axis with probability on the horizontal axis. Red cells are unacceptable — major mitigation required immediately. Yellow cells are in the tolerable or review zone — reduce to ALARP. Green cells are acceptable — document and monitor. The ALARP principle means risk must be reduced as low as reasonably practicable.',
+    speak:'The ICAO risk assessment matrix plots severity against probability. Severity ranges from A catastrophic — multiple deaths and equipment destroyed — down to E negligible with few consequences. Probability ranges from 5 frequent, meaning it has occurred frequently, down to 1 extremely improbable. Red cells like 5A and 4A are unacceptable and require major mitigation. Yellow and amber cells require review and ALARP controls. Green cells are acceptable.',
+    kc:{title:'RISK MATRIX (ICAO 9859)',body:'Severity A-E × Probability 1-5\nRed = <span class="kc-warn">Unacceptable</span> → Mitigate NOW\nAmber = <span class="kc-key">Review</span> → ALARP\nGreen = <span class="kc-key">Acceptable</span> → Monitor\nALARP = As Low As Reasonably Practicable'},
+    pills:{mode:'RISK MATRIX',status:'ICAO 9859'},pillStates:{mode:'warn',status:'gold'},
+    gauges:{policy:{cls:'ok',txt:'POL'},risk:{cls:'fail',txt:'MATRIX'},assure:{cls:'',txt:'SPA'},promo:{cls:'',txt:'SPR'}},
+    info:{comp:'2-RISK MGT',approach:'MATRIX',ref:'ICAO 9859',report:'SAFETY MGR',status:{txt:'UNACCEPTABLE',cls:'hot'}},
+    riskPct:85, riskLabel:'HIGH',
+    extras:['severityTable','probTable'], alert:true, alertText:'⚠ RISK: UNACCEPTABLE',
+  },
+  // 6 — Hazard Sources
+  {
+    scene:'hazard',
+    title:'HAZARD IDENTIFICATION SOURCES',
+    text:`Possible hazard data sources include: <span class="tag-def">Air Safety Reports (ASR)</span> · Maintenance Safety Reports · <span class="tag-label">Mandatory Occurrence Reports (MOR)</span> · Confidential Reports · Human Factors Reports · <span class="tag-def">Flight Data Monitoring (FDM/FOQA)</span> · Safety &amp; quality audits · LOSA · Safety meetings · <span class="tag-ok">External publications</span> &amp; other operators' incidents.`,
+    narration:'Hazard identification draws from multiple sources. Internal sources include safety reports, audits, safety meetings, near-miss reports, and flight data monitoring. External sources include industry publications, other operators, investigations from around the world, and aviation magazines. All findings go into an up-to-date hazard log.',
+    speak:'Hazard identification sources include Air Safety Reports, Maintenance Safety Reports, Mandatory Occurrence Reports, Confidential Reports, Human Factors Reports, Flight Data Monitoring and FOQA data, Safety and quality audits, Line Operations Safety Audits, Safety meetings, Near-miss reports, External publications, and other operators around the world. All of these feed into an up-to-date hazard and issues log.',
+    kc:{title:'HAZARD LOG',body:'Maintain an <span class="kc-key">up-to-date hazard log</span>\nSources: Reports · Audits · FDM\nExternal: Industry · Other operators\n<span class="kc-key">Document → Assess → Act → Monitor</span>'},
+    pills:{mode:'HAZARD ID',status:'FDM ACTIVE'},pillStates:{mode:'info',status:'ok'},
+    gauges:{policy:{cls:'ok',txt:'POL'},risk:{cls:'warn',txt:'ID'},assure:{cls:'',txt:'SPA'},promo:{cls:'',txt:'SPR'}},
+    info:{comp:'2-HAZARD ID',approach:'MULTI-SOURCE',ref:'ICAO 9859',report:'ALL STAFF',status:{txt:'MONITORING',cls:'gold'}},
+    riskPct:45, riskLabel:'REVIEW',
+    extras:[], alert:false,
+  },
+  // 7 — QUIZ 2
+  {
+    scene:'riskmatrix',
+    title:'KNOWLEDGE CHECK 2',
+    quiz:{
+      q:'An event is classified Severity B (Hazardous) and Probability 3 (Remote). What is the risk cell and what action is required?',
+      opts:[
+        {t:'Cell 3B — Acceptable. No action needed, just monitor.', ok:false, fb:'Incorrect. Cell 3B falls in the REVIEW / TOLERABLE zone. It is NOT simply acceptable — ALARP measures must be sought to reduce severity or probability further.'},
+        {t:'Cell 3B — Review/Tolerable. ALARP mitigation measures must be sought.', ok:true, fb:'Correct! 3B is in the review zone. The severity B (Hazardous) or probability level is of concern — measures to reduce to As Low As Reasonably Practicable must be implemented.'},
+        {t:'Cell 3B — Unacceptable. Activity must be cancelled immediately.', ok:false, fb:'Cancellation is required when risk cannot be mitigated. 3B is serious but falls in the review/tolerable zone requiring ALARP, not immediate cancellation.'},
+        {t:'Cell B3 — This notation does not exist in the ICAO matrix.', ok:false, fb:'The ICAO notation uses probability number first, then severity letter: e.g. 3B. This cell does exist and places in the review zone.'},
+      ],
+    },
+    pills:{},pillStates:{},
+    gauges:{},
+    info:{comp:'QUIZ',approach:'—',ref:'—',report:'—',status:{txt:'—',cls:''}},
+    riskPct:20, riskLabel:'',
+    speak:'Knowledge check two. An event is severity B — Hazardous — and probability 3 — Remote. What is the cell and required action?',
+    extras:[], alert:false,
+  },
+  // 8 — Reporting System
+  {
+    scene:'reporting',
+    title:'SAFETY REPORTING SYSTEMS',
+    text:`Occurrence reporting has <span class="tag-label">3 classes</span>: <span class="tag-warn">Mandatory (MOR)</span> — legally required, failure = offence. <span class="tag-def">Voluntary Reporting System (VRS)</span> — protected by SMS policy, <span class="tag-ok">NO PENAL ACTION</span> for reporters (Ref: DGCA AIC 8 of 2011). <span class="tag-def">Internal Reporting System</span> — organisational learning. <span class="tag-label">Who should report? ALL STAFF.</span>`,
+    narration:'Effective safety reporting is a cornerstone of SMS management. There are three types: Mandatory Occurrence Reporting, which is legally required. Voluntary Reporting System, which is protected by the SMS policy — no penal action for voluntary reporters. And Internal Reporting System, which builds organisational learning. Every member of staff is a potential reporter.',
+    speak:'Safety reporting is the cornerstone of SMS. There are three reporting systems. First, Mandatory Occurrence Reporting — legally required by DGCA regulations. Failure to report is an offence. Second, Voluntary Reporting System — reports are confidential and protected. The SMS policy guarantees no penal action for voluntary reporters. This is supported by DGCA Advisory Circular 3 of 1976 and AIC 8 of 2011. Third, Internal Reporting System — all staff report to the Safety Manager for organisational learning. Who should report? All staff.',
+    kc:{title:'NO PENAL ACTION',body:'VRS reporters protected by:\n• SMS Policy — signed by Acct Mgr\n• DGCA AIC 8 of 2011\n• State Safety Programme 2010\n• Advisory Circular 3 of 1976\n<span class="kc-key">All staff must feel safe to report</span>'},
+    pills:{mode:'REPORTING',status:'VRS ACTIVE'},pillStates:{mode:'info',status:'ok'},
+    gauges:{policy:{cls:'ok',txt:'POL'},risk:{cls:'ok',txt:'RISK'},assure:{cls:'ok',txt:'SPA'},promo:{cls:'ok',txt:'SPR'}},
+    info:{comp:'REPORTING',approach:'OPEN CULTURE',ref:'AIC 8/2011',report:'ALL STAFF',status:{txt:'PROTECTED',cls:'cool'}},
+    riskPct:30, riskLabel:'MANAGED',
+    extras:[], alert:false,
+  },
+  // 9 — QUIZ 3
+  {
+    scene:'reporting',
+    title:'KNOWLEDGE CHECK 3',
+    quiz:{
+      q:'Why are people reluctant to report safety events, and what does the SMS guarantee to address this?',
+      opts:[
+        {t:'People feel reports are ignored. SMS guarantees reports will be acted upon within 24 hours.', ok:false, fb:'The SMS guarantee is specifically about PROTECTION from punishment, not a 24-hour response commitment. The core guarantee is no penal action for voluntary reporters.'},
+        {t:'Fear of retaliation, self-incrimination, embarrassment, or apathy — SMS guarantees NO PENAL ACTION for voluntary reporters per signed Safety Policy and DGCA AIC 8 of 2011.', ok:true, fb:'Exactly right. The four barriers are retaliation fear, self-incrimination, embarrassment, and apathy. The SMS policy (signed by the Accountable Manager), supported by DGCA AIC 8 of 2011 and Advisory Circular 3 of 1976, guarantees protection for voluntary reporters.'},
+        {t:'Fear of extra paperwork. SMS eliminates reporting forms to encourage participation.', ok:false, fb:'Incorrect. Documentation is an important part of SMS. The barrier is fear of punishment, not paperwork load.'},
+        {t:'People believe near-misses are not serious enough to report.', ok:false, fb:'While this attitude exists, it is not the primary SMS-defined barrier. The main barriers are retaliation, self-incrimination, embarrassment, and apathy — and the SMS guarantee specifically addresses fear of punishment.'},
+      ],
+    },
+    pills:{},pillStates:{},
+    gauges:{},
+    info:{comp:'QUIZ',approach:'—',ref:'—',report:'—',status:{txt:'—',cls:''}},
+    riskPct:20, riskLabel:'',
+    speak:'Knowledge check three. Why are people reluctant to report, and what does SMS guarantee to address this?',
+    extras:[], alert:false,
+  },
+  // 10 — Assurance & Promotion
+  {
+    scene:'assurance',
+    title:'COMPONENTS 3 & 4 — ASSURANCE & PROMOTION',
+    text:`<span class="tag-label">Component 3 — Safety Assurance</span>: Performance monitoring &amp; measurement (lagging/leading indicators). <span class="tag-def">Management of change</span>. Continuous SMS improvement. <span class="tag-label">Component 4 — Safety Promotion</span>: Training &amp; education for all staff. <span class="tag-def">Safety communication</span>. Building a <span class="tag-ok">JUST CULTURE</span> where staff feel safe to report &amp; learn. Regulatory docs: <span class="tag-def">CAR S1 C Pt1 · ICAO 9859 · Rule 29D</span>.`,
+    narration:'Component 3 is Safety Assurance — continuously monitoring safety performance using lagging indicators like accidents, and leading indicators like audit completion rates and training percentages. Component 4 is Safety Promotion — training, education, and building a safety culture where all staff participate. Together all four components form the integrated SMS framework.',
+    speak:'Component 3 is Safety Assurance. This includes safety performance monitoring using both lagging indicators — like accidents and incidents — and leading indicators — like audit and training completion rates. It also includes management of change and continuous SMS improvement. Component 4 is Safety Promotion: training, education, safety communication, and building a culture where safety is how everyone does their job. These four components complete the SMS framework.',
+    kc:{title:'4 SMS COMPONENTS',body:'1. <span class="kc-key">Safety Policy &amp; Objectives</span>\n2. <span class="kc-key">Safety Risk Management</span>\n3. <span class="kc-key">Safety Assurance</span>\n4. <span class="kc-key">Safety Promotion</span>\nAll 4 must work together'},
+    pills:{mode:'COMPONENTS 3+4',status:'SMS COMPLETE'},pillStates:{mode:'gold',status:'ok'},
+    gauges:{policy:{cls:'ok',txt:'POL'},risk:{cls:'ok',txt:'RISK'},assure:{cls:'ok',txt:'ACTIVE'},promo:{cls:'ok',txt:'ACTIVE'}},
+    info:{comp:'3+4 COMPLETE',approach:'ASSURANCE',ref:'CAR S1 C PT1',report:'ALL STAFF',status:{txt:'COMPLIANT',cls:'cool'}},
+    riskPct:20, riskLabel:'MANAGED',
+    extras:[], alert:false,
+  },
+  // 11 — Risk Flow
+  {
+    scene:'flow',
+    title:'RISK ASSESSMENT DECISION FLOW',
+    text:`Full risk process per ICAO 9859: Identify hazard → <span class="tag-def">Assess (S×P)</span> → <span class="tag-label">Tolerable?</span> YES → continue + monitor. NO → <span class="tag-warn">Can hazard be eliminated?</span> YES → remove it. NO → <span class="tag-warn">Can risk be mitigated?</span> YES → apply controls, check <span class="tag-def">residual risk</span>. NO → <span class="tag-warn">CANCEL ACTIVITY</span>. All steps documented in SMSM.`,
+    narration:'The ICAO 9859 risk assessment decision flow starts with hazard identification, then risk assessment. If tolerable, operations continue with monitoring. If not tolerable, ask whether the hazard can be eliminated. If yes, remove it. If not, ask whether risk can be mitigated. If yes, apply controls and check residual risks. If no mitigation is possible, the activity must be cancelled.',
+    speak:'The ICAO risk assessment decision flow is: identify hazard, assess severity and probability. Is the risk tolerable? If yes, continue operations and document. If no, can the hazard be eliminated? If yes, remove it. If no, can the risk be mitigated? If yes, apply controls, then reassess the residual risk. If no mitigation is possible, the activity must be cancelled. All steps must be documented in the Safety Management System Manual.',
+    kc:{title:'DECISION FLOW',body:'Identify → Assess → Tolerable?\n↓ NO: Eliminate? → YES = Remove\n↓ NO: Mitigate? → YES = Control\n↓ NO: <span class="kc-warn">CANCEL ACTIVITY</span>\nAll residual risks → <span class="kc-key">Reassess</span>'},
+    pills:{mode:'RISK FLOW',status:'ICAO 9859'},pillStates:{mode:'warn',status:'gold'},
+    gauges:{policy:{cls:'ok',txt:'POL'},risk:{cls:'warn',txt:'ASSESS'},assure:{cls:'ok',txt:'SPA'},promo:{cls:'ok',txt:'SPR'}},
+    info:{comp:'2-RISK FLOW',approach:'DECISION',ref:'ICAO 9859',report:'SAFETY MGR',status:{txt:'IN PROGRESS',cls:'warm'}},
+    riskPct:60, riskLabel:'REVIEW',
+    extras:[], alert:false,
+  },
+  // 12 — QUIZ 4
+  {
+    scene:'flow',
+    title:'KNOWLEDGE CHECK 4',
+    quiz:{
+      q:'During a risk assessment, a hazard is assessed as intolerable. The safety team determines the hazard CANNOT be eliminated AND cannot be mitigated to an acceptable level. What must happen?',
+      opts:[
+        {t:'The hazard is logged and the operation continues at reduced capacity.', ok:false, fb:'Incorrect. If a risk cannot be tolerated AND cannot be mitigated, continuing operations — even at reduced capacity — is not acceptable under ICAO 9859.'},
+        {t:'The related activities must be cancelled.', ok:true, fb:'Correct! Per ICAO 9859: if the safety risk cannot be mitigated to an acceptable level, the related activities must be cancelled. This is the final step in the decision flow — the safety of personnel takes priority over operations.'},
+        {t:'A waiver is requested from DGCA to allow operations to continue.', ok:false, fb:'There is no such waiver provision in the ICAO 9859 risk framework for unmitigable risks. The answer is activity cancellation.'},
+        {t:'The Accountable Manager takes sole responsibility and signs a risk acceptance form.', ok:false, fb:'Personal accountability does not override the SMS requirement. When risk cannot be mitigated, the activity is cancelled — no individual can accept risk that is by definition intolerable.'},
+      ],
+    },
+    pills:{},pillStates:{},
+    gauges:{},
+    info:{comp:'QUIZ',approach:'—',ref:'—',report:'—',status:{txt:'—',cls:''}},
+    riskPct:20, riskLabel:'',
+    speak:'Knowledge check four. A hazard cannot be eliminated and cannot be mitigated. What must happen?',
+    extras:[], alert:true, alertText:'⚠ UNMITIGABLE RISK',
+  },
+  // 13 — Summary
+  {
+    scene:'overview',
+    title:'SMS SUMMARY — HAL NASHIK 2026',
+    text:`SMS is <span class="tag-label">MANDATORY</span> under DGCA / ICAO. <span class="tag-def">4 Components</span>: Policy · Risk Management · Assurance · Promotion. <span class="tag-ok">REPORT EVERYTHING</span> — Near-miss, Incident, Hazard, Concern. <span class="tag-warn">NO PENAL ACTION</span> for voluntary reporters. Risk = <span class="tag-def">Severity × Probability</span>. ALARP governs mitigation. <span class="tag-label">YOU</span> are the most important part of the Safety Management System.`,
+    narration:'To summarise: SMS is a mandatory DGCA and ICAO requirement. It has four components — Safety Policy, Risk Management, Safety Assurance, and Safety Promotion. Report every hazard, near-miss, and safety concern. Voluntary reporters are protected. Always apply the ICAO risk matrix. Every member of staff plays a vital role. Safety is everyones responsibility.',
+    speak:'To summarise the SMS module for HAL Nashik. S-M-S is mandatory under DGCA and ICAO regulations. The four components are: Safety Policy and Objectives, Safety Risk Management, Safety Assurance, and Safety Promotion. Report every hazard, near-miss, incident, and safety concern. Voluntary reporters are protected from penal action. Risk equals severity multiplied by probability. ALARP governs all mitigation decisions. Remember: you — every individual — are the most important part of the Safety Management System. Safety is everyones responsibility.',
+    kc:{title:'KEY TAKEAWAY',body:'SMS is not a document — it is a\n<span class="kc-key">CULTURE of safety</span>\nEvery report makes the system\n<span class="kc-key">stronger</span>\n<span class="kc-key">YOU</span> are part of the SMS'},
+    pills:{dgca:'DGCA COMPLIANT',icao:'ICAO ANNEX 19',rule:'RULE 29D',mode:'TRAINING COMPLETE',status:'SMS: ACTIVE'},
+    pillStates:{dgca:'gold',icao:'ok',rule:'ok',mode:'gold',status:'ok'},
+    gauges:{policy:{cls:'ok',txt:'POL'},risk:{cls:'ok',txt:'RISK'},assure:{cls:'ok',txt:'SPA'},promo:{cls:'ok',txt:'SPR'}},
+    info:{comp:'COMPLETE',approach:'ALL 4 COMPONENTS',ref:'ICAO/DGCA',report:'ALL STAFF',status:{txt:'COMPLIANT',cls:'cool'}},
+    riskPct:20, riskLabel:'MANAGED',
+    extras:[], alert:false,
+  },
+];
+
+function startGame(){
+  window.speechSynthesis && window.speechSynthesis.getVoices();
+  const intro=document.getElementById('intro');
+  intro.style.opacity='0';
+  setTimeout(()=>{
+    intro.style.display='none';
+    document.getElementById('game').style.display='flex';
+    renderLesson(0);
+  },1000);
+}
+
+function advance(){
+  clickBeep();
+  if(chapter>=TOTAL-1){ showSuccess(); return; }
+  chapter++;
+  renderLesson(chapter);
+}
+
+function showSuccess(){
+  successChime();
+  document.getElementById('finalScore').textContent=score+'/5';
+  document.getElementById('successOverlay').style.display='flex';
+  speak('Training complete. You have finished the HAL Nashik SMS refresher module. All components covered. Well done and stay safe!');
+}
+
+function setScene(name){
+  const scenes=['overview','defs','policy','riskmatrix','hazard','reporting','assurance','flow'];
+  scenes.forEach(s=>{
+    const el=document.getElementById('scene-'+s);
+    if(el) el.style.opacity= s===name?'1':'0';
+  });
+}
+
+function renderLesson(idx){
+  const l=lessons[idx];
+  if(!l)return;
+
+  document.getElementById('progressFill').style.width=((idx/(TOTAL-1))*100)+'%';
+  document.getElementById('chapterNum').textContent=`LESSON ${idx+1} OF ${TOTAL}`;
+  document.getElementById('chapterDisplay').textContent=`LESSON ${idx+1} / ${TOTAL}`;
+
+  const nb=document.getElementById('nextBtn');
+  nb.disabled=false;
+  nb.textContent= idx>=TOTAL-1 ? '— COMPLETE —' : 'NEXT ▶';
+
+  setScene(l.scene);
+  document.getElementById('atcText').innerHTML=l.text;
+
+  if(l.kc){
+    document.getElementById('kc-title').textContent=l.kc.title;
+    document.getElementById('kc-body').innerHTML=l.kc.body.replace(/\n/g,'<br>');
+    setTimeout(()=>{document.getElementById('knowledgeCard').className='show';},700);
+    setTimeout(()=>{document.getElementById('knowledgeCard').className='';},5800);
+  }
+
+  // Pills
+  const pillMap={dgca:'pill-dgca',icao:'pill-icao',rule:'pill-rule',mode:'pill-mode',status:'pill-status'};
+  const pillDefaults={dgca:'DGCA COMPLIANT',icao:'ICAO ANNEX 19',rule:'RULE 29D',mode:'MODE',status:'SMS: ACTIVE'};
+  Object.entries(l.pillStates).forEach(([k,state])=>{
+    const el=document.getElementById(pillMap[k]); if(!el)return;
+    el.className='pill '+state;
+    if(l.pills[k]) el.textContent=l.pills[k];
+    else el.textContent=pillDefaults[k]||k;
+  });
+
+  // Gauges
+  const gMap={policy:'g-policy',risk:'g-risk',assure:'g-assure',promo:'g-promo'};
+  const defaults={policy:{cls:'',txt:'POL'},risk:{cls:'',txt:'RISK'},assure:{cls:'',txt:'SPA'},promo:{cls:'',txt:'SPR'}};
+  const gData=Object.assign({},defaults,l.gauges||{});
+  Object.entries(gData).forEach(([k,v])=>{
+    const el=document.getElementById(gMap[k]); if(!el)return;
+    el.className='gauge-circle '+(v.cls||'');
+    el.textContent=v.txt||'';
+  });
+
+  // Info box
+  const ib=l.info;
+  document.getElementById('ib-comp').textContent=ib.comp;
+  document.getElementById('ib-approach').textContent=ib.approach;
+  document.getElementById('ib-ref').textContent=ib.ref;
+  document.getElementById('ib-report').textContent=ib.report;
+  const hz=document.getElementById('ib-status');
+  hz.textContent=ib.status.txt; hz.className='ib-val '+(ib.status.cls||'');
+
+  // Risk bar
+  document.getElementById('riskBar').style.width=l.riskPct+'%';
+  if(l.riskLabel) document.getElementById('riskVal').textContent=l.riskLabel;
+
+  // Extras
+  ['severityTable','probTable'].forEach(id=>{
+    document.getElementById(id).style.display=(l.extras&&l.extras.includes(id))?'block':'none';
+  });
+
+  // Alert
+  const ao=document.getElementById('alertOverlay');
+  const wb=document.getElementById('warningBanner');
+  if(l.alert){
+    ao.className='active'; wb.textContent=l.alertText; wb.className='show';
+    warnBeep();
+    setTimeout(()=>{wb.className='';ao.className='';},2500);
+  } else { ao.className=''; wb.className=''; }
+
+  // Speech bubble
+  const sb=document.getElementById('speechBubble');
+  sb.textContent=l.narration||'';
+  sb.className='show';
+  setTimeout(()=>sb.className='',5500);
+
+  if(l.speak) setTimeout(()=>speak(l.speak),550);
+  if(l.quiz)  setTimeout(()=>openQuiz(l.quiz),1100);
+}
+
+// ── QUIZ ──
+function openQuiz(q){
+  const qp=document.getElementById('quizPanel');
+  qp.classList.add('active');
+  document.getElementById('quizQ').textContent=q.q;
+  document.getElementById('quizFeedback').className='quiz-feedback';
+  document.getElementById('quizNext').style.display='none';
+  document.getElementById('scoreVal').textContent=score;
+  const opts=document.getElementById('quizOpts');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.textContent=(['A. ','B. ','C. ','D. '][i]||'')+o.t;
+    btn.onclick=()=>answerQuiz(o,q,btn);
+    opts.appendChild(btn);
+  });
+}
+
+function answerQuiz(opt,q,btn){
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.onclick=null);
+  if(opt.ok){
+    btn.classList.add('correct');
+    score++; document.getElementById('scoreVal').textContent=score;
+    successChime();
+  } else {
+    btn.classList.add('wrong');
+    warnBeep();
+    document.querySelectorAll('.quiz-opt').forEach((b,i)=>{if(q.opts[i]&&q.opts[i].ok) b.classList.add('correct');});
+  }
+  const fb=document.getElementById('quizFeedback');
+  fb.textContent=opt.fb; fb.classList.add('show');
+  document.getElementById('quizNext').style.display='inline-block';
+}
+
+function closeQuiz(){
+  clickBeep();
+  document.getElementById('quizPanel').classList.remove('active');
+}
+</script>
+</body>
+</html>

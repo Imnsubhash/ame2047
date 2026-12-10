@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 17.3: Propeller Pitch Control | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 17.3: Propeller Pitch Control</h1>
+  <p>DGCA AME Module 17 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m17-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=17" style="color:#fff">Module 17</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 99 old DGCA questions on Propeller Pitch Control, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "17.3-1", "name": "Governors and constant speed units", "car": "CAR 66-17.3", "qs": [{"q": "If the TAS of an aircraft increases the CSU will", "o": ["Change the blade angle to provide constant RPM", "Increase the blade angle to provide constant RPM", "Decrease the blade angle to provide constant RPM"], "a": 1, "l": "L2", "e": "As TAS rises the blade angle of attack falls, so the CSU increases blade angle to hold rpm constant."}, {"q": "In an 'on speed' condition, oil in the tube", "o": ["Flows out of the tubes", "Flows in the tubes", "Remains constant"], "a": 2, "l": "L2", "e": "On speed, the pilot valve covers the ports and oil is trapped in the pitch change lines."}, {"q": "Oil for an 'on-speed' condition passes through", "o": ["The coarse pitch line", "The fine pitch line", "Neither of the lines"], "a": 2, "l": "L2", "e": "In the on-speed condition the pilot valve blocks both lines, so no oil flows through either."}, {"q": "When the engine is running the CSU is sensing", "o": ["Engine RPM", "Propeller tip speed", "Propeller blade angle"], "a": 0, "l": "L2", "e": "The CSU flyweights are driven from the engine, so they sense engine rpm."}, {"q": "A constant speed propeller maintains RPM by", "o": ["Varying the blade angle through the governor", "Varying the throttle setting", "Varying the fuel flow"], "a": 0, "l": "L2", "e": "The governor holds rpm constant by changing blade angle."}, {"q": "A constant speed variable pitch propeller is running whilst stationary on the ground. I f it is facing into a headwind will it", "o": ["Speed Up", "Slow Down", "Remain Constant"], "a": 2, "l": "L2", "e": "A constant speed propeller adjusts blade angle, so rpm stays constant whatever the wind."}, {"q": "A hydraulic pitch lock is utilised in a hydromatic propeller to", "o": ["Lock out the course pitch oil line in the event of underspeeding", "Prevent the propeller overspeeding in the event of oil supply failure", "Lock out the fine pitch oil line in the event of overspeeding"], "a": 2, "l": "L2", "e": "The hydraulic pitch lock traps oil to lock the fine pitch line, preventing overspeeding if oil supply fails."}, {"q": "An overspeed condition causes governor spring pressure to be", "o": ["Less than centrifugal force", "The same as centrifugal force", "More than centrifugal force"], "a": 0, "l": "L2", "e": "In overspeed the flyweights' centrifugal force exceeds speeder spring pressure."}, {"q": "Constant speed means", "o": ["Engine RPM constant", "Propeller RPM constant", "Aircraft speed constant"], "a": 1, "l": "L2", "e": "A constant speed propeller keeps the propeller (and engine) rpm constant."}, {"q": "During normal propeller operation, oil pressure for the governor is provided by", "o": ["The engine driven pump", "A variable volume pump", "A pump in the governor"], "a": 2, "l": "L2", "e": "The governor has its own gear pump that boosts engine oil pressure for pitch change."}, {"q": "Fixed forces that are used to move propeller blades", "o": ["Counterweights", "Speeder spring", "Flywheel"], "a": 0, "l": "L2", "e": "Counterweights give a fixed force; governor oil pressure is the variable one."}, {"q": "If force is applied to the speeder spring, what will happen", "o": ["Blade angle coarsen", "Blade angle finer", "Blade angle is frozen in last known position"], "a": 1, "l": "L2", "e": "More speeder spring force means the governor calls for higher rpm, so the blades go finer."}, {"q": "If governor fly wheel overcomes the speeder spring, it indicates", "o": ["Overspeed", "Underspeed", "Onspeed"], "a": 0, "l": "L2", "e": "Flyweights overcoming the speeder spring means overspeed."}, {"q": "If governor weight spring pressure is reduced", "o": ["Governor weights will spring outwards raising the governor valve allowing the blades to move to a coarser pitch", "Governor weights will spring outwards raising the governor valve allowing the blades to move to a finer pitch", "Governor weights will pivot inwards raising the governor valve allowing the blades to move to a coarser pitch"], "a": 0, "l": "L2", "e": "Less spring pressure lets the weights fly out, raising the pilot valve so the blades go to coarser pitch."}, {"q": "If pressure is increased on the speeder spring, RPM increases. What happens to the blade angle", "o": ["Increases", "Decreases", "Remains unchanged"], "a": 1, "l": "L2", "e": "To raise rpm the blade angle is decreased."}, {"q": "If the speeder spring pressure of a CSU is increased the blade will", "o": ["Fine off", "Coarsen off", "Will not move"], "a": 0, "l": "L2", "e": "Increasing speeder spring pressure selects higher rpm, so the blades fine off."}, {"q": "If the spur gear pump in a single acting propeller governor failed, the", "o": ["Blades would turn to a coarse pitch", "Blades would rotate to a fine pitch", "Blades would move to the feather position"], "a": 0, "l": "L2", "e": "With no governor oil pressure the counterweights turn the blades to coarse pitch."}, {"q": "In a propeller governor the purpose of the pilot valve is", "o": ["To control the propeller RPM by directing oil to or from the pitch change mechanism", "To control engine oil pressure", "To relieve excess oil pressure"], "a": 0, "l": "L2", "e": "The pilot valve directs oil to or from the pitch change mechanism to hold propeller rpm."}, {"q": "Mark the correct statement", "o": ["Alpha range control is accomplished by flyball actuated governor", "Beta range control is accomplished by flyball actuated governor", "In alpha range the propeller cannot reach 100% of its normal operating range", "None of the above"], "a": 0, "l": "L2", "e": "In the alpha (flight) range the flyball governor controls blade angle."}, {"q": "On a free turbine engine it is possible to vary the propeller RPM whilst the engine RPM remains constant", "o": ["By operating the PCU control Lever", "By operating the Power lever", "It is not possible to vary the propeller RPM"], "a": 0, "l": "L2", "e": "With a free turbine the PCU (condition) lever sets propeller rpm independently of the gas generator."}, {"q": "On an underspeed condition the blades are turned to", "o": ["Feather", "Coarse", "Fine"], "a": 2, "l": "L2", "e": "In underspeed the governor turns the blades to finer pitch to restore rpm."}, {"q": "On large aircraft the propeller pitch change mechanism is controlled by", "o": ["An engine driven propeller governor", "A manual pitch lever only", "An electric motor only"], "a": 0, "l": "L2", "e": "Large aircraft propellers use an engine-driven governor to control pitch."}, {"q": "Relaxing tension on the governor spring will result in the blade coarsening and", "o": ["RPM increasing manifold pressure increasing", "Manifold pressure constant, RPM decreasing", "RPM decreasing , manifold pressure increasing"], "a": 2, "l": "L2", "e": "Less governor spring tension selects lower rpm: blades coarsen, rpm drops and manifold pressure rises."}, {"q": "The constant speed unit (C.S.U.) governor works on the principle of", "o": ["Manual selection through a gearbox", "Centrifugal twisting moments", "Spring pressure acting against centrifugal force"], "a": 2, "l": "L2", "e": "A CSU balances speeder spring pressure against the centrifugal force of the flyweights."}, {"q": "The CSU oil pump is provided to", "o": ["Boost engine oil pressure to alter pitch", "Boost engine oil pressure to increase pitch", "Boost engine oil pressure to decrease pitch"], "a": 2, "l": "L2", "e": "The governor pump boosts engine oil pressure to drive the blades towards fine (decrease pitch)."}, {"q": "The purpose of an accumulator in a double acting propeller system is to", "o": ["Provide back up to the governor pump", "Accelerate the unfeathering process", "To port oil to the coarse pitch oil line to assist in feathering the propeller"], "a": 1, "l": "L2", "e": "The accumulator stores pressure to speed up unfeathering."}, {"q": "Variable force used to change blade angle", "o": ["Counterweight", "Governor oil pressure", "Both 1 & 2"], "a": 1, "l": "L2", "e": "Governor oil pressure is the variable force; counterweights and springs give fixed forces."}, {"q": "What is the purpose of the auto coarsening system", "o": ["To reduce drag during power loss", "To prevent overspeeding in the event of the flight fine pitch stop failing", "To save the pilot making minor changes when changing altitude"], "a": 1, "l": "L2", "e": "Auto coarsening prevents overspeed if the flight fine pitch stop fails."}, {"q": "When aircraft is in a dive condition", "o": ["Blade angle/pitch decreases to prevent overspeeding", "Blade angle/pitch increases to prevent overspeeding", "Pitch remains constant in dive"], "a": 1, "l": "L2", "e": "In a dive the governor increases blade angle to stop the propeller overspeeding."}, {"q": "When an engine fails", "o": ["The prop is feathered using the propeller governor pump", "The prop is feathered using counterweights", "The prop is feathered using an electrical feathering pump"], "a": 2, "l": "L2", "e": "A failed engine has no oil pressure, so an electric feathering pump supplies oil to feather."}, {"q": "When a propeller rotates in an underspeed condition the blade angle will be", "o": ["Fine (low pitch), as the load is more", "Coarse (high pitch)", "Unchanged"], "a": 0, "l": "L2", "e": "In underspeed the governor fines off the blades so rpm can recover."}, {"q": "When speeder spring force is reduced the propeller blade angle will", "o": ["Increase", "Decrease", "Remain same", "None"], "a": 0, "l": "L2", "e": "Less speeder spring force selects lower rpm, so the governor increases blade angle."}, {"q": "When the fly weights fly outwards in a PCU, this is known as", "o": ["On speed", "Under speed", "Overspeed"], "a": 2, "l": "L2", "e": "Flyweights flying outward signals overspeed."}, {"q": "When the flyweights overcome the speeder spring pressure it means", "o": ["The propeller rotates in an overspeed condition", "The propeller rotates in an underspeed condition", "The propeller is on speed"], "a": 0, "l": "L2", "e": "Flyweights overcoming speeder spring pressure means overspeed."}, {"q": "When unfeathering a propeller, the blade should be put into what position to stop propeller overspeed", "o": ["Coarse pitch", "Fine pitch", "Negative pitch"], "a": 0, "l": "L2", "e": "Unfeathering with the governor at coarse (minimum rpm) prevents overspeed."}, {"q": "Torque sensing is used to", "o": ["Reduce drag", "Reduce drag following engine shutdown", "Synchronise blade angles"], "a": 1, "l": "L2", "e": "Torque sensing (NTS) reduces drag after an engine shuts down by driving the blades toward feather."}, {"q": "A conventional turboprop torque meter uses", "o": ["Engine oil as the pressure medium", "Hydraulic oil as the pressure medium", "Coiled spring levers as the pressure medium"], "a": 0, "l": "L2", "e": "A conventional turboprop torque meter uses engine oil pressure as the medium."}, {"q": "A propeller control Unit hydraulic system is supplied with oil from the", "o": ["Aircraft hydraulic System", "PCU oil tank", "Engine lubrication oil tank"], "a": 2, "l": "L2", "e": "The PCU takes its oil from the engine lubrication oil tank."}, {"q": "Electronic torque measuring systems utilise", "o": ["Stress gauges in the reduction gear", "Pressure transducers in the reduction gear", "Strain gauges in the reduction gear"], "a": 2, "l": "L2", "e": "Electronic torque systems use strain gauges in the reduction gear."}, {"q": "Engine RPM increases faster than selected RPM", "o": ["Flyweights will move outward", "Flyweights will move inward", "Remain in balance condition"], "a": 0, "l": "L2", "e": "When rpm goes above selected rpm the flyweights move outward (overspeed)."}, {"q": "Low torque sensing is used to", "o": ["Increase power", "Increase pitch", "Initiate auto-feather"], "a": 2, "l": "L2", "e": "Low torque sensing triggers auto-feather after an engine failure."}, {"q": "Pitch control using torque measuring is for", "o": ["Increasing drag", "Reducing drag in engine failure", "Reducing drag in binding"], "a": 1, "l": "L2", "e": "Torque measurement detects engine failure and drives the blades toward feather to cut drag."}, {"q": "The gear segments on the blade roots of a hydromatic propeller mesh with the", "o": ["Stationary cam", "Torque tubes and eye bolts", "Moving cam"], "a": 2, "l": "L2", "e": "In a hydromatic propeller the blade root gear segments mesh with the bevel gear of the rotating (moving) cam."}, {"q": "The gear type pump in a C.S.U. or P.C.U", "o": ["Lubricates the entire propeller system", "Boosts engine oil system pressure", "Assist the governor valve to move"], "a": 1, "l": "L2", "e": "The CSU/PCU gear pump boosts engine oil pressure for pitch change."}, {"q": "The oil used in the torquemeter system is", "o": ["DTD585", "PCU oil pressure", "Engine oil pressure boosted by a pump driven off the reduction gear"], "a": 2, "l": "L2", "e": "The torquemeter uses engine oil boosted by a pump driven from the reduction gear."}, {"q": "Variable pitch propellers are used because they are", "o": ["More economical", "Reduce vibration and noise", "Have peak efficiency over a greater speed range"], "a": 2, "l": "L2", "e": "Variable pitch propellers keep peak efficiency over a wider speed range."}, {"q": "What does the torque meter reading indicate in a gas turbine engine", "o": ["Torque reaction at the reduction gear", "Engine torque", "The ratio between engine thrust and engine torque"], "a": 0, "l": "L2", "e": "A turboprop torque meter measures torque reaction at the reduction gear."}, {"q": "When is superfine pitch used", "o": ["In cruise", "Landing and takeoff", "Engine starting to reduce propeller torque loading on starter motor"], "a": 2, "l": "L2", "e": "Superfine pitch lowers propeller torque loading on the starter during engine starting."}]}, {"id": "17.3-2", "name": "Feathering, reverse pitch and beta range", "car": "CAR 66-17.3", "qs": [{"q": "An accumulator may be fitted to", "o": ["Feather the propeller", "Unfeather the propeller", "Provide emergency control"], "a": 1, "l": "L2", "e": "An accumulator stores oil pressure to unfeather the propeller for an air restart."}, {"q": "An aerodynamic braking propeller goes through", "o": ["The coarse pitch position to act as a brake", "The feathered pitch position to act as a brake", "The fine pitch position to act as a brake"], "a": 2, "l": "L2", "e": "An aerodynamic braking propeller moves through fine pitch to a braking (reverse) angle."}, {"q": "A propeller operating in the Beta range is operating between", "o": ["Flight Idle and Ground Idle", "Coarse and flight fine pitch", "Maximum reverse pitch and Flight idle pitch"], "a": 2, "l": "L2", "e": "The beta range runs from flight idle pitch down to maximum reverse pitch."}, {"q": "Autofeathering is accomplished", "o": ["Automatically", "Manually by pilot", "Both automatically and manually"], "a": 0, "l": "L2", "e": "Autofeathering feathers the propeller automatically when an engine fails."}, {"q": "A windmilling Propeller has", "o": ["A small positive blade angle", "A small positive angle of attack", "A small negative angle of attack"], "a": 2, "l": "L2", "e": "A windmilling propeller is driven by the airflow, so its blades meet the air at a negative angle of attack."}, {"q": "A windmilling propeller will create", "o": ["More drag in fine pitch", "More drag in coarse pitch", "More drag in feather"], "a": 0, "l": "L2", "e": "A windmilling propeller makes most drag in fine pitch and least when feathered."}, {"q": "Blade angles can be changed to a negative value during operation", "o": ["True pitch", "Automatic pitch", "Reverse pitch", "All"], "a": 2, "l": "L2", "e": "Reverse pitch takes the blade angle to a negative value to give reverse thrust."}, {"q": "Feathering is used on", "o": ["Twin engine", "Multi engine", "Turbine engine"], "a": 1, "l": "L2", "e": "Feathering is used on multi-engine aircraft to cut drag of a failed engine."}, {"q": "Feathering of a propeller is required to", "o": ["Stop windmilling", "Increase take-off thrust", "Provide reverse thrust"], "a": 0, "l": "L2", "e": "Feathering stops the dead engine's propeller windmilling and reduces drag."}, {"q": "Feathering process occurs by", "o": ["Engine oil pressure", "Counterweight and feathering spring", "Feathering spring"], "a": 1, "l": "L2", "e": "On counterweight propellers, counterweights and a feathering spring drive the blades to feather."}, {"q": "Feathering uses", "o": ["Hydraulic oil", "Engine oil", "Specified oil"], "a": 1, "l": "L2", "e": "Feathering pumps use engine oil from the oil tank reserve."}, {"q": "From reverse pitch, to return to normal pitch it", "o": ["Passes through fine", "Passes through coarse", "Passes through coarse then fine"], "a": 0, "l": "L2", "e": "From reverse, the blades come back through fine pitch to normal positive pitch."}, {"q": "If a propeller is in fine pitch and then moves to feather it will pass through", "o": ["Reverse", "Flight fine only", "Coarse"], "a": 2, "l": "L2", "e": "Going from fine to feather the blades pass through coarse pitch."}, {"q": "In a single acting propeller blade angle is increased by", "o": ["CTM", "Oil pressure", "Counterweights and a feathering spring"], "a": 2, "l": "L2", "e": "In a single acting counterweight propeller, counterweights and feathering spring increase blade angle."}, {"q": "In the Beta range,angle of attack increases. The fuel flow increases, and what else", "o": ["RPM and EGT", "EPR and fuel temperature", "Fuel temp"], "a": 0, "l": "L2", "e": "In beta the power lever sets blade angle; more load means more fuel, so rpm and EGT also rise."}, {"q": "In turboprop engine", "o": ["Thrust produced directly", "Beta range comes under to produce negative thrust", "None of the above are true"], "a": 1, "l": "L2", "e": "The beta range includes reverse pitch to give negative thrust."}, {"q": "On a reversing prop moving to the max reversing angle, the prop goes", "o": ["From fine pitch through plane of rotation, fine reverse then course reverse", "From fine pitch through plane of rotation, course reverse then fine reverse", "From course pitch through plane of rotation course,fine reverse then course reverse"], "a": 0, "l": "L2", "e": "Into reverse the blades go from fine through the plane of rotation to fine reverse, then coarse reverse."}, {"q": "The advantage of the beta range is it allows", "o": ["Low fine pitch settings with high power", "Low power settings with higher than normal pitch setting for ground manoeuvres", "High power settings with higher than normal pitch settings when in flight"], "a": 1, "l": "L2", "e": "Beta allows low power with blade angles set directly for ground handling and taxi."}, {"q": "The condition lever normally has the following settings", "o": ["Rich, lean and cut-off", "Cut-off, idle and high idle", "Normal, beta-range and reverse range"], "a": 1, "l": "L2", "e": "The turboprop condition lever is usually cut-off, low (ground) idle and high idle."}, {"q": "The disadvantage of using reverse pitch on a turbo-propeller engine is", "o": ["Debris ingestion", "High gas temperature", "Exhaust gas ingestion , high gas temperature and debris ingestion"], "a": 2, "l": "L2", "e": "Reverse pitch can cause debris and exhaust gas ingestion and high gas temperature."}, {"q": "The propeller is \"feathered\" when the blades are at", "o": ["90o to plane of rotation", "0o to plane of rotation", "20o to plane of rotation"], "a": 0, "l": "L2", "e": "Feathered blades are turned edge-on to the airflow, near 90 degrees to the plane of rotation."}, {"q": "The purpose of reverse pitch in a propeller is", "o": ["To change blade angle to a negative value during landing to provide negative thrust", "To feather the propeller", "To reduce engine RPM in a dive"], "a": 0, "l": "L2", "e": "Reverse pitch takes the blades to a negative angle to give negative thrust on landing."}, {"q": "The purpose of the pitch change cams is to", "o": ["Convert linear motion to rotary motion", "Convert rotary motion to linear motion", "Prevent windmilling"], "a": 0, "l": "L2", "e": "Hydromatic cams turn the linear movement of the piston into rotation of the blades."}, {"q": "The purpose of using reverse pitch propellers is to", "o": ["Provide aerodynamic breaking", "Reverse the direction of rotation of the propeller", "Allow aircraft to taxi backwards"], "a": 0, "l": "L2", "e": "Reverse pitch gives aerodynamic braking to shorten the landing run."}, {"q": "Unfeathering should be carried out when a turbo prop engine is running at", "o": ["Any RPM", "Max RPM", "Min RPM"], "a": 2, "l": "L2", "e": "Unfeathering is done at minimum rpm so the propeller does not overspeed."}, {"q": "When in reverse pitch, CTM will tend to move the propeller blades towards", "o": ["A negative pitch", "A positive pitch", "A position depending on RPM"], "a": 1, "l": "L2", "e": "CTM always turns the blades towards the plane of rotation, so from reverse it moves them toward positive pitch."}, {"q": "When in the beta range the propeller pitch is controlled", "o": ["Directly from the pitch change mechanism to the PCU", "Indirectly from the power lever", "Directly from the power lever"], "a": 2, "l": "L2", "e": "In beta the power lever controls blade angle directly."}, {"q": "When in the windmill position ATM", "o": ["Assists CTM", "Opposes CTM", "Is not related to CTM"], "a": 0, "l": "L2", "e": "When windmilling, ATM acts toward low pitch and assists CTM."}, {"q": "Windmilling causes", "o": ["Propeller underspeeding", "Maximum propeller drag", "Centrifugal Twisting Moment"], "a": 1, "l": "L2", "e": "A windmilling propeller produces maximum drag."}, {"q": "Oil for the feathering system is taken from", "o": ["A feathering reserve in the engine oil tank", "A separate feathering oil tank", "The engine lubrication system"], "a": 0, "l": "L2", "e": "Feathering oil comes from a reserve in the engine oil tank."}, {"q": "When auto feathering has taken place the feathering pump is switched off by", "o": ["Pressure control drop switch", "Removing the pump circuit breaker or fuse", "Carrying out the manual feather drill"], "a": 2, "l": "L2", "e": "After auto-feathering, the crew completes the manual feather drill, which switches off the pump."}]}, {"id": "17.3-3", "name": "Pitch change mechanisms", "car": "CAR 66-17.3", "qs": [{"q": "Automatic pitch control propeller is used on", "o": ["Two blade angle setting", "Multiple blade angle setting", "Automatic pitch changing propeller"], "a": 2, "l": "L2", "e": "An automatic pitch control propeller is an automatic pitch changing (constant speed) propeller."}, {"q": "Pitch changing mechanism is operated", "o": ["Mechanically", "Hydraulically", "Electrically", "All"], "a": 3, "l": "L2", "e": "Pitch change mechanisms can be mechanical, hydraulic or electrical."}, {"q": "Shortly after takeoff the angle of propeller is", "o": ["Decreased", "Increased", "Engine RPM increase"], "a": 1, "l": "L2", "e": "After take-off the governor increases blade angle as power and rpm are reduced for climb."}, {"q": "When the power lever on a turbo prop engine is moved from ground idle to flight fine the fuel flow increases and the blade angle", "o": ["Increases", "Decreases", "Remains the same"], "a": 0, "l": "L2", "e": "Moving the power lever from ground idle to flight fine increases fuel flow and moves the blades to a higher angle."}, {"q": "A compound twin spool engine is", "o": ["Turbo prop propeller driven by a power turbine", "Turbo prop twin spool compressor", "LP Compressor driven by a free turbine"], "a": 1, "l": "L2", "e": "A compound twin spool turboprop has a twin spool compressor with the propeller driven through the LP spool."}, {"q": "A \"double\" acting propeller has", "o": ["Oil pressure on one side of piston", "Oil pressure on two sides of piston", "Nitrogen or air on one side of piston"], "a": 1, "l": "L2", "e": "A double-acting propeller has governor oil pressure on both sides of the piston."}, {"q": "A two position prop uses", "o": ["Low pitch for take off and climb and high pitch for cruise", "High pitch for take off and low pitch for cruise", "High pitch for take off, low pitch for climb and descent and high pitch for cruise"], "a": 0, "l": "L2", "e": "A two-position propeller uses low pitch for take-off and climb and high pitch for cruise."}, {"q": "Centrifugal force acting on counterweights moves them", "o": ["Axially", "Away from the axis", "Away from plane of rotation"], "a": 1, "l": "L2", "e": "Centrifugal force moves the counterweights away from the axis of rotation, turning the blades to high pitch."}, {"q": "Hydromatic propellers are", "o": ["Electrical hydraulic", "Mechanical hydraulic", "Mechanical"], "a": 1, "l": "L2", "e": "Hydromatic propellers use a mechanical-hydraulic pitch change system."}, {"q": "In a Hamilton Standard hydromatic propeller, the pitch changing mechanism is mounted in the", "o": ["Dome assembly", "Hub assembly", "Distributor valve"], "a": 0, "l": "L2", "e": "The Hamilton hydromatic pitch change piston and cams are in the dome assembly."}, {"q": "In a hydromatic propeller with counterweights what is used to make the propeller move to fine pitch", "o": ["ATM", "Centrifugal force acting on the counterweight", "Engine oil"], "a": 2, "l": "L2", "e": "Governor-boosted engine oil drives the blades to fine; counterweights drive them to coarse."}, {"q": "In a two position propeller", "o": ["Oil pushes the prop to fine", "Oil pushes the prop to coarse", "ATM turns the prop to fine"], "a": 0, "l": "L2", "e": "In a counterweight two-position propeller, oil pressure drives the blades to fine and counterweights to coarse."}, {"q": "On which type of turbo-propeller would you expect to find a parking brake", "o": ["Compounded twin spool", "Free turbine", "Direct coupled twin spool"], "a": 1, "l": "L1", "e": "A free turbine propeller is not held by the gas generator, so it needs a brake to stop it turning on the ground."}, {"q": "The function of a propeller pitch lock is to prevent the propeller from", "o": ["Fining off in the event of pitch lock mechanism failure", "Coarsening", "Reducing below flight fine pitch"], "a": 0, "l": "L2", "e": "A pitch lock stops the blades fining off (and overspeeding) if the pitch change system fails."}, {"q": "The hydromatic variable pitch propeller is operated on the principle of", "o": ["Oil pressure moving a piston", "An electrical motor moving a gear segment", "A venturi or \"u\" tube with mercury"], "a": 0, "l": "L2", "e": "A hydromatic propeller uses oil pressure moving a piston to change pitch."}, {"q": "The minimum propeller pitch is established by the", "o": ["Flight fine pitch stop", "Superfine pitch stop", "Pitch Lock"], "a": 1, "l": "L2", "e": "The superfine (ground fine) stop sets the minimum pitch."}, {"q": "Turbo-prop engines require a slightly higher viscosity oil than a turbo-jet engine due to", "o": ["Higher engine RPM", "Lower engine RPM", "Reduction gear and propeller pitch change mechanism"], "a": 2, "l": "L2", "e": "Turboprop oil must also lubricate the reduction gear and operate the pitch change mechanism."}, {"q": "Which type of turbo-propeller engine is practically free from surge and requires low power for starting", "o": ["Directly coupled", "One using a centrifugal compressor", "Twin spool free turbine"], "a": 2, "l": "L2", "e": "A twin spool free turbine engine only turns the gas generator to start, so it needs little starting power and is surge tolerant."}, {"q": "Hydromatic propeller consists of", "o": ["Hub assembly", "Dome assembly", "Distributor valve and anti-icing assembly", "All of the above"], "a": 3, "l": "L2", "e": "A hydromatic propeller has a hub assembly, dome assembly and distributor valve (with anti-icing assembly)."}, {"q": "Counterweights are used to", "o": ["Counter the ATM of the blades", "Balance the blades", "Counteract the CTM of the blades"], "a": 2, "l": "L2", "e": "Counterweights counteract the centrifugal twisting moment, turning the blades toward high pitch."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m17-03";
+const QUIZ_TITLE = "DGCA Questions 17.3: Propeller Pitch Control";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m17_03_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m17_03_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

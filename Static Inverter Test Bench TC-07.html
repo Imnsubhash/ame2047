@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Static Inverter Test Bench TC-07</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: task-card bench. Header, live simulation beside its controls, then record table, reference and quiz. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --panel-2:#f3f6f9; --ink:#15202b; --muted:#56626f; --line:#ccd4dc;
+  --accent:#1d4f91; --accent-soft:#dfe8f5; --on-accent:#ffffff; --hl:#e0a100;
+  --ok:#1d7f46; --ok-soft:#dff2e6; --mid:#a8670f; --mid-soft:#fbefd9; --bad:#b8322a; --bad-soft:#fbe6e3;
+  --steel:#9aa5b0; --steel-d:#5f6b77; --copper:#c46a2b; --carbon:#34363c; --alu:#cdd4db; --flux:#3b7dd8; --force:#c0392b;
+  --pa:#c0392b; --pb:#b98a00; --pc:#1d4f91;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --carbon:#202226; --alu:#8b97a3; --flux:#6aa6ff; --force:#ff7a6b;
+  --pa:#ff7a6b; --pb:#ffc93c; --pc:#7fb0ec;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --carbon:#202226; --alu:#8b97a3; --flux:#6aa6ff; --force:#ff7a6b;
+  --pa:#ff7a6b; --pb:#ffc93c; --pc:#7fb0ec;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;padding:20px 16px 48px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.15rem;font-weight:600;letter-spacing:.02em}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:68ch;color:var(--muted);margin-top:6px}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.grid2.wide{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media (max-width:960px){.grid2,.grid2.wide{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted)}
+.note{font-size:.8rem;color:var(--muted);font-style:italic}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:.74rem;padding:7px 10px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg button:disabled{opacity:.4;cursor:default}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center}
+.row .lab{font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.15}
+.row .lab small{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+@media (max-width:480px){.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.warn{background:transparent;border-color:var(--bad);color:var(--bad)}
+.btn.warn[aria-pressed="true"]{background:var(--bad);color:var(--panel)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn:disabled{opacity:.45;cursor:default}
+canvas{display:block;width:100%;max-width:100%}
+.ctrl{display:grid;grid-template-columns:130px minmax(0,1fr) 84px;align-items:center;gap:12px}
+.ctrl label{font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.15}
+.ctrl label span{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+.ctrl output{font-family:var(--f-mono);font-size:.9rem;text-align:right;font-variant-numeric:tabular-nums}
+.ctrl.off{opacity:.45}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:480px){.ctrl{grid-template-columns:92px minmax(0,1fr) 70px;gap:8px}}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0}
+.reads.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.reads div{background:var(--panel);padding:8px 10px;min-width:0}
+.reads dt{font-family:var(--f-mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.reads dd{margin:2px 0 0;font-family:var(--f-mono);font-size:.98rem;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.reads,.reads.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.explain{background:var(--accent-soft);border-radius:6px;padding:12px 14px;font-size:.93rem}
+.explain.bad{background:var(--bad-soft);color:var(--bad);font-weight:500}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border-radius:50%}
+.legend i.ln{height:3px;width:18px;border-radius:2px;vertical-align:middle}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.n{background:var(--panel-2);color:var(--muted)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:6px;max-height:420px}
+table.rec{border-collapse:collapse;width:100%;font-size:.86rem}
+table.rec th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-family:var(--f-mono);font-weight:600;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.rec td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}
+table.rec td.n{font-family:var(--f-mono);color:var(--muted)}
+table.rec td.empty{color:var(--muted);font-style:italic}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem}
+.checks li{display:flex;gap:10px;align-items:baseline}
+.checks li::before{content:"";flex:none;width:14px;height:14px;border:1.5px solid var(--muted);border-radius:3px;transform:translateY(2px)}
+.checks li.done{color:var(--ok)}
+.checks li.done::before{background:var(--ok);border-color:var(--ok)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:6px;align-content:start;font-size:.92rem}
+.fig{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:640px;height:auto}
+.fig text{font-family:var(--f-mono);font-size:12px;fill:var(--ink)}
+.fig text.cap{fill:var(--muted);font-size:11px}
+.info{display:grid;gap:10px;align-content:start}
+.info .nm{font-family:var(--f-display);font-size:1.6rem;font-weight:700;line-height:1.05}
+.info dl{margin:0;display:grid;gap:8px}
+.info dt{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.info dd{margin:0;font-size:.94rem}
+.q{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.q .opts{display:flex;flex-wrap:wrap;gap:6px}
+.q .opts button{font:inherit;font-size:.88rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer;text-align:left}
+.q .opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.q .opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.q .why{font-size:.88rem;color:var(--muted)}
+.qfoot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-family:var(--f-mono);font-size:.9rem;font-weight:600}
+</style>
+</head><body>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],TAU=Math.PI*2;
+function theme(){const s=getComputedStyle(document.documentElement),o={};
+  for(const k of['bg','panel','panel-2','ink','muted','line','accent','accent-soft','hl','ok','mid','bad','steel','steel-d','copper','carbon','alu','flux','force','pa','pb','pc'])
+    o[k.replace(/-(.)/g,(m,c)=>c.toUpperCase())]=s.getPropertyValue('--'+k).trim();
+  return o}
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return{g,w:r.width,h:r.height}}
+function seg(el,cb){el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cb(b.dataset.v)})}
+function setSeg(el,v){el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===String(v)?'true':'false'))}
+function arrow(g,x1,y1,x2,y2,col,lw){const a=Math.atan2(y2-y1,x2-x1),s=5+(lw||2)*1.6;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=lw||2;
+  g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+  g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-s*Math.cos(a-.45),y2-s*Math.sin(a-.45));g.lineTo(x2-s*Math.cos(a+.45),y2-s*Math.sin(a+.45));g.closePath();g.fill()}
+function quiz(el,qs){function build(){el.innerHTML='';let done=0,score=0;
+  const foot=document.createElement('div');foot.className='qfoot';
+  const sc=document.createElement('span'),rs=document.createElement('button');rs.type='button';rs.className='btn ghost sm';rs.textContent='Reset quiz';rs.onclick=build;
+  const show=()=>{sc.textContent='Score '+score+' / '+qs.length+(done===qs.length?(score===qs.length?' · all correct':' · read the explanations, then reset and retry'):'')};
+  qs.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+    d.innerHTML='<p><b>'+(i+1)+'.</b> '+q.q+'</p><div class="opts"></div><p class="why" hidden></p>';
+    const o=d.querySelector('.opts');
+    q.o.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+      b.onclick=()=>{if(d.dataset.done)return;d.dataset.done='1';done++;
+        if(j===q.a){score++;b.classList.add('right')}else{b.classList.add('wrong');o.children[q.a].classList.add('right')}
+        const w=d.querySelector('.why');w.hidden=false;w.textContent=q.why;show()};
+      o.appendChild(b)});
+    el.appendChild(d)});
+  foot.append(sc,rs);el.appendChild(foot);show()}
+  build()}
+function loop(fn){let last=performance.now();function f(t){const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);requestAnimationFrame(f)}requestAnimationFrame(f)}
+</script>
+<style>
+#cro{aspect-ratio:16/10;border-radius:6px}
+.fig .blk{cursor:pointer}
+.fig .blk rect{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.fig .blk:hover rect{fill:var(--accent-soft)}
+.fig .blk.sel rect{stroke:var(--accent);stroke-width:3;fill:var(--accent-soft)}
+.fig .blk text{text-anchor:middle;pointer-events:none}
+.fig .blk text.t1{font-family:var(--f-display);font-size:15px;font-weight:600}
+.fig .wire{fill:none;stroke:var(--ink);stroke-width:2}
+.fig .wire.fb{stroke:var(--accent)}
+.fig .wire.dash{stroke-dasharray:5 4;stroke:var(--muted)}
+.fig .tp{cursor:pointer}
+.fig .tp circle{fill:var(--hl);stroke:var(--ink);stroke-width:1.2}
+.fig .tp.sel circle{fill:var(--ok);stroke-width:2.5}
+.fig .tp text{text-anchor:middle;font-weight:600}
+.verd{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Task Card TC-07 · Syllabus 4.2.3.1.P7 · ATA 24</p>
+  <h1>Static Inverter Test Bench</h1>
+  <p class="lede">A static inverter turns 28 V DC from the battery bus into 115 V, 400 Hz single-phase AC with no moving parts. Follow the signal through each stage on the oscilloscope, run the functional test and find an injected fault.</p>
+  <div class="badge-row"><span class="tag">B2 Avionics</span><span class="tag">Electrical Fundamental-II</span><span class="tag">3 hrs</span><span class="tag">28 V DC in · 115 V 400 Hz out · 250 VA</span></div>
+</header>
+
+<section class="panel">
+  <div class="phead"><h2>Block diagram</h2><span class="hint">Click a block to read what it does. Click a test point to put the oscilloscope probe there.</span></div>
+  <div class="fig" id="fig"></div>
+  <div class="explain" id="binfo"></div>
+</section>
+
+<div class="grid2">
+  <section class="panel">
+    <div class="phead"><h2>Oscilloscope</h2>
+      <div class="seg" id="sTP"><button data-v="1" aria-pressed="false">TP1</button><button data-v="2" aria-pressed="false">TP2</button><button data-v="3" aria-pressed="false">TP3</button><button data-v="4" aria-pressed="true">TP4</button></div></div>
+    <canvas id="cro" role="img" aria-label="Oscilloscope trace at the selected test point"></canvas>
+    <p class="hint" id="tpd"></p>
+  </section>
+
+  <section class="panel">
+    <div class="phead"><h2>Functional test</h2><span id="st" class="chip n">Off</span></div>
+    <div class="ctrl"><label for="iV">DC input<span>normal bus 28 V</span></label><input type="range" id="iV" min="16" max="32" step="0.5" value="28"><output id="oV"></output></div>
+    <div class="ctrl"><label for="iL">AC load<span>percent of 250 VA</span></label><input type="range" id="iL" min="0" max="130" step="5" value="50"><output id="oL"></output></div>
+    <div class="row"><span class="lab">Inject a fault</span>
+      <div class="seg" id="sFault"><button data-v="none" aria-pressed="true">None</button><button data-v="osc" aria-pressed="false">Oscillator drift</button><button data-v="filt" aria-pressed="false">Filter open</button><button data-v="reg" aria-pressed="false">Regulator failed</button></div></div>
+    <div class="tools"><button class="btn" id="bOn" type="button">Switch on</button><button class="btn ghost" id="bRec" type="button">Record reading</button><button class="btn ghost" id="bMys" type="button">Set a mystery fault</button></div>
+    <div class="tools" id="ans" hidden><span class="hint">Which block has failed?</span><button class="btn ghost sm" data-v="osc" type="button">Oscillator</button><button class="btn ghost sm" data-v="filt" type="button">Output filter</button><button class="btn ghost sm" data-v="reg" type="button">Voltage regulator</button></div>
+    <dl class="reads c4">
+      <div><dt>DC input</dt><dd id="rVi"></dd></div>
+      <div><dt>DC current</dt><dd id="rIi"></dd></div>
+      <div><dt>AC output</dt><dd id="rVo"></dd></div>
+      <div><dt>Frequency</dt><dd id="rF"></dd></div>
+      <div><dt>Output power</dt><dd id="rP"></dd></div>
+      <div><dt>Efficiency</dt><dd id="rEf"></dd></div>
+      <div><dt>Distortion</dt><dd id="rT"></dd></div>
+      <div><dt>Load current</dt><dd id="rIo"></dd></div>
+    </dl>
+    <div class="verd" id="verd"></div>
+    <div class="explain" id="ex"></div>
+    <p class="note">Bench limits used here: 115 V ± 5 V, 400 Hz ± 7 Hz, distortion 5 % or less. On a real unit always use the limits in the component maintenance manual.</p>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="phead"><h2>Test log sheet</h2><button class="btn ghost sm" id="bClr" type="button">Clear log</button></div>
+  <p class="hint">Record at 0, 25, 50, 75 and 100 % load at 28 V, then repeat at 24 V and 30 V input. A serviceable inverter holds voltage and frequency inside limits at every point.</p>
+  <div class="tablewrap"><table class="rec"><thead><tr><th>#</th><th>DC in</th><th>Load</th><th>DC current</th><th>AC out</th><th>Frequency</th><th>Distortion</th><th>Efficiency</th><th>Result</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<section class="panel">
+  <h2>Static and rotary inverters</h2>
+  <div class="cards">
+    <div class="card"><h3>Why aircraft carry one</h3><p>If the AC generators are lost, the battery can still feed essential AC instruments and radios through the static inverter. On aircraft with DC main power it is the normal source of AC.</p></div>
+    <div class="card"><h3>Against a rotary inverter</h3><p>No brushes, bearings or commutator to wear. It is lighter, silent, more efficient and needs almost no servicing. A rotary inverter is a DC motor driving an alternator.</p></div>
+    <div class="card"><h3>Before the test</h3><p>Check cooling-air passages are clear, connectors and bonding are secure, and the DC polarity is correct. Apply load in steps and let readings settle.</p></div>
+  </div>
+</section>
+
+<section class="panel"><h2>Check your understanding</h2><div id="quiz"></div></section>
+</div>
+
+<script>
+const S={on:false,Vin:28,L:.5,fault:'none',myst:false,tp:4,blk:'osc',recs:[],ph:0,msg:''};
+const BL=[
+ {id:'dcin',x:20,y:130,t:['DC input filter','polarity protection'],d:'DC input filter. Takes 28 V DC from the bus, blocks reverse polarity and stops switching noise from the inverter getting back onto the aircraft bus.'},
+ {id:'osc',x:190,y:24,t:['Oscillator','400 Hz reference'],d:'Oscillator. A low-power circuit that generates the 400 Hz timing signal. It alone decides the output frequency.'},
+ {id:'drv',x:380,y:24,t:['Driver','pulse-width control'],d:'Driver. Amplifies the oscillator signal to switch the power transistors, and sets how long each one conducts. The regulator changes this pulse width to control the output voltage.'},
+ {id:'pwr',x:380,y:130,t:['Power stage','switching transistors'],d:'Power stage. Transistors switch the 28 V DC alternately in each direction through the transformer primary, turning DC into a stepped alternating wave.'},
+ {id:'trf',x:560,y:130,t:['Output transformer','step-up'],d:'Output transformer. Steps the low-voltage alternating wave up to 115 V and isolates the AC output from the DC bus. Some units have a 26 V tap as well.'},
+ {id:'fil',x:740,y:130,t:['Output filter','L-C'],d:'Output filter. An inductor and capacitor network that removes the harmonics from the stepped wave and leaves a clean sine wave.'},
+ {id:'reg',x:560,y:240,t:['Voltage regulator','feedback'],d:'Voltage regulator. Senses the AC output and tells the driver to widen or narrow the pulses, so the output stays at 115 V when the DC input or the load changes.'},
+ {id:'prot',x:20,y:240,t:['Protection','cut-out and limit'],d:'Protection. Stops the drive pulses if the DC input falls too low, and limits the output current on overload or overheating.'}
+];
+const TP=[[1,352,54],[2,545,160],[3,725,160],[4,912,160]];
+$('#fig').innerHTML='<svg viewBox="0 0 940 320" role="img" aria-label="Static inverter block diagram"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>'
+ +'<path class="wire" marker-end="url(#ah)" d="M2 160H20"/><path class="wire" marker-end="url(#ah)" d="M170 160H380"/><path class="wire" marker-end="url(#ah)" d="M340 54H380"/><path class="wire" marker-end="url(#ah)" d="M455 84V130"/><path class="wire" marker-end="url(#ah)" d="M530 160H560"/><path class="wire" marker-end="url(#ah)" d="M710 160H740"/><path class="wire" marker-end="url(#ah)" d="M890 160H936"/>'
+ +'<path class="wire fb" marker-end="url(#ahb)" d="M912 160V270H710"/><path class="wire fb" marker-end="url(#ahb)" d="M560 270H362V70H380"/><path class="wire dash" marker-end="url(#ahm)" d="M95 240V190"/>'
+ +'<text x="20" y="118">28 V DC bus</text><text x="936" y="118" text-anchor="end">115 V 400 Hz AC</text><text class="cap" x="372" y="286">feedback</text>'
+ +BL.map(b=>'<g class="blk" data-b="'+b.id+'" tabindex="0" role="button" aria-label="'+b.t[0]+'"><rect x="'+b.x+'" y="'+b.y+'" width="150" height="60" rx="5"/><text class="t1" x="'+(b.x+75)+'" y="'+(b.y+27)+'">'+b.t[0]+'</text><text class="cap" x="'+(b.x+75)+'" y="'+(b.y+45)+'">'+b.t[1]+'</text></g>').join('')
+ +TP.map(t=>'<g class="tp" data-tp="'+t[0]+'" tabindex="0" role="button" aria-label="Test point '+t[0]+'"><circle cx="'+t[1]+'" cy="'+t[2]+'" r="6"/><text x="'+t[1]+'" y="'+(t[2]-13)+'">TP'+t[0]+'</text></g>').join('')+'</svg>';
+function calc(){const L=S.L,fl=S.fault;
+  if(!S.on)return{state:'off',V:0,f:0,thd:0,P:0,Iin:0,eff:0,Io:0};
+  if(S.Vin<18)return{state:'uv',V:0,f:0,thd:0,P:0,Iin:.3,eff:0,Io:0};
+  let V=fl==='reg'?115*S.Vin/28-9*L:(115-1.5*L)*(S.Vin<20?S.Vin/20:1),lim=false;
+  if(L>1.1){V*=1.1/L;lim=true}
+  const P=250*L*(V/115)**2,Pin=P+18+.00064*P*P;
+  return{state:lim?'lim':'run',V,f:fl==='osc'?431:400,thd:fl==='filt'?31:2.5+L,P,Iin:Pin/S.Vin,eff:P/Pin*100,Io:P/V}}
+const lim={V:v=>v>=110&&v<=120,f:f=>f>=393&&f<=407,t:t=>t<=5};
+const cro=$('#cro'),q=p=>p>=1/12&&p<=5/12?1:(p>=7/12&&p<=11/12?-1:0);
+const TPD={1:['Oscillator output',2,'A small square wave at the reference frequency. It is present whenever the unit is powered.'],
+ 2:['Power stage output',10,'The DC bus switched in alternate directions across the transformer primary. Its height is the DC input voltage.'],
+ 3:['Transformer secondary',50,'The same stepped wave after the step-up transformer, before filtering.'],
+ 4:['AC output',50,'After the filter. A serviceable inverter shows a clean sine wave of about 163 V peak, which is 115 V RMS.']};
+function wave(c){const f=c.f||(S.on?(S.fault==='osc'?431:400):0),run=c.state==='run'||c.state==='lim';
+  const A3=c.V/.7797;
+  if(S.tp===1)return{f:S.on?f:0,pk:S.on?5:0,zero:1.5,v:p=>S.on?(p<.5?5:0):0};
+  if(S.tp===2)return{f:run?f:0,pk:run?S.Vin:0,zero:0,v:p=>run?S.Vin*q(p):0};
+  if(S.tp===3)return{f:run?f:0,pk:run?A3:0,zero:0,v:p=>run?A3*q(p):0};
+  const sq=S.fault==='filt';
+  return{f:run?f:0,pk:run?(sq?A3:c.V*Math.SQRT2):0,zero:0,v:p=>run?(sq?A3*q(p):c.V*Math.SQRT2*(Math.sin(TAU*p)+.025*Math.sin(5*TAU*p))):0}}
+function drawCro(c){const {g,w,h}=fit(cro);g.fillStyle='#0b1a12';g.fillRect(0,0,w,h);
+  const mx=10,top=26,bot=10,gw=w-2*mx,gh=h-top-bot,dx=gw/10,dy=gh/8,mid=top+gh/2,wv=wave(c),vdiv=TPD[S.tp][1];
+  g.strokeStyle='rgba(120,200,150,.22)';g.lineWidth=1;
+  for(let i=0;i<=10;i++){g.beginPath();g.moveTo(mx+i*dx,top);g.lineTo(mx+i*dx,top+gh);g.stroke()}
+  for(let i=0;i<=8;i++){g.beginPath();g.moveTo(mx,top+i*dy);g.lineTo(mx+gw,top+i*dy);g.stroke()}
+  g.strokeStyle='rgba(120,200,150,.5)';g.beginPath();g.moveTo(mx,mid);g.lineTo(mx+gw,mid);g.moveTo(mx+gw/2,top);g.lineTo(mx+gw/2,top+gh);g.stroke();
+  g.strokeStyle='#6dff9c';g.lineWidth=2;g.lineJoin='round';g.beginPath();
+  const n=Math.max(200,Math.round(gw));
+  for(let i=0;i<=n;i++){const t=i/n*.005,p=wv.f?((t*wv.f+S.ph)%1+1)%1:0,y=mid+wv.zero*dy-wv.v(p)/vdiv*dy,x=mx+i/n*gw;i?g.lineTo(x,y):g.moveTo(x,y)}
+  g.stroke();
+  g.font='11px "JetBrains Mono",monospace';g.fillStyle='#9fe8b8';g.textBaseline='middle';
+  g.textAlign='left';g.fillText('TP'+S.tp+'  '+vdiv+' V/div  0.5 ms/div',mx,13);
+  g.textAlign='right';g.fillText('Pk '+wv.pk.toFixed(wv.pk<10?1:0)+' V   '+(wv.f?wv.f+' Hz':'no signal'),mx+gw,13)}
+function chip(ok,t){return'<span class="chip '+(ok?'ok':'bad')+'">'+t+(ok?' in limits':' out of limits')+'</span>'}
+function ui(c){$('#oV').textContent=S.Vin.toFixed(1)+' V';$('#oL').textContent=Math.round(S.L*100)+' %';
+  const run=c.state==='run'||c.state==='lim';
+  $('#rVi').textContent=S.Vin.toFixed(1)+' V';$('#rIi').textContent=c.Iin.toFixed(1)+' A';$('#rVo').textContent=c.V.toFixed(1)+' V';
+  $('#rF').textContent=run?c.f+' Hz':'–';$('#rP').textContent=c.P.toFixed(0)+' W';$('#rEf').textContent=run&&c.P>0?c.eff.toFixed(0)+' %':'–';
+  $('#rT').textContent=run?c.thd.toFixed(1)+' %':'–';$('#rIo').textContent=c.Io.toFixed(2)+' A';
+  $('#verd').innerHTML=run?chip(lim.V(c.V),'Voltage')+chip(lim.f(c.f),'Frequency')+chip(lim.t(c.thd),'Distortion'):'';
+  const st=$('#st'),ex=$('#ex');let cl='ok',lab='Running',cls='explain',t;
+  if(c.state==='off'){cl='n';lab='Off';t='The inverter is off. Set the DC input, then switch on.'}
+  else if(c.state==='uv'){cl='bad';lab='Under-voltage cut-out';cls='explain bad';t='DC input is below 18 V. The protection circuit has stopped the drive pulses, so there is no AC output. The oscillator at TP1 is still running.'}
+  else{
+    if(c.state==='lim'){cl='mid';lab='Current limiting'}
+    if(S.myst)t='A fault is hidden in one block. Compare the readings with the limits, look at each test point, vary the DC input, then choose the block that has failed.';
+    else t={none:S.Vin<20?'DC input is below the regulating range. The pulse width is already at maximum, so the output voltage falls with the input.':'Serviceable unit. The regulator holds 115 V as you change the DC input and the load. The DC current rises with load: at full load the inverter draws about 11 A from the bus.',
+      osc:'Oscillator drift. The frequency is 431 Hz, outside 400 ± 7 Hz. Voltage is still regulated and the waveform is clean, so only the timing circuit is at fault.',
+      filt:'Output filter open. The harmonics are no longer removed, so TP4 shows the same stepped wave as TP3 and distortion is about 31 %.',
+      reg:'Regulator failed. The pulse width no longer corrects the output, so the AC voltage follows the DC input and sags with load. Move the DC input slider and watch it.'}[S.fault];
+    if(c.state==='lim')t+=' Load is above 110 %: the protection is folding the output voltage back to limit the current.';
+    if(S.msg)t=S.msg+' '+t}
+  st.className='chip '+cl;st.textContent=lab;ex.className=cls;ex.textContent=t;
+  $('#tpd').textContent='TP'+S.tp+' · '+TPD[S.tp][0]+'. '+TPD[S.tp][2]}
+function sel(){$$('#fig .blk').forEach(e=>e.classList.toggle('sel',e.dataset.b===S.blk));$$('#fig .tp').forEach(e=>e.classList.toggle('sel',+e.dataset.tp===S.tp));
+  $('#binfo').textContent=BL.find(b=>b.id===S.blk).d;setSeg($('#sTP'),S.tp)}
+function table(){$('#tb').innerHTML=S.recs.length?S.recs.map((r,i)=>'<tr><td class="n">'+(i+1)+'</td><td>'+r.Vin.toFixed(1)+' V</td><td>'+r.L+' %</td><td>'+r.Iin.toFixed(1)+' A</td><td>'+r.V.toFixed(1)+' V</td><td>'+r.f+' Hz</td><td>'+r.thd.toFixed(1)+' %</td><td>'+r.eff.toFixed(0)+' %</td><td><span class="chip '+(r.ok?'ok':'bad')+'">'+(r.ok?'Pass':'Fail')+'</span></td></tr>').join(''):'<tr><td class="empty" colspan="9">No readings yet.</td></tr>'}
+function faultUi(){const fs=$('#sFault');fs.querySelectorAll('button').forEach(b=>b.disabled=S.myst);setSeg(fs,S.myst?'':S.fault);$('#ans').hidden=!S.myst;$('#bMys').textContent=S.myst?'Cancel mystery fault':'Set a mystery fault'}
+function pickAct(e){const b=e.target.closest('.blk'),t=e.target.closest('.tp');if(t){S.tp=+t.dataset.tp;sel()}else if(b){S.blk=b.dataset.b;sel()}}
+$('#fig').addEventListener('click',pickAct);
+$('#fig').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickAct(e)}});
+seg($('#sTP'),v=>{S.tp=+v;sel()});
+seg($('#sFault'),v=>{S.fault=v;S.msg=''});
+$('#iV').addEventListener('input',e=>S.Vin=+e.target.value);$('#iL').addEventListener('input',e=>S.L=e.target.value/100);
+$('#bOn').onclick=()=>{S.on=!S.on;$('#bOn').textContent=S.on?'Switch off':'Switch on'};
+$('#bMys').onclick=()=>{S.msg='';if(S.myst){S.myst=false;S.fault='none'}else{S.myst=true;S.fault=['osc','filt','reg'][Math.floor(Math.random()*3)];if(!S.on){S.on=true;$('#bOn').textContent='Switch off'}}faultUi()};
+$('#ans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v===S.fault){S.myst=false;S.msg='Correct.';faultUi()}
+  else S.msg='Not that block. Check which reading is out of limits, compare TP3 with TP4 and see whether the output follows the DC input.'});
+$('#bRec').onclick=()=>{const c=calc();if(c.state==='off'){S.msg='';$('#ex').textContent='Switch the inverter on before recording.';return}
+  const run=c.state!=='uv';S.recs.push({Vin:S.Vin,L:Math.round(S.L*100),Iin:c.Iin,V:c.V,f:c.f,thd:c.thd,eff:c.eff,ok:run&&lim.V(c.V)&&lim.f(c.f)&&lim.t(c.thd)});table()};
+$('#bClr').onclick=()=>{S.recs=[];table()};
+quiz($('#quiz'),[
+ {q:'An aircraft static inverter converts:',o:['115 V AC to 28 V DC','28 V DC to 115 V 400 Hz AC','28 V DC to 14 V DC','115 V 400 Hz to 115 V 50 Hz'],a:1,why:'It makes AC from the DC bus. Turning AC into DC is the job of a transformer rectifier unit.'},
+ {q:'Which block decides the output frequency?',o:['Output filter','Output transformer','Oscillator','Voltage regulator'],a:2,why:'The power transistors switch at the rate set by the oscillator, so the output frequency equals the oscillator frequency.'},
+ {q:'Which block turns the stepped wave into a sine wave?',o:['Output filter','Driver','DC input filter','Protection circuit'],a:0,why:'The L-C output filter removes the harmonics and passes the 400 Hz fundamental.'},
+ {q:'Compared with a rotary inverter, a static inverter:',o:['Has brushes that need regular replacement','Is heavier and noisier','Has no moving parts, so it needs less maintenance','Cannot be regulated'],a:2,why:'It uses solid-state switching instead of a motor driving an alternator, so nothing wears mechanically.'},
+ {q:'How is the output held at 115 V when the DC input changes?',o:['By changing the oscillator frequency','By feedback that changes the pulse width','By switching transformer taps by hand','By a ballast resistor'],a:1,why:'The regulator senses the output and adjusts the conduction time of the power transistors.'}
+]);
+sel();table();faultUi();
+loop(dt=>{const c=calc();drawCro(c);ui(c)});
+</script>
+
+</body></html>

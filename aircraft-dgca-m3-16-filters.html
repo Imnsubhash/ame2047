@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 3.16: Filters | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 3.16: Filters</h1>
+  <p>DGCA AME Module 3 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m3-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=3" style="color:#fff">Module 3</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 50 old DGCA questions on Filters, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "3.16-1", "name": "Low-pass & high-pass filters", "car": "CAR 66-3.16", "qs": [{"q": "A high pass filter has", "o": ["high impedance to low frequency, low impedance to high frequency", "high impedance to high frequency, low impedance to low frequency", "high impedance to both high and low frequency"], "a": 0, "l": "L1", "e": "A high-pass filter offers high impedance to low frequencies (blocking them) and low impedance to high frequencies (passing them)."}, {"q": "A high pass filter will?", "o": ["allow frequencies above a certain value to pass", "allow frequencies below a certain value to pass", "allow frequencies within a range to pass"], "a": 0, "l": "L1", "e": "A high-pass filter passes frequencies above its cut-off frequency."}, {"q": "A transformer with an isolated secondary winding is a high pass filter for pulsating DC primary current because", "o": ["the steady primary current has no magnetic field", "the secondary voltage is maximum for steady DC in the primary", "only variations in primary current can induce secondary voltage"], "a": 2, "l": "L1", "e": "Only a changing primary current produces a changing flux, which induces a secondary voltage. Steady DC gives no output, so the transformer passes only the varying (AC) part."}, {"q": "An high pass filter", "o": ["Attenuates the frequency lower than cut off frequency", "Passes the unwanted frequency", "Passes the high frequency", "both 1 & 3"], "a": 3, "l": "L1", "e": "A high-pass filter attenuates frequencies below the cut-off (statement 1) and passes high frequencies (statement 3)."}, {"q": "In a high pass filter the", "o": ["capacitance must be in series with the load, with shunt R or L across the line", "inductance must be in series with the load, with shunt R or C across the line", "resistance must be in series with the load, with shunt L or C across the line"], "a": 0, "l": "L1", "e": "A series capacitor passes high frequencies but blocks low ones, and a shunt L (or R) diverts low frequencies, which gives a high-pass action."}, {"q": "The stop band of a high pass filter will extend from", "o": ["ƒ c/o (cut off) up to an infinitely high frequency", "zero frequency up to ƒ c/o", "zero frequency to an infinitely high frequency c/o"], "a": 1, "l": "L1", "e": "A high-pass filter blocks low frequencies, so its stop band runs from zero frequency up to the cut-off."}, {"q": "What do the high pass filters generally comprise of?", "o": ["Capacitive series arm", "Capacitive shunt arm", "Both 1 & 4", "Inductive shunt arm"], "a": 2, "l": "L1", "e": "A high-pass filter uses a capacitor in the series arm (blocks low frequencies) and an inductor in the shunt arm (shorts low frequencies away). So 1 and 4."}, {"q": "What does a high pass filter do? Pass", "o": ["frequencies above a certain level", "frequencies below a certain level", "a band of frequencies"], "a": 0, "l": "L1", "e": "A high-pass filter passes the frequencies above a certain level (its cut-off frequency)."}, {"q": "Which is a high-pass filter?", "o": ["L type with series L and shunt C", "L type with series C and shunt L", "Π type with series C and L"], "a": 1, "l": "L1", "e": "An L-type high-pass filter has a series capacitor (passes high frequencies) and a shunt inductor (bypasses low frequencies)."}, {"q": "A low pass filter can be", "o": ["an L type with series C and shunt L", "an L type with series L and C shunt", "a T type with series C and shunt L"], "a": 1, "l": "L1", "e": "A low-pass L-section has a series inductor (blocks high frequencies) and a shunt capacitor (shorts high frequencies)."}, {"q": "An Band pass filter", "o": ["Combination of High cut and low cut filter", "Combination of High pass and high cut", "Combination of low pass and low cut", "AOA"], "a": 0, "l": "L1", "e": "A band-pass filter combines a high-cut (low-pass) and a low-cut (high-pass) filter, passing only the band in between."}, {"q": "An inductive Low pass filter", "o": ["Blocks the unwanted frequency", "Short out the unwanted frequency", "allows all frequency to pass", "both 2 & 3"], "a": 0, "l": "L1", "e": "The series inductor's reactance rises with frequency, so it blocks the unwanted high frequencies from the load."}, {"q": "An inductive Low pass filter uses", "o": ["Inductor in series with load", "resistance in series with load", "capacitor in parallel", "both 2 & 3"], "a": 0, "l": "L1", "e": "An inductive low-pass filter has the inductor in series with the load, blocking high frequencies."}, {"q": "In a Low Pass filter", "o": ["Capacitor is placed in parallel and inductor is in series with the load", "Capacitor is placed in series with load and inductor is in parallel to load", "Both Capacitor and inductor is in parallel to load", "Both 1 & 3"], "a": 0, "l": "L1", "e": "In a low-pass filter the inductor is in series (blocks high frequencies) and the capacitor is in parallel with the load (shorts high frequencies)."}, {"q": "In a Low pass filter (Mark the correct statement)", "o": ["Passes high frequency to output load", "Passes low frequency to output", "Passes only Steady DC", "1 & 3"], "a": 1, "l": "L1", "e": "A low-pass filter passes low frequencies (including DC) to the output and attenuates high frequencies."}, {"q": "(Mark the correct statement) for Low cut filter", "o": ["Known as high pass filter", "Known as Low pass filter", "Attenuates the low frequency", "both 1 & 3"], "a": 3, "l": "L1", "e": "A low-cut filter attenuates low frequencies, so it is the same as a high-pass filter. Statements 1 and 3 are both correct."}, {"q": "The bandwidth in a ---------- filter equals the critical frequencies", "o": ["Low pass", "High pass", "Band pass", "Band stop"], "a": 2, "l": "L1", "e": "In a band-pass filter the bandwidth is the difference between its two critical (cut-off) frequencies."}, {"q": "Which of the following is a low pass filter?", "o": ["L type with series ‘C’ and shunt ‘L’", "L type with series ‘L’ and shunt ‘C’", "T type with series ‘C’ and shunt ‘L’"], "a": 1, "l": "L1", "e": "A series L opposes high frequencies and a shunt C bypasses high frequencies, so only low frequencies reach the load."}, {"q": "In a certain low-pass filter, fc = 3.5 kHz. Its passband is", "o": ["1.7 kHz", "0 Hz to 3.5 KHz", "0 Hz", "3.5 kHz"], "a": 1, "l": "L1", "e": "A low-pass filter passes from 0 Hz up to its cut-off frequency, so the pass band is 0 to 3.5 kHz."}, {"q": "The maximum output voltage of a certain low-pass filter is 15 V. The output voltage at the critical frequency is", "o": ["15 Volts", "21.21 Volts", "10.60 Volts", "0 Volts"], "a": 2, "l": "L2", "e": "At the critical (cut-off) frequency the output is 70.7% of maximum: 0.707 × 15 ≈ 10.6 V."}]}, {"id": "3.16-2", "name": "Band-pass & band-stop (notch) filters", "car": "CAR 66-3.16", "qs": [{"q": "Band stop filter", "o": ["attenuates frequencies in a specified narrow band", "stops frequencies in a narrow band", "pass all frequencies in that band"], "a": 0, "l": "L1", "e": "A band-stop filter attenuates frequencies within a specified (usually narrow) band and passes all others."}, {"q": "For Band stop filter (Mark the correct statement)", "o": ["Known as Band reject", "Notch filter", "Both 1 & 2", "NOA"], "a": 2, "l": "L1", "e": "A band-stop filter is also called a band-reject filter or, when the band is narrow, a notch filter."}, {"q": "In a certain parallel resonant band-pass filter, the resonant frequency is 14 kHz. If the bandwidth is 4 kHz, the lower frequency", "o": ["10 KHz", "7 KHz", "12 KHz", "Can not be determined"], "a": 2, "l": "L2", "e": "The pass band is centred on resonance, so the lower frequency is about 14 - 4/2 = 12 kHz (and the upper about 16 kHz)."}, {"q": "In a series resonant band-pass filter, a lower value of Q results in", "o": ["higher resonant frequency", "a smaller bandwidth", "a higher impedance", "a larger bandwidth"], "a": 3, "l": "L1", "e": "Bandwidth = fr ÷ Q, so a lower Q gives a larger bandwidth."}, {"q": "In band elimination filter, the frequency of resonance of individual arms is geometric ________", "o": ["Mean of two cut-off frequencies", "Difference of two cut-off frequencies", "Product of two cut-off frequencies", "Division of two cut-off frequencies"], "a": 0, "l": "L1", "e": "The resonant frequency of each arm is the geometric mean of the two cut-off frequencies: f0 = √(f1 × f2)."}, {"q": "The Notch filter", "o": ["passes all frequencies above set range", "Passes all frequencies below set range", "both 1 & 2", "Uses wide band for blocking"], "a": 2, "l": "L1", "e": "A notch filter rejects a narrow band and passes all frequencies above and below it."}, {"q": "The Notch filter is a", "o": ["Known as Band reject", "Have narrow stop band range", "Have wide band limiter range", "Both 1 & 2"], "a": 3, "l": "L1", "e": "A notch filter is a band-reject filter with a narrow stop band. Statements 1 and 2 are correct."}]}, {"id": "3.16-3", "name": "Filter components, active/passive & ripple", "car": "CAR 66-3.16", "qs": [{"q": "What is an ideal value of attenuation for the frequencies in pass band especially for a cascade configuration?", "o": ["Zero", "Unity", "Infinity", "Unpredictable"], "a": 0, "l": "L1", "e": "Ideally a filter should not attenuate signals in its pass band at all, so the ideal attenuation there is zero."}, {"q": "Which type filter is used for passing particular band of frequency", "o": ["Band pass", "Band reject", "either 1 or 2", "Band stop"], "a": 0, "l": "L1", "e": "A band-pass filter passes a particular band of frequencies."}, {"q": "A band stop filter", "o": ["stops a narrow range of frequencies", "stops frequencies either side of a narrow range", "attenuates frequencies either side of a narrow range"], "a": 0, "l": "L1", "e": "A band-stop filter stops (attenuates) a narrow range of frequencies and passes those either side."}, {"q": "A filter tuned to a centre frequency can be used as a", "o": ["Bypass filter", "standby filter", "band-pass filter"], "a": 2, "l": "L1", "e": "A filter tuned to a centre frequency passes a band around that frequency, which makes it a band-pass filter."}, {"q": "A filter with a small bandwidth has", "o": ["a high value of Q", "a low value of Q", "a Q of zero"], "a": 0, "l": "L1", "e": "Bandwidth = fr ÷ Q, so a small bandwidth means a high Q."}, {"q": "An electrical filter is a", "o": ["Phase-selective circuit", "Frequency-selective circuit", "Filter-selective circuit", "None of the mentioned"], "a": 1, "l": "L1", "e": "A filter is a frequency-selective circuit: it passes some frequencies and blocks others."}, {"q": "An ideal filter circuit", "o": ["is a purely resistive network giving minimum phase shift", "will pass at least one range of frequencies without attenuation", "will completely block at least two ranges of frequency"], "a": 1, "l": "L1", "e": "By definition, an ideal filter passes its pass band with no attenuation (and fully blocks its stop band)."}, {"q": "At a certain frequency, the output voltage of a filter is 6 V and the input is 12 V. The voltage ratio in decibels is", "o": ["12.04 dB", "6.02 dB", "–12.04 dB", "-6.02 dB"], "a": 3, "l": "L2", "e": "Voltage ratio in dB = 20 log(Vout/Vin) = 20 log(6/12) = 20 × (-0.301) = -6.02 dB."}, {"q": "By increasing value of filter capacitor or load resistance, ripple factor can be", "o": ["Increased", "lowered", "infinite", "zero"], "a": 1, "l": "L1", "e": "A larger filter capacitor or load resistance gives a longer discharge time constant, so the ripple factor is lowered."}, {"q": "Ideal response of filter takes place in", "o": ["Pass band and stop band frequency", "Stop band frequency", "Pass band frequency", "None of the mentioned"], "a": 0, "l": "L1", "e": "An ideal filter has a perfectly flat response in the pass band and complete rejection in the stop band, so the ideal response covers both."}, {"q": "In a filter for DC output, (Mark the correct statement)", "o": ["Capacitor is placed in parallel and inductor is in series with the load", "Capacitor is placed in series with load and inductor is in parallel to load", "Both Capacitor and inductor is in parallel to load", "Both 1 & 3"], "a": 0, "l": "L1", "e": "For smooth DC the inductor is in series (opposes ripple current) and the capacitor is in parallel with the load (bypasses ripple)."}, {"q": "Filters are classified as", "o": ["Analog or digital", "Passive or active", "Audio or radio frequency", "All of the mentioned"], "a": 3, "l": "L1", "e": "Filters can be classified as analog or digital, passive or active, and audio or radio frequency, so all of these."}, {"q": "Find out the incorrect statement about active and passive filters.", "o": ["Gain is not attenuated in active filter", "Passive filters are less expensive", "Active filter does not cause loading of source", "Passive filters are difficult to tune or adjust"], "a": 1, "l": "L1", "e": "Passive filters are not cheaper: they need inductors, which are bulky and expensive, so active RC filters are usually less expensive. The other statements are true."}, {"q": "The problem of passive filters is overcome by using", "o": ["Analog filter", "Active filter", "LC filter", "A combination of analog and digital filters"], "a": 1, "l": "L1", "e": "Active filters (op-amp with R and C) avoid bulky inductors, give gain and do not load the source, overcoming the problems of passive filters."}, {"q": "A filter tuned to a centre frequency can be used as a", "o": ["by-pass filter", "high pass filter", "band-pass filter"], "a": 2, "l": "L1", "e": "A filter tuned to a centre frequency passes a band around that frequency, which makes it a band-pass filter."}, {"q": "Load regulation means that output voltage is constant over range of", "o": ["load current", "dark current", "output voltage", "input voltage"], "a": 0, "l": "L1", "e": "Load regulation means the output voltage stays constant over the range of load current."}, {"q": "A -------------- Filter rejects all frequencies within the specified and passes all those outside this band is a", "o": ["Low pass", "High pass", "Band pass", "Band stop"], "a": 3, "l": "L1", "e": "A band-stop filter rejects frequencies inside a band and passes those outside it."}, {"q": "A ________ filter significantly attenuates all frequencies below fc and passes all frequencies above fc (Cutoff Frequencies)", "o": ["Low pass", "High pass", "Band pass", "Band stop"], "a": 1, "l": "L1", "e": "A high-pass filter attenuates frequencies below fc and passes those above it."}, {"q": "What are the most commonly used active filters?", "o": ["All of the mentioned", "Low pass and High pass filters", "Band pass and Band reject filters", "All-pass filters"], "a": 1, "l": "L1", "e": "Low-pass and high-pass are the most commonly used active filters."}, {"q": "Which filter is used to pass Low Frequency & Attenuates High frequency", "o": ["High Pass", "Low pass", "Band pass", "Band reject"], "a": 1, "l": "L1", "e": "A low-pass filter passes low frequencies and attenuates high ones."}, {"q": "A filter in which capacitor connected from rectifier output to ground is called", "o": ["resistor input filter", "resistor output filter", "capacitor output filter", "capacitor input filter"], "a": 3, "l": "L1", "e": "When a capacitor is connected straight across the rectifier output to ground, it is a capacitor-input filter."}, {"q": "This is a diagram of a", "o": ["Light Dependant Resistor", "Logarithmic Differential Resistor", "Laser Diode Rectifier"], "a": 0, "l": "L1", "e": "This is the light-dependent resistor (LDR), whose resistance falls as light increases."}, {"q": "What does a rectifier do?", "o": ["Changes direct current into alternating current", "Changes alternating current into direct current", "Reduces voltage"], "a": 1, "l": "L1", "e": "A rectifier converts alternating current into direct current."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m3-16";
+const QUIZ_TITLE = "DGCA Questions 3.16: Filters";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m3_16_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m3_16_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,661 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head><body>
+<title>DC Generator Workshop TC-04</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: workshop bench. Working principle on top, strip-down IPL figure in the middle, inspection tools and record below. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --panel-2:#f3f6f9; --ink:#15202b; --muted:#56626f; --line:#ccd4dc;
+  --accent:#1d4f91; --accent-soft:#dfe8f5; --on-accent:#ffffff; --hl:#e0a100;
+  --ok:#1d7f46; --ok-soft:#dff2e6; --mid:#a8670f; --mid-soft:#fbefd9; --bad:#b8322a; --bad-soft:#fbe6e3;
+  --steel:#9aa5b0; --steel-d:#5f6b77; --copper:#c46a2b; --copper-2:#a4561f; --carbon:#34363c; --alu:#cdd4db; --mica:#d9b45a; --flux:#3b7dd8; --brass:#c9a227;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --copper-2:#b8662c; --carbon:#202226; --alu:#8b97a3; --mica:#d8b55e; --flux:#6aa6ff; --brass:#d8b23a;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --copper-2:#b8662c; --carbon:#202226; --alu:#8b97a3; --mica:#d8b55e; --flux:#6aa6ff; --brass:#d8b23a;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.15rem;font-weight:600;letter-spacing:.02em}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:66ch;color:var(--muted);margin:6px 0 0}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.gridIPL{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:960px){.grid2,.gridIPL,.grid4{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted)}
+.note{font-size:.78rem;color:var(--muted);font-style:italic;margin:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:.74rem;padding:6px 10px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+canvas{display:block;width:100%;max-width:100%}
+#xs{aspect-ratio:1/1;max-width:460px;margin:0 auto}
+#wave{aspect-ratio:16/7}
+.ctrl{display:grid;grid-template-columns:120px minmax(0,1fr) 84px;align-items:center;gap:12px}
+.ctrl label{font-family:var(--f-display);font-weight:600;font-size:1.02rem}
+.ctrl label span{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+.ctrl output{font-family:var(--f-mono);font-size:.9rem;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:480px){.ctrl{grid-template-columns:90px minmax(0,1fr) 72px;gap:8px}}
+.reads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0}
+.reads div{background:var(--panel);padding:8px 10px;min-width:0}
+.reads dt{font-family:var(--f-mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.reads dd{margin:2px 0 0;font-family:var(--f-mono);font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:520px){.reads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.explain{background:var(--accent-soft);border-radius:6px;padding:12px 14px;font-size:.93rem}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.n{background:var(--panel-2);color:var(--muted)}
+
+/* IPL figure */
+.fig{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:640px;height:auto}
+.fig .part{cursor:pointer}
+.fig .part:hover>*:not(.bal){filter:brightness(1.12)}
+.fig .mv{transition:transform .9s cubic-bezier(.6,.05,.25,1),opacity .9s}
+.fig .sel>*:not(.bal){stroke:var(--accent);stroke-width:3}
+.fig .hl>*:not(.bal){stroke:var(--hl);stroke-width:3;animation:pulse 1.1s ease-in-out infinite}
+.fig .good>*:not(.bal){stroke:var(--ok);stroke-width:3.5}
+.fig .badc>*:not(.bal){stroke:var(--bad);stroke-width:3.5}
+@keyframes pulse{50%{stroke-opacity:.25}}
+.fig .bal circle{fill:var(--panel);stroke:var(--ink);stroke-width:1.3}
+.fig .bal text{font-family:var(--f-mono);font-size:11px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.fig.nobal .bal{display:none}
+.fig .marks{opacity:0;transition:opacity .6s}
+.fig .marks.on{opacity:1}
+.fig text.cap{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.stepper{display:grid;gap:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.stepper .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stepper .num{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.stepper p{margin:0;font-weight:500}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots span{width:18px;height:5px;border-radius:3px;background:var(--line)}
+.dots span.on{background:var(--accent)}
+.info{display:grid;gap:10px}
+.info .nm{font-family:var(--f-display);font-size:1.6rem;font-weight:700;line-height:1.05}
+.info dl{margin:0;display:grid;gap:8px}
+.info dt{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.info dd{margin:0;font-size:.94rem}
+.findbox{border:1px dashed var(--accent);border-radius:6px;padding:12px;background:var(--accent-soft)}
+.findbox .prompt{font-family:var(--f-display);font-size:1.4rem;font-weight:700}
+.ipl-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;font-size:.84rem}
+.ipl-list li{display:flex;gap:8px;cursor:pointer;padding:2px 4px;border-radius:4px}
+.ipl-list li:hover{background:var(--panel-2)}
+.ipl-list b{font-family:var(--f-mono);font-size:.78rem;min-width:22px;color:var(--muted)}
+
+/* inspection tools */
+.tool svg{display:block;width:100%;max-width:100%;height:auto}
+.dmm{font-family:var(--f-mono);font-size:1.6rem;font-weight:600;background:#1e2a24;color:#b8f5c8;border-radius:6px;padding:8px 14px;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.verdict{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.conds{display:flex;flex-wrap:wrap;gap:6px}
+.conds button,.opts button{font:inherit;font-size:.85rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer}
+.conds button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.bb path{cursor:pointer}
+
+/* record table */
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:6px;max-height:520px}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-family:var(--f-mono);font-weight:600;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
+td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{font-family:var(--f-mono);color:var(--muted)}
+.sus{display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.sus button{font-family:var(--f-mono);font-size:.7rem;padding:4px 8px;border:0;background:var(--panel-2);color:var(--muted);cursor:pointer}
+.sus button.s[aria-pressed="true"]{background:var(--ok);color:var(--panel)}
+.sus button.u[aria-pressed="true"]{background:var(--bad);color:var(--panel)}
+
+.q{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0;padding-bottom:0}
+.q p{margin:0;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.fb{font-size:.84rem;color:var(--muted);margin:0}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.safety{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 6px 6px 0;padding:12px 16px}
+.safety h3{color:var(--bad);margin-bottom:6px}
+.safety ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.92rem}
+@media (prefers-reduced-motion: reduce){.fig .mv{transition:none}.fig .hl>*{animation:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Task Card TC-04 · 4.2.3.1P Electrical Fundamental-II</div>
+    <h1>DC Generator Workshop</h1>
+    <p class="lede">See how a DC generator turns rotation into direct current, then strip one down part by part as the task card procedure describes. Click any part for its material, function and what to inspect, and practise the brush, commutator and insulation checks.</p>
+    <div class="badge-row"><span class="tag">Aircraft type 28 V DC</span><span class="tag">16 identified parts</span><span class="tag">Procedure steps 1–10</span></div>
+  </header>
+
+  <!-- working principle -->
+  <section class="grid2">
+    <div class="panel">
+      <div class="phead"><h2>Inside the generator</h2><span class="hint">Cross-section, shown in slow motion</span></div>
+      <canvas id="xs" aria-label="Animated cross-section of a two-pole DC generator with armature, field poles, interpoles, commutator and brushes"></canvas>
+      <div class="legend"><span><i style="background:var(--flux)"></i>Magnetic flux N → S</span><span><i style="background:var(--hl)"></i>Coil being followed</span><span>⊙ EMF out of page · ⊗ into page</span></div>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Output at the brushes</h2>
+        <div class="tools"><button class="btn ghost" id="play">Pause</button></div>
+      </div>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Collector type"><button id="mC" aria-pressed="true">Commutator</button><button id="mS" aria-pressed="false">Slip rings</button></div>
+        <div class="seg" role="group" aria-label="Number of armature coils" id="coilSeg"><button data-n="1" aria-pressed="true">1 coil</button><button data-n="2" aria-pressed="false">2 coils</button><button data-n="4" aria-pressed="false">4 coils</button></div>
+      </div>
+      <div class="ctrl"><label for="sN">Speed<span>drive rpm</span></label><input type="range" id="sN" min="0" max="12000" step="100" value="8000"><output id="oN"></output></div>
+      <div class="ctrl"><label for="sI">Field current<span>% of rated</span></label><input type="range" id="sI" min="0" max="100" value="80"><output id="oI"></output></div>
+      <canvas id="wave" aria-label="Waveform of coil EMF and output voltage"></canvas>
+      <div class="legend"><span><i style="background:var(--muted)"></i>EMF inside one armature coil (always AC)</span><span><i style="background:var(--accent)"></i>Voltage at the brushes</span></div>
+      <dl class="reads"><div><dt>Peak EMF</dt><dd id="rPk">–</dd></div><div><dt>DC voltmeter</dt><dd id="rAv">–</dd></div><div><dt>Ripple</dt><dd id="rRp">–</dd></div><div><dt>Output</dt><dd id="rTy">–</dd></div></dl>
+      <div class="explain" id="xExplain"></div>
+    </div>
+  </section>
+
+  <!-- IPL / strip-down -->
+  <section class="gridIPL">
+    <div class="panel">
+      <div class="phead"><h2>Strip-down: illustrated parts figure</h2>
+        <div class="tools">
+          <div class="seg" role="group" aria-label="Mode"><button id="modeE" aria-pressed="true">Explore</button><button id="modeF" aria-pressed="false">Find the part</button></div>
+          <div class="seg"><button id="balBtn" aria-pressed="true">Item numbers</button></div>
+        </div>
+      </div>
+      <div class="fig" id="fig">
+<svg viewBox="-200 0 960 360" role="img" aria-label="Longitudinal section of a DC generator">
+  <defs>
+    <pattern id="lam" width="6" height="10" patternUnits="userSpaceOnUse"><rect width="6" height="10" fill="var(--steel)"/><line x1="0" y1="0" x2="0" y2="10" stroke="var(--steel-d)" stroke-width="1"/></pattern>
+    <pattern id="wind" width="10" height="5" patternUnits="userSpaceOnUse"><rect width="10" height="5" fill="var(--copper)"/><line x1="0" y1="4.5" x2="10" y2="4.5" stroke="var(--copper-2)" stroke-width="1"/></pattern>
+    <pattern id="bars" width="10" height="7" patternUnits="userSpaceOnUse"><rect width="10" height="7" fill="var(--copper)"/><rect y="5.5" width="10" height="1.5" fill="var(--mica)"/></pattern>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--alu)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--steel-d)" stroke-width="1"/></pattern>
+  </defs>
+  <line x1="-200" y1="180" x2="760" y2="180" stroke="var(--line)" stroke-dasharray="10 4 2 4"/>
+  <text class="cap" x="-190" y="350">DRIVE END ◀</text><text class="cap" x="690" y="350">▶ COMM. END</text>
+
+  <!-- static: yoke, poles, field, holders, brushes, band, CE frame, terminal, plate, bolts -->
+  <g class="part" data-part="yoke"><rect x="162" y="70" width="398" height="22" fill="var(--steel)" stroke="var(--ink)" stroke-width=".8"/><rect x="162" y="268" width="398" height="22" fill="var(--steel)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(205 81)"><circle r="11"/><text>1</text></g></g>
+  <g class="part" data-part="pole"><rect x="262" y="92" width="116" height="30" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><rect x="246" y="122" width="148" height="9" fill="var(--steel-d)" stroke="var(--ink)" stroke-width=".8"/><rect x="262" y="238" width="116" height="30" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><rect x="246" y="229" width="148" height="9" fill="var(--steel-d)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(320 107)"><circle r="11"/><text>2</text></g></g>
+  <g class="part" data-part="field"><rect x="232" y="94" width="30" height="26" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".8"/><rect x="378" y="94" width="30" height="26" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".8"/><rect x="232" y="240" width="30" height="26" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".8"/><rect x="378" y="240" width="30" height="26" rx="3" fill="url(#wind)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(247 107)"><circle r="11"/><text>3</text></g></g>
+  <g class="part" data-part="holder"><path d="M486 100 V150 M520 100 V150 M486 100 H520" fill="none" stroke="var(--steel-d)" stroke-width="3"/><path d="M486 260 V210 M520 260 V210 M486 260 H520" fill="none" stroke="var(--steel-d)" stroke-width="3"/><g class="bal" transform="translate(533 104)"><circle r="11"/><text>8</text></g></g>
+  <g class="part mv" data-part="brush" id="brushT"><path d="M492 104 l6 4 l-6 4 l6 4 l-6 4" fill="none" stroke="var(--steel-d)" stroke-width="1.6"/><rect x="491" y="124" width="24" height="26" fill="var(--carbon)" stroke="var(--ink)" stroke-width=".8"/><path d="M515 128 q14 -4 10 -20" fill="none" stroke="var(--copper)" stroke-width="1.5"/><g class="bal" transform="translate(503 137)"><circle r="11"/><text>7</text></g></g>
+  <g class="part mv" data-part="brush" id="brushB"><rect x="491" y="210" width="24" height="26" fill="var(--carbon)" stroke="var(--ink)" stroke-width=".8"/><path d="M492 256 l6 -4 l-6 -4 l6 -4 l-6 -4" fill="none" stroke="var(--steel-d)" stroke-width="1.6"/></g>
+  <g class="part mv" data-part="band" id="bandT"><rect x="468" y="62" width="74" height="36" rx="3" fill="url(#hatch)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(455 72)"><circle r="11"/><text>9</text></g></g>
+  <g class="part mv" data-part="band" id="bandB"><rect x="468" y="262" width="74" height="36" rx="3" fill="url(#hatch)" stroke="var(--ink)" stroke-width=".8"/></g>
+  <g class="part" data-part="cef"><rect x="560" y="78" width="40" height="204" fill="var(--alu)" stroke="var(--ink)" stroke-width=".8"/><rect x="600" y="148" width="16" height="64" rx="3" fill="var(--alu)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(580 250)"><circle r="11"/><text>11</text></g></g>
+  <g class="part" data-part="term"><rect x="300" y="36" width="76" height="34" rx="3" fill="var(--carbon)" stroke="var(--ink)" stroke-width=".8"/><circle cx="316" cy="53" r="6" fill="var(--brass)"/><circle cx="338" cy="53" r="6" fill="var(--brass)"/><circle cx="360" cy="53" r="6" fill="var(--brass)"/><text x="316" y="31" class="cap" text-anchor="middle">A</text><text x="338" y="31" class="cap" text-anchor="middle">F</text><text x="360" y="31" class="cap" text-anchor="middle">E</text><g class="bal" transform="translate(392 50)"><circle r="11"/><text>15</text></g></g>
+  <g class="part" data-part="plate" id="plate"><rect x="350" y="294" width="100" height="24" rx="2" fill="var(--alu)" stroke="var(--ink)" stroke-width=".8"/><text x="400" y="310" text-anchor="middle" class="cap" style="font-size:9px;fill:var(--ink)">28.5V 300A 8000rpm</text><g class="bal" transform="translate(465 306)"><circle r="11"/><text>17</text></g></g>
+  <g class="part mv" data-part="bolt" id="bolts"><rect x="116" y="73" width="490" height="5" fill="var(--steel-d)"/><rect x="606" y="69" width="10" height="13" fill="var(--steel-d)"/><rect x="116" y="282" width="490" height="5" fill="var(--steel-d)"/><rect x="606" y="278" width="10" height="13" fill="var(--steel-d)"/><g class="bal" transform="translate(430 76)"><circle r="11"/><text>16</text></g></g>
+  <g class="marks" id="marks"><line x1="160" y1="56" x2="168" y2="100" stroke="var(--bad)" stroke-width="3"/><line x1="556" y1="56" x2="564" y2="100" stroke="var(--bad)" stroke-width="3"/><text x="150" y="50" class="cap" style="fill:var(--bad)">mark</text><text x="546" y="50" class="cap" style="fill:var(--bad)">mark</text></g>
+
+  <!-- armature assembly, withdrawn with DE frame -->
+  <g class="mv" id="armasm">
+    <g class="part" data-part="shaft"><rect x="20" y="172" width="592" height="16" fill="var(--steel-d)" stroke="var(--ink)" stroke-width=".8"/><path d="M24 172 v16 M32 172 v16 M40 172 v16 M48 172 v16 M56 172 v16 M64 172 v16" stroke="var(--panel)" stroke-width="1.5"/><rect x="88" y="171" width="6" height="18" fill="var(--panel-2)"/><g class="bal" transform="translate(44 156)"><circle r="11"/><text>14</text></g></g>
+    <g class="part" data-part="def"><rect x="108" y="56" width="14" height="248" fill="var(--alu)" stroke="var(--ink)" stroke-width=".8"/><rect x="122" y="78" width="40" height="204" fill="var(--alu)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(142 250)"><circle r="11"/><text>10</text></g></g>
+    <g class="part" data-part="brg"><rect x="128" y="160" width="26" height="40" rx="2" fill="var(--steel)" stroke="var(--ink)" stroke-width=".8"/><circle cx="141" cy="167" r="5" fill="var(--panel)" stroke="var(--ink)"/><circle cx="141" cy="193" r="5" fill="var(--panel)" stroke="var(--ink)"/><rect x="568" y="160" width="26" height="40" rx="2" fill="var(--steel)" stroke="var(--ink)" stroke-width=".8"/><circle cx="581" cy="167" r="5" fill="var(--panel)" stroke="var(--ink)"/><circle cx="581" cy="193" r="5" fill="var(--panel)" stroke="var(--ink)"/><g class="bal" transform="translate(141 138)"><circle r="11"/><text>12</text></g></g>
+    <g class="part" data-part="fan"><path d="M168 108 h16 v144 h-16 z" fill="var(--alu)" stroke="var(--ink)" stroke-width=".8"/><path d="M168 120 l16 10 M168 145 l16 10 M168 205 l16 10 M168 230 l16 10" stroke="var(--steel-d)" stroke-width="1.5"/><g class="bal" transform="translate(176 96)"><circle r="11"/><text>13</text></g></g>
+    <g class="part" data-part="core"><rect x="232" y="138" width="176" height="84" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(320 180)"><circle r="11"/><text>4</text></g></g>
+    <g class="part" data-part="arm"><rect x="208" y="144" width="26" height="72" rx="10" fill="url(#wind)" stroke="var(--ink)" stroke-width=".8"/><rect x="406" y="144" width="28" height="72" rx="10" fill="url(#wind)" stroke="var(--ink)" stroke-width=".8"/><path d="M434 156 H470 M434 168 H470 M434 192 H470 M434 204 H470" stroke="var(--copper)" stroke-width="2.5"/><g class="bal" transform="translate(221 180)"><circle r="11"/><text>5</text></g></g>
+    <g class="part" data-part="comm"><rect x="470" y="150" width="66" height="60" rx="2" fill="url(#bars)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(503 180)"><circle r="11"/><text>6</text></g></g>
+  </g>
+</svg>
+      </div>
+      <div class="stepper">
+        <div class="row"><span class="num" id="stNum">Step 0 of 10</span><div class="dots" id="stDots"></div></div>
+        <p id="stText"></p>
+        <div class="tools"><button class="btn ghost" id="stPrev">Previous step</button><button class="btn" id="stNext">Next step</button><button class="btn ghost" id="stReset">Reset</button></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div id="findBox" class="findbox" hidden>
+        <div class="eyebrow">Find the part · round <span id="fRound">1</span> of 8</div>
+        <div class="prompt" id="fPrompt">–</div>
+        <p class="hint" id="fMsg" style="margin:4px 0 0">Click it on the figure.</p>
+        <div class="tools" style="margin-top:8px"><span class="score" id="fScore">Score 0</span><button class="btn ghost" id="fAgain" hidden>Play again</button></div>
+      </div>
+      <div class="info" id="info"></div>
+      <div>
+        <h3 style="margin-bottom:6px">Parts list</h3>
+        <ul class="ipl-list" id="iplList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- inspection tools -->
+  <section class="grid4">
+    <div class="panel tool">
+      <div class="phead"><h2>Brush wear check</h2><span class="hint">Procedure step 7</span></div>
+      <div class="grid2" style="gap:14px;align-items:center">
+        <svg viewBox="0 0 170 210" id="brushSvg" aria-label="Brush in holder with minimum length line"></svg>
+        <div style="display:grid;gap:10px">
+          <div class="ctrl" style="grid-template-columns:minmax(0,1fr) 70px"><input type="range" id="sBL" min="8" max="22" step="0.5" value="15" aria-label="Measured brush length in mm"><output id="oBL"></output></div>
+          <div class="verdict" id="vBL"></div>
+          <p class="note">Example limits: new 22 mm, minimum 11 mm. Always use the figures in the component maintenance manual.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel tool">
+      <div class="phead"><h2>Commutator condition</h2><span class="hint">Procedure step 6</span></div>
+      <div class="conds" id="conds"></div>
+      <svg viewBox="0 0 260 120" id="commSvg" aria-label="Commutator surface"></svg>
+      <div id="vCM" style="display:grid;gap:6px;font-size:.92rem"></div>
+    </div>
+
+    <div class="panel tool">
+      <div class="phead"><h2>Bar-to-bar test</h2><span class="hint">Find the faulty armature coil</span></div>
+      <div class="grid2" style="gap:14px;align-items:center">
+        <svg viewBox="-110 -110 220 220" id="bbSvg" class="bb" aria-label="Commutator end view with 12 bars. Click a bar to measure to the next bar."></svg>
+        <div style="display:grid;gap:10px">
+          <div class="dmm" id="dmm">-- Ω</div>
+          <div class="hint" id="bbPair">Click a bar to put the probes on it and the next bar.</div>
+          <div class="verdict" id="vBB"></div>
+          <div class="tools"><button class="btn ghost" id="bbNew">New armature</button></div>
+        </div>
+      </div>
+      <p class="note">Every adjacent pair should read the same low value. A high reading (OL) means an open coil; zero means a shorted coil.</p>
+    </div>
+
+    <div class="panel tool">
+      <div class="phead"><h2>Insulation test (500 V Megger)</h2><span class="hint">Procedure step 8</span></div>
+      <div class="seg" role="group" aria-label="Insulation test" id="irSeg"><button data-k="0" aria-pressed="true">Field – frame</button><button data-k="1" aria-pressed="false">Armature – frame</button><button data-k="2" aria-pressed="false">Brush gear – frame</button></div>
+      <svg viewBox="0 0 260 140" id="irSvg" aria-label="Megger dial"></svg>
+      <div class="ctrl" style="grid-template-columns:110px minmax(0,1fr) 84px"><label for="sIR">Reading<span>log scale</span></label><input type="range" id="sIR" min="0" max="1000"><output id="oIR"></output></div>
+      <div class="verdict" id="vIR"></div>
+      <p class="note">Example minimum 2 MΩ. Disconnect the voltage regulator and any electronic parts before testing, and discharge the winding afterwards.</p>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <div class="phead"><h2>Inspection record</h2><span class="chip n" id="recSum">0 of 17 inspected</span></div>
+      <div class="tablewrap"><table><thead><tr><th>Item</th><th>Part</th><th>Material</th><th>Condition</th></tr></thead><tbody id="recBody"></tbody></table></div>
+      <p class="hint" style="margin:0">Mark each part as you inspect it. Copy the result into section 8 of your task card.</p>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Quick check</h2><span class="score" id="score">0 / 6</span></div>
+      <div id="quiz" style="display:grid;gap:12px"></div>
+      <div class="safety"><h3>Safety precautions</h3><ul>
+        <li>Ensure the generator is disconnected from all supplies and tagged.</li>
+        <li>Wear safety goggles when using compressed air or solvent.</li>
+        <li>Use only approved solvents in a ventilated area.</li>
+        <li>Do not use emery cloth on commutators. Metallic particles cause shorts.</li>
+        <li>Place parts in a tray in the order of removal; avoid damage to windings.</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ================= PART DATA ================= */
+const P={
+ yoke:{n:1,name:'Yoke (frame)',mat:'Cast or rolled steel',fn:'Holds the field poles and gives mechanical support. It also forms the return path for the magnetic flux between poles.',chk:'Cracks, corrosion, damaged mounting points, loose pole screws.'},
+ pole:{n:2,name:'Field poles & pole shoes',mat:'Laminated soft steel',fn:'Carry the field windings. The wider pole shoe spreads the flux evenly over the armature and holds the coil in place.',chk:'Security of pole screws, rub marks on the pole face (sign of worn bearings).'},
+ field:{n:3,name:'Field windings (shunt / series)',mat:'Enamelled copper wire',fn:'Produce the main magnetic field when excited. Shunt field: many turns of fine wire. Series field: few turns of heavy wire.',chk:'Continuity and resistance with DMM, insulation to frame with Megger, burnt or overheated insulation.'},
+ core:{n:4,name:'Armature core',mat:'Laminated silicon steel',fn:'Holds the armature conductors in slots and gives a low-reluctance path for flux. Laminations reduce eddy-current loss.',chk:'Rub marks, loose laminations, damage to slots.'},
+ arm:{n:5,name:'Armature winding',mat:'Copper conductors with slot insulation',fn:'The coils in which the EMF is induced as they cut the magnetic flux.',chk:'Burn marks, thrown solder at risers, open or shorted coils (bar-to-bar test), insulation to frame.'},
+ comm:{n:6,name:'Commutator',mat:'Hard-drawn copper bars insulated with mica',fn:'Acts as a mechanical rectifier. It reverses the coil connections every half turn so the output at the brushes is DC.',chk:'Glazing, pitting, burnt bars, high mica, out-of-round. Clean with a commutator stone, never emery cloth.'},
+ brush:{n:7,name:'Brushes',mat:'Carbon / graphite (sometimes copper-graphite)',fn:'Sliding contacts that collect current from the rotating commutator.',chk:'Length against minimum limit, chipping, free movement in holder, pigtail security.'},
+ holder:{n:8,name:'Brush holders & springs',mat:'Brass or bronze holders, spring steel springs',fn:'Hold the brushes at the correct angle and press them onto the commutator with the right pressure.',chk:'Spring tension, cracked or loose holders, carbon dust build-up.'},
+ band:{n:9,name:'Brush inspection band / cover',mat:'Aluminium alloy or steel strip',fn:'Covers the openings over the brush gear. Removed to inspect brushes without stripping the generator.',chk:'Dents, security of clamp screw, correct fitting so cooling air is not lost.'},
+ def:{n:10,name:'Drive-end frame',mat:'Aluminium or magnesium alloy casting',fn:'Mounting flange to the engine gearbox. Houses the drive-end bearing.',chk:'Cracks around the flange and bolt holes, bearing housing wear.'},
+ cef:{n:11,name:'Commutator-end frame',mat:'Aluminium alloy casting',fn:'Closes the commutator end, carries the second bearing and often the brush gear.',chk:'Cracks, bearing housing wear, security.'},
+ brg:{n:12,name:'Bearings',mat:'Ball bearings, hardened steel',fn:'Support the rotating armature shaft at both ends with minimum friction.',chk:'Rough rotation, radial or end play, grease leakage, discoloration from heat.'},
+ fan:{n:13,name:'Cooling fan',mat:'Aluminium alloy or steel',fn:'Draws cooling air through the generator, often from a ram-air blast tube.',chk:'Bent or cracked blades, security on shaft.'},
+ shaft:{n:14,name:'Drive shaft (spline & shear section)',mat:'Alloy steel',fn:'Transmits torque from the engine. The shear section breaks if the generator seizes, protecting the gearbox.',chk:'Spline wear, cracks at shear neck, straightness.'},
+ term:{n:15,name:'Terminal block',mat:'Insulating moulding with brass studs',fn:'Connects the generator to the aircraft: A = armature (output), F/D = field, E = earth (negative).',chk:'Burning or tracking, cracked block, stud and nut tightness.'},
+ bolt:{n:16,name:'Through-bolts',mat:'Steel',fn:'Clamp both end frames to the yoke.',chk:'Thread condition, correct torque on reassembly.'},
+ plate:{n:17,name:'Nameplate',mat:'Aluminium plate',fn:'Gives voltage, current, speed, type, part number and serial number. Recorded at step 1.',chk:'Legible, secure.'},
+ interpole:{n:'–',name:'Interpoles (commutating poles)',mat:'Steel core with series winding',fn:'Small poles between the main poles. Their field cancels armature reaction in the commutating zone and reduces sparking at the brushes.',chk:'Seen in the cross-section above. Check coil security and insulation like the main field.'}
+};
+const ORDER=Object.keys(P).filter(k=>k!=='interpole');
+
+/* ================= CROSS-SECTION ANIMATION ================= */
+const X={N:8000,I:80,n:1,comm:true,th:0,play:!reduce};
+const xs=$('#xs'),wave=$('#wave');
+function fit(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return d}
+const outAt=(phi)=>{if(!X.comm)return Math.cos(phi);let m=0;for(let k=0;k<X.n;k++)m=Math.max(m,Math.abs(Math.cos(phi+k*Math.PI/X.n)));return m};
+const avgCache={};
+function avgOut(){const key=X.comm+'_'+X.n;if(avgCache[key]==null){let s=0,mn=9,mx=-9;for(let i=0;i<720;i++){const v=outAt(i/720*2*Math.PI);s+=v;mn=Math.min(mn,v);mx=Math.max(mx,v)}avgCache[key]={avg:s/720,mn,mx}}return avgCache[key]}
+const peak=()=>28.5*(X.N/8000)*(X.I/80);
+
+function drawXS(t){
+  const d=fit(xs),g=xs.getContext('2d'),s=xs.width,c=s/2;
+  g.clearRect(0,0,s,s);
+  const steel=css('--steel'),steelD=css('--steel-d'),cu=css('--copper'),ink=css('--ink'),mut=css('--muted'),flux=css('--flux'),hl=css('--hl'),carbon=css('--carbon'),panel=css('--panel'),mica=css('--mica');
+  g.save();g.translate(c,c);
+  // yoke
+  g.beginPath();g.arc(0,0,.47*s,0,7);g.arc(0,0,.40*s,0,7,true);g.fillStyle=steel;g.fill('evenodd');g.strokeStyle=ink;g.lineWidth=d;g.stroke();
+  // poles
+  const pole=(ang,lab,main)=>{g.save();g.rotate(ang);
+    const bw=main?.16*s:.06*s,r0=main?.29*s:.31*s;
+    g.fillStyle=steelD;g.fillRect(r0,-bw/2,.405*s-r0,bw);g.strokeRect(r0,-bw/2,.405*s-r0,bw);
+    if(main){g.beginPath();g.arc(0,0,.29*s,-.72,.72);g.arc(0,0,.265*s,.72,-.72,true);g.closePath();g.fill();g.stroke();}
+    g.fillStyle=cu;const cw=main?.045*s:.025*s;
+    g.fillRect(r0+.015*s,-bw/2-cw,.085*s,cw);g.fillRect(r0+.015*s,bw/2,.085*s,cw);
+    g.restore();
+    g.save();g.fillStyle=panel;g.font=`700 ${(main?16:11)*d}px "Barlow Condensed",sans-serif`;g.textAlign='center';g.textBaseline='middle';
+    const rr=main?.345*s:.36*s;g.fillText(lab,Math.cos(ang)*rr,Math.sin(ang)*rr);g.restore();};
+  pole(Math.PI,'N',true);pole(0,'S',true);pole(-Math.PI/2,'IP',false);pole(Math.PI/2,'IP',false);
+  // flux lines
+  const nl=Math.max(0,Math.round(X.I/100*8));
+  g.strokeStyle=flux;g.lineWidth=1.6*d;g.setLineDash([6*d,6*d]);g.lineDashOffset=-(t*0.04*d)%(12*d);
+  for(let i=0;i<nl;i++){const y=(-.17+.34*(nl===1?.5:i/(nl-1)))*s;g.globalAlpha=.75;g.beginPath();g.moveTo(-.265*s,y);g.bezierCurveTo(-.1*s,y*.85,.1*s,y*.85,.265*s,y);g.stroke()}
+  g.setLineDash([]);g.globalAlpha=1;
+  // armature
+  g.beginPath();g.arc(0,0,.245*s,0,7);g.fillStyle=steel;g.fill();g.stroke();
+  for(let i=0;i<16;i++){const a=X.th+i*Math.PI/8;g.save();g.rotate(a);g.fillStyle=steelD;g.fillRect(.215*s,-.008*s,.03*s,.016*s);g.restore()}
+  // conductors
+  for(let k=X.n-1;k>=0;k--){
+    const a=X.th+k*Math.PI/X.n,e=Math.cos(a);
+    const pts=[[a,e],[a+Math.PI,-e]];
+    if(k===0){g.strokeStyle=hl;g.lineWidth=1.5*d;g.setLineDash([4*d,4*d]);g.beginPath();g.moveTo(Math.cos(a)*.2*s,Math.sin(a)*.2*s);g.lineTo(Math.cos(a+Math.PI)*.2*s,Math.sin(a+Math.PI)*.2*s);g.stroke();g.setLineDash([])}
+    pts.forEach(([aa,ee])=>{const x=Math.cos(aa)*.2*s,y=Math.sin(aa)*.2*s,r=.024*s;
+      g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=k===0?hl:cu;g.fill();g.strokeStyle=ink;g.lineWidth=d;g.stroke();
+      g.strokeStyle=ink;g.fillStyle=ink;g.lineWidth=1.4*d;
+      if(ee>0.2){g.beginPath();g.arc(x,y,r*.28,0,7);g.fill()}
+      else if(ee<-0.2){g.beginPath();g.moveTo(x-r*.5,y-r*.5);g.lineTo(x+r*.5,y+r*.5);g.moveTo(x+r*.5,y-r*.5);g.lineTo(x-r*.5,y+r*.5);g.stroke()}});
+  }
+  // commutator / slip rings (end view at centre)
+  const rc=.09*s;
+  if(X.comm){
+    const segs=2*X.n;
+    for(let j=0;j<segs;j++){const a0=X.th+Math.PI/2+j*2*Math.PI/segs,a1=a0+2*Math.PI/segs;
+      g.beginPath();g.moveTo(0,0);g.arc(0,0,rc,a0+.06,a1-.06);g.closePath();g.fillStyle=j%2?cu:css('--copper-2');g.fill()}
+    for(let j=0;j<segs;j++){const a=X.th+Math.PI/2+j*2*Math.PI/segs;g.strokeStyle=mica;g.lineWidth=2.5*d;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*rc,Math.sin(a)*rc);g.stroke()}
+  }else{
+    g.beginPath();g.arc(0,0,rc,0,7);g.fillStyle=cu;g.fill();g.beginPath();g.arc(0,0,rc*.55,0,7);g.fillStyle=css('--copper-2');g.fill();
+    g.beginPath();g.arc(0,0,rc*.75,0,7);g.strokeStyle=mica;g.lineWidth=2*d;g.stroke();
+  }
+  g.beginPath();g.arc(0,0,.018*s,0,7);g.fillStyle=steelD;g.fill();
+  // brushes (top/bottom, neutral axis)
+  g.fillStyle=carbon;g.strokeStyle=ink;g.lineWidth=d;
+  const bw=.05*s,bh=.06*s;
+  g.fillRect(-bw/2,-rc-bh,bw,bh);g.strokeRect(-bw/2,-rc-bh,bw,bh);
+  g.fillRect(-bw/2,rc,bw,bh);g.strokeRect(-bw/2,rc,bw,bh);
+  g.fillStyle=panel;g.font=`700 ${13*d}px "JetBrains Mono",monospace`;g.textAlign='center';g.textBaseline='middle';
+  g.fillText(X.comm?'+':'~',0,-rc-bh/2);g.fillText(X.comm?'−':'~',0,rc+bh/2);
+  g.restore();
+  g.fillStyle=mut;g.font=`${11*d}px "JetBrains Mono",monospace`;g.textAlign='left';
+  g.fillText(X.comm?'Centre: commutator (end view)':'Centre: slip rings (end view)',8*d,s-10*d);
+  g.textAlign='right';g.fillText('IP = interpole',s-8*d,16*d);
+}
+
+function drawWave(){
+  const d=fit(wave),g=wave.getContext('2d'),W=wave.width,H=wave.height;
+  g.clearRect(0,0,W,H);
+  const l=40*d,r=8*d,t=10*d,b=22*d,pw=W-l-r,ph=H-t-b,mid=t+ph/2,vmax=45;
+  const Y=v=>mid-v/vmax*(ph/2);
+  g.strokeStyle=css('--line');g.lineWidth=d;g.beginPath();
+  [-40,-20,0,20,40].forEach(v=>{g.moveTo(l,Y(v));g.lineTo(l+pw,Y(v))});g.stroke();
+  g.fillStyle=css('--muted');g.font=`${10.5*d}px "JetBrains Mono",monospace`;g.textAlign='right';
+  [-40,-20,0,20,40].forEach(v=>g.fillText(v+' V',l-5*d,Y(v)+4*d));
+  g.textAlign='center';g.fillText('last 2 revolutions →',l+pw/2,H-6*d);
+  const pk=peak();
+  const tr=(fn,col,dash,w)=>{g.strokeStyle=col;g.lineWidth=w*d;g.setLineDash(dash);g.beginPath();
+    for(let x=0;x<=pw;x+=2){const phi=X.th-(1-x/pw)*4*Math.PI,y=Y(pk*fn(phi));x?g.lineTo(l+x,y):g.moveTo(l+x,y)}g.stroke();g.setLineDash([])};
+  tr(p=>Math.cos(p),css('--muted'),[5*d,4*d],1.5);
+  tr(outAt,css('--accent'),[],2.8);
+  const a=avgOut(),av=pk*a.avg;
+  if(X.comm){g.strokeStyle=css('--ok');g.setLineDash([2*d,3*d]);g.lineWidth=1.4*d;g.beginPath();g.moveTo(l,Y(av));g.lineTo(l+pw,Y(av));g.stroke();g.setLineDash([]);
+    g.fillStyle=css('--ok');g.textAlign='left';g.fillText(`average ${av.toFixed(1)} V`,l+6*d,Y(av)-5*d)}
+}
+
+function xsReads(){
+  const pk=peak(),a=avgOut();
+  $('#oN').textContent=X.N+' rpm';$('#oI').textContent=X.I+' %';
+  $('#rPk').textContent=pk.toFixed(1)+' V';
+  $('#rAv').textContent=(pk*a.avg).toFixed(1)+' V';
+  $('#rRp').textContent=X.comm&&a.mx>0?((a.mx-a.mn)/a.mx*100).toFixed(0)+' %':'–';
+  $('#rTy').textContent=X.comm?'Pulsating DC':'AC';
+  let s;
+  if(X.N===0||X.I===0)s=X.N===0?'The armature is not turning, so no flux is being cut and no EMF is induced.':'With no field current there is no flux to cut. (A real generator still makes a few volts from residual magnetism, which lets a self-excited machine build up.)';
+  else if(!X.comm)s='With slip rings, each brush stays on the same end of the coil. The coil EMF reverses every half turn, so the output is AC and a DC voltmeter averages it to 0 V.';
+  else if(X.n===1)s='The commutator swaps the coil ends just as the coil passes the neutral plane (under the interpoles, where EMF is zero). The negative half is flipped, so the brushes always see the same polarity: pulsating DC.';
+  else s=`With ${X.n} coils the brushes always pick up whichever coil is near its peak. The dips fill in, so ripple falls to about ${((a.mx-a.mn)/a.mx*100).toFixed(0)} %. Real armatures have dozens of coils, giving almost smooth DC.`;
+  s+=` EMF ∝ flux × speed: change either slider and the voltage changes in proportion.`;
+  $('#xExplain').textContent=s;
+}
+$('#sN').oninput=e=>{X.N=+e.target.value;xsReads()};
+$('#sI').oninput=e=>{X.I=+e.target.value;xsReads()};
+$('#mC').onclick=()=>{X.comm=true;$('#mC').setAttribute('aria-pressed',true);$('#mS').setAttribute('aria-pressed',false);$$('#coilSeg button').forEach(b=>b.disabled=false);xsReads()};
+$('#mS').onclick=()=>{X.comm=false;X.n=1;$('#mS').setAttribute('aria-pressed',true);$('#mC').setAttribute('aria-pressed',false);
+  $$('#coilSeg button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.n==='1');b.disabled=b.dataset.n!=='1'});xsReads()};
+$$('#coilSeg button').forEach(b=>b.onclick=()=>{X.n=+b.dataset.n;$$('#coilSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));xsReads()});
+const playBtn=$('#play');function setPlay(v){X.play=v;playBtn.textContent=v?'Pause':'Play'}
+playBtn.onclick=()=>setPlay(!X.play);setPlay(X.play);
+let last=performance.now();
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(X.play)X.th+=dt*2*Math.PI*(X.N/8000)*0.35;
+  drawXS(X.play?now:0);drawWave();requestAnimationFrame(loop)}
+
+/* ================= IPL FIGURE ================= */
+const fig=$('#fig');let mode='explore',selected=null;
+function info(k){
+  const p=P[k];selected=k;
+  $$('.fig .part').forEach(e=>e.classList.toggle('sel',e.dataset.part===k));
+  $('#info').innerHTML=`<div class="eyebrow">Item ${p.n}</div><div class="nm">${p.name}</div>
+  <dl><div><dt>Material</dt><dd>${p.mat}</dd></div><div><dt>Function</dt><dd>${p.fn}</dd></div><div><dt>Inspect for</dt><dd>${p.chk}</dd></div></dl>`;
+}
+function infoDefault(){$('#info').innerHTML=`<div class="eyebrow">How to use</div><div class="nm">Click any part</div><p class="hint" style="margin:0">The numbered balloons follow the style of an illustrated parts list. Use <b>Next step</b> to strip the generator down in the task-card order, then switch to <b>Find the part</b> to test yourself.</p>`}
+$('#iplList').innerHTML=[...ORDER,'interpole'].map(k=>`<li data-k="${k}"><b>${P[k].n}</b>${P[k].name}</li>`).join('');
+$$('#iplList li').forEach(li=>li.onclick=()=>{if(mode==='explore')info(li.dataset.k)});
+$('#balBtn').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);fig.classList.toggle('nobal',!on)};
+
+// step-by-step strip down
+const STEPS=[
+ ['Generator assembled on the bench, disconnected and tagged. Press Next step to begin.',[]],
+ ['Record nameplate data (voltage, current, rpm, type, part no.).',['plate']],
+ ['Remove the brush inspection band/cover; mark and lift the brushes from the commutator.',['band','brush']],
+ ['Mark the position of end frames relative to the yoke for correct reassembly.',['def','cef']],
+ ['Remove through-bolts and withdraw the drive end frame and armature assembly.',['bolt','def']],
+ ['Identify and inspect: yoke, field poles, shunt and series field coils, interpoles.',['yoke','pole','field']],
+ ['Identify and inspect armature core, armature windings, commutator (glazing, pitting, high mica), bearings and fan.',['core','arm','comm','brg','fan']],
+ ['Inspect brushes for wear (measure length), spring tension and brush holder condition.',['brush','holder']],
+ ['Check field and armature winding continuity with DMM and insulation to frame with 500 V Megger; record readings.',['field','arm']],
+ ['Prepare a labelled sketch showing each part. Item numbers are switched on for you.',[]],
+ ['Reassemble in reverse order, aligning marks; rotate by hand to check free rotation and torque bolts to specified values.',['bolt']]
+];
+let step=0;
+$('#stDots').innerHTML=STEPS.slice(1).map(()=>'<span></span>').join('');
+function applyStep(){
+  const open=step>=2&&step<10,out=step>=4&&step<10;
+  $('#bandT').style.transform=open?'translate(0px,-58px)':'';$('#bandB').style.transform=open?'translate(0px,58px)':'';
+  $('#bandT').style.opacity=$('#bandB').style.opacity=open?.35:1;
+  $('#brushT').style.transform=open?'translate(0px,-22px)':'';$('#brushB').style.transform=open?'translate(0px,22px)':'';
+  $('#marks').classList.toggle('on',step>=3);
+  $('#bolts').style.transform=out?'translate(260px,0px)':'';$('#bolts').style.opacity=out?0:1;
+  $('#armasm').style.transform=out?'translate(-195px,0px)':'';
+  $$('.fig .part').forEach(e=>e.classList.toggle('hl',STEPS[step][1].includes(e.dataset.part)));
+  if(step===9){fig.classList.remove('nobal');$('#balBtn').setAttribute('aria-pressed',true)}
+  $('#stNum').textContent=step===0?'Ready':`Step ${step} of 10`;$('#stText').textContent=STEPS[step][0];
+  $$('#stDots span').forEach((s,i)=>s.classList.toggle('on',i<step));
+  $('#stPrev').disabled=step===0;$('#stNext').disabled=step===10;
+  if(STEPS[step][1][0]&&mode==='explore')info(STEPS[step][1][0]);
+}
+$('#stNext').onclick=()=>{step=Math.min(10,step+1);applyStep()};
+$('#stPrev').onclick=()=>{step=Math.max(0,step-1);applyStep()};
+$('#stReset').onclick=()=>{step=0;applyStep();infoDefault()};
+
+// find-the-part game
+let fq=[],fi=0,fs=0,fLock=false;
+function startFind(){fq=[...ORDER].sort(()=>Math.random()-.5).slice(0,8);fi=0;fs=0;nextFind();$('#fAgain').hidden=true}
+function nextFind(){$('#fRound').textContent=fi+1;$('#fPrompt').textContent=P[fq[fi]].name;$('#fMsg').textContent='Click it on the figure.';$('#fScore').textContent='Score '+fs}
+function setMode(m){mode=m;$('#modeE').setAttribute('aria-pressed',m==='explore');$('#modeF').setAttribute('aria-pressed',m==='find');
+  $('#findBox').hidden=m!=='find';$('#info').hidden=m==='find';
+  fig.classList.toggle('nobal',m==='find'||$('#balBtn').getAttribute('aria-pressed')!=='true');
+  $$('.fig .part').forEach(e=>e.classList.remove('sel','hl'));
+  if(m==='find'){step=0;applyStep();$$('.fig .part').forEach(e=>e.classList.remove('hl'));startFind()}else infoDefault()}
+$('#modeE').onclick=()=>setMode('explore');$('#modeF').onclick=()=>setMode('find');$('#fAgain').onclick=startFind;
+
+$$('.fig .part').forEach(el=>el.addEventListener('click',async()=>{
+  const k=el.dataset.part;
+  if(mode==='explore'){info(k);return}
+  if(fLock||fi>=fq.length)return;fLock=true;
+  const target=fq[fi],ok=k===target;
+  const els=$$(`.fig .part[data-part="${k}"]`),tg=$$(`.fig .part[data-part="${target}"]`);
+  els.forEach(e=>e.classList.add(ok?'good':'badc'));
+  if(ok){fs++;$('#fMsg').textContent='Correct.'}else{$('#fMsg').textContent=`That is the ${P[k].name.toLowerCase()}. The correct part is outlined.`;tg.forEach(e=>e.classList.add('good'))}
+  $('#fScore').textContent='Score '+fs;
+  await sleep(ok?700:1500);
+  $$('.fig .part').forEach(e=>e.classList.remove('good','badc'));
+  fi++;fLock=false;
+  if(fi<fq.length)nextFind();else{$('#fPrompt').textContent=`Finished: ${fs} / ${fq.length}`;$('#fMsg').textContent=fs===8?'All parts identified.':'Switch to Explore to review the ones you missed.';$('#fAgain').hidden=false}
+}));
+
+/* ================= BRUSH WEAR ================= */
+function brush(){
+  const L=+$('#sBL').value,px=6,base=176,top=base-L*px,minY=base-11*px;
+  $('#oBL').textContent=L.toFixed(1)+' mm';
+  let sp='';const n=7,y0=26,y1=top-2,h=(y1-y0)/n;for(let i=0;i<=n;i++)sp+=`${i?'L':'M'}${i%2?100:70} ${y0+h*i} `;
+  $('#brushSvg').innerHTML=`
+   <path d="M20 196 Q85 170 150 196 L150 210 L20 210 Z" fill="url(#bars)" stroke="var(--ink)"/>
+   <text x="85" y="206" text-anchor="middle" font-family="var(--f-mono)" font-size="9" fill="var(--panel)">commutator</text>
+   <rect x="52" y="20" width="66" height="160" fill="none" stroke="var(--steel-d)" stroke-width="4"/>
+   <path d="${sp}" fill="none" stroke="var(--steel-d)" stroke-width="2"/>
+   <rect x="58" y="${top}" width="54" height="${L*px}" fill="var(--carbon)" stroke="var(--ink)"/>
+   <line x1="40" x2="130" y1="${minY}" y2="${minY}" stroke="var(--bad)" stroke-width="2" stroke-dasharray="5 3"/>
+   <text x="132" y="${minY+4}" font-family="var(--f-mono)" font-size="10" fill="var(--bad)">min</text>
+   <line x1="30" x2="30" y1="${top}" y2="${base}" stroke="var(--accent)" stroke-width="1.5"/>
+   <text x="26" y="${(top+base)/2}" font-family="var(--f-mono)" font-size="10" fill="var(--accent)" text-anchor="end" transform="rotate(-90 26 ${(top+base)/2})">${L.toFixed(1)} mm</text>`;
+  const v=L<11?['bad','U/S: replace brush','Below minimum. Replace all brushes as a set and bed them in.']:L<13?['mid','Serviceable, near limit','Within limits but close to minimum. Record it and consider replacement.']:['ok','Serviceable','Brush length is within limits.'];
+  $('#vBL').innerHTML=`<span class="chip ${v[0]}">${v[1]}</span><span>${v[2]}</span>`;
+}
+$('#sBL').oninput=brush;
+
+/* ================= COMMUTATOR CONDITION ================= */
+const CM=[
+ ['Normal film','ok','Serviceable','Even chocolate-brown film on all bars. This is the normal running surface; do not clean it off.'],
+ ['Glazed','mid','Clean','Bright, mirror-like bars. Usually light load or wrong brush grade. Clean lightly with a commutator stone, never emery cloth.'],
+ ['Pitted / burnt','bad','U/S','Pits and burn marks from heavy sparking. Refer to workshop: skim the commutator and find the cause (brushes, springs, interpoles).'],
+ ['High mica','mid','Undercut','Mica stands proud of worn copper bars, lifting the brushes and causing sparking. Undercut the mica below the bar surface.'],
+ ['Two burnt bars','bad','U/S','Burnt bars about 180° apart point to an open or high-resistance armature coil. Confirm with a bar-to-bar test.']
+];
+let cmSel=0;
+$('#conds').innerHTML=CM.map((c,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${c[0]}</button>`).join('');
+$$('#conds button').forEach(b=>b.onclick=()=>{cmSel=+b.dataset.i;$$('#conds button').forEach(x=>x.setAttribute('aria-pressed',x===b));comm()});
+function comm(){
+  const c=CM[cmSel];let bars='';const n=12,w=17,x0=26;
+  for(let i=0;i<n;i++){const x=x0+i*(w+1.5);
+    let fill=cmSel===0||cmSel===4?'#7a4a2a':'var(--copper)';if(cmSel===4&&(i===3||i===9))fill='#1d1410';if(cmSel===3)fill='var(--copper-2)';
+    const y=cmSel===3?30:24,h=cmSel===3?64:70;
+    bars+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+    bars+=`<rect x="${x+w}" y="${cmSel===3?20:24}" width="1.5" height="${cmSel===3?80:70}" fill="var(--mica)"/>`;
+    if(cmSel===1)bars+=`<path d="M${x+3} 30 l8 50" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>`;
+    if(cmSel===2)for(let j=0;j<3;j++)bars+=`<circle cx="${x+4+((i*7+j*5)%10)}" cy="${34+((i*13+j*19)%52)}" r="${1.5+((i+j)%3)}" fill="#2a1a10"/>`;
+  }
+  $('#commSvg').innerHTML=`<rect x="20" y="16" width="226" height="86" rx="6" fill="var(--steel-d)"/>${bars}
+   <text x="133" y="116" text-anchor="middle" font-family="var(--f-mono)" font-size="9" fill="var(--muted)">surface of bars, viewed through the brush window</text>`;
+  $('#vCM').innerHTML=`<div class="verdict"><span class="chip ${c[1]}">${c[2]}</span><b>${c[0]}</b></div><div>${c[3]}</div>`;
+}
+
+/* ================= BAR-TO-BAR ================= */
+let fault=0,ftype='open',tested=new Set();
+function newArm(){fault=Math.floor(Math.random()*12);ftype=Math.random()<.65?'open':'short';tested=new Set();$('#dmm').textContent='-- Ω';$('#vBB').innerHTML='';$('#bbPair').textContent='Click a bar to put the probes on it and the next bar.';bbDraw(-1)}
+function wedge(a0,a1,r0,r1){const p=(r,a)=>`${(r*Math.cos(a)).toFixed(2)} ${(r*Math.sin(a)).toFixed(2)}`;return `M${p(r0,a0)} L${p(r1,a0)} A${r1} ${r1} 0 0 1 ${p(r1,a1)} L${p(r0,a1)} A${r0} ${r0} 0 0 0 ${p(r0,a0)}Z`}
+function bbDraw(sel){
+  let s='';const step=2*Math.PI/12;
+  for(let i=0;i<12;i++){const a0=-Math.PI/2+i*step+.03,a1=a0+step-.06,on=i===sel||(sel>=0&&i===(sel+1)%12);
+    s+=`<path data-i="${i}" d="${wedge(a0,a1,48,90)}" fill="${on?'var(--hl)':tested.has(i)?'var(--copper-2)':'var(--copper)'}" stroke="var(--ink)" stroke-width=".6"/>`;
+    const am=a0+step/2-.03;s+=`<text x="${(100*Math.cos(am)).toFixed(1)}" y="${(100*Math.sin(am)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="var(--f-mono)" font-size="10" fill="var(--muted)">${i+1}</text>`}
+  s+=`<circle r="44" fill="var(--steel)"/><circle r="10" fill="var(--steel-d)"/>`;
+  $('#bbSvg').innerHTML=s;
+  $$('#bbSvg path').forEach(p=>p.onclick=()=>measure(+p.dataset.i));
+}
+function measure(i){
+  tested.add(i);bbDraw(i);const j=(i+1)%12;
+  $('#bbPair').textContent=`Probes on bars ${i+1} and ${j+1}`;
+  if(i===fault){$('#dmm').textContent=ftype==='open'?'OL':'0.000 Ω';
+    $('#vBB').innerHTML=`<span class="chip bad">Fault found</span><span>${ftype==='open'?'Open coil':'Shorted coil'} between bars ${i+1} and ${j+1} after ${tested.size} test${tested.size>1?'s':''}. Armature U/S, send to workshop.</span>`}
+  else{$('#dmm').textContent=(0.022+((i*37)%5)*0.001).toFixed(3)+' Ω';if(!$('#vBB').innerHTML.includes('Fault'))$('#vBB').innerHTML=`<span class="chip ok">Normal</span><span>${tested.size} of 12 pairs tested.</span>`}
+}
+$('#bbNew').onclick=newArm;
+
+/* ================= MEGGER ================= */
+const IRT=[['Field winding to frame',150],['Armature winding to frame',0.8],['Brush gear to frame',45]];let irK=0;
+const irFrom=s=>parseFloat((0.05*Math.pow(200/0.05,s/1000)).toPrecision(2));
+const irTo=v=>Math.round(1000*Math.log(v/0.05)/Math.log(200/0.05));
+function ir(){
+  const v=irFrom(+$('#sIR').value);$('#oIR').textContent=(v>=1?v:v.toFixed(2))+' MΩ';
+  const frac=Math.log(v/0.05)/Math.log(200/0.05),ang=Math.PI*(1-frac),cx=130,cy=120,R=96;
+  let ticks='';[[0.05,'0'],[0.5,'0.5'],[2,'2'],[10,'10'],[50,'50'],[200,'∞']].forEach(([m,l])=>{const f=Math.log(m/0.05)/Math.log(200/0.05),a=Math.PI*(1-f);
+    ticks+=`<line x1="${cx+Math.cos(a)*(R-8)}" y1="${cy-Math.sin(a)*(R-8)}" x2="${cx+Math.cos(a)*R}" y2="${cy-Math.sin(a)*R}" stroke="var(--ink)" stroke-width="1.5"/><text x="${cx+Math.cos(a)*(R+10)}" y="${cy-Math.sin(a)*(R+10)+3}" text-anchor="middle" font-family="var(--f-mono)" font-size="9" fill="var(--muted)">${l}</text>`});
+  const fMin=Math.log(2/0.05)/Math.log(200/0.05),aMin=Math.PI*(1-fMin);
+  $('#irSvg').innerHTML=`<path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+Math.cos(aMin)*R} ${cy-Math.sin(aMin)*R}" fill="none" stroke="var(--bad)" stroke-width="6" stroke-opacity=".45"/>
+   <path d="M${cx+Math.cos(aMin)*R} ${cy-Math.sin(aMin)*R} A${R} ${R} 0 0 1 ${cx+R} ${cy}" fill="none" stroke="var(--ok)" stroke-width="6" stroke-opacity=".45"/>${ticks}
+   <line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ang)*(R-12)}" y2="${cy-Math.sin(ang)*(R-12)}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" style="transition:all .4s"/>
+   <circle cx="${cx}" cy="${cy}" r="6" fill="var(--ink)"/><text x="${cx}" y="${cy-30}" text-anchor="middle" font-family="var(--f-display)" font-weight="700" font-size="16" fill="var(--muted)">MΩ</text>`;
+  $('#vIR').innerHTML=v>=2?`<span class="chip ok">Pass</span><span>${IRT[irK][0]}: ${v>=1?v:v.toFixed(2)} MΩ, above the minimum.</span>`:`<span class="chip bad">Fail</span><span>${IRT[irK][0]}: low insulation. Clean, dry out and retest; if still low, the winding is U/S.</span>`;
+}
+$$('#irSeg button').forEach(b=>b.onclick=()=>{irK=+b.dataset.k;$$('#irSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#sIR').value=irTo(IRT[irK][1]);ir()});
+$('#sIR').oninput=ir;
+
+/* ================= RECORD ================= */
+const rec={};
+$('#recBody').innerHTML=ORDER.map(k=>`<tr><td class="n">${P[k].n}</td><td>${P[k].name}</td><td class="hint">${P[k].mat}</td><td><span class="sus" data-k="${k}"><button class="s" aria-pressed="false">S</button><button class="u" aria-pressed="false">U/S</button></span></td></tr>`).join('');
+$$('.sus').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const v=b.classList.contains('s')?'s':'u',k=g.dataset.k;rec[k]=rec[k]===v?null:v;
+  g.querySelector('.s').setAttribute('aria-pressed',rec[k]==='s');g.querySelector('.u').setAttribute('aria-pressed',rec[k]==='u');
+  const done=Object.values(rec).filter(Boolean).length,us=Object.values(rec).filter(x=>x==='u').length;
+  const c=$('#recSum');c.textContent=`${done} of ${ORDER.length} inspected`+(us?` · ${us} U/S`:'');c.className='chip '+(us?'bad':done===ORDER.length?'ok':'n');
+}));
+
+/* ================= QUIZ ================= */
+const QZ=[
+ ['What is the function of the commutator?',['Produce the magnetic field','Convert the alternating EMF in the armature into DC at the brushes','Cool the armature','Support the shaft'],1,'It acts as a mechanical rectifier, reversing the coil connections every half turn.'],
+ ['Why are interpoles fitted?',['To increase speed','To reduce armature reaction and sparking at the brushes','To carry the output current','To lubricate bearings'],1,'Their field cancels armature reaction in the commutating zone.'],
+ ['Why is the armature core laminated?',['To reduce weight only','To reduce eddy-current loss','To increase resistance of winding','For easier painting'],1,'Thin insulated laminations break up the eddy-current paths.'],
+ ['What must never be used to clean a commutator?',['Commutator stone','Lint-free cloth','Emery cloth','00 sandpaper'],2,'Emery leaves conductive particles that short the bars.'],
+ ['Brushes are normally made of:',['Aluminium','Carbon / graphite','Mica','Silicon steel'],1,'Carbon is self-lubricating and wears instead of the commutator.'],
+ ['What does the shear section on the drive shaft do?',['Increase torque','Break if the generator seizes, protecting the engine gearbox','Reduce vibration','Hold the fan'],1,'It is a deliberate weak point.']
+];
+let score=0,answered=0;
+$('#quiz').innerHTML=QZ.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><p class="fb" hidden></p></div>`).join('');
+$$('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(q.dataset.done)return;q.dataset.done=1;answered++;const d=QZ[+q.dataset.i],ok=+b.dataset.j===d[2];if(ok)score++;
+  b.classList.add(ok?'right':'wrong');q.querySelectorAll('button')[d[2]].classList.add('right');
+  const fb=q.querySelector('.fb');fb.hidden=false;fb.textContent=(ok?'Correct. ':'Not quite. ')+d[3];
+  $('#score').textContent=`${score} / ${QZ.length}`+(answered===QZ.length?(score===QZ.length?' · Excellent':' · Review and retry'):'');
+}));
+
+/* ================= BOOT ================= */
+xsReads();applyStep();infoDefault();brush();comm();newArm();$('#sIR').value=irTo(IRT[0][1]);ir();
+requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>

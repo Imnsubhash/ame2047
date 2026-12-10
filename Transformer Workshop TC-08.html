@@ -1,0 +1,560 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head><body>
+<title>Transformer Workshop TC-08</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: workshop bench. Working principle and cut-section model on top; measurement tests in a grid; observation table, procedure and quiz below. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --panel-2:#f3f6f9; --ink:#15202b; --muted:#56626f; --line:#ccd4dc;
+  --accent:#1d4f91; --accent-soft:#dfe8f5; --on-accent:#ffffff; --hl:#e0a100;
+  --ok:#1d7f46; --ok-soft:#dff2e6; --mid:#a8670f; --mid-soft:#fbefd9; --bad:#b8322a; --bad-soft:#fbe6e3;
+  --steel:#9aa5b0; --steel-d:#5f6b77; --copper:#c46a2b; --copper-2:#a4561f; --paper:#e9d9a8; --nomex:#d7c27a; --flux:#3b7dd8; --wire:#3a4652; --brass:#c9a227; --heat:#e0502b;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --copper-2:#b8662c; --paper:#a8996a; --nomex:#9c8b4f; --flux:#6aa6ff; --wire:#c4ccd4; --brass:#d8b23a; --heat:#ff7a50;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --copper-2:#b8662c; --paper:#a8996a; --nomex:#9c8b4f; --flux:#6aa6ff; --wire:#c4ccd4; --brass:#d8b23a; --heat:#ff7a50;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1260px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.1rem;font-weight:600;letter-spacing:.02em}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:68ch;color:var(--muted);margin:6px 0 0}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.gridIPL{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+@media (max-width:980px){.grid2,.gridIPL{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0;transition:box-shadow .3s}
+.panel.focus{box-shadow:0 0 0 3px var(--hl)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted)}
+.note{font-size:.78rem;color:var(--muted);font-style:italic;margin:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:.76rem;padding:6px 10px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn:disabled{opacity:.45;cursor:default}
+select,input.num{font-family:var(--f-mono);font-size:.86rem;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink)}
+input.num{width:100px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+canvas{display:block;width:100%;max-width:100%}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.n{background:var(--panel-2);color:var(--muted)}
+.ctrl{display:grid;grid-template-columns:110px minmax(0,1fr) 84px;align-items:center;gap:10px}
+.ctrl label{font-family:var(--f-display);font-weight:600;font-size:1rem}
+.ctrl label span{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+.ctrl output{font-family:var(--f-mono);font-size:.86rem;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.ctrl{grid-template-columns:84px minmax(0,1fr) 72px}}
+.reads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0}
+.reads div{background:var(--panel);padding:8px 10px;min-width:0}
+.reads dt{font-family:var(--f-mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.reads dd{margin:2px 0 0;font-family:var(--f-mono);font-size:.95rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:520px){.reads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.explain{background:var(--accent-soft);border-radius:6px;padding:12px 14px;font-size:.92rem}
+.explain.bad{background:var(--bad-soft);color:var(--bad);font-weight:500}
+.explain.ok{background:var(--ok-soft);color:var(--ok)}
+.loss{display:grid;gap:6px}
+.loss div{display:grid;grid-template-columns:120px minmax(0,1fr) 60px;gap:8px;align-items:center;font-size:.82rem}
+.loss .bar{height:10px;border-radius:5px;background:var(--panel-2);border:1px solid var(--line);overflow:hidden}
+.loss .bar i{display:block;height:100%;background:var(--heat);transition:width .3s}
+.loss output{font-family:var(--f-mono);text-align:right}
+#pr{aspect-ratio:16/10}
+
+/* figure */
+.fig{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:520px;height:auto}
+.fig .part{cursor:pointer}
+.fig .part:hover>*:not(.bal){filter:brightness(1.12)}
+.fig .mv{transition:transform .8s cubic-bezier(.6,.05,.25,1)}
+.fig .sel>*:not(.bal){stroke:var(--accent);stroke-width:2.5}
+.fig .good>*:not(.bal){stroke:var(--ok);stroke-width:3}
+.fig .badc>*:not(.bal){stroke:var(--bad);stroke-width:3}
+.fig .bal circle{fill:var(--panel);stroke:var(--ink);stroke-width:1.3}
+.fig .bal text{font-family:var(--f-mono);font-size:11px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.fig.nobal .bal{display:none}
+.fig text.cap{font-family:var(--f-mono);font-size:10.5px;fill:var(--muted)}
+.info{display:grid;gap:10px}
+.info .nm{font-family:var(--f-display);font-size:1.5rem;font-weight:700;line-height:1.05}
+.info dl{margin:0;display:grid;gap:8px}
+.info dt{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.info dd{margin:0;font-size:.93rem}
+.findbox{border:1px dashed var(--accent);border-radius:6px;padding:12px;background:var(--accent-soft)}
+.findbox .prompt{font-family:var(--f-display);font-size:1.4rem;font-weight:700}
+.ipl-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;font-size:.84rem}
+.ipl-list li{display:flex;gap:8px;cursor:pointer;padding:2px 4px;border-radius:4px}
+.ipl-list li:hover{background:var(--panel-2)}
+.ipl-list b{font-family:var(--f-mono);font-size:.78rem;min-width:22px;color:var(--muted)}
+.types2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.types2 div{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:8px;font-size:.82rem}
+.types2 svg{display:block;width:100%;height:auto}
+
+/* test panels */
+.tb{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.tb svg{display:block;width:100%;min-width:320px;height:auto}
+.tb .term{cursor:pointer}
+.tb .term:hover circle{stroke:var(--accent);stroke-width:3}
+.dmm{font-family:var(--f-mono);font-size:1.5rem;font-weight:600;background:#1e2a24;color:#b8f5c8;border-radius:6px;padding:8px 14px;text-align:right;font-variant-numeric:tabular-nums}
+.dmm.small{font-size:1.15rem;padding:6px 10px}
+.dmms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dmms .l{font-family:var(--f-mono);font-size:.62rem;color:#86a894;text-transform:uppercase;letter-spacing:.06em;text-align:left}
+.verdict{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.mini{border-collapse:collapse;width:100%;font-family:var(--f-mono);font-size:.78rem}
+.mini th,.mini td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
+.mini th{color:var(--muted);font-weight:600;font-size:.64rem;text-transform:uppercase}
+.danger{background:var(--bad);color:#fff;border-radius:6px;padding:10px 12px;font-weight:600;font-size:.92rem}
+#ctc{aspect-ratio:16/6}
+.tcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tcards div{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:.84rem}
+.tcards b{font-family:var(--f-display);font-size:1.05rem;display:block}
+@media (max-width:700px){.tcards{grid-template-columns:minmax(0,1fr)}}
+.tablewrap{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:6px}
+table.rec{border-collapse:collapse;width:100%;font-size:.84rem}
+table.rec th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-family:var(--f-mono);font-weight:600;font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.rec td{padding:6px 10px;border-bottom:1px solid var(--line)}
+table.rec td.m{font-family:var(--f-mono);white-space:nowrap}
+.empty{padding:16px;text-align:center;color:var(--muted)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+ol.steps li{counter-increment:s}
+ol.steps button{width:100%;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:9px 10px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer}
+ol.steps button::before{content:counter(s);font-family:var(--f-mono);font-weight:600;font-size:.8rem;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--muted)}
+ol.steps button:hover{background:var(--panel-2)}
+ol.steps button[aria-current="step"]{background:var(--accent-soft);border-color:var(--accent)}
+ol.steps button[aria-current="step"]::before{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+ol.steps em{display:block;font-style:normal;font-size:.76rem;color:var(--accent);font-family:var(--f-mono);margin-top:2px}
+.q{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0;padding-bottom:0}
+.q p{margin:0;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button,.answer button{font:inherit;font-size:.86rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer}
+.opts button.right,.answer button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opts button.wrong,.answer button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.answer{display:flex;flex-wrap:wrap;gap:6px}
+.fb{font-size:.84rem;color:var(--muted);margin:0}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.safety{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 6px 6px 0;padding:12px 16px}
+.safety h3{color:var(--bad);margin-bottom:6px}
+.safety ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.92rem}
+@media (prefers-reduced-motion: reduce){.fig .mv{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Task Card TC-08 · 4.2.3.1P Electrical Fundamental-II</div>
+    <h1>Transformer Workshop</h1>
+    <p class="lede">See how a transformer transfers energy by mutual induction, take apart a cut-section model, then identify the windings of an unmarked transformer by measurement and check its insulation, turns ratio and polarity.</p>
+    <div class="badge-row"><span class="tag">Vp / Vs = Np / Ns = Is / Ip</span><span class="tag">E = 4.44 f N Φmax</span><span class="tag">Frequency unchanged</span><span class="tag">No output on steady DC</span></div>
+  </header>
+
+  <!-- principle -->
+  <section class="grid2">
+    <div class="panel">
+      <div class="phead"><h2>Mutual induction</h2><button class="btn ghost sm" id="play">Pause</button></div>
+      <canvas id="pr" aria-label="Animated transformer showing alternating flux in the core, primary and secondary windings"></canvas>
+      <div class="hint" style="display:flex;gap:14px;flex-wrap:wrap"><span style="color:var(--flux)">━ flux in core</span><span style="color:var(--copper)">━ windings</span><span style="color:var(--heat)">● eddy currents / heat</span></div>
+    </div>
+    <div class="panel">
+      <div class="tools"><span class="hint">Supply</span><div class="seg" id="fSeg"><button data-f="0">DC</button><button data-f="50" aria-pressed="true">50 Hz</button><button data-f="400">400 Hz</button></div>
+        <span class="hint">Core</span><div class="seg" id="cSeg"><button data-c="lam" aria-pressed="true">Laminated Si-steel</button><button data-c="solid">Solid iron</button></div></div>
+      <div class="ctrl"><label for="sVp">Primary V<span>RMS</span></label><input type="range" id="sVp" min="0" max="240" step="1" value="230"><output id="oVp"></output></div>
+      <div class="ctrl"><label for="sNp">Primary turns<span>Np</span></label><input type="range" id="sNp" min="100" max="1200" step="10" value="1000"><output id="oNp"></output></div>
+      <div class="ctrl"><label for="sNs">Secondary turns<span>Ns</span></label><input type="range" id="sNs" min="10" max="2400" step="10" value="104"><output id="oNs"></output></div>
+      <div class="ctrl"><label for="sRL">Load<span>secondary amps</span></label><input type="range" id="sRL" min="0" max="5" step="0.1" value="2"><output id="oRL"></output></div>
+      <dl class="reads"><div><dt>Vs</dt><dd id="rVs">–</dd></div><div><dt>Ip</dt><dd id="rIp">–</dd></div><div><dt>Φmax</dt><dd id="rPhi">–</dd></div><div><dt>Type</dt><dd id="rTy">–</dd></div></dl>
+      <div class="loss"><div class="hint" style="grid-template-columns:1fr">Core losses relative to the 50 Hz, 230 V, 1000-turn laminated design (×1.00)</div><div><span>Eddy-current loss</span><span class="bar"><i id="bE"></i></span><output id="oE"></output></div><div><span>Hysteresis loss</span><span class="bar"><i id="bH"></i></span><output id="oH"></output></div><div><span>Core area needed</span><span class="bar"><i id="bA" style="background:var(--accent)"></i></span><output id="oA"></output></div></div>
+      <div class="explain" id="prExp"></div>
+    </div>
+  </section>
+
+  <!-- cut section -->
+  <section class="gridIPL" id="sModel">
+    <div class="panel" id="pModel">
+      <div class="phead"><h2>Cut-section model: shell-type core</h2>
+        <div class="tools"><div class="seg"><button id="exBtn" aria-pressed="false">Explode</button></div><div class="seg" id="modeSeg"><button data-m="e" aria-pressed="true">Explore</button><button data-m="f" aria-pressed="false">Find the part</button></div><div class="seg"><button id="balBtn" aria-pressed="true">Item numbers</button></div></div></div>
+      <div class="fig" id="fig">
+<svg viewBox="0 0 560 360" role="img" aria-label="Cross-section of a shell-type single-phase transformer">
+  <defs>
+    <pattern id="lam" width="10" height="5" patternUnits="userSpaceOnUse"><rect width="10" height="5" fill="var(--steel)"/><line x1="0" y1="4.5" x2="10" y2="4.5" stroke="var(--steel-d)" stroke-width="1"/></pattern>
+    <pattern id="hvp" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="var(--panel-2)"/><circle cx="4" cy="4" r="2.6" fill="var(--copper)"/></pattern>
+    <pattern id="lvp" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="var(--panel-2)"/><circle cx="7" cy="7" r="5.6" fill="var(--copper-2)"/></pattern>
+  </defs>
+  <g class="part" data-part="enc"><rect x="70" y="4" width="420" height="340" rx="14" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 5"/><g class="bal" transform="translate(84 30)"><circle r="11"/><text>13</text></g></g>
+  <g class="mv" id="gTop">
+    <g class="part" data-part="term"><rect x="196" y="16" width="168" height="30" rx="4" fill="var(--wire)"/><circle cx="216" cy="31" r="7" fill="var(--brass)"/><circle cx="252" cy="31" r="7" fill="var(--brass)"/><circle cx="308" cy="31" r="7" fill="var(--brass)"/><circle cx="344" cy="31" r="7" fill="var(--brass)"/>
+      <text x="216" y="13" class="cap" text-anchor="middle">H1</text><text x="252" y="13" class="cap" text-anchor="middle">H2</text><text x="308" y="13" class="cap" text-anchor="middle">X1</text><text x="344" y="13" class="cap" text-anchor="middle">X2</text><g class="bal" transform="translate(380 31)"><circle r="11"/><text>11</text></g></g>
+    <g class="part" data-part="clamp"><rect x="104" y="52" width="352" height="12" rx="2" fill="var(--steel-d)"/><g class="bal" transform="translate(470 58)"><circle r="11"/><text>9</text></g></g>
+    <g class="part" data-part="yoke"><rect x="120" y="64" width="320" height="46" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(150 87)"><circle r="11"/><text>2</text></g></g>
+    <g class="part" data-part="bolt"><circle cx="134" cy="87" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="426" cy="87" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/><g class="bal" transform="translate(410 74)"><circle r="11"/><text>10</text></g></g>
+  </g>
+  <g class="part" data-part="lead"><path d="M196 140 C190 110 214 96 216 46 M206 230 C232 200 252 120 252 46" stroke="var(--copper)" stroke-width="2" fill="none" stroke-dasharray="3 2"/><path d="M228 140 C240 110 300 96 308 46 M330 230 C346 160 342 100 344 46" stroke="var(--copper-2)" stroke-width="3" fill="none" stroke-dasharray="3 2"/><g class="bal" transform="translate(280 96)"><circle r="11"/><text>12</text></g></g>
+  <g class="mv" id="gBot">
+    <g class="part" data-part="core"><path d="M120 110 H170 V250 H245 V110 H315 V250 H390 V110 H440 V300 H120 Z" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(145 200)"><circle r="11"/><text>1</text></g></g>
+    <g class="part" data-part="limb"><rect x="245" y="110" width="70" height="140" fill="url(#lam)" stroke="var(--ink)" stroke-width=".8"/><g class="bal" transform="translate(280 180)"><circle r="11"/><text>3</text></g></g>
+    <g class="part" data-part="clamp"><rect x="104" y="300" width="352" height="12" rx="2" fill="var(--steel-d)"/><rect x="96" y="312" width="40" height="10" fill="var(--steel-d)"/><rect x="424" y="312" width="40" height="10" fill="var(--steel-d)"/></g>
+    <g class="part" data-part="bolt"><circle cx="134" cy="286" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="426" cy="286" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/></g>
+  </g>
+  <g class="part" data-part="bob"><rect x="240" y="114" width="5" height="132" fill="var(--paper)" stroke="var(--ink)" stroke-width=".6"/><rect x="315" y="114" width="5" height="132" fill="var(--paper)" stroke="var(--ink)" stroke-width=".6"/><g class="bal" transform="translate(242 262)"><circle r="11"/><text>6</text></g></g>
+  <g class="part" data-part="lv"><rect x="219" y="114" width="21" height="132" fill="url(#lvp)" stroke="var(--ink)" stroke-width=".6"/><rect x="320" y="114" width="21" height="132" fill="url(#lvp)" stroke="var(--ink)" stroke-width=".6"/><g class="bal" transform="translate(330 196)"><circle r="11"/><text>5</text></g></g>
+  <g class="part" data-part="iwi"><rect x="214" y="114" width="5" height="132" fill="var(--nomex)" stroke="var(--ink)" stroke-width=".6"/><rect x="341" y="114" width="5" height="132" fill="var(--nomex)" stroke="var(--ink)" stroke-width=".6"/><g class="bal" transform="translate(344 262)"><circle r="11"/><text>7</text></g></g>
+  <g class="part" data-part="hv"><rect x="176" y="114" width="38" height="132" fill="url(#hvp)" stroke="var(--ink)" stroke-width=".6"/><rect x="346" y="114" width="38" height="132" fill="url(#hvp)" stroke="var(--ink)" stroke-width=".6"/><g class="bal" transform="translate(195 160)"><circle r="11"/><text>4</text></g></g>
+  <g class="part" data-part="wrap"><rect x="172" y="114" width="4" height="132" fill="var(--paper)" stroke="var(--ink)" stroke-width=".6"/><rect x="384" y="114" width="4" height="132" fill="var(--paper)" stroke="var(--ink)" stroke-width=".6"/><g class="bal" transform="translate(398 160)"><circle r="11"/><text>8</text></g></g>
+  <g class="part" data-part="plate"><rect x="392" y="320" width="92" height="20" rx="2" fill="var(--panel)" stroke="var(--ink)" stroke-width=".8"/><text x="438" y="334" text-anchor="middle" class="cap" style="font-size:8.5px;fill:var(--ink)">100VA 230/24V 50Hz</text><g class="bal" transform="translate(378 330)"><circle r="11"/><text>14</text></g></g>
+</svg>
+      </div>
+      <div class="types2">
+        <div><svg viewBox="0 0 160 90" aria-label="Core-type core"><rect x="20" y="10" width="120" height="70" fill="url(#lam)" stroke="var(--ink)"/><rect x="45" y="25" width="70" height="40" fill="var(--panel-2)"/><rect x="10" y="25" width="10" height="40" fill="var(--copper)"/><rect x="40" y="25" width="5" height="40" fill="var(--copper)"/><rect x="115" y="25" width="5" height="40" fill="var(--copper-2)"/><rect x="140" y="25" width="10" height="40" fill="var(--copper-2)"/></svg><b>Core type</b>: windings on the two outer limbs; one flux path. Common for higher-voltage units.</div>
+        <div><svg viewBox="0 0 160 90" aria-label="Shell-type core"><rect x="10" y="10" width="140" height="70" fill="url(#lam)" stroke="var(--ink)"/><rect x="30" y="25" width="35" height="40" fill="var(--panel-2)"/><rect x="95" y="25" width="35" height="40" fill="var(--panel-2)"/><rect x="50" y="25" width="15" height="40" fill="var(--copper)"/><rect x="95" y="25" width="15" height="40" fill="var(--copper)"/></svg><b>Shell type</b>: both windings on the centre limb; the core surrounds them, splitting the flux into two paths. Common for small and aircraft units.</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div id="findBox" class="findbox" hidden><div class="eyebrow">Find the part · round <span id="fRound">1</span> of 8</div><div class="prompt" id="fPrompt">–</div><p class="hint" id="fMsg" style="margin:4px 0 0">Click it on the model.</p><div class="tools" style="margin-top:8px"><span class="score" id="fScore">Score 0</span><button class="btn ghost" id="fAgain" hidden>Play again</button></div></div>
+      <div class="info" id="info"></div>
+      <div><h3 style="margin-bottom:6px">Parts list</h3><ul class="ipl-list" id="iplList"></ul></div>
+    </div>
+  </section>
+
+  <!-- tests -->
+  <section class="grid2">
+    <div class="panel" id="pWind">
+      <div class="phead"><h2>Identify the windings</h2><span class="hint">Procedure step 3 · terminal markings missing</span></div>
+      <div class="tb" id="wTb"></div>
+      <div class="dmm" id="wOhm">-- Ω</div>
+      <div class="hint" id="wPair">Click two terminals to measure resistance between them.</div>
+      <div class="tools"><label for="hvSel" style="font-weight:600">Which pair is the HV (primary) winding?</label><select id="hvSel"><option value="">choose</option><option value="1-2">1–2</option><option value="1-3">1–3</option><option value="1-4">1–4</option><option value="2-3">2–3</option><option value="2-4">2–4</option><option value="3-4">3–4</option></select><button class="btn sm" id="hvChk">Check</button></div>
+      <div class="explain" id="hvRes" hidden></div>
+      <p class="note">The higher-voltage winding has many turns of fine wire, so its resistance is higher. The two windings are insulated from each other, so terminals of different windings read OL.</p>
+    </div>
+    <div class="panel" id="pIR">
+      <div class="phead"><h2>Insulation resistance</h2><span class="hint">Procedure step 4 · 500 V tester</span></div>
+      <div class="tools"><button class="btn sm" data-ir="pc">Primary – core</button><button class="btn sm" data-ir="sc">Secondary – core</button><button class="btn sm" data-ir="ps">Primary – secondary</button></div>
+      <svg viewBox="0 0 260 140" id="irSvg" aria-label="Insulation tester dial"></svg>
+      <div class="verdict" id="irRes"></div>
+      <p class="note">Example minimum: 2 MΩ. Isolate the transformer first, and discharge each winding after the test. Use the manufacturer's figure.</p>
+    </div>
+
+    <div class="panel" id="pRatio">
+      <div class="phead"><h2>Turns ratio</h2><span class="hint">Procedure step 5 · low AC from a variac</span></div>
+      <div class="tools"><span class="hint">Apply variac to</span><div class="seg" id="sideSeg"><button data-s="hv" aria-pressed="true">HV winding (H1–H2)</button><button data-s="lv" aria-pressed="false">LV winding (X1–X2)</button></div></div>
+      <div class="ctrl"><label for="sVar">Variac<span>AC volts out</span></label><input type="range" id="sVar" min="0" max="60" step="1" value="0"><output id="oVar"></output></div>
+      <div class="dmms"><div class="dmm small"><div class="l">V applied</div><span id="rVa">0.00 V</span></div><div class="dmm small"><div class="l">V other winding</div><span id="rVo">0.00 V</span></div></div>
+      <div id="ratioWarn"></div>
+      <div class="tools"><label for="ratioIn" style="font-weight:600">Turns ratio Np / Ns =</label><input class="num" id="ratioIn" inputmode="decimal"><button class="btn sm" id="ratioChk">Check &amp; record</button><span id="ratioRes" class="hint"></span></div>
+    </div>
+
+    <div class="panel" id="pPol">
+      <div class="phead"><h2>Polarity test</h2><span class="hint">Procedure steps 6–7</span></div>
+      <div class="tools"><span class="hint">Link H2 to</span><div class="seg" id="linkSeg"><button data-l="X2" aria-pressed="true">X2</button><button data-l="X1" aria-pressed="false">X1</button></div><button class="btn sm" id="polApply">Apply 40 V to H1–H2</button></div>
+      <div class="tb" id="polTb"></div>
+      <div class="dmm small" id="polV">V = -- </div>
+      <div class="answer" id="polAns"><span class="hint" style="align-self:center">The reading shows</span><button data-a="add">Additive polarity</button><button data-a="sub">Subtractive polarity</button></div>
+      <div class="tools"><span class="hint">Mark the dot on the secondary terminal in phase with H1:</span><div class="answer" id="dotAns"><button data-d="X1">X1</button><button data-d="X2">X2</button></div></div>
+      <div class="explain" id="polRes">Link one primary and one secondary terminal, apply a low voltage to the primary, and measure across the other two terminals. If V ≈ Vp + Vs, the polarity is additive; if V ≈ Vp − Vs, it is subtractive.</div>
+      <div class="tools"><button class="btn ghost sm" id="polNew">New transformer</button></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel" id="pCT">
+      <div class="phead"><h2>Never open-circuit a CT secondary</h2><span class="hint">Current transformer 200:5 A</span></div>
+      <div class="ctrl"><label for="sCT">Primary I<span>busbar amps</span></label><input type="range" id="sCT" min="0" max="200" step="5" value="150"><output id="oCT"></output></div>
+      <div class="tools"><span class="hint">Secondary</span><div class="seg" id="ctSeg"><button data-c="short" aria-pressed="false">Shorted</button><button data-c="burden" aria-pressed="true">Burden 0.5 Ω (GCU input)</button><button data-c="open" aria-pressed="false">OPEN</button></div></div>
+      <canvas id="ctc" aria-label="CT secondary voltage waveform"></canvas>
+      <div id="ctRes"></div>
+    </div>
+    <div class="panel">
+      <h2>Transformers on aircraft</h2>
+      <div class="tcards">
+        <div><b>Power transformer</b>Separate primary and secondary, for example 115 V to 26 V AC for instruments. Gives isolation.</div>
+        <div><b>Autotransformer</b>One tapped winding shared by both circuits. Smaller and lighter, but no isolation.</div>
+        <div><b>Current transformer</b>Busbar is the one-turn primary. Feeds the GCU for differential and over-current protection.</div>
+        <div><b>TRU</b>Transformer plus rectifier: 115/200 V AC in, 28 V DC out.</div>
+        <div><b>400 Hz design</b>E = 4.44 f N Φ: at 400 Hz the core flux needed is 8 times less than at 50 Hz, so the core is much smaller and lighter.</div>
+        <div><b>Laminations</b>Thin insulated silicon-steel sheets block eddy-current paths and reduce hysteresis loss.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel" id="pObs">
+      <div class="phead"><h2>8. Observations</h2><button class="btn ghost sm" id="obsClr">Clear</button></div>
+      <div class="tablewrap"><table class="rec"><thead><tr><th>S.No</th><th>Test</th><th>Terminals</th><th>Reading</th><th>Remarks</th></tr></thead><tbody id="obs"></tbody></table></div>
+      <p class="hint" style="margin:0">Rows are added as you perform the tests above.</p>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Procedure</h2><span class="hint">Click a step to go to it</span></div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel"><div class="phead"><h2>Quick check</h2><span class="score" id="score">0 / 7</span></div><div id="quiz" style="display:grid;gap:12px"></div></div>
+    <div class="panel"><div class="safety"><h3>Safety precautions</h3><ul>
+      <li>Isolate the supply before handling the transformer.</li>
+      <li>Never energise the low-voltage winding from mains: very high voltage will appear on the HV side.</li>
+      <li>Use insulated leads and keep away from terminals when energised.</li>
+      <li>Do not open-circuit a current transformer secondary while the primary is energised.</li></ul></div></div>
+  </section>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function fit(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return d}
+function seg(id,a,fn){$$('#'+id+' button').forEach(b=>b.onclick=()=>{$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[a])})}
+const OBS=[];function obs(test,term,read,rem){OBS.push({test,term,read,rem});renderObs()}
+function renderObs(){$('#obs').innerHTML=OBS.length?OBS.map((o,i)=>`<tr><td class="m">${i+1}</td><td>${o.test}</td><td class="m">${o.term}</td><td class="m">${o.read}</td><td>${o.rem}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No readings yet.</td></tr>'}
+$('#obsClr').onclick=()=>{OBS.length=0;renderObs()};
+
+/* ================= PRINCIPLE ================= */
+const P={f:50,core:'lam',Vp:230,Np:1000,Ns:104,IL:2,t:0,play:!reduce,dcT:0};
+const pr=$('#pr');
+function prCalc(){const ratio=P.Ns/P.Np,ac=P.f>0;const Vs=ac?P.Vp*ratio:0,Ip=ac?P.IL*ratio+0.03:Math.min(P.Vp/8,40);
+  const phi=ac?P.Vp/(4.44*P.f*P.Np):0;const A=phi/1.2;
+  const b=ac?(P.Vp/230)*(50/P.f)*(1000/P.Np):0;            // flux density relative to the 50 Hz design core
+  const tf=P.core==='lam'?1:(6/0.35)**2;
+  const eddy=ac?(b*P.f/50)**2*tf:0,hyst=ac?(P.f/50)*Math.pow(b,1.6)*(P.core==='lam'?1:2.5):0;
+  return{ratio,Vs,Ip,phi,A,eddy,hyst,ac,b}}
+function drawPr(){
+  const d=fit(pr),g=pr.getContext('2d'),W=pr.width,H=pr.height;g.clearRect(0,0,W,H);
+  const c=prCalc(),x0=W*.18,x1=W*.82,y0=H*.12,y1=H*.68,tk=H*.11;
+  const steel=css('--steel'),ink=css('--ink');
+  g.fillStyle=steel;g.fillRect(x0,y0,x1-x0,tk);g.fillRect(x0,y1-tk,x1-x0,tk);g.fillRect(x0,y0,tk,y1-y0);g.fillRect(x1-tk,y0,tk,y1-y0);
+  if(P.core==='lam'){g.strokeStyle=css('--steel-d');g.lineWidth=d;for(let y=y0;y<y1;y+=4*d){g.beginPath();g.moveTo(x0,y);g.lineTo(x0+tk,y);g.moveTo(x1-tk,y);g.lineTo(x1,y);g.stroke()}for(let y=y0;y<y0+tk;y+=4*d){g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.moveTo(x0,y+(y1-y0-tk));g.lineTo(x1,y+(y1-y0-tk));g.stroke()}}
+  g.strokeStyle=ink;g.lineWidth=d;g.strokeRect(x0,y0,x1-x0,y1-y0);g.strokeRect(x0+tk,y0+tk,x1-x0-2*tk,y1-y0-2*tk);
+  const s=c.ac?Math.sin(P.t*2*Math.PI*1.2):(P.dcT>0?1:0);
+  // eddy heat
+  const heat=clamp((c.eddy-1)/40,0,1);if(heat>0.02){g.fillStyle=css('--heat');g.globalAlpha=.15+.5*heat;g.fillRect(x0,y0,x1-x0,y1-y0);g.globalAlpha=1;
+    g.strokeStyle=css('--heat');g.lineWidth=1.5*d;for(let k=0;k<(P.core==='solid'?6:2);k++){const cx=x0+tk/2,cy=y0+tk+((k+.5)/6)*(y1-y0-2*tk),r=tk*.32*Math.abs(s);g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();g.beginPath();g.arc(x1-tk/2,cy,r,0,7);g.stroke()}}
+  g.fillStyle=steel;g.globalAlpha=0;g.globalAlpha=1;
+  // flux arrows around loop
+  const amp=c.ac?clamp(c.phi/0.0075,0.1,1.3):(P.dcT>0?0.6:0);
+  if(amp>0){g.strokeStyle=css('--flux');g.fillStyle=css('--flux');g.lineWidth=2.5*d;const n=10,dir=Math.sign(s)||1;const per=2*(x1-x0-tk)+2*(y1-y0-tk);
+    const phase=c.ac?0:((performance.now()/3000)%1);
+    for(let i=0;i<n;i++){let p=((i/n+(c.ac?P.t*0.02:0))%1)*per;const L=(x1-x0-tk),Hh=(y1-y0-tk),ox=x0+tk/2,oy=y0+tk/2;let x,y,ax,ay;
+      if(p<L){x=ox+p;y=oy;ax=1;ay=0}else if(p<L+Hh){x=ox+L;y=oy+p-L;ax=0;ay=1}else if(p<2*L+Hh){x=ox+L-(p-L-Hh);y=oy+Hh;ax=-1;ay=0}else{x=ox;y=oy+Hh-(p-2*L-Hh);ax=0;ay=-1}
+      const len=10*d*Math.abs(s)*amp;if(len<1.5)continue;ax*=dir;ay*=dir;g.globalAlpha=.4+.6*Math.abs(s);
+      g.beginPath();g.moveTo(x-ax*len,y-ay*len);g.lineTo(x+ax*len,y+ay*len);g.stroke();g.beginPath();g.moveTo(x+ax*(len+5*d),y+ay*(len+5*d));g.lineTo(x+ax*len-ay*4*d,y+ay*len+ax*4*d);g.lineTo(x+ax*len+ay*4*d,y+ay*len-ax*4*d);g.fill()}g.globalAlpha=1}
+  // windings
+  const coil=(cx,n,col,thick,glow)=>{const top=y0+tk+6*d,bot=y1-tk-6*d,turns=clamp(Math.round(n/60),3,22),step=(bot-top)/turns;
+    for(let i=0;i<turns;i++){const y=top+i*step+step/2;g.strokeStyle=glow?css('--heat'):col;g.lineWidth=thick*d;g.beginPath();g.ellipse(cx,y,tk*.75,step*.35,0,0,Math.PI*2);g.stroke()}};
+  coil(x0+tk/2,P.Np,css('--copper'),1.6,!c.ac&&P.Vp>20);coil(x1-tk/2,P.Ns,css('--copper-2'),2.6,false);
+  g.fillStyle=ink;g.font=`600 ${12*d}px "JetBrains Mono",monospace`;g.textAlign='center';
+  g.fillText(`Primary Np=${P.Np}`,x0+tk/2,y1+16*d);g.fillText(`Secondary Ns=${P.Ns}`,x1-tk/2,y1+16*d);
+  // waveforms
+  const wy=H*.9,wh=H*.07,wx0=W*.06,wx1=W*.94;g.strokeStyle=css('--line');g.lineWidth=d;g.beginPath();g.moveTo(wx0,wy);g.lineTo(wx1,wy);g.stroke();
+  const tr=(amp2,col)=>{g.strokeStyle=col;g.lineWidth=2*d;g.beginPath();for(let x=wx0;x<=wx1;x+=2){const ph=(x-wx0)/(wx1-wx0)*4*Math.PI-P.t*2*Math.PI*1.2;const v=c.ac?amp2*Math.sin(ph):(x<wx0+20*d?0:amp2*(P.dcT>0?Math.exp(-(x-wx0)/(30*d)):0));x===wx0?g.moveTo(x,wy-v*wh):g.lineTo(x,wy-v*wh)}g.stroke()};
+  tr(clamp(P.Vp/240,0,1),css('--copper'));tr(clamp(c.Vs/Math.max(P.Vp,c.Vs,1),0,1)*(c.ac?1:0.6),css('--accent'));
+  g.textAlign='left';g.font=`${10*d}px "JetBrains Mono",monospace`;g.fillStyle=css('--copper');g.fillText('Vp',wx0,wy-wh-4*d);g.fillStyle=css('--accent');g.fillText('Vs',wx0+26*d,wy-wh-4*d);
+}
+function prText(){const c=prCalc();
+  $('#oVp').textContent=P.Vp+' V';$('#oNp').textContent=P.Np;$('#oNs').textContent=P.Ns;$('#oRL').textContent=P.IL.toFixed(1)+' A';
+  $('#rVs').textContent=c.Vs.toFixed(1)+' V';$('#rIp').textContent=(c.ac?c.Ip.toFixed(2):'≫ '+c.Ip.toFixed(0))+' A';$('#rPhi').textContent=c.ac?(c.phi*1000).toFixed(2)+' mWb':'steady';
+  $('#rTy').textContent=!c.ac?'—':c.ratio<0.98?'Step-down':c.ratio>1.02?'Step-up':'1:1 isolation';
+  const bw=x=>clamp(Math.log10(1+x*9)/Math.log10(1+9*30)*100,0,100)+'%',tx=x=>x>=10?'×'+x.toFixed(0):'×'+x.toFixed(2);
+  $('#bE').style.width=c.ac?bw(c.eddy):'0%';$('#oE').textContent=c.ac?tx(c.eddy):'0';
+  $('#bH').style.width=c.ac?bw(c.hyst):'0%';$('#oH').textContent=c.ac?tx(c.hyst):'0';
+  $('#bA').style.width=c.ac?clamp(c.A/0.0075*100,0,100)+'%':'0%';$('#oA').textContent=c.ac?(c.A*1e4).toFixed(1)+' cm²':'–';
+  const ex=$('#prExp');ex.className='explain';
+  if(!c.ac){ex.className='explain bad';ex.textContent='DC: the flux builds once and then stays steady. With no change of flux there is no induced EMF, so the secondary gives nothing after the first instant. The primary only has its small wire resistance to limit current, so it draws a large current and overheats. Transformers do not work on DC.';return}
+  let s=`Vs = Vp × Ns / Np = ${P.Vp} × ${P.Ns} / ${P.Np} = ${c.Vs.toFixed(1)} V. Frequency is unchanged (${P.f} Hz). Ip = Is × Ns / Np = ${c.Ip.toFixed(2)} A: power in ≈ power out. `;
+  s+=P.f===400?'At 400 Hz the core needs only an eighth of the flux it needs at 50 Hz (E = 4.44 f N Φ), so the core is much smaller: this is why aircraft use 400 Hz. ':'';
+  if(c.b>1.3){ex.className='explain bad';s+=`Flux density is ${(c.b*100).toFixed(0)} % of the design value: the core saturates, magnetising current soars and the transformer overheats. Too few primary turns, too much voltage or too low a frequency causes this. `}
+  s+=P.core==='solid'?'Solid iron core: large eddy currents circulate in the core and heat it. Laminations break these paths up.':'Laminated silicon-steel core: thin insulated sheets keep eddy currents small, and silicon steel reduces hysteresis loss.';
+  ex.textContent=s;
+}
+seg('fSeg','f',v=>{P.f=+v;if(P.f===0)P.dcT=1;prText()});seg('cSeg','c',v=>{P.core=v;prText()});
+['Vp','Np','Ns'].forEach(k=>$('#s'+k).oninput=e=>{P[k]=+e.target.value;prText()});$('#sRL').oninput=e=>{P.IL=+e.target.value;prText()};
+const playB=$('#play');function setPlay(v){P.play=v;playB.textContent=v?'Pause':'Play'}playB.onclick=()=>setPlay(!P.play);setPlay(P.play);
+
+/* ================= MODEL ================= */
+const PARTS={
+ core:{n:1,name:'Laminated core (E laminations)',mat:'Silicon steel sheets about 0.35 mm thick, insulated with varnish or oxide',fn:'Gives a low-reluctance path for the magnetic flux linking both windings.',chk:'Loose or buzzing laminations, rust, burn marks (shorted laminations).'},
+ yoke:{n:2,name:'Yoke (I laminations)',mat:'Silicon steel laminations',fn:'Closes the magnetic circuit across the top of the limbs.',chk:'Tight fit, no gaps (gaps raise magnetising current and noise).'},
+ limb:{n:3,name:'Centre limb',mat:'Silicon steel laminations',fn:'Carries both windings. In a shell-type core it is twice the width of the outer limbs because it carries all the flux.',chk:'As for the core.'},
+ hv:{n:4,name:'Primary winding (HV)',mat:'Fine enamelled copper wire, many turns',fn:'Connected to the supply. Its alternating current produces the alternating flux in the core.',chk:'Resistance (higher than LV), continuity, insulation to core, signs of overheating.'},
+ lv:{n:5,name:'Secondary winding (LV)',mat:'Thicker enamelled copper wire or strip, fewer turns',fn:'The changing flux links it and induces the output EMF. Wound next to the core because it needs less insulation.',chk:'Resistance (low), continuity, insulation.'},
+ bob:{n:6,name:'Bobbin / former',mat:'Pressboard, paper or moulded plastic',fn:'Supports the windings and insulates them from the core.',chk:'Cracks, charring.'},
+ iwi:{n:7,name:'Inter-winding insulation',mat:'Nomex, paper or polyester film',fn:'Separates primary from secondary. Must withstand the full voltage between them.',chk:'Primary-to-secondary insulation resistance.'},
+ wrap:{n:8,name:'Outer wrap and varnish',mat:'Paper or tape, vacuum-impregnated varnish',fn:'Protects the windings from moisture and mechanical damage and holds the turns firmly.',chk:'Discolouration, cracking, moisture.'},
+ clamp:{n:9,name:'Clamps / frame and mounting feet',mat:'Steel or aluminium',fn:'Clamp the laminations tightly and mount the transformer.',chk:'Security, corrosion, cracked feet.'},
+ bolt:{n:10,name:'Core clamping bolts (insulated)',mat:'Steel bolts with insulating sleeves',fn:'Hold the lamination stack together. The sleeves stop the bolts shorting the laminations.',chk:'Tightness, sleeve condition.'},
+ term:{n:11,name:'Terminal board (H1, H2, X1, X2)',mat:'Insulating board with brass studs',fn:'H = high-voltage winding ends, X = low-voltage ends. H1 and X1 are usually the same polarity.',chk:'Markings legible, studs tight, no tracking.'},
+ lead:{n:12,name:'Winding leads',mat:'Insulated flexible copper',fn:'Connect the winding ends to the terminals.',chk:'Insulation, chafing, soldered joints.'},
+ enc:{n:13,name:'Enclosure / case',mat:'Steel or aluminium, sometimes potted with compound',fn:'Protects and cools the transformer, and is bonded to earth.',chk:'Dents, corrosion, bonding strap.'},
+ plate:{n:14,name:'Nameplate',mat:'Metal plate',fn:'VA rating, primary and secondary voltages, frequency, part number. Recorded at step 2.',chk:'Legible and secure.'}
+};
+const ORDER=Object.keys(PARTS);const fig=$('#fig');let mode='e';
+function info(k){const p=PARTS[k];$$('.fig .part').forEach(e=>e.classList.toggle('sel',e.dataset.part===k));
+  $('#info').innerHTML=`<div class="eyebrow">Item ${p.n}</div><div class="nm">${p.name}</div><dl><div><dt>Material</dt><dd>${p.mat}</dd></div><div><dt>Function</dt><dd>${p.fn}</dd></div><div><dt>Inspect for</dt><dd>${p.chk}</dd></div></dl>`}
+const infoDef=()=>{$('#info').innerHTML=`<div class="eyebrow">How to use</div><div class="nm">Click any part</div><p class="hint" style="margin:0">Press <b>Explode</b> to lift the yoke and terminal board away from the core, or <b>Find the part</b> to test yourself.</p>`};
+$('#iplList').innerHTML=ORDER.map(k=>`<li data-k="${k}"><b>${PARTS[k].n}</b>${PARTS[k].name}</li>`).join('');
+$$('#iplList li').forEach(li=>li.onclick=()=>{if(mode==='e')info(li.dataset.k)});
+$('#exBtn').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Assemble':'Explode';
+  $('#gTop').style.transform=on?'translate(0px,-34px)':'';$('#gBot').style.transform=on?'translate(0px,26px)':''};
+$('#balBtn').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);fig.classList.toggle('nobal',!on)};
+let fq=[],fi=0,fs=0,lock=false;
+const startFind=()=>{fq=[...ORDER].sort(()=>Math.random()-.5).slice(0,8);fi=0;fs=0;nextF();$('#fAgain').hidden=true};
+const nextF=()=>{$('#fRound').textContent=fi+1;$('#fPrompt').textContent=PARTS[fq[fi]].name;$('#fMsg').textContent='Click it on the model.';$('#fScore').textContent='Score '+fs};
+seg('modeSeg','m',v=>{mode=v;$('#findBox').hidden=v!=='f';$('#info').hidden=v==='f';fig.classList.toggle('nobal',v==='f'||$('#balBtn').getAttribute('aria-pressed')!=='true');$$('.fig .part').forEach(e=>e.classList.remove('sel'));if(v==='f')startFind();else infoDef()});
+$('#fAgain').onclick=startFind;
+$$('.fig .part').forEach(el=>el.addEventListener('click',async()=>{const k=el.dataset.part;if(mode==='e'){info(k);return}if(lock||fi>=fq.length)return;lock=true;
+  const t=fq[fi],ok=k===t;$$(`.fig .part[data-part="${k}"]`).forEach(e=>e.classList.add(ok?'good':'badc'));
+  if(ok){fs++;$('#fMsg').textContent='Correct.'}else{$('#fMsg').textContent=`That is the ${PARTS[k].name.toLowerCase()}.`;$$(`.fig .part[data-part="${t}"]`).forEach(e=>e.classList.add('good'))}
+  $('#fScore').textContent='Score '+fs;await sleep(ok?700:1500);$$('.fig .part').forEach(e=>e.classList.remove('good','badc'));fi++;lock=false;
+  if(fi<fq.length)nextF();else{$('#fPrompt').textContent=`Finished: ${fs} / 8`;$('#fMsg').textContent=fs===8?'All parts identified.':'Switch to Explore to review.';$('#fAgain').hidden=false}}));
+
+/* ================= WINDING ID ================= */
+let WD={};
+function wdNew(){const order=[0,1,2,3].sort(()=>Math.random()-.5);// order[i] = winding-end id: 0,1 = HV ends, 2,3 = LV ends
+  WD={map:order,hv:(13.5+Math.random()*2),lv:(0.28+Math.random()*0.08),sel:null,done:false,log:[]};wdDraw()}
+function wdDraw(){let s=`<svg viewBox="0 0 340 130" role="img" aria-label="Unmarked transformer terminal board"><rect x="20" y="30" width="300" height="60" rx="8" fill="var(--wire)"/>`;
+  for(let i=0;i<4;i++){const x=60+i*73,sel=WD.sel===i;s+=`<g class="term" data-i="${i}" role="button" aria-label="Terminal ${i+1}"><circle cx="${x}" cy="60" r="16" fill="var(--brass)" stroke="${sel?'var(--accent)':'var(--ink)'}" stroke-width="${sel?4:1.5}"/><text x="${x}" y="114" text-anchor="middle" font-family="var(--f-mono)" font-size="13" font-weight="600" fill="var(--ink)">${i+1}</text>${WD.done?`<text x="${x}" y="22" text-anchor="middle" font-family="var(--f-mono)" font-size="12" font-weight="600" fill="var(--accent)">${['H1','H2','X1','X2'][WD.map[i]]}</text>`:''}</g>`}
+  $('#wTb').innerHTML=s+'</svg>';$$('#wTb .term circle').forEach(c=>c.parentNode.onclick=()=>wdClick(+c.parentNode.dataset.i))}
+function wdClick(i){if(WD.sel===null){WD.sel=i;$('#wPair').textContent=`Red lead on ${i+1}. Click another terminal.`;wdDraw();return}
+  if(WD.sel===i){WD.sel=null;wdDraw();return}
+  const a=WD.map[WD.sel],b=WD.map[i],same=(a<2&&b<2)||(a>=2&&b>=2);const r=same?(a<2?WD.hv:WD.lv):null;
+  const txt=r===null?'OL':r.toFixed(2)+' Ω';$('#wOhm').textContent=txt;const pair=[WD.sel+1,i+1].sort().join('–');
+  $('#wPair').textContent=`Measured ${pair}: ${txt}`;
+  if(!WD.log.includes(pair)){WD.log.push(pair);obs('Winding resistance (DMM)',pair,txt,r===null?'Not the same winding':r>1?'High: HV winding':'Low: LV winding')}
+  WD.sel=null;wdDraw()}
+$('#hvChk').onclick=()=>{const v=$('#hvSel').value;if(!v)return;const[a,b]=v.split('-').map(n=>+n-1);const ok=WD.map[a]<2&&WD.map[b]<2;
+  WD.done=true;wdDraw();const r=$('#hvRes');r.hidden=false;r.className='explain '+(ok?'ok':'bad');
+  r.textContent=ok?`Correct. Terminals ${v.replace('-','–')} read ${WD.hv.toFixed(2)} Ω: the HV winding (many turns of fine wire). The LV winding reads only ${WD.lv.toFixed(2)} Ω. Tags now show H1/H2 and X1/X2.`:`Not quite. The HV winding is the pair with the higher resistance (about ${WD.hv.toFixed(1)} Ω). Tags now show the correct markings.`};
+
+/* ================= IR ================= */
+let IRV={pc:180,sc:150,ps:220};if(Math.random()<.35)IRV[['pc','sc','ps'][Math.floor(Math.random()*3)]]=0.6;
+function irDial(v){const fr=x=>Math.log(x/0.05)/Math.log(200/0.05),cx=130,cy=120,R=96,ang=Math.PI*(1-fr(clamp(v,0.05,200)));let t='';
+  [[0.05,'0'],[0.5,'0.5'],[2,'2'],[10,'10'],[50,'50'],[200,'∞']].forEach(([m,l])=>{const a=Math.PI*(1-fr(m));t+=`<line x1="${cx+Math.cos(a)*(R-8)}" y1="${cy-Math.sin(a)*(R-8)}" x2="${cx+Math.cos(a)*R}" y2="${cy-Math.sin(a)*R}" stroke="var(--ink)" stroke-width="1.5"/><text x="${cx+Math.cos(a)*(R+10)}" y="${cy-Math.sin(a)*(R+10)+3}" text-anchor="middle" font-family="var(--f-mono)" font-size="9" fill="var(--muted)">${l}</text>`});
+  const aM=Math.PI*(1-fr(2));$('#irSvg').innerHTML=`<path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+Math.cos(aM)*R} ${cy-Math.sin(aM)*R}" fill="none" stroke="var(--bad)" stroke-width="6" stroke-opacity=".45"/><path d="M${cx+Math.cos(aM)*R} ${cy-Math.sin(aM)*R} A${R} ${R} 0 0 1 ${cx+R} ${cy}" fill="none" stroke="var(--ok)" stroke-width="6" stroke-opacity=".45"/>${t}<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ang)*(R-12)}" y2="${cy-Math.sin(ang)*(R-12)}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" style="transition:all .6s"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--ink)"/><text x="${cx}" y="${cy-30}" text-anchor="middle" font-family="var(--f-display)" font-weight="700" font-size="16" fill="var(--muted)">MΩ</text>`}
+$$('[data-ir]').forEach(b=>b.onclick=()=>{const k=b.dataset.ir,v=IRV[k];irDial(v);const lab=b.textContent;const ok=v>=2;
+  $('#irRes').innerHTML=`<span class="chip ${ok?'ok':'bad'}">${ok?'Pass':'Fail'}</span><span>${lab}: ${v} MΩ. ${ok?'Above the minimum.':'Low insulation: moisture or damaged insulation. Dry out and retest; if still low, reject.'}</span>`;
+  obs('Insulation resistance (500 V)',lab.replace(' – ','–'),v+' MΩ',ok?'Satisfactory':'Below minimum')});
+
+/* ================= RATIO ================= */
+const R={side:'hv',V:0,ratio:230/24};
+function ratioUI(){const Va=R.V,Vo=R.side==='hv'?Va/R.ratio:Va*R.ratio;$('#oVar').textContent=Va+' V';$('#rVa').textContent=Va.toFixed(2)+' V';$('#rVo').textContent=Vo.toFixed(2)+' V';
+  const w=$('#ratioWarn');if(R.side==='lv'&&Va>0)w.innerHTML=`<div class="danger">Danger: ${Va} V on the LV winding produces ${Vo.toFixed(0)} V on the HV terminals. If 230 V mains were applied to the LV side, the HV side would rise to about ${(230*R.ratio).toFixed(0)} V. Apply test voltage to the HV winding.</div>`;else w.innerHTML=Va>0?`<div class="explain">${Va} V on H1–H2 gives ${Vo.toFixed(2)} V on X1–X2. Ratio = Vp / Vs.</div>`:''}
+seg('sideSeg','s',v=>{R.side=v;ratioUI()});$('#sVar').oninput=e=>{R.V=+e.target.value;ratioUI()};
+$('#ratioChk').onclick=()=>{const g=parseFloat($('#ratioIn').value),ok=Math.abs(g-R.ratio)<0.15;if(!isFinite(g))return;
+  $('#ratioRes').innerHTML=`<span class="chip ${ok?'ok':'bad'}">${ok?'Correct':'Check'}</span> Np/Ns = ${R.ratio.toFixed(2)} (230 / 24)`;
+  if(R.V>0&&R.side==='hv')obs('Turns ratio','H1–H2 / X1–X2',`${R.V} V / ${(R.V/R.ratio).toFixed(2)} V`,`Ratio ${(R.ratio).toFixed(2)}${ok?'':' (student answer '+g+')'}`)};
+
+/* ================= POLARITY ================= */
+let PO={};
+function polNew(){PO={dot:Math.random()<.5?'X1':'X2',link:'X2',V:null,aAns:false,dAns:false};$('#polV').textContent='V = --';$('#polRes').className='explain';$('#polRes').textContent='Link one primary and one secondary terminal, apply a low voltage to the primary, and measure across the other two terminals.';
+  $$('#polAns button,#dotAns button').forEach(b=>b.className='');$$('#linkSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==='X2'));polDraw()}
+function polDraw(){const other=PO.link==='X2'?'X1':'X2';const reveal=PO.dAns;
+  const sX=t=>t==='X1'?250:250, yX=t=>t==='X1'?50:130;
+  let s=`<svg viewBox="0 0 360 180" role="img" aria-label="Polarity test connection">
+   <path d="M90 50 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16" stroke="var(--copper)" stroke-width="3" fill="none" transform="translate(10 0)"/>
+   <rect x="126" y="44" width="6" height="96" fill="var(--steel)"/><rect x="138" y="44" width="6" height="96" fill="var(--steel)"/>
+   <path d="M180 58 a10 10 0 0 0 0 20 a10 10 0 0 0 0 20 a10 10 0 0 0 0 20" stroke="var(--copper-2)" stroke-width="4" fill="none" transform="translate(-10 0)"/>
+   <path d="M100 50 H60 M100 130 H60 M170 58 V50 H250 M170 118 V130 H250" stroke="var(--wire)" stroke-width="2" fill="none"/>
+   ${[['H1',60,50],['H2',60,130],['X1',250,50],['X2',250,130]].map(([t,x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="var(--brass)" stroke="var(--ink)"/><text x="${x+(x<100?-24:16)}" y="${y+4}" font-family="var(--f-mono)" font-size="12" font-weight="600" fill="var(--ink)">${t}</text>`).join('')}
+   <circle cx="88" cy="40" r="4" fill="var(--ink)"/>
+   ${reveal?`<circle cx="${PO.dot==='X1'?182:182}" cy="${PO.dot==='X1'?48:132}" r="4" fill="var(--ink)"/>`:''}
+   <path d="M60 130 C 150 175 220 175 250 ${PO.link==='X2'?130:50}" stroke="var(--hl)" stroke-width="3" fill="none"/><text x="150" y="172" text-anchor="middle" font-family="var(--f-mono)" font-size="10" fill="var(--mid)">link H2–${PO.link}</text>
+   <path d="M60 50 C 120 0 240 0 300 ${other==='X1'?40:110}" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="5 3"/>
+   <circle cx="310" cy="${other==='X1'?60:120}" r="16" fill="var(--panel)" stroke="var(--accent)" stroke-width="2"/><text x="310" y="${other==='X1'?64:124}" text-anchor="middle" font-family="var(--f-mono)" font-size="12" font-weight="700" fill="var(--accent)">V</text>
+   <path d="M310 ${other==='X1'?76:104} V${other==='X1'?50:130} H259" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="5 3"/>
+   <text x="18" y="94" font-family="var(--f-mono)" font-size="10" fill="var(--muted)">40 V~</text><text x="300" y="20" font-family="var(--f-mono)" font-size="10" fill="var(--muted)">H1 to ${other}</text>
+  </svg>`;$('#polTb').innerHTML=s}
+seg('linkSeg','l',v=>{PO.link=v;PO.V=null;$('#polV').textContent='V = --';polDraw()});
+$('#polApply').onclick=()=>{const Vp=40,Vs=Vp/R.ratio;const inPhaseLinked=PO.dot===PO.link;// linked terminal in phase with H1? then measured other is H2-phase
+  // If X(dot) linked to H2: V(H1)-V(other) where other is opposite to dot -> other = -Vs relative -> additive
+  const add=PO.dot===PO.link;PO.V=add?Vp+Vs:Vp-Vs;const other=PO.link==='X2'?'X1':'X2';
+  $('#polV').textContent=`V(H1–${other}) = ${PO.V.toFixed(2)} V   (Vp = 40.00, Vs = ${Vs.toFixed(2)})`;
+  obs('Polarity test',`link H2–${PO.link}, V across H1–${other}`,PO.V.toFixed(2)+' V',add?'≈ Vp + Vs':'≈ Vp − Vs')};
+$$('#polAns button').forEach(b=>b.onclick=()=>{if(PO.V===null){$('#polRes').textContent='Apply the voltage and read the meter first.';return}
+  const add=PO.dot===PO.link,ok=(b.dataset.a==='add')===add;$$('#polAns button').forEach(x=>x.className=(x.dataset.a==='add')===add?'right':x===b?'wrong':'');
+  $('#polRes').className='explain '+(ok?'ok':'bad');$('#polRes').textContent=`${ok?'Correct':'Not quite'}: ${PO.V.toFixed(2)} V is ${add?'Vp + Vs, so the polarity is additive':'Vp − Vs, so the polarity is subtractive'} for this connection. Now mark the dot.`});
+$$('#dotAns button').forEach(b=>b.onclick=()=>{if(PO.V===null){$('#polRes').textContent='Apply the voltage and read the meter first.';return}
+  const ok=b.dataset.d===PO.dot;PO.dAns=true;polDraw();$$('#dotAns button').forEach(x=>x.className=x.dataset.d===PO.dot?'right':x===b?'wrong':'');
+  $('#polRes').className='explain '+(ok?'ok':'bad');$('#polRes').textContent=`${ok?'Correct.':'Not quite.'} ${PO.dot} is in phase with H1 (dot shown). Reasoning: with H2 linked to ${PO.link}, the reading was ${PO.dot===PO.link?'additive, so the linked terminal '+PO.link+' is in phase with H1':'subtractive, so the linked terminal '+PO.link+' is in phase with H2, and '+PO.dot+' is in phase with H1'}.`;
+  obs('Polarity marking','H1 / '+PO.dot,'dots on H1 and '+PO.dot,PO.dot==='X1'?'Subtractive standard (H1 beside X1)':'X2 marked')});
+$('#polNew').onclick=polNew;
+
+/* ================= CT ================= */
+const CT={Ip:150,sec:'burden',t:0};
+seg('ctSeg','c',v=>{CT.sec=v;ctText()});$('#sCT').oninput=e=>{CT.Ip=+e.target.value;$('#oCT').textContent=CT.Ip+' A';ctText()};
+function ctPeak(){const Is=CT.Ip*5/200;return CT.sec==='short'?0.02*Is:CT.sec==='burden'?Is*0.5*Math.SQRT2:CT.Ip/200*3500}
+function ctText(){const Is=CT.Ip*5/200,pk=ctPeak();$('#oCT').textContent=CT.Ip+' A';
+  $('#ctRes').innerHTML=CT.sec==='open'&&CT.Ip>0?`<div class="danger">OPEN secondary: there is no secondary current to cancel the primary’s magnetising effect, so the core saturates. Peaky voltages of around ${(pk/1000).toFixed(1)} kV appear across the open terminals: lethal, and they can break down the insulation and overheat the core. Always short the CT secondary before disconnecting its burden.</div>`
+    :`<div class="explain ok">Secondary ${CT.sec==='short'?'shorted':'into its 0.5 Ω burden'}: Is = ${CT.Ip} × 5 / 200 = ${Is.toFixed(2)} A, peak voltage only ${pk.toFixed(2)} V. A CT is safe as long as its secondary circuit is closed.</div>`}
+const ctc=$('#ctc');
+function drawCT(){const d=fit(ctc),g=ctc.getContext('2d'),W=ctc.width,H=ctc.height;g.clearRect(0,0,W,H);g.strokeStyle=css('--line');g.lineWidth=d;g.beginPath();g.moveTo(0,H/2);g.lineTo(W,H/2);g.stroke();
+  const pk=ctPeak(),scale=CT.sec==='open'?4000:6;
+  g.strokeStyle=css('--muted');g.setLineDash([4*d,4*d]);g.beginPath();for(let x=0;x<=W;x+=2){const th=x/W*4*Math.PI+CT.t;const y=H/2-Math.sin(th)*(CT.Ip/200)*H*.35;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.setLineDash([]);
+  g.strokeStyle=CT.sec==='open'?css('--bad'):css('--accent');g.lineWidth=2.4*d;g.beginPath();
+  for(let x=0;x<=W;x+=1.5){const th=x/W*4*Math.PI+CT.t;let v=CT.sec==='open'?pk*Math.sign(Math.cos(th))*Math.exp(-(Math.sin(th)**2)/0.012):pk*Math.sin(th);const y=H/2-v/scale*H*.42;x?g.lineTo(x,clamp(y,2,H-2)):g.moveTo(x,y)}g.stroke();
+  g.fillStyle=css('--muted');g.font=`${10*d}px "JetBrains Mono",monospace`;g.textAlign='left';g.fillText('- - primary current',6*d,12*d);g.fillStyle=CT.sec==='open'?css('--bad'):css('--accent');g.fillText(`━ secondary voltage (peak ${pk>=1000?(pk/1000).toFixed(1)+' kV':pk.toFixed(2)+' V'})`,6*d,H-6*d)}
+
+/* ================= PROCEDURE ================= */
+const go=id=>{$$('.focus').forEach(e=>e.classList.remove('focus'));const e=$('#'+id);e.classList.add('focus');setTimeout(()=>e.classList.remove('focus'),2600);e.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
+const STEPS=[
+ ['Examine the cut-section model; identify core type, laminations, windings, insulation and terminals.','Press Explode and click each part.',()=>{go('pModel');if($('#exBtn').getAttribute('aria-pressed')!=='true')$('#exBtn').click();info('core')}],
+ ['Record nameplate data of the test transformer (VA, Vp, Vs, frequency).','100 VA, 230/24 V, 50 Hz. Click item 14.',()=>{go('pModel');info('plate');obs('Nameplate','–','100 VA · 230/24 V · 50 Hz','Recorded')}],
+ ['Measure winding resistances with DMM; the higher-voltage winding has higher resistance.','Measure all pairs, then pick the HV pair.',()=>go('pWind')],
+ ['Measure insulation resistance: primary–core, secondary–core and primary–secondary.','Run all three tests.',()=>go('pIR')],
+ ['Apply a low AC voltage (via variac) to the HV winding; measure Vp and Vs and calculate turns ratio.','HV side selected; raise the variac.',()=>{R.side='hv';$$('#sideSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==='hv'));ratioUI();go('pRatio')}],
+ ['Polarity test: connect one primary and one secondary terminal; measure voltage across the other two terminals – additive or subtractive polarity.','Apply 40 V and compare with Vp ± Vs.',()=>go('pPol')],
+ ['Mark polarity dots on the terminals.','Choose X1 or X2.',()=>go('pPol')],
+ ['Switch off, disconnect, and draw a labelled sketch.','Item numbers on the model for the sketch.',()=>{R.V=0;$('#sVar').value=0;ratioUI();fig.classList.remove('nobal');$('#balBtn').setAttribute('aria-pressed',true);go('pModel')}]
+];
+$('#steps').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><span>${s[0]}<em>${s[1]}</em></span></button></li>`).join('');
+$$('#steps button').forEach(b=>b.onclick=()=>{$$('#steps button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','step');STEPS[+b.dataset.i][2]()});
+
+/* ================= QUIZ ================= */
+const QZ=[
+ ['Why is the transformer core laminated?',['To reduce weight','To reduce eddy-current loss','To increase flux leakage','To insulate windings'],1,'Thin insulated sheets break up the paths that eddy currents would follow.'],
+ ['Why does a transformer not work on DC?',['DC is too high','Steady DC gives no changing flux, so no EMF is induced, and the primary draws a large current','DC damages the core paint','It works on DC'],1,'Mutual induction needs a changing flux.'],
+ ['Np = 1150, Ns = 120. With 230 V on the primary, Vs is about:',['2.2 kV','24 V','120 V','9.6 V'],1,'230 × 120 / 1150 ≈ 24 V.'],
+ ['Which winding has the higher resistance?',['The low-voltage winding','The high-voltage winding','Both the same','Neither, both read OL'],1,'More turns of thinner wire.'],
+ ['In a polarity test the meter reads Vp − Vs. The polarity is:',['Additive','Subtractive','Reversed','Open circuit'],1,'Vp − Vs = subtractive; Vp + Vs = additive.'],
+ ['Why must a CT secondary never be open-circuited while the primary carries current?',['It reads low','The core saturates and dangerously high voltages appear on the secondary','Nothing happens','The primary opens'],1,'Short the secondary before removing the burden.'],
+ ['What is an autotransformer?',['Two separate windings','A single tapped winding shared by primary and secondary, with no isolation','A current transformer','A DC converter'],1,'Smaller and lighter, used for example for 115 V to 26 V on aircraft.']
+];
+let score=0,ans=0;
+$('#quiz').innerHTML=QZ.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><p class="fb" hidden></p></div>`).join('');
+$$('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.dataset.done)return;q.dataset.done=1;ans++;const d=QZ[+q.dataset.i],ok=+b.dataset.j===d[2];if(ok)score++;
+  b.classList.add(ok?'right':'wrong');q.querySelectorAll('button')[d[2]].classList.add('right');const fb=q.querySelector('.fb');fb.hidden=false;fb.textContent=(ok?'Correct. ':'Not quite. ')+d[3];
+  $('#score').textContent=`${score} / ${QZ.length}`+(ans===QZ.length?(score===QZ.length?' · Excellent':' · Review and retry'):'')}));
+
+/* ================= BOOT ================= */
+prText();infoDef();wdNew();irDial(0.05);ratioUI();polNew();ctText();renderObs();
+let last=performance.now();
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(P.play){P.t+=dt*0.6;CT.t+=dt*2}drawPr();drawCT();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>

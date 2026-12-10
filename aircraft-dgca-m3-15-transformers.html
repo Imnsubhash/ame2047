@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 3.15: Transformers | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 3.15: Transformers</h1>
+  <p>DGCA AME Module 3 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m3-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=3" style="color:#fff">Module 3</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 53 old DGCA questions on Transformers, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "3.15-1", "name": "Turns ratio, voltage & current calculations", "car": "CAR 66-3.15", "qs": [{"q": "A transformer has 1200 turns primary and 4800 turns secondary. What value of load resistance would be required to give a reflected impedance of 1000 ohms", "o": ["1 kohm", "4 kohm", "16 kohm"], "a": 2, "l": "L2", "e": "Reflected impedance Zp = Zs × (Np/Ns)². Here (1,200/4,800)² = 1/16, so Zs = 1,000 × 16 = 16 kΩ."}, {"q": "A transformer has 2000V, 500 turns on the primary and 50 turns on the secondary. What would be the line voltage if the transformer were Delta/Star connected?", "o": ["200V", "346V", "450V"], "a": 1, "l": "L2", "e": "Turns ratio 10:1, so each secondary phase gets 2,000 ÷ 10 = 200 V. A star secondary gives line voltage = √3 × 200 ≈ 346 V."}, {"q": "A transformer has 500 turns on the primary and 100 turns on the secondary. When connected to a 100 V supply, the output is", "o": ["500 V", "20 V", "25 V"], "a": 1, "l": "L2", "e": "Vs = Vp × Ns/Np = 100 × 100/500 = 20 V."}, {"q": "A transformer is designed to operate at 60 Hz. It is connected across a 50 Hz supply. The primary windings would", "o": ["draw more current", "draw less current", "draw the same current"], "a": 0, "l": "L1", "e": "At a lower frequency the primary's inductive reactance (XL = 2πfL) is lower, so it draws more current (and the core may saturate)."}, {"q": "A transformer should always have its", "o": ["secondary open circuit or on load", "secondary shorted or on load", "primary shorted or off load"], "a": 0, "l": "L1", "e": "A voltage transformer is safe with its secondary open or on load. Shorting the secondary would draw a huge current."}, {"q": "Flux losses in a transformer can be prevented by", "o": ["the use of primary shielding", "winding the primary on top of the secondary", "laminating the core"], "a": 1, "l": "L1", "e": "Flux leakage is reduced by winding the coils closely together, for example one on top of the other, so almost all the flux links both."}, {"q": "If the supply frequency of a transformer is increased the", "o": ["magnetising current reduces to a minimum", "transformer is more efficient than before", "transformer fails due to high primary current"], "a": 0, "l": "L1", "e": "A higher frequency increases the primary reactance (XL = 2πfL), so the magnetising current falls."}, {"q": "In a star wound primary transformer, how could you wind the secondary winding?", "o": ["star only", "delta only", "either delta or star"], "a": 2, "l": "L1", "e": "A star-wound primary can feed a secondary wound either star or delta, depending on the output voltages needed."}, {"q": "The primary winding of a 3-phase transformer", "o": ["is delta wound", "is star wound", "could be either delta or star wound"], "a": 2, "l": "L1", "e": "A three-phase transformer primary can be wound either delta or star."}, {"q": "The secondary coil of a transformer has 1500 turns and 10 Ω resistance. The primary coil has 1 k Ω resistance. How many turns does the primary coil have?", "o": ["15,000", "150,000", "1,500,000"], "a": 0, "l": "L2", "e": "Impedance ratio = turns ratio squared: Np/Ns = √(1,000/10) = 10, so Np = 10 × 1,500 = 15,000 turns."}, {"q": "The secondary winding of a transformer has an impedance of 10 ohms and 1500 turns. For the primary winding to have an impedance of 1 k ohm, how many turns must it have?", "o": ["15,000", "150,000", "1,500,000"], "a": 0, "l": "L2", "e": "Impedance ratio = turns ratio squared: Np/Ns = √(1,000/10) = 10, so Np = 10 × 1,500 = 15,000 turns."}, {"q": "The voltage in a transformer secondary coil that contains twice as many loops as the primary coil will be", "o": ["less and the amperage greater than in the primary coil", "greater and the amperage greater than in the primary coil", "greater and the amperage less than in the primary coil"], "a": 2, "l": "L1", "e": "With twice the turns the secondary voltage doubles. Power in equals power out, so the secondary current is halved."}, {"q": "A transformer has 100V applied to the primary. If the ratio is 1:3 and the secondary current is 6A, the primary current will be", "o": ["2A", "6A", "18A"], "a": 2, "l": "L2", "e": "In a 1:3 step-up transformer, current is stepped down 3 times, so Ip = 3 × Is = 3 × 6 = 18 A."}, {"q": "A Transformer with 115v primary voltage and a ratio of 5:1 is supplying a landing light (load 24v 45 amps) is used, what is the current drawn?", "o": ["205 amps", "9 amps", "4.5 amps"], "a": 1, "l": "L2", "e": "Power in = power out, so Ip = Is × (Vs/Vp) = 45 × 1/5 = 9 A."}, {"q": "A transformer with a 5:1 ratio has a 24V output. What is the input?", "o": ["120 V DC", "4.8 V AC", "120 V AC"], "a": 2, "l": "L2", "e": "A 5:1 step-down with 24 V out needs 24 × 5 = 120 V in. Transformers only work on AC."}, {"q": "What is the ratio of turns between the primary coil winding and the secondary coil winding of a transformer designed to triple its input voltage?", "o": ["primary will have three times as many turns as its secondary", "primary will have twice as many turns as its secondary", "primary will have one-third as many turns as its secondary"], "a": 2, "l": "L1", "e": "To triple the voltage the secondary needs three times the turns, so the primary has one-third as many turns as the secondary."}, {"q": "A 4:1 step down transformer draws 115 V and 1 A. The output power will be", "o": ["28.5 V at 4 A", "28.5 V at 16 A", "460 V at 0.25 A"], "a": 0, "l": "L2", "e": "4:1 step-down: Vs = 115 ÷ 4 = 28.75 V and Is = 1 × 4 = 4 A (power in = power out)."}, {"q": "A near perfect 4:1 step up transformer has it's primary connected to 120VAC, if the secondary is connected to a load with 1600 ohms resistance what is the current in the primary", "o": ["1 amp", "0.3 amps", "1.2 amps"], "a": 2, "l": "L2", "e": "Vs = 120 × 4 = 480 V. Is = 480 ÷ 1,600 = 0.3 A. Ip = 0.3 × 4 = 1.2 A."}, {"q": "A step up transformer has", "o": ["one winding", "two windings", "three windings"], "a": 1, "l": "L1", "e": "A conventional step-up transformer has two windings: a primary and a secondary with more turns."}, {"q": "An aircraft transformer is needed to step up a voltage. What sort would be used?", "o": ["Air core", "Laminated core", "Solid core"], "a": 1, "l": "L1", "e": "Power transformers at aircraft frequencies use a laminated iron core: high permeability for good coupling, and laminations to cut eddy currents."}, {"q": "In a 4:1 step up transformer, what would give a reflected impedance of 1K ohm", "o": ["1 k ohm", "4k ohm", "16k ohm"], "a": 2, "l": "L2", "e": "In a 4:1 step-up the load reflected into the primary is Zs ÷ 16. For 1 kΩ in the primary the load must be 16 kΩ."}, {"q": "In a 4:1 step-up transformer, 120V is applied to the primary, and the load on the secondary is 1600 Ohms. What is the current in the primary?", "o": ["0.075A", "1.2A", "3A"], "a": 1, "l": "L2", "e": "Vs = 120 × 4 = 480 V. Is = 480 ÷ 1,600 = 0.3 A. Ip = 0.3 × 4 = 1.2 A."}, {"q": "A step-up transformer with a 1:6 turns ratio has 720 volts across 7.2 KΩ in the secondary. The primary current is", "o": ["6mA", "60mA", "600mA"], "a": 2, "l": "L2", "e": "Is = 720/7200 = 0.1 A. Stepping up 1:6 means Ip = 6 × 0.1 = 0.6 A = 600 mA."}, {"q": "A Transformer has 4500 secondary turns and 750 primary turns. Its turns ratio is", "o": ["1:6", "6:1", "1/6"], "a": 0, "l": "L1", "e": "Turns ratio primary : secondary = 750 : 4,500 = 1 : 6 (a step-up transformer)."}, {"q": "A transformer with 115V supplied to the primary and 24V from the secondary has a turns ratio of 1:5 is used to power a landing lamp drawing 5 amps the current taken from the supply will be", "o": ["1A", "5A", "25A"], "a": 0, "l": "L2", "e": "Power in ≈ power out: Ip = (24 V × 5 A) ÷ 115 V ≈ 1 A."}, {"q": "If the turns ratio of a transformer is 1:10 step up and the output current is 10A the input current is", "o": ["0.1A", "1A", "100A"], "a": 2, "l": "L2", "e": "In a 1:10 step-up transformer the input current is 10 times the output: Ip = 10 × 10 = 100 A."}, {"q": "The primary of a transformer is fed with 200V and the output from the secondary is 10 volts the turns ratio is", "o": ["20:1", "1:20", "Requires current to calculate"], "a": 0, "l": "L2", "e": "Turns ratio = Vp : Vs = 200 : 10 = 20 : 1."}, {"q": "The primary of a transformer is supplied with 200V. In the secondary a current of 1A flows through a load of 10 ohms. Assuming 100% efficiency, what is the turns ratio?", "o": ["30:1 step down", "25:1 step down", "20:1 step down"], "a": 2, "l": "L2", "e": "Vs = I × R = 1 × 10 = 10 V, so the turns ratio = 200/10 = 20 : 1 step-down."}, {"q": "To supply a 24 volt output with a transformer with a 5:1 turns ratio, the input required is", "o": ["120V", "4.8V", "24V"], "a": 0, "l": "L2", "e": "A 5:1 step-down with 24 V out needs 24 × 5 = 120 V (AC) in."}, {"q": "Which of the following would be used to calculate transformer turns ratio?", "o": ["primary turns × secondary turns", "primary turns ÷ secondary turns", "secondary turns ÷ primary turns"], "a": 1, "l": "L1", "e": "Turns ratio = primary turns ÷ secondary turns (Np : Ns)."}]}, {"id": "3.15-2", "name": "Construction, losses & efficiency", "car": "CAR 66-3.15", "qs": [{"q": "Copper losses in a transformer are caused by", "o": ["circulating currents through the transformer", "the resistance in the windings", "wasting of the copper wires due to friction"], "a": 1, "l": "L1", "e": "Copper loss is the I²R heating caused by the resistance of the windings."}, {"q": "The copper loss on a single phase transformer is 25 Watts on full load. What will it be on half load?", "o": ["5 Watts", "12.5 Watts", "6.25 Watts"], "a": 2, "l": "L2", "e": "Copper loss is proportional to current squared. At half load: 25 × (½)² = 6.25 W."}, {"q": "Transformer copper loss on full load is 220 Watts. On half load the loss will be", "o": ["110 Watts", "440 Watts", "55 Watts"], "a": 2, "l": "L2", "e": "Copper loss is proportional to current squared. At half load: 220 × ¼ = 55 W."}, {"q": "What would you use for the core in a generator current transformer?", "o": ["Air core", "Laminated core", "Steel Core"], "a": 1, "l": "L1", "e": "A current transformer uses a laminated (often toroidal) iron core to give good flux coupling with low eddy-current loss."}, {"q": "Eddy current losses in a transformer are a)", "o": ["current used in magnetising the core", "current flow induced into the core", "hysteresis losses"], "a": 1, "l": "L1", "e": "Eddy currents are circulating currents induced in the iron core itself by the changing flux. They waste energy as heat."}, {"q": "Eddy currents in a transformer core are reduced by", "o": ["decreasing the thickness of the laminates", "increasing the thickness of the laminates", "making the core from a solid block"], "a": 0, "l": "L1", "e": "Thinner laminations give higher resistance to the circulating currents, so eddy currents are reduced."}, {"q": "The sheets of metal which make up the iron core of a transformer are laminated in order to", "o": ["increase the overall strength and reduce the resistance", "keep hysteresis effect constant and reduce eddy currents", "reduce the permeability to gain maximum coupling"], "a": 1, "l": "L1", "e": "Laminations break up the eddy current paths. Hysteresis is a property of the core material, so it is not changed by laminating."}, {"q": "If the supply frequency is increased the transformer hysteresis losses", "o": ["increase", "stay the same", "decrease"], "a": 0, "l": "L1", "e": "Hysteresis loss occurs once every cycle, so it is proportional to frequency; a higher frequency increases it."}, {"q": "In transformer operation, hysteresis losses are", "o": ["current overcoming coil resistance", "induced current in the iron core", "energy wasted in reversing core magnetization"], "a": 2, "l": "L1", "e": "Hysteresis loss is the energy wasted each cycle in reversing the magnetisation of the core."}, {"q": "Eddy currents in a transformer can be reduced by", "o": ["using a special non metallic material", "using a single solid piece of metal", "laminations"], "a": 2, "l": "L1", "e": "Building the core from thin insulated laminations breaks up the eddy-current paths."}, {"q": "Lamination used in a transformer core", "o": ["reduce copper losses", "reduce eddy current losses", "reduce efficiency"], "a": 1, "l": "L1", "e": "Laminations reduce eddy-current losses in the core."}, {"q": "To reduce eddy currents in a transformer you would", "o": ["reduce the thickness of laminations in the magnetic core", "increase the thickness of laminations in the magnetic core", "reduce the number of turns on the primary winding"], "a": 0, "l": "L1", "e": "Thinner laminations increase the resistance to eddy currents, reducing them."}]}, {"id": "3.15-3", "name": "Auto-transformers, current transformers & special types", "car": "CAR 66-3.15", "qs": [{"q": "An autotransformer windings are", "o": ["on separate formers", "connected", "wired in parallel"], "a": 1, "l": "L1", "e": "An autotransformer has a single winding that serves as both primary and secondary, so its windings are connected (tapped)."}, {"q": "A current transformer, when disconnected from a circuit must be", "o": ["left open circuit", "short circuited", "have a resistor connected across the terminals"], "a": 1, "l": "L1", "e": "A current transformer must never be left open-circuit: with no secondary current to oppose the primary flux, a dangerously high voltage is induced. Its secondary is shorted."}]}, {"id": "3.15-4", "name": "Three-phase transformers (star/delta)", "car": "CAR 66-3.15", "qs": [{"q": "A transformer has an input of 400V and a ratio of 2:1. If the transformer is delta / star wound, what will the line voltage output be?", "o": ["115V", "200V", "346V"], "a": 2, "l": "L2", "e": "With a delta primary each winding gets 400 V. A 2:1 ratio gives 200 V per secondary phase, and a star secondary gives line voltage = √3 × 200 ≈ 346 V."}, {"q": "A 3-phase star-delta wound transformer gives", "o": ["90° phase shift", "no phase shift", "30° phase shift"], "a": 2, "l": "L1", "e": "A star-delta (or delta-star) transformer introduces a 30° phase shift between primary and secondary line voltages."}, {"q": "What voltage can the neutral line carry in a star transformer?", "o": ["Combined line voltages", "Zero voltage", "Phase voltage"], "a": 1, "l": "L1", "e": "In a balanced star system the phase currents cancel at the star point, so the neutral is ideally at zero volts."}]}, {"id": "3.15-5", "name": "Transformer principles", "car": "CAR 66-3.15", "qs": [{"q": "A transformer is built with a material having a", "o": ["narrow hysteresis loop", "wide hysteresis loop", "high coercive force"], "a": 0, "l": "L1", "e": "Transformer cores use soft magnetic material with a narrow hysteresis loop, keeping hysteresis losses low."}, {"q": "A transformer rated at a frequency of 200 Hz", "o": ["may be used at any other frequency", "may only be used at the rated frequency or above", "may only be used at the rated frequency or below"], "a": 1, "l": "L1", "e": "Below its rated frequency a transformer's reactance falls, so it draws excessive current and can saturate and overheat. It can be used at or above the rated frequency."}, {"q": "How can it be determined if a transformer winding has some of its turns shorted together?", "o": ["measure the input voltage with an ohmmeter", "the transformer will get hot in normal operation", "the output voltage will be high"], "a": 1, "l": "L1", "e": "Shorted turns form a closed loop that carries a large circulating current, so the transformer runs hot in normal operation."}, {"q": "Magnetising current in a transformer is", "o": ["in phase with the voltage", "leading the voltage", "lagging the voltage"], "a": 2, "l": "L1", "e": "The magnetising current flows in an almost purely inductive circuit, so it lags the supply voltage by nearly 90°."}, {"q": "The basis for transformer operation in the use of alternating current is mutual", "o": ["reactance", "inductance", "capacitance"], "a": 1, "l": "L1", "e": "A transformer works by mutual inductance: the changing primary flux induces a voltage in the secondary."}, {"q": "The line voltage in a wye wound transformer is", "o": ["root 3 / phase voltage", "the same as phase voltage", "root 3 x phase voltage"], "a": 2, "l": "L1", "e": "In a star (wye) connection the line voltage is √3 times the phase voltage (for example 115 V × 1.732 ≈ 200 V)."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m3-15";
+const QUIZ_TITLE = "DGCA Questions 3.15: Transformers";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m3_15_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m3_15_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

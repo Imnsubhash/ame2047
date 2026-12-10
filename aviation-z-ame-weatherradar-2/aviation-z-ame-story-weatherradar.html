@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌩️ Radar Quest: Weather Radar Adventure!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #0a1628;
+    --sky2: #0d2050;
+    --neon: #00f5ff;
+    --yellow: #ffe600;
+    --green: #39ff14;
+    --pink: #ff3cac;
+    --orange: #ff7b00;
+    --purple: #a855f7;
+    --card: rgba(255,255,255,0.06);
+    --border: rgba(0,245,255,0.25);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--sky);
+    color: #e0f0ff;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* STARS BACKGROUND */
+  #stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .star { position: absolute; border-radius: 50%; background: white; animation: twinkle var(--d) infinite ease-in-out; }
+  @keyframes twinkle { 0%,100%{opacity:0.1;transform:scale(1)} 50%{opacity:1;transform:scale(1.4)} }
+
+  /* HEADER */
+  header {
+    position: relative; z-index: 10;
+    text-align: center; padding: 36px 20px 20px;
+    background: linear-gradient(180deg, #050e1e 0%, transparent 100%);
+  }
+  header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    color: var(--neon);
+    text-shadow: 0 0 30px #00f5ff88, 0 0 60px #00f5ff44;
+    letter-spacing: 2px;
+  }
+  header p { font-size: 1.1rem; color: #8ec8ff; margin-top: 8px; font-weight: 700; }
+
+  /* PROGRESS BAR */
+  .progress-strip {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(5,14,30,0.95); border-bottom: 2px solid var(--border);
+    padding: 10px 20px; display: flex; align-items: center; gap: 12px;
+  }
+  .chapter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    padding: 5px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 800;
+    cursor: pointer; transition: all 0.3s; border: 2px solid transparent;
+    background: rgba(255,255,255,0.07); color: #8ec8ff;
+  }
+  .pill.active { background: var(--neon); color: #050e1e; border-color: var(--neon); box-shadow: 0 0 15px var(--neon); }
+  .pill.done { background: var(--green); color: #050e1e; border-color: var(--green); }
+
+  /* CHAPTERS */
+  .chapter {
+    position: relative; z-index: 5;
+    max-width: 1100px; margin: 0 auto 60px;
+    padding: 0 20px;
+  }
+  .chapter-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 28px 32px; margin-bottom: 28px;
+    border-radius: 20px; border: 2px solid var(--border);
+    background: linear-gradient(135deg, rgba(0,245,255,0.08) 0%, rgba(5,14,30,0.95) 100%);
+  }
+  .chapter-icon { font-size: 3rem; filter: drop-shadow(0 0 12px currentColor); }
+  .chapter-title { font-family: 'Fredoka One', cursive; font-size: clamp(1.4rem,3vw,2.2rem); }
+  .chapter-sub { color: #8ec8ff; font-size: 0.95rem; margin-top: 4px; font-weight: 600; }
+
+  /* CARDS GRID */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 28px; }
+  .card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 24px; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,245,255,0.15); }
+  .card h3 { font-family: 'Fredoka One', cursive; font-size: 1.15rem; margin-bottom: 10px; }
+  .card p { font-size: 0.9rem; line-height: 1.6; color: #b0d4f0; }
+
+  /* EQUATION DISPLAY */
+  .eq-box {
+    background: linear-gradient(135deg, rgba(0,245,255,0.1), rgba(168,85,247,0.1));
+    border: 2px solid var(--neon); border-radius: 16px;
+    padding: 20px 28px; margin: 16px 0;
+    font-family: 'Courier New', monospace; font-size: 1.1rem;
+    text-align: center; color: var(--yellow);
+    text-shadow: 0 0 10px var(--yellow);
+  }
+  .eq-box .eq-label { font-size: 0.75rem; color: #8ec8ff; font-family: 'Nunito', sans-serif; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* SLIDERS */
+  .slider-panel {
+    background: rgba(255,255,255,0.04); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 24px;
+  }
+  .slider-panel h3 { font-family: 'Fredoka One', cursive; font-size: 1.2rem; margin-bottom: 18px; color: var(--neon); }
+  .slider-row { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+  .slider-row label { min-width: 140px; font-size: 0.85rem; font-weight: 700; color: #c0deff; }
+  .slider-row input[type=range] {
+    flex: 1; min-width: 120px; -webkit-appearance: none; height: 6px;
+    border-radius: 3px; background: rgba(255,255,255,0.15); cursor: pointer;
+    accent-color: var(--neon);
+  }
+  .slider-val {
+    min-width: 52px; text-align: right; font-weight: 800;
+    font-size: 0.9rem; color: var(--yellow);
+  }
+
+  /* CANVAS */
+  canvas { border-radius: 14px; display: block; width: 100%; }
+  .canvas-wrap { background: rgba(0,0,0,0.3); border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; }
+  .canvas-title { font-family: 'Fredoka One', cursive; font-size: 1rem; color: var(--neon); margin-bottom: 10px; text-align: center; }
+
+  /* FLOWCHART */
+  .flow-wrap { overflow-x: auto; padding: 10px 0; }
+  svg.flowchart { min-width: 700px; }
+
+  /* FUN FACT BOX */
+  .funfact {
+    border-left: 4px solid var(--yellow); background: rgba(255,230,0,0.07);
+    border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 16px 0;
+    font-size: 0.9rem; color: #ffe9a0;
+  }
+  .funfact::before { content: '🌟 Fun Fact: '; font-weight: 800; }
+
+  /* RADAR ANIMATION */
+  #radar-anim-wrap { position: relative; height: 280px; overflow: hidden; border-radius: 16px; background: rgba(0,0,0,0.4); border: 1.5px solid var(--border); }
+  #radar-canvas { position: absolute; top: 0; left: 0; }
+
+  /* QUIZ */
+  .quiz-box { background: rgba(168,85,247,0.1); border: 2px solid var(--purple); border-radius: 16px; padding: 24px; }
+  .quiz-box h3 { font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: var(--purple); margin-bottom: 14px; }
+  .quiz-btn {
+    display: inline-block; margin: 6px 8px 6px 0; padding: 10px 20px;
+    border-radius: 10px; border: 2px solid var(--purple); background: transparent;
+    color: #c4a0ff; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .quiz-btn:hover { background: var(--purple); color: white; }
+  .quiz-btn.correct { background: var(--green); border-color: var(--green); color: #050e1e; }
+  .quiz-btn.wrong { background: var(--pink); border-color: var(--pink); color: white; }
+  .quiz-result { margin-top: 12px; font-weight: 800; font-size: 1rem; min-height: 24px; }
+
+  /* SECTION DIVIDER */
+  .divider { height: 2px; background: linear-gradient(90deg, transparent, var(--neon), transparent); margin: 40px 0; border-radius: 2px; }
+
+  /* BADGE */
+  .badge-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+  .badge {
+    padding: 10px 20px; border-radius: 30px; font-family: 'Fredoka One', cursive;
+    font-size: 0.95rem; border: 2px solid; animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{box-shadow: 0 0 8px currentColor} 50%{box-shadow: 0 0 24px currentColor} }
+
+  /* ANIMATED RAIN */
+  #rain-canvas { border-radius: 14px; }
+
+  /* tooltip */
+  .tip { position: relative; cursor: help; border-bottom: 1px dashed var(--neon); color: var(--neon); }
+  .tip:hover::after {
+    content: attr(data-tip); position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%);
+    background: #050e1e; border: 1px solid var(--neon); border-radius: 8px; padding: 8px 12px;
+    font-size: 0.8rem; white-space: nowrap; z-index: 999; color: #e0f0ff; font-style: normal;
+    box-shadow: 0 4px 20px rgba(0,245,255,0.3);
+  }
+
+  @media(max-width:600px) {
+    .cards { grid-template-columns: 1fr; }
+    .chapter-header { flex-direction: column; text-align: center; }
+  }
+</style>
+<!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head>
+<body>
+
+<div id="stars"></div>
+
+<header>
+  <h1>🌩️ RADAR QUEST</h1>
+  <p>A Weather Radar Adventure — From Class 5 to Expert! 🚀</p>
+</header>
+
+<div class="progress-strip">
+  <span style="font-size:0.8rem;font-weight:800;color:#8ec8ff;white-space:nowrap">CHAPTERS:</span>
+  <div class="chapter-pills">
+    <div class="pill active" onclick="scrollTo('ch1')">1. Basic Radar</div>
+    <div class="pill" onclick="scrollTo('ch2')">2. Antenna Power</div>
+    <div class="pill" onclick="scrollTo('ch3')">3. Rain Targets</div>
+    <div class="pill" onclick="scrollTo('ch4')">4. Range Equation</div>
+    <div class="pill" onclick="scrollTo('ch5')">5. Rain Drops</div>
+    <div class="pill" onclick="scrollTo('ch6')">6. Min Signal</div>
+    <div class="pill" onclick="scrollTo('ch7')">7. Quiz!</div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 1 ===== -->
+<div class="chapter" id="ch1">
+  <div class="chapter-header" style="border-color: rgba(0,245,255,0.4)">
+    <div class="chapter-icon">📡</div>
+    <div>
+      <div class="chapter-title" style="color:var(--neon)">Chapter 1: What IS a Radar?</div>
+      <div class="chapter-sub">How radar shouts and listens to the sky!</div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>🎤 Radar = Radio Echo</h3>
+      <p>Radar sends out a radio wave — like shouting in a tunnel! The wave bounces off clouds, rain, and planes, then comes back. By timing how long it takes, we know <strong>how far away</strong> things are!</p>
+    </div>
+    <div class="card">
+      <h3>💡 The Main Idea</h3>
+      <p>Power goes OUT from the antenna. It spreads in all directions like ripples on water. When it hits something, a tiny bit bounces BACK. We measure that tiny bit to learn about rain and storms!</p>
+    </div>
+    <div class="card">
+      <h3>🌊 Power Spreads Out</h3>
+      <p>Imagine a light bulb in a huge dark room. The farther you are, the dimmer it looks. Radar power spreads the same way — over the surface of a huge invisible sphere!</p>
+    </div>
+  </div>
+
+  <!-- ANIMATED RADAR SWEEP -->
+  <div class="canvas-wrap">
+    <div class="canvas-title">🎮 Live Radar Sweep Animation — Watch the signal bounce back!</div>
+    <div id="radar-anim-wrap">
+      <canvas id="radar-canvas" width="1060" height="280"></canvas>
+    </div>
+  </div>
+
+  <div class="funfact">Weather radars can detect raindrops 200+ km away — that's like seeing a marble from 2 football fields!</div>
+
+  <div class="divider"></div>
+
+  <!-- FLOWCHART 1 -->
+  <div class="canvas-wrap">
+    <div class="canvas-title">🗺️ How Radar Works — Step by Step!</div>
+    <div class="flow-wrap">
+      <svg class="flowchart" viewBox="0 0 900 160" xmlns="http://www.w3.org/2000/svg" style="height:160px">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <polygon points="0,0 8,4 0,8" fill="#00f5ff"/>
+          </marker>
+        </defs>
+        <!-- boxes -->
+        <g>
+          <rect x="10" y="50" width="130" height="60" rx="12" fill="rgba(0,245,255,0.12)" stroke="#00f5ff" stroke-width="1.5"/>
+          <text x="75" y="76" text-anchor="middle" fill="#00f5ff" font-family="Fredoka One,cursive" font-size="13">Transmitter</text>
+          <text x="75" y="96" text-anchor="middle" fill="#8ec8ff" font-family="Nunito,sans-serif" font-size="11">Makes radio wave</text>
+        </g>
+        <line x1="140" y1="80" x2="180" y2="80" stroke="#00f5ff" stroke-width="2" marker-end="url(#arr)"/>
+        <g>
+          <rect x="180" y="50" width="130" height="60" rx="12" fill="rgba(255,230,0,0.1)" stroke="#ffe600" stroke-width="1.5"/>
+          <text x="245" y="76" text-anchor="middle" fill="#ffe600" font-family="Fredoka One,cursive" font-size="13">Antenna</text>
+          <text x="245" y="96" text-anchor="middle" fill="#ffe9a0" font-family="Nunito,sans-serif" font-size="11">Sends beam out</text>
+        </g>
+        <line x1="310" y1="80" x2="350" y2="80" stroke="#ffe600" stroke-width="2" marker-end="url(#arr)"/>
+        <g>
+          <rect x="350" y="50" width="130" height="60" rx="12" fill="rgba(57,255,20,0.1)" stroke="#39ff14" stroke-width="1.5"/>
+          <text x="415" y="76" text-anchor="middle" fill="#39ff14" font-family="Fredoka One,cursive" font-size="13">Rain / Cloud</text>
+          <text x="415" y="96" text-anchor="middle" fill="#a0ffb0" font-family="Nunito,sans-serif" font-size="11">Scatters the beam</text>
+        </g>
+        <line x1="480" y1="80" x2="520" y2="80" stroke="#39ff14" stroke-width="2" marker-end="url(#arr)"/>
+        <g>
+          <rect x="520" y="50" width="130" height="60" rx="12" fill="rgba(255,60,172,0.1)" stroke="#ff3cac" stroke-width="1.5"/>
+          <text x="585" y="76" text-anchor="middle" fill="#ff3cac" font-family="Fredoka One,cursive" font-size="13">Echo Returns</text>
+          <text x="585" y="96" text-anchor="middle" fill="#ffb0d0" font-family="Nunito,sans-serif" font-size="11">Tiny signal bounces back</text>
+        </g>
+        <line x1="650" y1="80" x2="690" y2="80" stroke="#ff3cac" stroke-width="2" marker-end="url(#arr)"/>
+        <g>
+          <rect x="690" y="50" width="150" height="60" rx="12" fill="rgba(168,85,247,0.12)" stroke="#a855f7" stroke-width="1.5"/>
+          <text x="765" y="76" text-anchor="middle" fill="#a855f7" font-family="Fredoka One,cursive" font-size="13">Computer!</text>
+          <text x="765" y="96" text-anchor="middle" fill="#c4a0ff" font-family="Nunito,sans-serif" font-size="11">Shows rain on screen</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER 2 ===== -->
+<div class="chapter" id="ch2">
+  <div class="chapter-header" style="border-color: rgba(255,230,0,0.4)">
+    <div class="chapter-icon">⚡</div>
+    <div>
+      <div class="chapter-title" style="color:var(--yellow)">Chapter 2: The Antenna & Power</div>
+      <div class="chapter-sub">Why a focused beam beats a light-bulb!</div>
+    </div>
+  </div>
+
+  <div class="eq-box">
+    <div class="eq-label">Equation A9.1 — Omni Antenna Power Density</div>
+    Power Density = Pₜ / (4π R²)
+  </div>
+  <div class="eq-box" style="border-color:var(--yellow);color:var(--neon)">
+    <div class="eq-label" style="color:var(--yellow)">Equation A9.2 — Directional Antenna (with Gain G)</div>
+    Power Density = Pₜ · G / (4π R²)
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>🌐 Spreading Sphere</h3>
+      <p>Power spreads over a sphere of surface area <strong>4πR²</strong>. Double the distance R? Power spreads over <em>4× the area</em> — so it gets 4× weaker! This is the famous <span class="tip" data-tip="Intensity drops with 1/R²">Inverse Square Law</span>.</p>
+    </div>
+    <div class="card">
+      <h3>🔦 Gain = Focus!</h3>
+      <p>Gain G means the antenna focuses power in one direction — like a flashlight vs a bare bulb. A gain of 1000 means the beam is 1000× stronger in that direction! Typical weather radar: G ≈ 3,000 to 10,000.</p>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE: Gain vs Distance -->
+  <div class="slider-panel">
+    <h3>🎮 Play with Power! (Eq A9.2 Interactive)</h3>
+    <div class="slider-row">
+      <label>🔋 Power Pₜ (W)</label>
+      <input type="range" id="sl_pt" min="100" max="5000" value="1000" step="100">
+      <span class="slider-val" id="v_pt">1000 W</span>
+    </div>
+    <div class="slider-row">
+      <label>📡 Gain G</label>
+      <input type="range" id="sl_g" min="100" max="10000" value="3000" step="100">
+      <span class="slider-val" id="v_g">3000</span>
+    </div>
+    <div class="slider-row">
+      <label>📏 Range R (km)</label>
+      <input type="range" id="sl_r" min="1" max="200" value="50" step="1">
+      <span class="slider-val" id="v_r">50 km</span>
+    </div>
+    <div class="eq-box" style="margin-top:14px">
+      <div class="eq-label">Calculated Power Density at Range R</div>
+      <span id="pd_result">—</span>
+    </div>
+    <div class="canvas-wrap" style="margin-top:16px">
+      <div class="canvas-title">📊 Power vs Distance Chart</div>
+      <canvas id="pdChart" height="200"></canvas>
+    </div>
+  </div>
+
+  <div class="funfact">Antenna gain G is related to its area A: G = 4πA / λ² (Eq A9.5). A bigger dish = more focused beam = higher gain!</div>
+</div>
+
+<!-- ===== CHAPTER 3 ===== -->
+<div class="chapter" id="ch3">
+  <div class="chapter-header" style="border-color: rgba(57,255,20,0.4)">
+    <div class="chapter-icon">🌧️</div>
+    <div>
+      <div class="chapter-title" style="color:var(--green)">Chapter 3: Radar Sees Rain!</div>
+      <div class="chapter-sub">How weather targets scatter the beam</div>
+    </div>
+  </div>
+
+  <div class="eq-box" style="border-color:var(--green);color:var(--green)">
+    <div class="eq-label" style="color:#a0ffb0">Equation A9.4 — Received Echo Power Pᵣ</div>
+    Pᵣ = Pₜ · G · A · σ / (4π R²)²
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>🎯 Radar Cross-Section σ</h3>
+      <p>σ (sigma) is how "loud" the target shouts back. A big raindrop has a bigger σ than a tiny one. Heavy rain = lots of big drops = huge total σ = strong echo back!</p>
+    </div>
+    <div class="card">
+      <h3>📐 Effective Capture Area A</h3>
+      <p>The antenna captures only a tiny bit of the returning echo. The bigger the dish, the more it can catch. Related to gain: <strong>G = 4πA/λ²</strong>.</p>
+    </div>
+    <div class="card">
+      <h3>📉 R⁴ Problem!</h3>
+      <p>Notice R⁴ in the bottom — range appears FOUR times! Double the range, echo drops by 16×. That's why long-range radar needs HUGE power or very sensitive receivers!</p>
+    </div>
+  </div>
+
+  <!-- Volume / Beam fill interactive -->
+  <div class="slider-panel">
+    <h3>🌧️ Rain Beam Fill Interactive (Eq A9.9)</h3>
+    <p style="font-size:0.85rem;color:#8ec8ff;margin-bottom:16px">For rain that fills the beam: Pᵣ = PₜG²λ²cδΣσᵢ / (512π²R²)</p>
+    <div class="slider-row">
+      <label>🌂 Rain Rate r (mm/h)</label>
+      <input type="range" id="sl_rain" min="1" max="100" value="10" step="1">
+      <span class="slider-val" id="v_rain">10 mm/h</span>
+    </div>
+    <div class="slider-row">
+      <label>📏 Range R (km)</label>
+      <input type="range" id="sl_r2" min="5" max="200" value="50" step="5">
+      <span class="slider-val" id="v_r2">50 km</span>
+    </div>
+    <div class="canvas-wrap" style="margin-top:14px">
+      <div class="canvas-title">📊 Echo Power vs Rain Rate & Range</div>
+      <canvas id="rainChart" height="220"></canvas>
+    </div>
+  </div>
+
+  <!-- RAIN ANIMATION -->
+  <div class="canvas-wrap" style="margin-top:20px">
+    <div class="canvas-title">🌧️ See How Rain Drops Scatter Radar!</div>
+    <canvas id="rain-canvas" width="800" height="200"></canvas>
+  </div>
+
+  <div class="funfact">Rain drops act like tiny mirrors for radio waves! Bigger drops = more reflection. This is why hail gives the STRONGEST radar returns!</div>
+</div>
+
+<!-- ===== CHAPTER 4 ===== -->
+<div class="chapter" id="ch4">
+  <div class="chapter-header" style="border-color: rgba(255,123,0,0.4)">
+    <div class="chapter-icon">🗺️</div>
+    <div>
+      <div class="chapter-title" style="color:var(--orange)">Chapter 4: The Range Equation</div>
+      <div class="chapter-sub">How far can our radar SEE?</div>
+    </div>
+  </div>
+
+  <div class="eq-box" style="border-color:var(--orange);color:var(--orange)">
+    <div class="eq-label" style="color:#ffd0a0">Equation A9.7 — Max Range (Point Target)</div>
+    R⁴_max = PₜG²λ²σ / [(4π)³ · m]
+  </div>
+  <div class="eq-box" style="border-color:var(--orange);color:var(--yellow)">
+    <div class="eq-label" style="color:#ffd0a0">Equation A9.11 — Max Range (Rain Target)</div>
+    R⁴_max = PₜG²λ²cδD²Σσᵢ / (512π²m)
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>🔑 m = Min Detectable Power</h3>
+      <p>m is the <em>minimum signal</em> the radar can detect — like the quietest whisper you can hear. Reduce m with better electronics → see much farther!</p>
+    </div>
+    <div class="card">
+      <h3>📡 λ = Wavelength</h3>
+      <p>λ (lambda) is the size of the radio wave. Longer λ → less absorption by rain but lower resolution. Weather radars use λ ≈ 3–10 cm (S and C bands).</p>
+    </div>
+  </div>
+
+  <!-- Range interactive -->
+  <div class="slider-panel">
+    <h3>🗺️ Max Range Calculator (Eq A9.7)</h3>
+    <div class="slider-row">
+      <label>🔋 Power Pₜ (kW)</label>
+      <input type="range" id="sl_pt2" min="10" max="1000" value="250" step="10">
+      <span class="slider-val" id="v_pt2">250 kW</span>
+    </div>
+    <div class="slider-row">
+      <label>📡 Gain G (dB equiv)</label>
+      <input type="range" id="sl_g2" min="100" max="10000" value="3000" step="100">
+      <span class="slider-val" id="v_g2">3000</span>
+    </div>
+    <div class="slider-row">
+      <label>🌊 Wavelength λ (cm)</label>
+      <input type="range" id="sl_lam" min="1" max="30" value="10" step="1">
+      <span class="slider-val" id="v_lam">10 cm</span>
+    </div>
+    <div class="slider-row">
+      <label>🎯 Target σ (m²)</label>
+      <input type="range" id="sl_sig" min="1" max="100" value="10" step="1">
+      <span class="slider-val" id="v_sig">10 m²</span>
+    </div>
+    <div class="eq-box" style="border-color:var(--orange)">
+      <div class="eq-label" style="color:var(--orange)">Max Detection Range</div>
+      <span id="range_result" style="color:var(--green);font-size:1.4rem">— km</span>
+    </div>
+    <div class="canvas-wrap" style="margin-top:16px">
+      <div class="canvas-title">📊 How Range Changes with Transmit Power</div>
+      <canvas id="rangeChart" height="200"></canvas>
+    </div>
+  </div>
+
+  <div class="funfact">Max range grows with the 4th root of power. To double the range, you need 16× more power! That's why radars need massive transmitters.</div>
+</div>
+
+<!-- ===== CHAPTER 5 ===== -->
+<div class="chapter" id="ch5">
+  <div class="chapter-header" style="border-color: rgba(168,85,247,0.4)">
+    <div class="chapter-icon">💧</div>
+    <div>
+      <div class="chapter-title" style="color:var(--purple)">Chapter 5: Rain Drop Physics!</div>
+      <div class="chapter-sub">Tiny drops, huge signals — Rayleigh Scattering!</div>
+    </div>
+  </div>
+
+  <div class="eq-box" style="border-color:var(--purple);color:#c4a0ff">
+    <div class="eq-label" style="color:var(--purple)">Equation A9.12 — Rayleigh Scattering Sum</div>
+    Σσᵢ = π⁵ · 1k1² · Σdᵢ⁶ / λ⁴
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>🔬 Rayleigh Scattering</h3>
+      <p>When raindrops are <em>much smaller</em> than the wavelength (λ), each drop's cross-section σ ∝ <strong>d⁶/λ⁴</strong>. A drop that's twice as big gives <strong>64× more echo!</strong></p>
+    </div>
+    <div class="card">
+      <h3>🧊 Ice vs Water</h3>
+      <p>The constant 1k1² depends on the material: water ≈ 0.93, ice ≈ 0.19. So ice (hail) reflects much less than liquid water of the same size — but hail is huge, so the d⁶ wins!</p>
+    </div>
+    <div class="card">
+      <h3>🌧️ Z = Σd⁶</h3>
+      <p>Radar meteorologists use <strong>Z = Σd⁶</strong> — called "reflectivity factor". Measured in mm⁶/m³. Heavy rain has Z > 35 dBZ. Extreme storms: Z > 60 dBZ!</p>
+    </div>
+  </div>
+
+  <!-- Drop size interactive -->
+  <div class="slider-panel">
+    <h3>💧 Drop Size vs Echo Power (d⁶ effect!)</h3>
+    <div class="slider-row">
+      <label>💧 Drop Diameter d (mm)</label>
+      <input type="range" id="sl_drop" min="0.1" max="6" value="2" step="0.1">
+      <span class="slider-val" id="v_drop">2.0 mm</span>
+    </div>
+    <div class="slider-row">
+      <label>🌊 Wavelength λ (cm)</label>
+      <input type="range" id="sl_lam2" min="1" max="30" value="10" step="1">
+      <span class="slider-val" id="v_lam2">10 cm</span>
+    </div>
+    <div class="eq-box" style="border-color:var(--purple)">
+      <div class="eq-label" style="color:var(--purple)">Relative Scattering Cross-Section (d⁶/λ⁴ units)</div>
+      <span id="scatter_result" style="color:#c4a0ff">—</span>
+    </div>
+    <div class="canvas-wrap" style="margin-top:16px">
+      <div class="canvas-title">📊 Scattering vs Drop Diameter (see how d⁶ explodes!)</div>
+      <canvas id="dropChart" height="200"></canvas>
+    </div>
+  </div>
+
+  <div class="funfact">Σdᵢ⁶ is related to rain rate by Σdᵢ⁶ = 200r¹·⁶ where r is rain rate in mm/h. This is the famous Z–R relationship!</div>
+</div>
+
+<!-- ===== CHAPTER 6 ===== -->
+<div class="chapter" id="ch6">
+  <div class="chapter-header" style="border-color: rgba(255,60,172,0.4)">
+    <div class="chapter-icon">📻</div>
+    <div>
+      <div class="chapter-title" style="color:var(--pink)">Chapter 6: Minimum Detectable Signal</div>
+      <div class="chapter-sub">How quiet is too quiet? Noise & sensitivity!</div>
+    </div>
+  </div>
+
+  <div class="eq-box" style="border-color:var(--pink);color:var(--pink)">
+    <div class="eq-label" style="color:#ffb0d0">Equation A9.14 — Noise Figure F</div>
+    F = (Sᵢ/Nᵢ) / (Sₒ/Nₒ)  ← Signal-to-Noise ratio in vs out
+  </div>
+  <div class="eq-box" style="border-color:var(--pink);color:#ffb0d0">
+    <div class="eq-label" style="color:var(--pink)">Equations A9.15–16 — Min Signal & Final Range</div>
+    Sᵢ = kTBF·(Sₒ/Nₒ) &nbsp;&nbsp;→&nbsp;&nbsp; R⁴_max = PₜG²λ²cδΣσᵢ / [512π²·kTBF·(S/N)_min]
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>🌡️ Thermal Noise kTB</h3>
+      <p>Every electronic device generates random noise from heat. Noise power = <strong>kTB</strong>: k = Boltzmann constant (1.38×10⁻²³), T = temperature (Kelvin), B = bandwidth. Colder electronics = less noise = better radar!</p>
+    </div>
+    <div class="card">
+      <h3>📊 Noise Figure F</h3>
+      <p>F measures how much noise a receiver <em>adds</em> to the signal. F=1 means perfect (impossible). Real radars: F ≈ 2–4 (3–6 dB). Lower F = better sensitivity = longer range!</p>
+    </div>
+    <div class="card">
+      <h3>🔢 S/N Ratio</h3>
+      <p>Signal-to-Noise ratio must exceed a threshold to detect rain. If the echo is weaker than the noise, we miss it. Digital radars can average many pulses to improve S/N — <em>averaging magic!</em></p>
+    </div>
+  </div>
+
+  <!-- S/N Threshold interactive -->
+  <div class="slider-panel">
+    <h3>📻 Sensitivity & Range Simulator</h3>
+    <div class="slider-row">
+      <label>🌡️ Temperature T (K)</label>
+      <input type="range" id="sl_temp" min="200" max="400" value="290" step="5">
+      <span class="slider-val" id="v_temp">290 K</span>
+    </div>
+    <div class="slider-row">
+      <label>📊 Noise Figure F</label>
+      <input type="range" id="sl_nf" min="1" max="10" value="3" step="0.5">
+      <span class="slider-val" id="v_nf">3</span>
+    </div>
+    <div class="slider-row">
+      <label>📡 Bandwidth B (MHz)</label>
+      <input type="range" id="sl_bw" min="0.1" max="10" value="1" step="0.1">
+      <span class="slider-val" id="v_bw">1 MHz</span>
+    </div>
+    <div class="eq-box" style="border-color:var(--pink)">
+      <div class="eq-label" style="color:var(--pink)">Minimum Detectable Signal Sᵢ (thermal noise floor)</div>
+      <span id="min_sig_result" style="color:#ffb0d0">—</span>
+    </div>
+    <div class="canvas-wrap" style="margin-top:16px">
+      <div class="canvas-title">📊 How Temperature & Noise Figure Affect Min Signal</div>
+      <canvas id="noiseChart" height="200"></canvas>
+    </div>
+  </div>
+
+  <!-- COMPLETE FLOWCHART -->
+  <div class="canvas-wrap" style="margin-top:24px">
+    <div class="canvas-title">🗺️ Complete Radar Equation — All Factors Together!</div>
+    <div class="flow-wrap">
+      <svg class="flowchart" viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" style="height:280px">
+        <defs>
+          <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <polygon points="0,0 8,4 0,8" fill="#00f5ff"/>
+          </marker>
+        </defs>
+        <!-- TOP ROW: inputs -->
+        <rect x="10" y="10" width="100" height="50" rx="10" fill="rgba(0,245,255,0.12)" stroke="#00f5ff" stroke-width="1.5"/>
+        <text x="60" y="31" text-anchor="middle" fill="#00f5ff" font-family="Fredoka One,cursive" font-size="12">Power Pₜ</text>
+        <text x="60" y="50" text-anchor="middle" fill="#8ec8ff" font-family="Nunito,sans-serif" font-size="10">Transmit</text>
+
+        <rect x="130" y="10" width="100" height="50" rx="10" fill="rgba(255,230,0,0.1)" stroke="#ffe600" stroke-width="1.5"/>
+        <text x="180" y="31" text-anchor="middle" fill="#ffe600" font-family="Fredoka One,cursive" font-size="12">Gain G</text>
+        <text x="180" y="50" text-anchor="middle" fill="#ffe9a0" font-family="Nunito,sans-serif" font-size="10">Antenna focus</text>
+
+        <rect x="250" y="10" width="100" height="50" rx="10" fill="rgba(57,255,20,0.1)" stroke="#39ff14" stroke-width="1.5"/>
+        <text x="300" y="31" text-anchor="middle" fill="#39ff14" font-family="Fredoka One,cursive" font-size="12">Wavelength λ</text>
+        <text x="300" y="50" text-anchor="middle" fill="#a0ffb0" font-family="Nunito,sans-serif" font-size="10">Signal size</text>
+
+        <rect x="370" y="10" width="100" height="50" rx="10" fill="rgba(255,123,0,0.12)" stroke="#ff7b00" stroke-width="1.5"/>
+        <text x="420" y="31" text-anchor="middle" fill="#ff7b00" font-family="Fredoka One,cursive" font-size="12">Rain σᵢ / Z</text>
+        <text x="420" y="50" text-anchor="middle" fill="#ffd0a0" font-family="Nunito,sans-serif" font-size="10">Rain scatter</text>
+
+        <rect x="490" y="10" width="100" height="50" rx="10" fill="rgba(255,60,172,0.1)" stroke="#ff3cac" stroke-width="1.5"/>
+        <text x="540" y="31" text-anchor="middle" fill="#ff3cac" font-family="Fredoka One,cursive" font-size="12">Range R</text>
+        <text x="540" y="50" text-anchor="middle" fill="#ffb0d0" font-family="Nunito,sans-serif" font-size="10">Distance</text>
+
+        <rect x="610" y="10" width="100" height="50" rx="10" fill="rgba(168,85,247,0.12)" stroke="#a855f7" stroke-width="1.5"/>
+        <text x="660" y="31" text-anchor="middle" fill="#a855f7" font-family="Fredoka One,cursive" font-size="12">Noise kTBF</text>
+        <text x="660" y="50" text-anchor="middle" fill="#c4a0ff" font-family="Nunito,sans-serif" font-size="10">Sensitivity</text>
+
+        <rect x="730" y="10" width="110" height="50" rx="10" fill="rgba(0,245,255,0.08)" stroke="#00f5ff" stroke-width="1.5"/>
+        <text x="785" y="31" text-anchor="middle" fill="#00f5ff" font-family="Fredoka One,cursive" font-size="12">Pulse τ, BW θ</text>
+        <text x="785" y="50" text-anchor="middle" fill="#8ec8ff" font-family="Nunito,sans-serif" font-size="10">Beam/pulse shape</text>
+
+        <!-- arrows down to combine -->
+        <line x1="60" y1="60" x2="60" y2="115" stroke="#00f5ff" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="180" y1="60" x2="180" y2="115" stroke="#ffe600" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="300" y1="60" x2="300" y2="115" stroke="#39ff14" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="420" y1="60" x2="420" y2="115" stroke="#ff7b00" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="540" y1="60" x2="540" y2="115" stroke="#ff3cac" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="660" y1="60" x2="660" y2="115" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="785" y1="60" x2="785" y2="115" stroke="#00f5ff" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+        <!-- Central combine box -->
+        <rect x="80" y="115" width="730" height="65" rx="14" fill="rgba(0,245,255,0.08)" stroke="#00f5ff" stroke-width="2"/>
+        <text x="445" y="143" text-anchor="middle" fill="#00f5ff" font-family="Fredoka One,cursive" font-size="15">RADAR EQUATION: R⁴_max = PₜG²λ²cδΣσᵢ / [512π²·kTBF·(S/N)_min]</text>
+        <text x="445" y="170" text-anchor="middle" fill="#8ec8ff" font-family="Nunito,sans-serif" font-size="12">All variables combine → tells us maximum range of the weather radar!</text>
+
+        <!-- Final output -->
+        <line x1="445" y1="180" x2="445" y2="220" stroke="#ffe600" stroke-width="2" marker-end="url(#arr2)"/>
+        <rect x="295" y="220" width="300" height="55" rx="14" fill="rgba(255,230,0,0.1)" stroke="#ffe600" stroke-width="2"/>
+        <text x="445" y="243" text-anchor="middle" fill="#ffe600" font-family="Fredoka One,cursive" font-size="14">📡 MAX DETECTION RANGE!</text>
+        <text x="445" y="266" text-anchor="middle" fill="#ffe9a0" font-family="Nunito,sans-serif" font-size="11">The furthest rain we can detect with our radar</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="funfact">Digital radars can average many pulses together. Average N pulses → S/N improves by √N. 100 pulses → 10× better sensitivity → much farther range!</div>
+</div>
+
+<!-- ===== CHAPTER 7: QUIZ ===== -->
+<div class="chapter" id="ch7">
+  <div class="chapter-header" style="border-color: rgba(255,230,0,0.5)">
+    <div class="chapter-icon">🎯</div>
+    <div>
+      <div class="chapter-title" style="color:var(--yellow)">Chapter 7: QUIZ TIME! 🎮</div>
+      <div class="chapter-sub">Test your Radar knowledge — win badges!</div>
+    </div>
+  </div>
+
+  <div class="quiz-box">
+    <h3>❓ Question 1</h3>
+    <p style="margin-bottom:14px;color:#c0deff">If you double the range R, by how much does the received power drop?</p>
+    <div>
+      <button class="quiz-btn" onclick="answer(this, false)">2× less</button>
+      <button class="quiz-btn" onclick="answer(this, false)">4× less</button>
+      <button class="quiz-btn" onclick="answer(this, true)">16× less</button>
+      <button class="quiz-btn" onclick="answer(this, false)">1× less</button>
+    </div>
+    <div class="quiz-result" id="qr1"></div>
+  </div>
+
+  <div class="quiz-box" style="margin-top:20px">
+    <h3>❓ Question 2</h3>
+    <p style="margin-bottom:14px;color:#c0deff">What does the Gain G of an antenna tell us?</p>
+    <div>
+      <button class="quiz-btn" onclick="answer2(this, false)">How heavy the antenna is</button>
+      <button class="quiz-btn" onclick="answer2(this, true)">How focused the beam is</button>
+      <button class="quiz-btn" onclick="answer2(this, false)">How far the antenna rotates</button>
+      <button class="quiz-btn" onclick="answer2(this, false)">The color of the signal</button>
+    </div>
+    <div class="quiz-result" id="qr2"></div>
+  </div>
+
+  <div class="quiz-box" style="margin-top:20px">
+    <h3>❓ Question 3</h3>
+    <p style="margin-bottom:14px;color:#c0deff">In Rayleigh scattering, if a raindrop is twice as big (2× diameter), its scatter is:</p>
+    <div>
+      <button class="quiz-btn" onclick="answer3(this, false)">2× stronger</button>
+      <button class="quiz-btn" onclick="answer3(this, false)">4× stronger</button>
+      <button class="quiz-btn" onclick="answer3(this, false)">8× stronger</button>
+      <button class="quiz-btn" onclick="answer3(this, true)">64× stronger (d⁶!)</button>
+    </div>
+    <div class="quiz-result" id="qr3"></div>
+  </div>
+
+  <div class="quiz-box" style="margin-top:20px">
+    <h3>❓ Question 4</h3>
+    <p style="margin-bottom:14px;color:#c0deff">What is kTB in the radar equation?</p>
+    <div>
+      <button class="quiz-btn" onclick="answer4(this, false)">Rain intensity formula</button>
+      <button class="quiz-btn" onclick="answer4(this, false)">Antenna gain factor</button>
+      <button class="quiz-btn" onclick="answer4(this, true)">Thermal noise power</button>
+      <button class="quiz-btn" onclick="answer4(this, false)">Pulse duration formula</button>
+    </div>
+    <div class="quiz-result" id="qr4"></div>
+  </div>
+
+  <div class="badge-row" id="badges" style="margin-top:32px"></div>
+</div>
+
+<div style="text-align:center;padding:40px 20px;position:relative;z-index:5">
+  <div style="font-family:'Fredoka One',cursive;font-size:1.4rem;color:var(--neon)">🌩️ You're a Weather Radar Explorer!</div>
+  <div style="color:#8ec8ff;margin-top:8px;font-size:0.9rem">Keep exploring — weather radar protects lives every day!</div>
+</div>
+
+<script>
+// ===== STARS =====
+(function(){
+  const s = document.getElementById('stars');
+  for(let i=0;i<120;i++){
+    const d = document.createElement('div');
+    d.className = 'star';
+    const sz = Math.random()*2.5+0.5;
+    d.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s;animation-delay:${Math.random()*5}s`;
+    s.appendChild(d);
+  }
+})();
+
+// ===== RADAR SWEEP ANIMATION =====
+(function(){
+  const canvas = document.getElementById('radar-canvas');
+  const wrap = document.getElementById('radar-anim-wrap');
+  const W = wrap.clientWidth || 800, H = 280;
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const cx = W/2, cy = H/2;
+  const R = Math.min(cx, cy)-20;
+  let angle = 0;
+  const echoes = [];
+  for(let i=0;i<12;i++){
+    const a = Math.random()*Math.PI*2, r = 30+Math.random()*(R-40);
+    echoes.push({x: cx+r*Math.cos(a), y: cy+r*Math.sin(a), a, r, str: 0.3+Math.random()*0.7, sz: 3+Math.random()*8});
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // Radar circles
+    for(let i=1;i<=4;i++){
+      ctx.beginPath();
+      ctx.arc(cx,cy,R*i/4,0,Math.PI*2);
+      ctx.strokeStyle = `rgba(0,245,255,0.15)`;
+      ctx.lineWidth=1; ctx.stroke();
+    }
+    // Cross hairs
+    ctx.strokeStyle='rgba(0,245,255,0.1)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(cx-R,cy); ctx.lineTo(cx+R,cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx,cy-R); ctx.lineTo(cx,cy+R); ctx.stroke();
+
+    // Sweep trail
+    const trail = 40 * Math.PI/180;
+    const grad = ctx.createConicalGradient ? null : null;
+    for(let i=0;i<30;i++){
+      const a2 = angle - (i/30)*trail;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R, a2, a2 + trail/30);
+      ctx.closePath();
+      ctx.fillStyle = `rgba(0,245,255,${(1-i/30)*0.12})`;
+      ctx.fill();
+    }
+    // Sweep line
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+R*Math.cos(angle), cy+R*Math.sin(angle));
+    ctx.strokeStyle='rgba(0,245,255,0.9)'; ctx.lineWidth=2; ctx.stroke();
+
+    // Echoes
+    echoes.forEach(e => {
+      let diff = ((e.a - angle) % (Math.PI*2) + Math.PI*2) % (Math.PI*2);
+      if(diff < 0.4) e.str = Math.min(1, e.str + 0.5);
+      else e.str *= 0.985;
+      if(e.str > 0.05){
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.sz, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(57,255,20,${e.str*0.8})`;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.sz*1.8, 0, Math.PI*2);
+        ctx.strokeStyle = `rgba(57,255,20,${e.str*0.3})`;
+        ctx.lineWidth=2; ctx.stroke();
+      }
+    });
+
+    // Center dot
+    ctx.beginPath(); ctx.arc(cx,cy,6,0,Math.PI*2);
+    ctx.fillStyle='#00f5ff'; ctx.fill();
+
+    // Labels
+    ctx.fillStyle='rgba(0,245,255,0.5)'; ctx.font='11px Nunito,sans-serif';
+    ctx.fillText('📡 RADAR',cx-28,cy-R-6);
+    ctx.fillText(`${Math.round(R/4*10)/10} km`, cx+R/4-10, cy-4);
+    ctx.fillText(`${Math.round(R/2*10)/10} km`, cx+R/2-10, cy-4);
+    ctx.fillText(`${Math.round(R*3/4*10)/10} km`, cx+R*3/4-15, cy-4);
+
+    angle += 0.012;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ===== CHART HELPER =====
+function drawChart(canvas, labels, datasets, xLabel, yLabel){
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width = canvas.offsetWidth || 700;
+  const H = canvas.height;
+  const pad = {l:55,r:20,t:20,b:42};
+  const cw = W-pad.l-pad.r, ch = H-pad.t-pad.b;
+  ctx.clearRect(0,0,W,H);
+
+  // BG
+  ctx.fillStyle='rgba(0,0,0,0)'; ctx.fillRect(0,0,W,H);
+
+  // Grid
+  let allVals = datasets.flatMap(d=>d.data);
+  let mn=Math.min(...allVals), mx=Math.max(...allVals);
+  if(mn===mx){mn=mn*0.9; mx=mx*1.1;}
+  const range = mx-mn;
+
+  for(let i=0;i<=5;i++){
+    const y = pad.t + ch - (i/5)*ch;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+cw,y);
+    ctx.strokeStyle='rgba(255,255,255,0.08)'; ctx.lineWidth=1; ctx.stroke();
+    const v = mn + (i/5)*range;
+    ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.font='10px Nunito';
+    ctx.textAlign='right'; ctx.fillText(v>=1000?`${(v/1000).toFixed(1)}k`:(v>=0.001?v.toFixed(v<0.1?4:2):v.toExponential(1)), pad.l-4, y+4);
+  }
+
+  datasets.forEach(ds => {
+    ctx.beginPath();
+    ds.data.forEach((v,i)=>{
+      const x = pad.l + (i/(labels.length-1))*cw;
+      const y = pad.t + ch - ((v-mn)/range)*ch;
+      i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    });
+    ctx.strokeStyle=ds.color; ctx.lineWidth=2.5; ctx.stroke();
+
+    // Area fill
+    ctx.lineTo(pad.l+cw, pad.t+ch); ctx.lineTo(pad.l, pad.t+ch); ctx.closePath();
+    ctx.fillStyle=ds.color.replace(')',',0.08)').replace('rgb','rgba'); ctx.fill();
+
+    // Dots
+    ds.data.forEach((v,i)=>{
+      if(i%Math.ceil(labels.length/10)===0){
+        const x = pad.l + (i/(labels.length-1))*cw;
+        const y = pad.t + ch - ((v-mn)/range)*ch;
+        ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2);
+        ctx.fillStyle=ds.color; ctx.fill();
+      }
+    });
+  });
+
+  // X labels
+  ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.font='10px Nunito'; ctx.textAlign='center';
+  labels.forEach((l,i)=>{
+    if(i%Math.ceil(labels.length/8)===0){
+      const x = pad.l + (i/(labels.length-1))*cw;
+      ctx.fillText(l, x, pad.t+ch+16);
+    }
+  });
+
+  // Axis labels
+  ctx.fillStyle='rgba(140,200,255,0.7)'; ctx.font='11px Nunito'; ctx.textAlign='center';
+  ctx.fillText(xLabel, pad.l+cw/2, H-4);
+  ctx.save(); ctx.translate(12, pad.t+ch/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText(yLabel, 0, 0); ctx.restore();
+}
+
+// ===== CHAPTER 2: Power Density =====
+const pdChart = document.getElementById('pdChart');
+function updatePD(){
+  const Pt = +document.getElementById('sl_pt').value;
+  const G  = +document.getElementById('sl_g').value;
+  const R  = +document.getElementById('sl_r').value * 1000;
+  document.getElementById('v_pt').textContent = `${Pt} W`;
+  document.getElementById('v_g').textContent = G;
+  document.getElementById('v_r').textContent = `${R/1000} km`;
+  const pd = Pt*G / (4*Math.PI*R*R);
+  document.getElementById('pd_result').textContent = `${pd.toExponential(3)} W/m²`;
+  // chart
+  const rs = Array.from({length:50},(_,i)=>(i+1)*4);
+  const vals = rs.map(r=>Pt*G/(4*Math.PI*(r*1000)**2));
+  drawChart(pdChart, rs.map(r=>`${r}`), [{data:vals,color:'#00f5ff'}], 'Range (km)', 'W/m²');
+}
+['sl_pt','sl_g','sl_r'].forEach(id=>document.getElementById(id).addEventListener('input',updatePD));
+window.addEventListener('load',()=>{ updatePD(); });
+
+// ===== CHAPTER 3: Rain echo =====
+const rainChart = document.getElementById('rainChart');
+function updateRain(){
+  const r = +document.getElementById('sl_rain').value;
+  const R = +document.getElementById('sl_r2').value;
+  document.getElementById('v_rain').textContent = `${r} mm/h`;
+  document.getElementById('v_r2').textContent = `${R} km`;
+  const rs = Array.from({length:40},(_,i)=>(i+1)*5);
+  const vals = rs.map(rr => {
+    const sigma = 200*Math.pow(r,1.6);
+    return sigma/(rr*rr);
+  });
+  drawChart(rainChart, rs.map(r=>`${r}`), [{data:vals,color:'#39ff14'}], 'Range (km)', 'Rel. Echo');
+}
+['sl_rain','sl_r2'].forEach(id=>document.getElementById(id).addEventListener('input',updateRain));
+window.addEventListener('load',()=>{ updateRain(); });
+
+// ===== RAIN ANIMATION =====
+(function(){
+  const c = document.getElementById('rain-canvas');
+  const W = c.width = c.offsetWidth || 800;
+  const H = c.height;
+  const ctx = c.getContext('2d');
+  const drops = Array.from({length:60},()=>({
+    x: Math.random()*W,
+    y: Math.random()*H,
+    sz: 1+Math.random()*4,
+    spd: 2+Math.random()*3,
+    echo: 0,
+    ex: 0, ey: 0
+  }));
+  // Radar pulse
+  let pulse = 0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='rgba(5,14,30,0.3)'; ctx.fillRect(0,0,W,H);
+
+    // Radar pulse circle
+    pulse += 0.02;
+    const pr = (pulse%1)*W*0.6;
+    ctx.beginPath(); ctx.arc(30,H/2,pr,0,Math.PI*2);
+    ctx.strokeStyle=`rgba(0,245,255,${0.4*(1-(pulse%1))})`;
+    ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle='rgba(0,245,255,0.8)'; ctx.beginPath(); ctx.arc(30,H/2,6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='rgba(140,200,255,0.7)'; ctx.font='bold 11px Nunito'; ctx.fillText('📡',14,H/2+5);
+
+    drops.forEach(d=>{
+      d.y += d.spd; if(d.y>H){ d.y=-10; d.x=Math.random()*W; }
+      // Check if hit by pulse
+      const dist = Math.abs(d.x - pr - 30);
+      if(dist < 5){ d.echo=1; d.ex=d.x; d.ey=d.y; }
+      if(d.echo>0){ d.echo-=0.02; }
+
+      // Draw drop
+      ctx.beginPath();
+      ctx.ellipse(d.x, d.y, d.sz*0.6, d.sz*1.5, 0, 0, Math.PI*2);
+      ctx.fillStyle=`rgba(100,160,255,0.7)`;  ctx.fill();
+
+      // Echo return
+      if(d.echo>0.1){
+        ctx.beginPath(); ctx.arc(d.ex, d.ey, d.sz*3*d.echo, 0, Math.PI*2);
+        ctx.strokeStyle=`rgba(57,255,20,${d.echo*0.7})`; ctx.lineWidth=1.5; ctx.stroke();
+        // Return line to radar
+        ctx.beginPath(); ctx.moveTo(d.ex,d.ey); ctx.lineTo(30,H/2);
+        ctx.strokeStyle=`rgba(57,255,20,${d.echo*0.3})`; ctx.lineWidth=1; ctx.stroke();
+      }
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ===== CHAPTER 4: Range =====
+const rangeChart = document.getElementById('rangeChart');
+function updateRange(){
+  const Pt = +document.getElementById('sl_pt2').value * 1000;
+  const G  = +document.getElementById('sl_g2').value;
+  const lam= +document.getElementById('sl_lam').value * 0.01;
+  const sig= +document.getElementById('sl_sig').value;
+  document.getElementById('v_pt2').textContent = `${Pt/1000} kW`;
+  document.getElementById('v_g2').textContent = G;
+  document.getElementById('v_lam').textContent = `${lam*100} cm`;
+  document.getElementById('v_sig').textContent = `${sig} m²`;
+  const m = 1e-13;
+  const val = Math.pow((Pt*G*G*lam*lam*sig) / (Math.pow(4*Math.PI,3)*m), 0.25);
+  document.getElementById('range_result').textContent = `${(val/1000).toFixed(1)} km`;
+  const pts = Array.from({length:50},(_,i)=>(i+1)*20*1000);
+  const vals = pts.map(p=>Math.pow((p*G*G*lam*lam*sig)/(Math.pow(4*Math.PI,3)*m),0.25)/1000);
+  drawChart(rangeChart, pts.map(p=>`${p/1000}`), [{data:vals,color:'#ff7b00'}], 'Power (kW)', 'Max Range (km)');
+}
+['sl_pt2','sl_g2','sl_lam','sl_sig'].forEach(id=>document.getElementById(id).addEventListener('input',updateRange));
+window.addEventListener('load',()=>{ updateRange(); });
+
+// ===== CHAPTER 5: Drop scatter =====
+const dropChart = document.getElementById('dropChart');
+function updateDrop(){
+  const d = +document.getElementById('sl_drop').value;
+  const lam = +document.getElementById('sl_lam2').value * 0.01;
+  document.getElementById('v_drop').textContent = `${d.toFixed(1)} mm`;
+  document.getElementById('v_lam2').textContent = `${lam*100} cm`;
+  const d_m = d*0.001;
+  const sc = Math.pow(d_m,6)/Math.pow(lam,4);
+  document.getElementById('scatter_result').textContent = `${sc.toExponential(3)} m²`;
+  const ds = Array.from({length:50},(_,i)=>(i+1)*0.12);
+  const vals = ds.map(di=>{const dm=di*0.001;return Math.pow(dm,6)/Math.pow(lam,4);});
+  drawChart(dropChart, ds.map(di=>di.toFixed(1)), [{data:vals,color:'#a855f7'}], 'Drop Diameter (mm)', 'σ (m²)');
+}
+['sl_drop','sl_lam2'].forEach(id=>document.getElementById(id).addEventListener('input',updateDrop));
+window.addEventListener('load',()=>{ updateDrop(); });
+
+// ===== CHAPTER 6: Noise =====
+const noiseChart = document.getElementById('noiseChart');
+function updateNoise(){
+  const T  = +document.getElementById('sl_temp').value;
+  const F  = +document.getElementById('sl_nf').value;
+  const B  = +document.getElementById('sl_bw').value * 1e6;
+  document.getElementById('v_temp').textContent = `${T} K`;
+  document.getElementById('v_nf').textContent = F;
+  document.getElementById('v_bw').textContent = `${B/1e6} MHz`;
+  const k = 1.38e-23;
+  const si = k*T*B*F;
+  document.getElementById('min_sig_result').textContent = `${si.toExponential(3)} W`;
+  const Ts = Array.from({length:50},(_,i)=>200+i*4);
+  const vals = Ts.map(t=>k*t*B*F*1e18);
+  drawChart(noiseChart, Ts.map(t=>`${t}`), [{data:vals,color:'#ff3cac'}], 'Temperature (K)', 'Noise (×10⁻¹⁸ W)');
+}
+['sl_temp','sl_nf','sl_bw'].forEach(id=>document.getElementById(id).addEventListener('input',updateNoise));
+window.addEventListener('load',()=>{ updateNoise(); });
+
+// ===== SCROLL HIGHLIGHT =====
+function scrollTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'}); }
+const chapters = ['ch1','ch2','ch3','ch4','ch5','ch6','ch7'];
+const pills = document.querySelectorAll('.pill');
+window.addEventListener('scroll',()=>{
+  let active = 0;
+  chapters.forEach((id,i)=>{
+    const el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top < 120) active = i;
+  });
+  pills.forEach((p,i)=>{ p.classList.toggle('active', i===active); });
+});
+
+// ===== QUIZ =====
+let score = 0;
+function answer(btn, correct){
+  if(btn.disabled) return;
+  btn.parentElement.querySelectorAll('button').forEach(b=>{b.disabled=true;});
+  btn.className = 'quiz-btn '+(correct?'correct':'wrong');
+  const res = document.getElementById('qr1');
+  if(correct){ res.innerHTML='✅ <span style="color:#39ff14">Correct! R⁴ in denominator means 2R → 16× drop!</span>'; score++; }
+  else res.innerHTML='❌ <span style="color:#ff3cac">R appears 4 times (R⁴), so 2⁴ = 16× weaker!</span>';
+  checkBadges();
+}
+function answer2(btn, correct){
+  if(btn.disabled) return;
+  btn.parentElement.querySelectorAll('button').forEach(b=>{b.disabled=true;});
+  btn.className = 'quiz-btn '+(correct?'correct':'wrong');
+  const res = document.getElementById('qr2');
+  if(correct){ res.innerHTML='✅ <span style="color:#39ff14">Yes! Gain = how focused the beam is, like a torch vs bulb!</span>'; score++; }
+  else res.innerHTML='❌ <span style="color:#ff3cac">Gain G measures beam focus, not physical properties!</span>';
+  checkBadges();
+}
+function answer3(btn, correct){
+  if(btn.disabled) return;
+  btn.parentElement.querySelectorAll('button').forEach(b=>{b.disabled=true;});
+  btn.className = 'quiz-btn '+(correct?'correct':'wrong');
+  const res = document.getElementById('qr3');
+  if(correct){ res.innerHTML='✅ <span style="color:#39ff14">2⁶ = 64! That\'s the power of d⁶ in Rayleigh scattering!</span>'; score++; }
+  else res.innerHTML='❌ <span style="color:#ff3cac">σ ∝ d⁶, so 2× drop = 2⁶ = 64× stronger echo!</span>';
+  checkBadges();
+}
+function answer4(btn, correct){
+  if(btn.disabled) return;
+  btn.parentElement.querySelectorAll('button').forEach(b=>{b.disabled=true;});
+  btn.className = 'quiz-btn '+(correct?'correct':'wrong');
+  const res = document.getElementById('qr4');
+  if(correct){ res.innerHTML='✅ <span style="color:#39ff14">kTB = Boltzmann×Temperature×Bandwidth = thermal noise floor!</span>'; score++; }
+  else res.innerHTML='❌ <span style="color:#ff3cac">kTB is thermal noise: every circuit generates this unavoidable noise!</span>';
+  checkBadges();
+}
+function checkBadges(){
+  const brow = document.getElementById('badges');
+  brow.innerHTML='';
+  const defs = [
+    {n:'🌟 Radar Rookie',c:'#00f5ff',min:1},
+    {n:'⚡ Signal Seeker',c:'#ffe600',min:2},
+    {n:'🌧️ Rain Reader',c:'#39ff14',min:3},
+    {n:'🏆 Radar Master!',c:'#ff3cac',min:4}
+  ];
+  defs.forEach(d=>{
+    if(score>=d.min){
+      const b = document.createElement('div');
+      b.className='badge';
+      b.style.cssText=`border-color:${d.c};color:${d.c}`;
+      b.textContent=d.n;
+      brow.appendChild(b);
+    }
+  });
+}
+
+// Resize canvases on resize
+window.addEventListener('resize',()=>{
+  updatePD(); updateRain(); updateRange(); updateDrop(); updateNoise();
+});
+</script>
+</body>
+</html>

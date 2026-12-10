@@ -1,0 +1,274 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head><body>
+<title>Potentiometer and Rheostat Bench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: mode tabs, then the live circuit with its meters and controls, then the results table. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f3f5f9; --ink:#15213a; --muted:#5a6683; --line:#d0d7e4;
+  --navy:#1f3864; --on-navy:#ffffff; --wire:#33405c; --dim:#b8c0cf; --amber:#f2a516; --hot:#e0442f;
+  --ok:#1b7a49; --bad:#b3261e; --warn:#9a5a00;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --dim:#3f4b66; --ok:#55c98f; --bad:#ff7a70; --warn:#f2b14d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --dim:#3f4b66; --ok:#55c98f; --bad:#ff7a70; --warn:#f2b14d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:grid;gap:16px}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:34px;line-height:1.1} h2{font-size:21px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.lede{color:var(--muted);margin:4px 0 0;max-width:65ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:12px;min-width:0}
+.label{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--surface);padding:9px 16px;border-radius:6px;cursor:pointer;text-align:left;display:grid}
+.tab b{font-family:var(--display);font-size:20px;line-height:1.1}
+.tab span{font-size:13px;color:var(--muted)}
+.tab[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.tab[aria-pressed="true"] span{color:var(--on-navy);opacity:.8}
+
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:16px;align-items:start}
+@media (max-width:820px){.bench{grid-template-columns:minmax(0,1fr)}}
+.circ-wrap{overflow-x:auto}
+#circ{width:100%;min-width:520px;height:auto;display:block}
+#circ .w{stroke:var(--wire);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#circ .dim{stroke:var(--dim)}
+#circ .t{fill:var(--ink);font-family:var(--mono);font-size:13px;font-weight:600}
+#circ .s{fill:var(--muted);font-family:var(--mono);font-size:12px}
+#circ .m{fill:var(--surface);stroke:var(--wire);stroke-width:3}
+#circ .mt{fill:var(--ink);font-family:var(--display);font-size:20px;font-weight:700}
+.flow{fill:none;stroke:var(--amber);stroke-width:4;stroke-linecap:round;stroke-dasharray:1.5 13;animation:flow linear infinite}
+@keyframes flow{to{stroke-dashoffset:-29}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+
+.controls{display:grid;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.switch{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 6px;cursor:pointer;background:var(--surface-2);font-weight:600}
+.knob{width:38px;height:22px;border-radius:11px;background:var(--ok);position:relative;transition:background .2s}
+.knob::after{content:"";position:absolute;top:3px;left:19px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.switch[aria-pressed="false"] .knob{background:#8a94a8}
+.switch[aria-pressed="false"] .knob::after{left:3px}
+select{padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--surface-2);font-family:var(--mono)}
+.slider{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.slider input{width:100%;accent-color:var(--navy)}
+.slider output{font-family:var(--mono);font-size:18px;font-weight:600;min-width:58px;text-align:right}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{border:1px solid var(--line);background:var(--surface-2);padding:4px 10px;border-radius:999px;cursor:pointer;font-family:var(--mono);font-size:13px}
+.quick button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:var(--on-navy)}
+.btn{border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);padding:8px 18px;border-radius:6px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.note{font-size:14px;min-height:1.5em;margin:0}
+.note.bad{color:var(--bad);font-weight:600}.note.ok{color:var(--ok)}.note.warn{color:var(--warn);font-weight:600}
+
+.meters{display:grid;gap:12px}
+@media (max-width:820px){.meters{grid-template-columns:1fr 1fr}}
+.meter{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface-2);display:grid;gap:6px}
+.mcap{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.mcap b{color:var(--ink);font-family:var(--display);font-size:16px}
+.lcd{background:#b5c39f;border:2px solid #7f8b6e;border-radius:8px;padding:6px 12px;display:flex;justify-content:flex-end;align-items:baseline;gap:6px;color:#1b2316}
+.lcd span{font-family:var(--mono);font-size:34px;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
+.lcd small{font-family:var(--mono);font-size:13px;font-weight:600}
+.power{font-size:12.5px;color:var(--muted)}
+
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:14.5px}
+th{background:var(--surface-2);font-size:13px;font-weight:600;padding:8px 10px;border:1px solid var(--line);text-align:left}
+td{border:1px solid var(--line);padding:8px 10px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--body);font-weight:600}
+.empty{color:var(--muted);font-family:var(--body);font-style:italic}
+.concl{margin:0;padding:10px 12px;border-radius:6px;background:var(--surface-2);font-size:14.5px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Potentiometer and Rheostat Bench</h1>
+    <p class="lede">Move the wiper and watch what changes. A potentiometer divides voltage; a rheostat controls current.</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab" data-mode="pot" aria-pressed="true"><b>Potentiometer</b><span>10 kΩ · voltage divider</span></button>
+    <button class="tab" data-mode="rheo" aria-pressed="false"><b>Rheostat</b><span>100 Ω, 2 A · in series with 100 Ω load</span></button>
+  </div>
+
+  <div class="panel">
+    <div class="bench">
+      <div style="display:grid;gap:12px;min-width:0">
+        <h2 id="title">Potentiometer as a voltage divider</h2>
+        <div class="circ-wrap"><svg id="circ" viewBox="0 0 660 260" role="img" aria-label="Circuit diagram"></svg></div>
+        <div class="controls">
+          <div class="row">
+            <button class="switch" id="sw" aria-pressed="false"><span class="knob"></span><span id="sw-t">Supply OFF</span></button>
+            <label class="label" for="vs">Supply</label><select id="vs"></select>
+          </div>
+          <div class="slider"><label class="label" for="pos">Wiper</label><input id="pos" type="range" min="0" max="100" step="5" value="0"><output id="pos-o">0 %</output></div>
+          <div class="row"><div class="quick" id="quick"></div><button class="btn" id="rec">Record reading</button></div>
+          <p class="note" id="note"></p>
+        </div>
+      </div>
+      <div class="meters" id="meters"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 id="t-title">Results</h2>
+    <div class="tbl"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    <div class="row"><button class="btn ghost" id="clear">Clear table</button></div>
+    <p class="concl" id="concl"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const rnd=a=>(Math.random()*2-1)*a;
+const LOAD=100*(1+rnd(.01)), RH=100*(1+rnd(.01));
+let mode='pot', on=false, pos=0, V={pot:10,rheo:12}, rows={pot:{},rheo:{}};
+const VOPT={pot:[5,10,12],rheo:[6,12,24]};
+
+function calc(){
+  const Vs=V[mode];
+  if(mode==='pot'){const vm=on?Math.max(0,.02+pos/100*(Vs-.04)+rnd(.004)):0;return{vout:vm,exp:Vs*pos/100,i:on?Vs/10000:0}}
+  const r=pos/100*RH, I=on?Vs/(LOAD+r+.3):0, VL=I*LOAD;
+  return{r:pos,I,VL,P:I*I*LOAD};
+}
+
+/* ---------- circuit ---------- */
+function zig(x1,x2,y,n=8,h=9){const st=(x2-x1)/n;let p=`M${x1} ${y}`;for(let i=0;i<n;i++)p+=` L${x1+st*(i+.5)} ${y+(i%2?h:-h)}`;return p+` L${x2} ${y}`}
+function zigV(x,y1,y2,n=6,h=9){const st=(y2-y1)/n;let p=`M${x} ${y1}`;for(let i=0;i<n;i++)p+=` L${x+(i%2?h:-h)} ${y1+st*(i+.5)}`;return p+` L${x} ${y2}`}
+function battery(x,y){return `<line x1="${x-18}" y1="${y-6}" x2="${x+18}" y2="${y-6}" stroke="var(--wire)" stroke-width="3"/><line x1="${x-9}" y1="${y+6}" x2="${x+9}" y2="${y+6}" stroke="var(--wire)" stroke-width="5"/>
+  <text class="t" x="${x+26}" y="${y-2}">+</text><text class="s" x="${x-30}" y="${y+4}" text-anchor="end">${V[mode]} V</text>`}
+function sw(x,y){return on?`<path class="w" d="M${x} ${y} L${x+50} ${y}"/><circle cx="${x}" cy="${y}" r="4" fill="var(--wire)"/><circle cx="${x+50}" cy="${y}" r="4" fill="var(--wire)"/>`
+  :`<path class="w" d="M${x} ${y} L${x+46} ${y-22}"/><circle cx="${x}" cy="${y}" r="4" fill="var(--wire)"/><circle cx="${x+50}" cy="${y}" r="4" fill="var(--wire)"/>`}
+function meter(x,y,l){return `<circle class="m" cx="${x}" cy="${y}" r="19"/><text class="mt" x="${x}" y="${y+7}" text-anchor="middle">${l}</text>`}
+function flows(list,f){if(!on||f<=0)return'';const dur=(0.9/Math.sqrt(Math.max(f,.08))).toFixed(2);return list.map(d=>`<path class="flow" d="${d}" style="animation-duration:${dur}s"/>`).join('')}
+
+function drawPot(c){
+  const xw=220+pos/100*240;
+  let s=battery(70,140);
+  s+=`<path class="w" d="M70 134 L70 40 L170 40"/>`+sw(170,40)+`<path class="w" d="M220 40 L540 40 L540 110 L460 110"/>`;
+  s+=`<path class="w" d="M70 146 L70 235 L600 235"/><path class="w" d="M220 110 L160 110 L160 235"/>`;
+  // track with voltage shading
+  s+=`<defs><linearGradient id="vg" x1="0" x2="1"><stop offset="0" stop-color="#2f6fd2" stop-opacity=".15"/><stop offset="1" stop-color="#e0442f" stop-opacity=".35"/></linearGradient></defs>`;
+  s+=`<rect x="220" y="96" width="240" height="28" rx="4" fill="${on?'url(#vg)':'transparent'}"/>`;
+  s+=`<path class="w" d="${zig(220,460,110)}"/>`;
+  s+=`<text class="s" x="220" y="86" text-anchor="middle">B · 0 %</text><text class="s" x="460" y="86" text-anchor="middle">A · 100 %</text><text class="t" x="340" y="80" text-anchor="middle">10 kΩ</text>`;
+  // wiper
+  s+=`<path class="w" d="M${xw} 175 L${xw} 132"/><polygon points="${xw},124 ${xw-7},136 ${xw+7},136" fill="var(--wire)"/>`;
+  s+=`<path class="w" d="M${xw} 175 L600 175 L600 186"/>`+meter(600,205,'V')+`<path class="w" d="M600 224 L600 235"/>`;
+  s+=`<text class="s" x="${xw+8}" y="168">wiper</text><text class="t" x="632" y="210">${on?c.vout.toFixed(2)+' V':''}</text>`;
+  s+=flows(['M70 134 L70 40 L220 40 L540 40 L540 110 L460 110','M460 110 L220 110','M220 110 L160 110 L160 235 L70 235 L70 146'],1);
+  return s;
+}
+function drawRheo(c){
+  const xw=240+pos/100*200, f=c.I/(V.rheo/(LOAD+.3));
+  let s=battery(70,140);
+  s+=`<path class="w" d="M70 134 L70 40 L130 40"/>`+sw(130,40)+`<path class="w" d="M180 40 L200 40"/>`+meter(219,40,'A')+`<path class="w" d="M238 40 L250 40 L250 80 L222 80 L222 125 L240 125"/>`;
+  // rheostat track: used part solid, bypassed part dim
+  s+=`<path class="w" d="${zig(240,440,125,10,8)}"/>`;
+  s+=`<clipPath id="byp"><rect x="${xw}" y="100" width="${450-xw}" height="50"/></clipPath><path class="w dim" d="${zig(240,440,125,10,8)}" clip-path="url(#byp)"/>`;
+  s+=`<text class="s" x="240" y="160" text-anchor="middle">0 Ω</text><text class="s" x="440" y="160" text-anchor="middle">100 Ω</text>`;
+  s+=`<path class="w" d="M${xw} 90 L${xw} 109"/><polygon points="${xw},117 ${xw-7},105 ${xw+7},105" fill="var(--wire)"/><path class="w" d="M${xw} 90 L${xw} 70 L540 70 L540 92"/>`;
+  s+=`<text class="t" x="340" y="186" text-anchor="middle">Rheostat ${pos} Ω in circuit</text>`;
+  // load with heat glow
+  const heat=Math.min(1,c.P/2), over=c.P>2;
+  s+=`<path class="w" d="${zigV(540,92,182)}" style="${on?`stroke:${over?'var(--hot)':'var(--wire)'};filter:drop-shadow(0 0 ${3+10*heat}px rgba(${over?'224,68,47':'242,165,22'},${.3+.6*heat}))`:''}"/>`;
+  s+=`<text class="t" x="556" y="130">Load</text><text class="s" x="556" y="146">100 Ω 2 W</text>`;
+  s+=`<path class="w" d="M540 182 L540 235 L70 235 L70 146"/><path class="w" d="M540 70 L615 70 L615 118"/>`+meter(615,137,'V')+`<path class="w" d="M615 156 L615 235"/>`;
+  s+=flows(['M70 134 L70 40 L250 40 L250 80 L222 80 L222 125 L240 125',`M240 125 L${xw} 125`,`M${xw} 117 L${xw} 70 L540 70 L540 182`,'M540 182 L540 235 L70 235 L70 146'],f);
+  return s;
+}
+function draw(){const c=calc();$('#circ').innerHTML=mode==='pot'?drawPot(c):drawRheo(c);meters(c);}
+
+/* ---------- meters ---------- */
+function meters(c){
+  if(mode==='pot'){
+    $('#meters').innerHTML=`<div class="meter"><div class="mcap"><b>DMM</b><span>V DC · wiper to B</span></div><div class="lcd"><span>${on?c.vout.toFixed(2):'0.00'}</span><small>V</small></div></div>
+    <div class="meter"><div class="mcap"><b>Expected</b><span>Vs × wiper %</span></div><div class="lcd"><span>${(V.pot*pos/100).toFixed(2)}</span><small>V</small></div></div>`;
+  }else{
+    $('#meters').innerHTML=`<div class="meter"><div class="mcap"><b>Ammeter</b><span>series</span></div><div class="lcd"><span>${(c.I*1000).toFixed(1)}</span><small>mA</small></div></div>
+    <div class="meter"><div class="mcap"><b>DMM</b><span>V across load</span></div><div class="lcd"><span>${c.VL.toFixed(2)}</span><small>V</small></div></div>
+    <p class="power">Load power: <b>${c.P.toFixed(2)} W</b> of 2 W rating</p>`;
+  }
+}
+
+/* ---------- controls ---------- */
+function note(t,c){const n=$('#note');n.textContent=t;n.className='note'+(c?' '+c:'')}
+function status(){
+  const c=calc();
+  if(!on)note(mode==='rheo'?'Set the rheostat to maximum (100 Ω), then switch on.':'Switch the supply on to measure Vout.');
+  else if(mode==='rheo'&&c.P>2)note(`Load is dissipating ${c.P.toFixed(2)} W, above its 2 W rating. Increase the rheostat resistance or lower the supply.`,'bad');
+  else note(mode==='pot'?'Current through the track stays the same; only the voltage tapped at the wiper changes.':'Less rheostat resistance means more current through the load.','ok');
+}
+function setPos(p){pos=p;$('#pos').value=p;$('#pos-o').textContent=mode==='pot'?p+' %':p+' Ω';
+  document.querySelectorAll('#quick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===p));draw();status()}
+$('#pos').addEventListener('input',e=>setPos(+e.target.value));
+$('#quick').innerHTML=[0,25,50,75,100].map(p=>`<button data-p="${p}">${p} %</button>`).join('');
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPos(+b.dataset.p)});
+$('#sw').onclick=()=>{
+  if(!on&&mode==='rheo'&&pos<100){note('Safety: set the rheostat to maximum resistance (100 Ω) before switching on.','bad');return}
+  on=!on;$('#sw').setAttribute('aria-pressed',on);$('#sw-t').textContent=on?'Supply ON':'Supply OFF';draw();status()};
+$('#vs').addEventListener('change',e=>{V[mode]=+e.target.value;rows[mode]={};renderTable();draw();status()});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  mode=t.dataset.mode;on=false;$('#sw').setAttribute('aria-pressed',false);$('#sw-t').textContent='Supply OFF';
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===t));
+  $('#title').textContent=mode==='pot'?'Potentiometer as a voltage divider':'Rheostat as a current controller';
+  $('#vs').innerHTML=VOPT[mode].map(v=>`<option value="${v}"${v===V[mode]?' selected':''}>${v} V DC</option>`).join('');
+  setPos(mode==='pot'?0:100);renderTable();
+});
+$('#rec').onclick=()=>{
+  if(!on){note('Switch the supply on before taking a reading.','bad');return}
+  const c=calc();
+  rows[mode][pos]=mode==='pot'?{exp:c.exp,m:c.vout}:{I:c.I*1000,VL:c.VL};
+  renderTable();note(`Reading at ${mode==='pot'?pos+' %':pos+' Ω'} recorded.`,'ok');
+};
+$('#clear').onclick=()=>{rows[mode]={};renderTable()};
+
+/* ---------- table ---------- */
+function renderTable(){
+  const r=rows[mode],keys=Object.keys(r).map(Number).sort((a,b)=>a-b);
+  if(mode==='pot'){
+    $('#t-title').textContent=`Potentiometer readings (supply ${V.pot} V)`;
+    $('#thead').innerHTML='<tr><th>Wiper position</th><th>Expected Vout (V)</th><th>Measured Vout (V)</th></tr>';
+    $('#tbody').innerHTML=keys.length?keys.map(k=>`<tr><td>${k} %</td><td>${r[k].exp.toFixed(1)}</td><td>${r[k].m.toFixed(2)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">Switch on, set the wiper to 0, 25, 50, 75 and 100 %, and press Record at each.</td></tr>';
+    $('#concl').innerHTML='<b>Conclusion:</b> Vout rises in step with wiper position (Vout = Vs × position). The potentiometer varies <b>voltage</b>.';
+  }else{
+    $('#t-title').textContent=`Rheostat readings (supply ${V.rheo} V, load 100 Ω)`;
+    $('#thead').innerHTML='<tr><th>Position</th><th>Rheostat R (Ω)</th><th>Current (mA)</th><th>Load voltage (V)</th></tr>';
+    const lab=k=>k===0?'Minimum':k===100?'Maximum':k+' %';
+    $('#tbody').innerHTML=keys.length?keys.map(k=>`<tr><td>${lab(k)}</td><td>${k}</td><td>${r[k].I.toFixed(1)}</td><td>${r[k].VL.toFixed(2)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Start at maximum, switch on, then step the rheostat down and press Record at each step.</td></tr>';
+    $('#concl').innerHTML=`<b>Conclusion:</b> Current = Vs ÷ (R<sub>load</sub> + R<sub>rheostat</sub>). Reducing rheostat resistance raises the current. The rheostat varies <b>current</b>.`;
+  }
+}
+document.querySelector('.tab[data-mode="pot"]').click();
+})();
+</script>
+
+</body></html>

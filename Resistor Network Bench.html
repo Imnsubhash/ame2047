@@ -1,0 +1,305 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head><body>
+<title>Resistor Network Bench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column — connection picker, live circuit with two meters, then calculation and results. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f3f5f9; --ink:#15213a; --muted:#5a6683; --line:#d0d7e4;
+  --navy:#1f3864; --on-navy:#ffffff; --wire:#33405c; --amber:#f2a516;
+  --ok:#1b7a49; --ok-bg:#e3f3ea; --bad:#b3261e; --bad-bg:#fbe7e5;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:grid;gap:16px}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:34px;line-height:1.1}
+h2{font-size:21px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.lede{color:var(--muted);margin:4px 0 0;max-width:65ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:12px;min-width:0}
+.label{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+
+.values{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.values label{display:flex;align-items:center;gap:6px;font-weight:600}
+.values select{padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--surface-2);font-family:var(--mono)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface-2);padding:7px 13px;border-radius:999px;cursor:pointer;font-weight:500;font-size:14px}
+.chip:hover{border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media (max-width:820px){.bench{grid-template-columns:minmax(0,1fr)}}
+.circ-wrap{overflow-x:auto}
+#circ{width:100%;min-width:520px;height:auto;display:block}
+#circ .w{stroke:var(--wire);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#circ .rz{stroke:var(--wire);stroke-width:3;fill:none;stroke-linejoin:round;transition:filter .3s}
+#circ .rl{fill:var(--ink);font-family:var(--mono);font-size:14px;font-weight:600}
+#circ .rv{fill:var(--muted);font-family:var(--mono);font-size:12.5px}
+#circ .ri{fill:#c47f00;font-family:var(--mono);font-size:12px;font-weight:600}
+.flow{fill:none;stroke:var(--amber);stroke-width:4;stroke-linecap:round;stroke-dasharray:1.5 13;animation:flow linear infinite}
+@keyframes flow{to{stroke-dashoffset:-29}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.switch{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 6px;cursor:pointer;background:var(--surface-2);font-weight:600}
+.knob{width:38px;height:22px;border-radius:11px;background:var(--bad);position:relative;transition:background .2s}
+.knob::after{content:"";position:absolute;top:3px;left:19px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.switch[aria-pressed="false"] .knob{background:#8a94a8}
+.switch[aria-pressed="false"] .knob::after{left:3px}
+.btn{border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);padding:8px 18px;border-radius:6px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.note{font-size:14px;min-height:1.5em;margin:0}
+.note.bad{color:var(--bad);font-weight:600}.note.ok{color:var(--ok)}
+
+.meters{display:grid;gap:12px}
+@media (max-width:820px){.meters{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.meters{grid-template-columns:1fr}}
+.meter{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface-2);display:grid;gap:6px}
+.meter svg{width:100%;height:auto;display:block}
+.mcap{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.mcap b{color:var(--ink);font-family:var(--display);font-size:16px}
+
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:720px){.calc{grid-template-columns:1fr}}
+.ask{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ask input{width:140px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);font-family:var(--mono);font-size:16px}
+.work{font-family:var(--mono);font-size:13.5px;background:var(--surface-2);border-radius:6px;padding:12px;white-space:pre-wrap;line-height:1.75;overflow-x:auto;margin:0}
+.rule{font-size:14px;color:var(--muted);margin:0}
+
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px}
+th{background:var(--surface-2);font-size:13px;font-weight:600;padding:8px 10px;border:1px solid var(--line);text-align:left}
+td{border:1px solid var(--line);padding:8px 10px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--body);font-weight:600}
+.empty{color:var(--muted);font-family:var(--body);font-style:italic}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Resistor Network Bench</h1>
+    <p class="lede">Pick resistor values and a connection. Switch the supply off, measure with the DMM and analog meter, then check your own calculation.</p>
+  </header>
+
+  <div class="panel">
+    <div class="label">Resistor values</div>
+    <div class="values" id="values"></div>
+    <div class="label" style="margin-top:4px">Connection</div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="panel">
+    <div class="bench">
+      <div style="display:grid;gap:12px;min-width:0">
+        <h2 id="c-title">Series</h2>
+        <div class="circ-wrap"><svg id="circ" viewBox="0 0 640 250" role="img" aria-label="Circuit diagram"></svg></div>
+        <div class="controls">
+          <button class="switch" id="supply" aria-pressed="true"><span class="knob"></span><span id="supply-t">Supply ON</span></button>
+          <button class="btn" id="measure">Measure</button>
+        </div>
+        <p class="note" id="note">Resistance must be measured with the supply switched off.</p>
+      </div>
+      <div class="meters">
+        <div class="meter">
+          <div class="mcap"><b>DMM</b><span id="dmm-r">Ω</span></div>
+          <svg viewBox="0 0 220 80"><rect x="2" y="2" width="216" height="76" rx="8" fill="#b5c39f" stroke="#7f8b6e" stroke-width="2"/>
+            <text id="lcd" x="196" y="56" text-anchor="end" fill="#1b2316" font-family="IBM Plex Mono, monospace" font-size="38" font-weight="500">----</text>
+            <text x="200" y="72" text-anchor="end" fill="#1b2316" font-family="IBM Plex Mono, monospace" font-size="11">Ω</text></svg>
+        </div>
+        <div class="meter">
+          <div class="mcap"><b>AMM</b><span id="amm-r">analog Ω</span></div>
+          <svg viewBox="0 0 220 130" id="amm"></svg>
+          <div class="mcap"><span>Needle reads</span><span id="amm-v" style="font-family:var(--mono);color:var(--ink)">–</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel calc">
+    <div style="display:grid;gap:10px;align-content:start">
+      <h2>Your calculation</h2>
+      <p class="rule" id="rule"></p>
+      <div class="ask"><input id="ans" type="number" step="any" inputmode="decimal" placeholder="R total" aria-label="Your calculated total resistance"><span>Ω</span>
+        <button class="btn" id="check">Check</button><button class="btn ghost" id="show">Show working</button></div>
+      <p class="note" id="ans-note"></p>
+    </div>
+    <pre class="work" id="work" hidden></pre>
+  </div>
+
+  <div class="panel">
+    <h2>Results</h2>
+    <div class="tbl"><table><thead><tr><th>Connection</th><th>Calculated (Ω)</th><th>DMM (Ω)</th><th>AMM (Ω)</th><th>Error (%)</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="rule">Error % = (Calculated − DMM) / Calculated × 100. A row fills in once you have measured the connection.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const E12=[10,22,33,47,56,68,100,150,220,330,470,560,680,1000,1500,2200,3300,4700];
+let R=[100,220,330];
+let actual=R.map(v=>v*(1+(Math.random()*2-1)*.02));
+const CONN=[
+ {id:'s',t:'S',o:[0,1,2]},{id:'p',t:'P',o:[0,1,2]},
+ {id:'sp1',t:'SP',o:[0,1,2]},{id:'sp2',t:'SP',o:[1,0,2]},{id:'sp3',t:'SP',o:[2,0,1]},
+ {id:'ps1',t:'PS',o:[0,1,2]},{id:'ps2',t:'PS',o:[0,2,1]},{id:'ps3',t:'PS',o:[1,2,0]}];
+const N=i=>'R'+(i+1);
+function name(c){const [a,b,d]=c.o.map(N);
+  return c.t==='S'?'Series':c.t==='P'?'Parallel':c.t==='SP'?`${a} + (${b} ∥ ${d})`:`(${a} + ${b}) ∥ ${d}`}
+function req(c,v){const [a,b,d]=c.o.map(i=>v[i]);
+  if(c.t==='S')return a+b+d; if(c.t==='P')return 1/(1/a+1/b+1/d);
+  if(c.t==='SP')return a+b*d/(b+d); return (a+b)*d/(a+b+d)}
+const fmt=x=>x>=100?x.toFixed(1):x>=10?x.toFixed(2):x.toFixed(3);
+const om=v=>v>=1000?(v/1000)+' kΩ':v+' Ω';
+
+let cur=CONN[0], supply=true, measured=null, results={};
+
+/* values */
+$('#values').innerHTML=R.map((v,i)=>`<label for="r${i}">${N(i)}<select id="r${i}">${E12.map(e=>`<option value="${e}"${e===v?' selected':''}>${om(e)}</option>`).join('')}</select></label>`).join('');
+R.forEach((_,i)=>$('#r'+i).addEventListener('change',e=>{R[i]=+e.target.value;actual[i]=R[i]*(1+(Math.random()*2-1)*.02);results={};reset();renderRows()}));
+
+/* connection chips */
+$('#chips').innerHTML=CONN.map(c=>`<button class="chip" data-id="${c.id}">${name(c)}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=CONN.find(c=>c.id===b.dataset.id);reset()});
+
+/* circuit drawing */
+function zig(x1,x2,y){const L=x2-x1,n=6,st=L/n;let p=`M${x1} ${y}`;for(let i=0;i<n;i++)p+=` L${x1+st*(i+.5)} ${y+(i%2?9:-9)}`;return p+` L${x2} ${y}`}
+function draw(){
+  const svg=$('#circ'),[a,b,d]=cur.o,v=R,I=measured?1/req(cur,actual):0;
+  const W=[],RS=[],F=[];   // wires, resistors, flow paths [d, fraction]
+  const res=(i,x1,x2,y,f)=>{RS.push({i,x1,x2,y,f});F.push([`M${x1} ${y} L${x2} ${y}`,f])};
+  const wire=(d,f)=>{W.push(d);F.push([d,f])};
+  const tot=req(cur,v);
+  if(cur.t==='S'){
+    wire('M40 125 L110 125',1);res(a,110,200,125,1);wire('M200 125 L275 125',1);res(b,275,365,125,1);wire('M365 125 L440 125',1);res(d,440,530,125,1);wire('M530 125 L600 125',1);
+  }else if(cur.t==='P'){
+    const g=[a,b,d].map(i=>1/v[i]),G=g[0]+g[1]+g[2],f=g.map(x=>x/G);
+    wire('M40 125 L130 125',1);wire('M520 125 L600 125',1);
+    [[50,a,f[0]],[125,b,f[1]],[200,d,f[2]]].forEach(([y,i,fr])=>{wire(`M130 125 L130 ${y} L270 ${y}`,fr);res(i,270,380,y,fr);wire(`M380 ${y} L520 ${y} L520 125`,fr)});
+  }else if(cur.t==='SP'){
+    const fb=v[d]/(v[b]+v[d]),fd=1-fb;
+    wire('M40 125 L90 125',1);res(a,90,200,125,1);wire('M200 125 L260 125',1);
+    [[65,b,fb],[185,d,fd]].forEach(([y,i,fr])=>{wire(`M260 125 L260 ${y} L345 ${y}`,fr);res(i,345,445,y,fr);wire(`M445 ${y} L530 ${y} L530 125`,fr)});
+    wire('M530 125 L600 125',1);
+  }else{
+    const ft=v[d]/(v[a]+v[b]+v[d]),fb=1-ft;
+    wire('M40 125 L110 125',1);wire('M530 125 L600 125',1);
+    wire('M110 125 L110 65 L160 65',ft);res(a,160,255,65,ft);wire('M255 65 L320 65',ft);res(b,320,415,65,ft);wire('M415 65 L530 65 L530 125',ft);
+    wire('M110 125 L110 185 L270 185',fb);res(d,270,370,185,fb);wire('M370 185 L530 185 L530 125',fb);
+  }
+  let s=W.map(p=>`<path class="w" d="${p}"/>`).join('');
+  RS.forEach(r=>{const cx=(r.x1+r.x2)/2;
+    s+=`<path class="rz" d="${zig(r.x1,r.x2,r.y)}" style="${measured?`filter:drop-shadow(0 0 ${4+8*r.f}px rgba(242,165,22,${.3+.6*r.f}))`:''}"/>`;
+    s+=`<text class="rl" x="${cx}" y="${r.y-17}" text-anchor="middle">${N(r.i)}</text><text class="rv" x="${cx}" y="${r.y+28}" text-anchor="middle">${om(v[r.i])}</text>`;
+    if(measured&&r.f<1)s+=`<text class="ri" x="${cx}" y="${r.y+43}" text-anchor="middle">${Math.round(r.f*100)}% of I</text>`;});
+  if(measured)F.forEach(([p,f])=>{if(f>.01)s+=`<path class="flow" d="${p}" style="animation-duration:${(0.8/Math.sqrt(f)).toFixed(2)}s;opacity:${(.45+.55*f).toFixed(2)}"/>`});
+  s+=`<circle cx="40" cy="125" r="8" fill="#c0261b"/><text x="40" y="104" text-anchor="middle" class="rl">A</text>
+      <circle cx="600" cy="125" r="8" fill="#22252b"/><text x="600" y="104" text-anchor="middle" class="rl">B</text>
+      <text x="40" y="150" text-anchor="middle" class="rv">red</text><text x="600" y="150" text-anchor="middle" class="rv">black</text>`;
+  svg.innerHTML=s;
+}
+
+/* analog meter */
+const PX=110,PY=118;
+const pt=(a,r)=>{const t=a*Math.PI/180;return[PX+r*Math.sin(t),PY-r*Math.cos(t)]};
+let mult=10,th=-50,omg=0,target=-50;
+function buildAMM(){
+  let s=`<rect x="2" y="2" width="216" height="126" rx="8" fill="#f6f2e7" stroke="#c9c1ab"/>`;
+  const [ax,ay]=pt(-50,90),[bx,by]=pt(50,90);
+  s+=`<path d="M${ax} ${ay} A90 90 0 0 1 ${bx} ${by}" stroke="#222" stroke-width="1.4" fill="none"/>`;
+  [0,2,5,10,20,50,100,500].forEach(val=>{const a=-50+100*(20/(20+val)),[x1,y1]=pt(a,90),[x2,y2]=pt(a,99),[tx,ty]=pt(a,108);
+    s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#222" stroke-width="1.4"/><text x="${tx}" y="${ty+3}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#222">${val}</text>`});
+  const [ix,iy]=pt(-50,108);s+=`<text x="${ix}" y="${iy+4}" text-anchor="middle" font-size="12" fill="#222">∞</text>`;
+  s+=`<line id="needle" x1="${PX}" y1="${PY}" x2="${PX}" y2="${PY-100}" stroke="#c0261b" stroke-width="2" stroke-linecap="round"/><circle cx="${PX}" cy="${PY}" r="6" fill="#333"/>`;
+  $('#amm').innerHTML=s;
+}
+function needle(){omg+=(target-th)*.05;omg*=.85;th+=omg;$('#needle').setAttribute('transform',`rotate(${th.toFixed(2)} ${PX} ${PY})`);requestAnimationFrame(needle)}
+
+/* actions */
+function note(t,c){const n=$('#note');n.textContent=t;n.className='note'+(c?' '+c:'')}
+function setSupply(on){supply=on;const b=$('#supply');b.setAttribute('aria-pressed',on);$('#supply-t').textContent=on?'Supply ON':'Supply OFF';
+  if(on){measured=null;$('#lcd').textContent='----';target=-50;draw();note('Resistance must be measured with the supply switched off.')}
+  else note('Supply off. Safe to measure.','ok')}
+$('#supply').onclick=()=>setSupply(!supply);
+$('#measure').onclick=()=>{
+  if(supply){note('Switch the supply OFF first. Never measure resistance on a live circuit.','bad');target=58;setTimeout(()=>target=-50,600);return}
+  const Rt=req(cur,actual)+0.2;
+  const dmm=Rt<199.95?+Rt.toFixed(1):Rt<1999.5?Math.round(Rt):+(Rt/1000).toFixed(2)*1000;
+  $('#dmm-r').textContent=Rt<199.95?'200 Ω range':Rt<1999.5?'2 kΩ range':'20 kΩ range';
+  mult=[1,10,100,1000].reduce((m,x)=>Math.abs(Math.log(Rt/(20*x)))<Math.abs(Math.log(Rt/(20*m)))?x:m,1);
+  const ammV=+(Rt*(1+(Math.random()*2-1)*.015)).toPrecision(2+(Rt>=100?1:0));
+  target=-50+100*(20*mult/(20*mult+ammV));
+  $('#amm-r').textContent='×'+mult+' range';$('#amm-v').textContent='≈ '+ammV+' Ω';
+  measured={dmm,amm:ammV};
+  const t0=performance.now();(function count(t){const k=Math.min(1,(t-t0)/700);$('#lcd').textContent=k<1?(dmm*k).toFixed(dmm<200?1:0):(dmm>=2000?(dmm/1000).toFixed(2)+'k':String(dmm));if(k<1)requestAnimationFrame(count)})(t0);
+  results[cur.id]={...(results[cur.id]||{}),dmm,amm:ammV};
+  note('Measured. The meter drives a small test current: the dots show how it divides between branches.','ok');
+  draw();renderRows();
+};
+
+/* calculation */
+const RULE={S:'Series: add the resistances. The total is larger than the largest resistor.',P:'Parallel: add the reciprocals, then invert. The total is smaller than the smallest resistor.',SP:'Reduce the parallel pair first, then add the series resistor.',PS:'Add the series pair first, then combine that branch in parallel with the other resistor.'};
+function working(){
+  const [i,j,k]=cur.o,[a,b,d]=cur.o.map(x=>R[x]),[A,B,D]=cur.o.map(N),T=req(cur,R);
+  if(cur.t==='S')return `R_T = ${A} + ${B} + ${D}\n    = ${a} + ${b} + ${d}\n    = ${fmt(T)} Ω`;
+  if(cur.t==='P')return `1/R_T = 1/${a} + 1/${b} + 1/${d}\n      = ${(1/a).toFixed(6)} + ${(1/b).toFixed(6)} + ${(1/d).toFixed(6)}\n      = ${(1/a+1/b+1/d).toFixed(6)} S\nR_T   = ${fmt(T)} Ω`;
+  if(cur.t==='SP'){const p=b*d/(b+d);return `${B} ∥ ${D} = (${b} × ${d}) / (${b} + ${d})\n        = ${fmt(p)} Ω\nR_T     = ${a} + ${fmt(p)}\n        = ${fmt(T)} Ω`}
+  const s=a+b;return `${A} + ${B} = ${a} + ${b} = ${s} Ω\nR_T     = (${s} × ${d}) / (${s} + ${d})\n        = ${fmt(T)} Ω`;
+}
+$('#check').onclick=()=>{
+  const v=parseFloat($('#ans').value),T=req(cur,R),n=$('#ans-note');
+  if(!(v>0)){n.textContent='Enter a value in ohms.';n.className='note bad';return}
+  if(Math.abs(v-T)/T<.006){n.textContent='✓ Correct.';n.className='note ok';results[cur.id]={...(results[cur.id]||{}),calc:v};renderRows()}
+  else{n.textContent='✗ Not quite. '+(v>T?'Too high.':'Too low.')+' Try again or show the working.';n.className='note bad'}
+};
+$('#show').onclick=()=>{$('#work').hidden=false;results[cur.id]={...(results[cur.id]||{}),calc:+fmt(req(cur,R))};renderRows()};
+
+function renderRows(){
+  const ids=CONN.filter(c=>results[c.id]&&results[c.id].dmm!=null);
+  $('#rows').innerHTML=ids.length?ids.map(c=>{const r=results[c.id],calc=r.calc??null,e=calc?((calc-r.dmm)/calc*100).toFixed(2):'–';
+    return `<tr><td>${name(c)}</td><td>${calc??'<span class="empty">calculate</span>'}</td><td>${r.dmm}</td><td>${r.amm}</td><td>${e}</td></tr>`}).join('')
+    :'<tr><td colspan="5" class="empty">No measurements yet.</td></tr>';
+}
+function reset(){
+  measured=null;target=-50;$('#lcd').textContent='----';$('#amm-v').textContent='–';$('#dmm-r').textContent='Ω';$('#amm-r').textContent='analog Ω';
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur.id));
+  $('#c-title').textContent=name(cur);$('#rule').textContent=RULE[cur.t];
+  $('#ans').value='';$('#ans-note').textContent='';$('#work').textContent=working();$('#work').hidden=true;
+  note(supply?'Resistance must be measured with the supply switched off.':'Supply off. Press Measure.',supply?'':'ok');
+  draw();
+}
+buildAMM();reset();renderRows();requestAnimationFrame(needle);
+})();
+</script>
+
+</body></html>

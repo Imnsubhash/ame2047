@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 3.17: AC Generators | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 3.17: AC Generators</h1>
+  <p>DGCA AME Module 3 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m3-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=3" style="color:#fff">Module 3</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 63 old DGCA questions on AC Generators, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "3.17-1", "name": "Frequency, poles & speed", "car": "CAR 66-3.17", "qs": [{"q": "The frequency output of a 6-pole AC generator is 400 Hz, its speed of rotation is?", "o": ["4,000 rpm", "8,000 rpm", "16,000 rpm"], "a": 1, "l": "L2", "e": "N = 120f ÷ P = 120 × 400 ÷ 6 = 8,000 rpm."}, {"q": "An 8 pole generator rotates at 6000 rpm, the frequency produced is", "o": ["400Hz", "800Hz", "1.2 kHz"], "a": 0, "l": "L2", "e": "f = (P × N) ÷ 120 = (8 × 6,000) ÷ 120 = 400 Hz."}, {"q": "In an AC generator if the number of poles is increased the output frequency", "o": ["increases", "decreases", "stays the same"], "a": 0, "l": "L1", "e": "f = (P × N)/120, so at the same speed increasing the number of poles increases the frequency."}, {"q": "An AC generator has four poles. To produce a frequency of 400Hz it must achieve a speed of", "o": ["6000 RPM", "8000 RPM", "12000 RPM"], "a": 2, "l": "L2", "e": "N = 120f ÷ P = 120 × 400 ÷ 4 = 12,000 rpm."}]}, {"id": "3.17-2", "name": "Star & delta connections (line/phase values)", "car": "CAR 66-3.17", "qs": [{"q": "Delta wound line current is", "o": ["equal to phase current", "root 3 x phase current", "less than the phase current"], "a": 1, "l": "L1", "e": "In a delta connection the line current is √3 (1.732) times the phase current, while line and phase voltages are equal."}, {"q": "In a 3 phase delta wound alternating current system the", "o": ["current capacity is increased by a factor of 1.73", "current capacity is increased by a factor of .707", "voltage capacity is increased by a factor of 1.73"], "a": 0, "l": "L2", "e": "In delta, line current = √3 × phase current, so the current capacity is increased by a factor of 1.73."}, {"q": "In a delta-connected generator", "o": ["line volts = phase volts, line current = root 3 times phase current", "line volts = phase volts, line current = phase current divided by root 3", "line voltage = root 3 times phase voltage, line current = phase current"], "a": 0, "l": "L1", "e": "Delta: line voltage = phase voltage, and line current = √3 × phase current."}, {"q": "In a delta connection the magnitude of the line", "o": ["voltage is √3 times the magnitude of the phase voltage", "current is 3 times the value of the phase current", "current is √3 times the value of the phase current"], "a": 1, "l": "L1", "e": "In delta, line current = √3 × phase current."}, {"q": "In a three phase delta ac system, the", "o": ["current capacity is increased by a factor of 1.73", "line and phase currents are identical", "voltage is increased by a factor of 1.73"], "a": 0, "l": "L1", "e": "In delta the line current is 1.73 times the phase current, so the current capacity is increased by 1.73."}, {"q": "In a three phase delta connected generator the line", "o": ["voltage equals phase voltage", "current equals phase current", "voltage equals 1.73 times phase voltage"], "a": 0, "l": "L1", "e": "In delta each phase winding is connected directly across two lines, so line voltage equals phase voltage."}, {"q": "The line voltage from a generator with a delta type connection will be", "o": ["higher than the phase voltage", "lower than the phase voltage", "the same as the phase voltage"], "a": 2, "l": "L1", "e": "In a delta connection each phase winding is connected directly between two lines, so line voltage equals phase voltage."}, {"q": "When 3 phase supplies are connected in delta the line current is", "o": ["equal to phase current", "√3 x phase current", "√3 x phase voltage"], "a": 1, "l": "L1", "e": "In delta, line current = √3 × phase current."}, {"q": "A poly-phase system is said to be balanced when the", "o": ["currents in the line conductors are equal in magnitude and there phaser sum is equal to zero", "voltages in the line conductors are equal in magnitude and there phaser sum is equal to root 3", "voltages in the line conductors are equal in magnitude and there phaser sum is equal to zero"], "a": 2, "l": "L1", "e": "A balanced polyphase system has equal line voltages, equally spaced in phase, so their phasor sum is zero."}, {"q": "A three-phase, star connected, AC generator develops a phase voltage of 115. The line voltage for this generator will be approximately", "o": ["100V", "140V", "200V"], "a": 2, "l": "L2", "e": "Star: line voltage = √3 × phase voltage = 1.732 × 115 ≈ 200 V."}, {"q": "An AC generator connected in star with a phase voltage of 115v will have a line voltage of", "o": ["205 approximately", "199 approximately", "195 approximately"], "a": 1, "l": "L2", "e": "Star: line voltage = 1.732 × 115 ≈ 199 V."}, {"q": "An advantage of a star connected generator over a delta connected generator is", "o": ["a balance load is guaranteed", "two potentials are available", "the line and phase voltages are equal"], "a": 1, "l": "L1", "e": "A star connection gives two voltages: phase-to-neutral (115 V) and line-to-line (200 V)."}, {"q": "If the phase voltage in a star connected generator is 200V what will be the line voltage?", "o": ["115V", "200V", "346V"], "a": 2, "l": "L2", "e": "Star: line voltage = 1.732 × 200 ≈ 346 V."}, {"q": "If the phase voltage of a star wound generator is 115V, what would be the line-to-line voltage?", "o": ["200V", "180V", "220V"], "a": 0, "l": "L2", "e": "Star: line voltage = 1.732 × 115 ≈ 200 V."}, {"q": "In a star connected system, the phase voltage is", "o": ["line voltage ÷ 1.73", "line voltage × 1.73", "the same as the line voltage"], "a": 0, "l": "L1", "e": "In a star connection VL = √3 × Vph, so Vph = VL/1.73."}, {"q": "In an alternating current Star wired system, the phase voltage is 115 volts and the line voltage will be approximately", "o": ["200 Volts", "163 volts", "81 volts"], "a": 0, "l": "L2", "e": "Star: line voltage = 1.732 × 115 ≈ 200 V."}, {"q": "The line voltage of a three phase star connected generator can be calculated using the phase voltage times", "o": ["1.37", "1.67", "1.73"], "a": 2, "l": "L1", "e": "In star the line voltage is the phase voltage times √3 ≈ 1.73."}, {"q": "The phase voltage of a three phase star connected AC generator is", "o": ["greater than the line voltage", "equal to the line voltage", "less than the line voltage"], "a": 2, "l": "L1", "e": "In star, Vph = VL/√3, so the phase voltage is less than the line voltage."}, {"q": "The star connection of an AC generator is usually wired to a", "o": ["five wire with three phase lines", "four wire with three phase lines", "three wire with single phase line"], "a": 1, "l": "L1", "e": "A star connection gives three phase lines plus a neutral from the star point, i.e. a 4-wire system."}, {"q": "When 3 phase supplies are connected in star the line voltage is", "o": ["equal to phase Voltage", "3 x phase Voltage", "√3 x phase Voltage"], "a": 2, "l": "L1", "e": "In star the line voltage is √3 times the phase voltage."}, {"q": "When measuring the phase and line voltages of a generator, it was found that line and phase voltages were equal. The generator is?", "o": ["delta wound", "star wound", "either delta or star wound"], "a": 0, "l": "L1", "e": "Line voltage equal to phase voltage means a delta connection. In star the line voltage would be 1.73 times higher."}]}, {"id": "3.17-3", "name": "Construction: rotating field, brushless, PMG", "car": "CAR 66-3.17", "qs": [{"q": "How many cycles of AC voltage are produced in a six-pole alternator of the revolving-field type, with each revolution of the rotor?", "o": ["Four", "Six", "Three"], "a": 2, "l": "L1", "e": "One cycle is produced for each pair of poles passing a conductor, so a six-pole (three pole-pair) machine gives three cycles per revolution."}, {"q": "In a brushless generator, the purpose of Permanent Magnet Generator (PMG) is to", "o": ["provided initial excitation only", "supply generator protection circuits only", "provide initial excitation and supply the protection circuits"], "a": 2, "l": "L1", "e": "The PMG gives initial excitation for the exciter field and powers the GCU protection circuits independently of the aircraft bus."}, {"q": "On a brushless AC generator, the main rotating field is fed with", "o": ["AC", "DC via diodes on the rotor", "AC from the rotating field exciter"], "a": 1, "l": "L1", "e": "In a brushless generator the AC from the rotating exciter armature is rectified by diodes on the rotor and fed as DC to the main rotating field."}, {"q": "On a brushless AC generator, the permanent magnet generator output is", "o": ["DC", "AC", "pulsed"], "a": 1, "l": "L1", "e": "The permanent magnet generator (PMG) produces AC. It is rectified in the control unit to power the exciter field."}, {"q": "On a typical AC generator the output is taken", "o": ["direct from the rotor via slip rings", "direct from the exciter", "direct from the stator windings"], "a": 2, "l": "L1", "e": "In a rotating-field AC generator the output is taken directly from the stationary stator windings, with no brushes in the output path."}, {"q": "On a rotating armature AC generator the", "o": ["main field current is carried by the commutator", "main load current is carried by slip rings", "exciter field current is provided by a permanent magnet"], "a": 1, "l": "L1", "e": "In a rotating-armature alternator the output is generated in the rotor, so the load current must pass through slip rings."}, {"q": "The output from a rotating armature AC generator would be taken from", "o": ["the rotor", "the stator", "either the rotor or the stator"], "a": 0, "l": "L1", "e": "In a rotating-armature generator the output is generated in the rotor and must be taken off through slip rings."}, {"q": "The output of a rotating field ac generator is taken from the", "o": ["slip rings", "commutator", "stator"], "a": 2, "l": "L1", "e": "In a rotating-field alternator the output winding is on the stator, so the output is taken directly from the stator."}, {"q": "Where are the output windings on an AC generator?", "o": ["Stator", "Rotor with slip rings", "Rotor with commutator"], "a": 0, "l": "L1", "e": "Aircraft AC generators use a rotating field, so the output (armature) windings are on the stator."}, {"q": "In an aircraft brushless alternator the armature is", "o": ["in series with the field", "star wound", "delta wound"], "a": 1, "l": "L1", "e": "The stator armature of an aircraft brushless alternator is star wound, giving 115/200 V with an earthed neutral."}, {"q": "The stator of a permanent magnet rotor AC generator", "o": ["is wound in series with the field", "is usually delta wound", "is usually star wound"], "a": 2, "l": "L1", "e": "The stator (output) winding is usually star wound to give a neutral and two voltages."}, {"q": "The voltage induced in the stator of an AC generator is produced by", "o": ["a fixed magnetic field", "a rotating magnetic field", "an alternating field"], "a": 1, "l": "L1", "e": "In a rotating-field generator the rotating magnetic field of the rotor sweeps across the stator conductors and induces the voltage."}]}, {"id": "3.17-4", "name": "Generator ratings, paralleling & CSD", "car": "CAR 66-3.17", "qs": [{"q": "A frequency wild AC generator is used for", "o": ["instruments and navigation", "de-icing loads", "any AC load"], "a": 1, "l": "L1", "e": "Frequency-wild AC is used for resistive loads such as de-icing and anti-icing heaters, which are not affected by frequency changes."}, {"q": "A frequency wild AC generator system has", "o": ["variable voltage and frequency", "variable frequency only", "variable voltage only"], "a": 1, "l": "L1", "e": "A frequency-wild generator's voltage is regulated, but its frequency varies with engine speed."}, {"q": "AC generators are rated in", "o": ["kVARs", "kW", "kVA"], "a": 2, "l": "L1", "e": "AC generators are rated in kVA (apparent power), because the current they can supply is limited by heating, whatever the load's power factor."}, {"q": "Aircraft AC generators use a rotating", "o": ["armature", "field", "commutator"], "a": 1, "l": "L1", "e": "Aircraft alternators rotate the field (low-power DC) and keep the armature stationary, so the heavy output needs no slip rings."}, {"q": "An AC generator is producing the required voltage but a higher frequency than that required. To remedy this, the following action must be taken?", "o": ["Decrease the speed of the prime mover, and then decrease the strength of the field", "Decrease the speed of the prime mover", "Decrease the speed of the prime mover, and then increase the strength of the field"], "a": 2, "l": "L1", "e": "Reducing speed lowers the frequency, but it also lowers the generated voltage, so the field strength must then be increased to restore the voltage."}, {"q": "An AC generator's frequency will", "o": ["always be constant regardless of the generators drive speed", "vary with changes in field strength", "be proportional to the RPM at which it is driven"], "a": 2, "l": "L1", "e": "Frequency f = PN/120, so for a given machine the frequency is directly proportional to the speed at which it is driven."}, {"q": "If there was a mainly inductive load on an AC generator, the voltage with respect to the current would", "o": ["lead", "lag", "be in phase"], "a": 0, "l": "L1", "e": "With an inductive load the current lags the voltage, which means the voltage leads the current."}, {"q": "in AC generators, 0.637 is", "o": ["RMS", "average value", "form factor"], "a": 1, "l": "L1", "e": "0.637 × peak is the average value of a sine wave over a half cycle."}, {"q": "Permanent magnets in an AC generator are", "o": ["to provide initial excitation", "to control the frequency", "to rectify the current"], "a": 0, "l": "L1", "e": "The permanent magnet generator provides the initial (and continuing) excitation power for the exciter field through the control unit, without relying on residual magnetism."}, {"q": "The permanent magnet in an AC generator induces", "o": ["AC in the exitor generator", "DC in the exitor generator", "AC in the main generator"], "a": 0, "l": "L1", "e": "The permanent magnets of the PMG rotor induce AC in its stator, which is rectified to excite the exciter generator."}, {"q": "The shape of the output waveform of an AC generator is known as a", "o": ["sine wave", "cosine wave", "frequency wave"], "a": 0, "l": "L1", "e": "A rotating-coil (or rotating-field) generator produces a sine-wave output."}, {"q": "The variable frequency output from an AC generator is used for", "o": ["supplying non-inductive loads", "the AC supply instead of using inverters", "driving AC operated instruments"], "a": 0, "l": "L1", "e": "Variable-frequency output suits non-inductive (resistive) loads such as heaters, because their performance does not depend on frequency."}, {"q": "The voltage of an AC generator", "o": ["rises to max in one direction, falls to zero and rises in the same direction", "rises to max in one direction then falls to zero then rises to max in the opposite direction", "rises to max in one direction and remains"], "a": 1, "l": "L1", "e": "AC rises to a maximum in one direction, falls to zero, rises to a maximum in the opposite direction, then falls to zero again."}, {"q": "Aircraft generators are cooled by", "o": ["oil cooling radiators around the main body", "fuel cooling radiators", "ram air"], "a": 2, "l": "L1", "e": "Most aircraft generators are cooled by ram air (blast air ducted through the machine). Some modern units use oil spray cooling."}, {"q": "An alternating current generator is operating at 50kVA in a circuit with a power factor of 0.8. The real power is", "o": ["40kW", "50kW", "72kW"], "a": 0, "l": "L2", "e": "Real power = apparent power × PF = 50 kVA × 0.8 = 40 kW."}, {"q": "How many amperes will a 28-volt generator be required to supply to a circuit containing five lamps in parallel, three of which have a resistance of 6 ohms each and two of which have a resistance of 5 ohms each?", "o": ["25.23 amperes", "1 ampere", "1.11 amperes"], "a": 0, "l": "L2", "e": "Each 6 Ω lamp takes 28/6 = 4.67 A (× 3 = 14 A) and each 5 Ω lamp takes 5.6 A (× 2 = 11.2 A). Total ≈ 25.2 A."}, {"q": "The frequency of an AC generator is dependent on the", "o": ["number of pairs of poles and speed of rotor", "number of conductors and the field strength", "rotor diameter and gearbox drive ratio"], "a": 0, "l": "L1", "e": "f = (pole pairs × rpm) ÷ 60, so frequency depends on the number of pole pairs and the rotor speed."}, {"q": "The two factors which govern the output frequency of an AC generator are the", "o": ["strength of the stator field flux and number of poles", "speed of rotation of the rotor and the stator field flux strength", "the number of poles (in pairs) and the rotor RPM"], "a": 2, "l": "L1", "e": "Frequency depends only on the number of pole pairs and the rotor speed. Field strength affects voltage, not frequency."}, {"q": "A lamp rated at 400W 50V the current taken is", "o": ["8A", "7A", "3A"], "a": 0, "l": "L2", "e": "I = P ÷ V = 400 ÷ 50 = 8 A."}, {"q": "An integrated step input at unequal time base produces", "o": ["a square wave", "a sine wave", "a saw tooth wave"], "a": 2, "l": "L1", "e": "Integrating a step input gives a steadily rising ramp. With an unequal time base the output becomes a sawtooth wave."}, {"q": "As the generator load is increases (within its rated capacity), the voltage will", "o": ["remain constant and the amperage output will decrease", "decrease and the amperage output will increase", "remain constant and the amperage output will increase"], "a": 2, "l": "L1", "e": "Within its rating the regulator holds the voltage constant, so as the load increases the current output increases."}, {"q": "How are generators rated?", "o": ["Impedance at rated voltage", "Amperes at rated voltage", "Watts at rated voltage"], "a": 1, "l": "L1", "e": "Generators are rated by the current (amperes) they can deliver continuously at their rated voltage."}, {"q": "What are the factors affecting the frequency of an ac generator?", "o": ["Number of turns in the armature coil and rpm", "Number of pole pairs and rpm", "Number of turns in the armature coil and number of pole pairs"], "a": 1, "l": "L1", "e": "AC generator frequency depends on the number of pole pairs and the rpm."}, {"q": "In a voltage equalizing circuit the generators are regulated so", "o": ["the lower output is increased to that of the higher", "the higher output is decreased to that of the lower", "the lower is increased and the higher is decreased until they are equal"], "a": 2, "l": "L1", "e": "Load equalising works on both generators: the lower one is raised and the higher one lowered until they share the load equally."}, {"q": "In a 3 phase generator, what angle are the phases to each other?", "o": ["180o", "120o", "0o"], "a": 1, "l": "L1", "e": "In a three-phase generator the phases are 120° apart."}, {"q": "In a 3 phase generator with balanced load, the potential between the neutral point and earth is", "o": ["equal to line volts", "equal to phase volts", "zero volts"], "a": 2, "l": "L1", "e": "With a balanced load the phase currents cancel at the star point, so the neutral is at zero volts relative to earth."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m3-17";
+const QUIZ_TITLE = "DGCA Questions 3.17: AC Generators";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m3_17_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m3_17_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

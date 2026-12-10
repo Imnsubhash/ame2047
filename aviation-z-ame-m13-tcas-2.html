@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCAS — SKY GUARDIAN ADVENTURE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --sky:#04101f;
+  --gold:#ffc832;
+  --amber:#ffaa00;
+  --orange:#ff7b1e;
+  --green:#2ecc71;
+  --blue:#3ae0ff;
+  --pink:#ff5fa0;
+  --purple:#b44fff;
+  --red:#ff3b3b;
+  --cyan:#00fff0;
+  --panel:rgba(4,16,35,0.95);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--sky);font-family:'Nunito',sans-serif;overflow:hidden;height:100vh;width:100vw;}
+
+/* BG */
+#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 30% 20%,#071a38 0%,#020b1a 100%);overflow:hidden;}
+.star-bg{position:absolute;border-radius:50%;background:white;animation:twinkle 3s infinite alternate;}
+@keyframes twinkle{from{opacity:.04}to{opacity:.55}}
+
+/* INTRO */
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#020c1e,#071a3a);text-align:center;padding:20px;transition:opacity 0.8s;}
+.intro-icon{font-size:80px;animation:radarSpin 4s linear infinite;filter:drop-shadow(0 0 30px rgba(58,224,255,0.7));margin-bottom:10px;}
+@keyframes radarSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.intro-sub-label{font-family:'Share Tech Mono';font-size:clamp(10px,1.3vw,13px);color:var(--blue);letter-spacing:8px;margin-bottom:8px;opacity:0;animation:fadeUp .7s .4s both;}
+.intro-title{font-family:'Fredoka One';font-size:clamp(54px,9vw,120px);line-height:.92;background:linear-gradient(135deg,#3ae0ff,#00fff0,#2ecc71);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 40px rgba(58,224,255,.4));opacity:0;animation:fadeUp .8s .8s both;}
+.intro-sub{font-family:'Fredoka One';font-size:clamp(14px,2.5vw,28px);color:var(--gold);letter-spacing:3px;margin-top:6px;opacity:0;animation:fadeUp .6s 1.2s both;}
+.intro-desc{font-size:clamp(11px,1.5vw,14px);color:#6a9;margin-top:12px;letter-spacing:1px;opacity:0;animation:fadeUp .6s 1.6s both;max-width:600px;line-height:1.6;}
+.intro-chips{display:flex;gap:10px;margin-top:16px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .6s 2s both;}
+.chip{padding:5px 14px;border-radius:20px;font-size:11px;font-weight:800;border:1.5px solid;letter-spacing:1px;}
+.chip.c{border-color:var(--cyan);color:var(--cyan);background:rgba(0,255,240,.07);}
+.chip.g{border-color:var(--green);color:var(--green);background:rgba(46,204,113,.07);}
+.chip.r{border-color:var(--red);color:var(--red);background:rgba(255,59,59,.07);}
+.chip.a{border-color:var(--amber);color:var(--amber);background:rgba(255,170,0,.07);}
+#startBtn{margin-top:28px;padding:16px 56px;background:linear-gradient(135deg,#0090cc,#00d4ff);border:none;border-radius:50px;color:#030e1e;font-family:'Fredoka One';font-size:20px;letter-spacing:3px;cursor:pointer;box-shadow:0 8px 40px rgba(58,224,255,.4);opacity:0;animation:fadeUp .7s 2.4s both;transition:transform .2s,box-shadow .2s;}
+#startBtn:hover{transform:scale(1.07);box-shadow:0 12px 60px rgba(58,224,255,.7);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* GAME */
+#game{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;}
+
+/* TOPBAR */
+#topbar{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:rgba(2,8,20,.98);border-bottom:2px solid rgba(58,224,255,.15);gap:8px;flex-wrap:wrap;z-index:10;}
+.hero-id{font-family:'Fredoka One';font-size:clamp(13px,1.8vw,19px);color:var(--cyan);text-shadow:0 0 14px rgba(58,224,255,.5);white-space:nowrap;}
+.badges{display:flex;gap:5px;flex-wrap:wrap;}
+.badge{padding:3px 9px;border-radius:20px;font-size:9px;font-weight:800;border:1.5px solid;letter-spacing:1px;transition:all .5s;}
+.badge.c{border-color:var(--cyan);color:var(--cyan);background:rgba(58,224,255,.07);}
+.badge.g{border-color:var(--green);color:var(--green);background:rgba(46,204,113,.07);}
+.badge.r{border-color:var(--red);color:var(--red);background:rgba(255,59,59,.07);}
+.badge.a{border-color:var(--amber);color:var(--amber);background:rgba(255,170,0,.07);}
+.badge.p{border-color:var(--purple);color:var(--purple);background:rgba(180,79,255,.07);}
+.xpw{flex:1;max-width:180px;display:flex;align-items:center;gap:7px;}
+.xpt{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.05);overflow:hidden;border:1px solid rgba(58,224,255,.1);}
+#xpf{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:4px;transition:width 1s ease;}
+.xpl{font-size:9px;color:#345;white-space:nowrap;font-weight:800;font-family:'Share Tech Mono';}
+
+/* MAIN */
+#main{flex:1;display:flex;overflow:hidden;position:relative;}
+
+/* RADAR / ANIMATION CANVAS */
+#radarArea{flex:1;position:relative;overflow:hidden;}
+#animSvg{position:absolute;inset:0;width:100%;height:100%;}
+#particleCanvas{position:absolute;inset:0;pointer-events:none;z-index:3;}
+
+/* OVERLAYS */
+#screenFlash{position:absolute;inset:0;pointer-events:none;z-index:10;border:0 solid transparent;}
+#screenFlash.flash-red{animation:flashRed .6s forwards;}
+#screenFlash.flash-gold{animation:flashGold .6s forwards;}
+#screenFlash.flash-green{animation:flashGreen .6s forwards;}
+@keyframes flashRed{0%{border:6px solid var(--red);box-shadow:inset 0 0 80px rgba(255,59,59,.25)}100%{border:0 solid transparent;box-shadow:none}}
+@keyframes flashGold{0%{border:6px solid var(--gold);box-shadow:inset 0 0 80px rgba(255,200,50,.2)}100%{border:0 solid transparent;box-shadow:none}}
+@keyframes flashGreen{0%{border:6px solid var(--green);box-shadow:inset 0 0 80px rgba(46,204,113,.2)}100%{border:0 solid transparent;box-shadow:none}}
+
+#chapterBurst{position:absolute;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .3s;}
+#chapterBurst.active{opacity:1;}
+#burstTxt{font-family:'Fredoka One';font-size:clamp(38px,7vw,90px);color:var(--cyan);text-shadow:0 0 60px rgba(58,224,255,.9);text-align:center;}
+#chapterBurst.active #burstTxt{animation:burstA .8s ease-out forwards;}
+@keyframes burstA{0%{transform:scale(.3) rotate(-8deg);opacity:0}55%{transform:scale(1.15) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+
+#alertBanner{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%) scale(.7);font-family:'Fredoka One';font-size:clamp(20px,4vw,54px);color:var(--red);text-shadow:0 0 40px rgba(255,59,59,.9);text-align:center;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:11;}
+#alertBanner.pop{opacity:1;transform:translate(-50%,-50%) scale(1);}
+
+#speechBubble{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(3,12,30,.97);border:2px solid var(--cyan);border-radius:14px;padding:9px 20px;font-size:11px;font-weight:800;color:var(--cyan);max-width:480px;text-align:center;opacity:0;transition:opacity .4s;z-index:8;pointer-events:none;line-height:1.5;letter-spacing:.4px;}
+#speechBubble.show{opacity:1;}
+
+/* FLOAT ITEMS */
+.float-item{position:absolute;font-size:26px;animation:floatUp 1.4s ease-out forwards;pointer-events:none;z-index:15;}
+@keyframes floatUp{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-80px) scale(1.4);opacity:0}}
+
+/* SIDE PANEL */
+#sidePanel{width:270px;background:rgba(3,10,25,.97);border-left:2px solid rgba(58,224,255,.1);display:flex;flex-direction:column;padding:10px;gap:7px;overflow-y:auto;}
+#sidePanel::-webkit-scrollbar{width:3px;}
+#sidePanel::-webkit-scrollbar-thumb{background:rgba(58,224,255,.2);border-radius:2px;}
+.pcard{background:rgba(5,18,42,.7);border:1.5px solid rgba(58,224,255,.08);border-radius:11px;padding:9px 11px;}
+.pcard h4{font-size:8px;font-weight:800;color:#2a4060;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;}
+
+/* STAT METERS */
+.srow{margin-bottom:6px;}
+.slabel{display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:#6688aa;margin-bottom:2px;}
+.strack{height:9px;background:rgba(0,8,22,.8);border-radius:5px;overflow:hidden;border:1px solid rgba(255,255,255,.03);}
+.sfill{height:100%;border-radius:5px;transition:width 1.5s cubic-bezier(.22,1,.36,1);position:relative;}
+.sfill::after{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;background:rgba(255,255,255,.5);border-radius:2px;animation:shim 1.5s infinite;}
+@keyframes shim{50%{opacity:0}}
+.m-cyan{background:linear-gradient(90deg,#005566,var(--cyan));}
+.m-green{background:linear-gradient(90deg,#006633,var(--green));}
+.m-amber{background:linear-gradient(90deg,#885500,var(--amber));}
+.m-red{background:linear-gradient(90deg,#880000,var(--red));}
+.m-purple{background:linear-gradient(90deg,#440088,var(--purple));}
+
+.qcard{background:rgba(5,18,42,.7);border:1.5px solid rgba(58,224,255,.1);border-left:4px solid var(--cyan);border-radius:0 11px 11px 0;padding:9px 11px;font-size:10px;font-weight:700;color:var(--cyan);line-height:1.6;font-style:italic;}
+.qcard span{color:#2a4060;display:block;margin-top:3px;font-size:8px;font-style:normal;}
+
+.acard{background:rgba(58,224,255,.03);border:2px solid rgba(58,224,255,.2);border-radius:11px;padding:9px 11px;display:flex;align-items:center;gap:9px;opacity:0;transition:opacity .8s,transform .8s;transform:translateY(8px);}
+.acard.show{opacity:1;transform:translateY(0);}
+.aicon{font-size:24px;}
+.atitle{font-family:'Fredoka One';font-size:10px;color:var(--cyan);}
+.adesc{font-size:8px;color:#445566;margin-top:2px;font-weight:700;}
+
+.flist{font-size:9px;color:#556677;line-height:1.9;font-weight:700;}
+.flist div{border-bottom:1px solid rgba(255,255,255,.02);padding:1px 0;}
+
+/* STORY BAR */
+#storyBar{background:rgba(2,8,20,.98);border-top:2px solid rgba(58,224,255,.1);padding:9px 16px;min-height:68px;display:flex;flex-direction:column;gap:3px;}
+#storyLabel{font-size:8px;font-weight:800;color:#1a2a3a;letter-spacing:2px;font-family:'Share Tech Mono';}
+#storyText{font-size:11px;font-weight:700;color:#0fc;line-height:1.5;min-height:30px;}
+#storyText .h{color:var(--gold);font-family:'Fredoka One';}
+#storyText .n{color:var(--blue);}
+#storyText .w{color:var(--red);font-weight:800;}
+#storyText .g{color:var(--green);}
+
+/* CONTROLS */
+#controls{display:flex;align-items:center;gap:12px;padding:7px 16px;background:rgba(2,8,20,.98);border-top:1px solid rgba(58,224,255,.05);}
+.ptrack{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.03);overflow:hidden;}
+#pf{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:3px;transition:width .6s;}
+#chapNum{font-size:9px;font-weight:800;color:#1a3050;white-space:nowrap;font-family:'Share Tech Mono';}
+#nextBtn{padding:9px 26px;background:linear-gradient(135deg,#006688,var(--blue));border:none;border-radius:28px;color:#020e1e;font-family:'Fredoka One';font-size:13px;letter-spacing:2px;cursor:pointer;box-shadow:0 4px 18px rgba(58,224,255,.3);transition:transform .15s,box-shadow .15s;}
+#nextBtn:hover:not(:disabled){transform:scale(1.06);box-shadow:0 6px 28px rgba(58,224,255,.5);}
+#nextBtn:disabled{opacity:.3;cursor:default;}
+
+/* STAR BAR */
+#starBar{position:fixed;top:10px;right:14px;z-index:999;display:flex;gap:3px;}
+.si{font-size:17px;color:#112;transition:color .5s,text-shadow .5s,transform .3s;}
+.si.lit{color:var(--gold);text-shadow:0 0 12px rgba(255,200,50,.9);}
+.si.pop{animation:sPop .4s ease-out;}
+@keyframes sPop{50%{transform:scale(1.7)}}
+
+/* SUCCESS */
+#successOverlay{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at center,#051a38 0%,#010810 100%);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;}
+#successOverlay h2{font-family:'Fredoka One';font-size:clamp(32px,5.5vw,72px);background:linear-gradient(135deg,var(--cyan),var(--green),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 40px rgba(58,224,255,.4));animation:fadeUp .9s both;}
+.sep{font-size:clamp(12px,1.7vw,16px);color:#7bc;margin-top:14px;max-width:600px;line-height:1.7;font-weight:700;animation:fadeUp .8s .5s both;}
+.fgrid{margin-top:24px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:fadeUp .8s 1s both;}
+.fbox{text-align:center;background:rgba(58,224,255,.04);border:2px solid rgba(58,224,255,.3);border-radius:12px;padding:12px 16px;min-width:100px;}
+.fv{font-family:'Fredoka One';font-size:clamp(20px,3vw,30px);color:var(--cyan);display:block;}
+.fl{font-size:9px;font-weight:800;color:#2a4060;letter-spacing:1px;margin-top:3px;display:block;}
+.fquote{margin-top:20px;font-size:12px;font-weight:700;color:var(--green);max-width:560px;border:1.5px solid rgba(46,204,113,.25);padding:12px 18px;border-radius:11px;animation:fadeUp .8s 1.5s both;line-height:1.6;}
+
+/* SVG ANIMATIONS */
+@keyframes planeFly{0%{transform:translateX(-80px)}100%{transform:translateX(700px)}}
+@keyframes planeOrbit{from{transform:rotate(0deg) translateX(120px) rotate(0deg)}to{transform:rotate(360deg) translateX(120px) rotate(-360deg)}}
+@keyframes radarSweep{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{r:18;opacity:.5}50%{r:32;opacity:.15}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes dashAnim{to{stroke-dashoffset:-24}}
+@keyframes warningPulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes collisionApproach{0%{transform:translateX(0)}100%{transform:translateX(-120px)}}
+@keyframes safeClimb{0%{transform:translateY(0)}100%{transform:translateY(-80px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes expand{from{r:0;opacity:.8}to{r:160;opacity:0}}
+@keyframes nodeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+</style>
+<!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head>
+<body>
+<div id="bg"></div>
+
+<div id="starBar"><div class="si" id="s1">★</div><div class="si" id="s2">★</div><div class="si" id="s3">★</div><div class="si" id="s4">★</div><div class="si" id="s5">★</div></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-icon">🛡️</div>
+  <div class="intro-sub-label">AVIATION SAFETY · INTERACTIVE LEARNING</div>
+  <div class="intro-title">TCAS</div>
+  <div class="intro-sub">SKY GUARDIAN</div>
+  <div class="intro-desc">Traffic Alert & Collision Avoidance System<br>13 Chapters · Radar Animations · From Basics to Expert Level!</div>
+  <div class="intro-chips">
+    <div class="chip c">📡 RADAR</div>
+    <div class="chip a">⚠️ TRAFFIC ADVISORY</div>
+    <div class="chip r">🚨 RESOLUTION ADVISORY</div>
+    <div class="chip g">✈️ SAFE SEPARATION</div>
+  </div>
+  <button id="startBtn" onclick="startGame()">▶ BEGIN MISSION!</button>
+</div>
+
+<!-- GAME -->
+<div id="game">
+  <div id="topbar">
+    <div class="hero-id">🛡️ TCAS — SKY GUARDIAN</div>
+    <div class="badges">
+      <div class="badge c" id="b-era">CH 1 · INTRO</div>
+      <div class="badge g" id="b-mode">MODE: STANDBY</div>
+      <div class="badge a" id="b-ta">TA: LOCKED</div>
+      <div class="badge r" id="b-ra">RA: LOCKED</div>
+      <div class="badge p" id="b-surv">SURV: 14NM</div>
+    </div>
+    <div class="xpw">
+      <div class="xpl" id="chapDisp">1/13</div>
+      <div class="xpt"><div id="xpf"></div></div>
+    </div>
+  </div>
+
+  <div id="main">
+    <div id="radarArea">
+      <svg id="animSvg" viewBox="0 0 640 460" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="sglow"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <radialGradient id="radarGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(58,224,255,0.08)"/>
+            <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+          </radialGradient>
+          <marker id="arrC" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#3ae0ff" opacity=".7"/></marker>
+          <marker id="arrG" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#2ecc71" opacity=".7"/></marker>
+          <marker id="arrR" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ff3b3b" opacity=".7"/></marker>
+          <marker id="arrA" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ffaa00" opacity=".7"/></marker>
+        </defs>
+        <rect width="640" height="460" fill="#020b1a"/>
+        <g id="animMain"></g>
+        <g id="fcNodes"></g>
+        <g id="fcArrows"></g>
+
+        <!-- chapter title badge -->
+        <rect id="titlebg" x="8" y="8" width="240" height="30" rx="7" fill="rgba(0,12,30,.9)" stroke="rgba(58,224,255,.2)" stroke-width="1.5"/>
+        <text id="titleTxt" x="18" y="27" font-family="'Fredoka One'" font-size="13" fill="#3ae0ff" letter-spacing=".5">CH 1: WHAT IS TCAS?</text>
+      </svg>
+      <canvas id="particleCanvas"></canvas>
+      <div id="screenFlash"></div>
+      <div id="chapterBurst"><div id="burstTxt"></div></div>
+      <div id="alertBanner"></div>
+      <div id="speechBubble"></div>
+    </div>
+
+    <div id="sidePanel">
+      <div class="pcard">
+        <h4>▸ TCAS PERFORMANCE STATS</h4>
+        <div class="srow"><div class="slabel"><span>📡 AWARENESS</span><span id="v-aw">0%</span></div><div class="strack"><div class="sfill m-cyan" id="b-aw" style="width:0%"></div></div></div>
+        <div class="srow"><div class="slabel"><span>⚠️ DETECTION</span><span id="v-det">0%</span></div><div class="strack"><div class="sfill m-amber" id="b-det" style="width:0%"></div></div></div>
+        <div class="srow"><div class="slabel"><span>🚨 RESPONSE</span><span id="v-res">0%</span></div><div class="strack"><div class="sfill m-red" id="b-res" style="width:0%"></div></div></div>
+        <div class="srow"><div class="slabel"><span>🛡️ PROTECTION</span><span id="v-pro">0%</span></div><div class="strack"><div class="sfill m-green" id="b-pro" style="width:0%"></div></div></div>
+        <div class="srow"><div class="slabel"><span>👑 MASTERY</span><span id="v-mas">0%</span></div><div class="strack"><div class="sfill m-purple" id="b-mas" style="width:0%"></div></div></div>
+      </div>
+      <div class="qcard" id="keyQuote">"Loading key point..."<span>— TCAS System</span></div>
+      <div class="pcard"><h4>▸ 📋 KEY FACTS</h4><div class="flist" id="factBox">Loading...</div></div>
+      <div class="acard" id="achBox"><div class="aicon" id="aIcon">🏆</div><div><div class="atitle" id="aTitle">ACHIEVEMENT!</div><div class="adesc" id="aDesc">...</div></div></div>
+    </div>
+  </div>
+
+  <div id="storyBar">
+    <div id="storyLabel">▸ SYSTEM BRIEF</div>
+    <div id="storyText">Initializing TCAS...</div>
+  </div>
+  <div id="controls">
+    <div id="chapNum">CHAPTER 1 OF 13</div>
+    <div class="ptrack"><div id="pf"></div></div>
+    <button id="nextBtn" onclick="nextChapter()">NEXT ▶</button>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div id="successOverlay">
+  <h2>🛡️ TCAS MASTER! 🛡️</h2>
+  <div class="sep">You've completed the full TCAS Sky Guardian course!<br>You now understand how aircraft stay safe in the skies every single day ✈️<br>Traffic Advisories • Resolution Advisories • Surveillance • Whisper-Shout!</div>
+  <div class="fgrid">
+    <div class="fbox"><span class="fv">14nm</span><span class="fl">SURV RANGE</span></div>
+    <div class="fbox"><span class="fv">30+</span><span class="fl">AIRCRAFT TRACKED</span></div>
+    <div class="fbox"><span class="fv">1030MHz</span><span class="fl">INTERROGATION</span></div>
+    <div class="fbox"><span class="fv">13</span><span class="fl">CHAPTERS DONE!</span></div>
+    <div class="fbox"><span class="fv">100%</span><span class="fl">SKY GUARDIAN</span></div>
+  </div>
+  <div class="fquote">"TCAS interrogates aircraft within a surveillance volume and obtains flight path details.<br>If there is a potential conflict — a visual AND audible warning is given to the crew!" 🎉<br><span style="color:#2a4060;font-size:9px;display:block;margin-top:6px">— Traffic Alert & Collision Avoidance System</span></div>
+</div>
+
+<script>
+// ── BG STARS ──
+const bg=document.getElementById('bg');
+for(let i=0;i<100;i++){const s=document.createElement('div');s.className='star-bg';const z=Math.random()*2+.4;s.style.cssText=`width:${z}px;height:${z}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;bg.appendChild(s);}
+
+// ── PARTICLES ──
+const pc=document.getElementById('particleCanvas');const pctx=pc.getContext('2d');let particles=[];
+function resPC(){const r=pc.parentElement.getBoundingClientRect();pc.width=r.width;pc.height=r.height;}
+window.addEventListener('resize',resPC);setTimeout(resPC,100);
+function spawnP(x,y,col,n=10){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*4,vy:(Math.random()-2)*4,life:1,col,sz:3+Math.random()*5,em:['⭐','✨','💥','🌟','📡'][Math.floor(Math.random()*5)]});}
+function animP(){pctx.clearRect(0,0,pc.width,pc.height);particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.1;p.life-=.022;pctx.save();pctx.globalAlpha=p.life;pctx.font=`${p.sz*3}px serif`;pctx.fillText(p.em,p.x,p.y);pctx.restore();});requestAnimationFrame(animP);}
+animP();
+function spawnFloat(em,area){const el=document.createElement('div');el.className='float-item';el.textContent=em;const r=area.getBoundingClientRect();el.style.left=(r.width*.25+Math.random()*r.width*.5)+'px';el.style.top=(r.height*.35+Math.random()*r.height*.25)+'px';area.appendChild(el);setTimeout(()=>el.remove(),1500);}
+
+// ── SOUND ──
+let actx=null;
+function getAC(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();return actx;}
+function beep(f,d,t='sine',v=.1){try{const c=getAC(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start(c.currentTime);o.stop(c.currentTime+d);}catch(e){}}
+function chime(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.15,'sine',.1),i*90));}
+function alarm(){[880,660,880,660].forEach((f,i)=>setTimeout(()=>beep(f,.15,'square',.12),i*100));}
+function ping(){beep(1200,.08,'sine',.08);setTimeout(()=>beep(800,.06,'sine',.06),120);}
+function win(){[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>beep(f,.18,'sine',.1),i*80));}
+function lvlUp(){[330,440,550,660].forEach((f,i)=>setTimeout(()=>beep(f,.1,'square',.07),i*70));}
+
+// ── SPEAK ──
+function speak(txt,rate=.94){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.rate=rate;u.volume=.85;const vs=window.speechSynthesis.getVoices();const v=vs.find(x=>x.lang.startsWith('en')&&x.name.toLowerCase().includes('male'))||vs.find(x=>x.lang.startsWith('en'));if(v)u.voice=v;window.speechSynthesis.speak(u);}
+
+// ── STARS ──
+function setStars(n){for(let i=1;i<=5;i++){const el=document.getElementById('s'+i);const was=el.classList.contains('lit');el.className='si'+(i<=n?' lit':'');if(i<=n&&!was){el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),500);}}}
+
+// ── STATS ──
+function setStats(s){[['aw','awareness'],['det','detection'],['res','response'],['pro','protection'],['mas','mastery']].forEach(([k,])=>{const bk=s[k]!==undefined?s[k]:0;document.getElementById('b-'+k).style.width=bk+'%';document.getElementById('v-'+k).textContent=bk+'%';});}
+
+// ── BURST ──
+function showBurst(txt){const el=document.getElementById('chapterBurst');const t=document.getElementById('burstTxt');t.textContent=txt;el.classList.add('active');setTimeout(()=>el.classList.remove('active'),1800);}
+
+// ── ALERT ──
+function showAlert(txt,col='red'){const el=document.getElementById('alertBanner');el.textContent=txt;el.style.color=col==='green'?'var(--green)':col==='gold'?'var(--gold)':'var(--red)';el.style.textShadow=col==='green'?'0 0 40px rgba(46,204,113,.9)':col==='gold'?'0 0 40px rgba(255,200,50,.9)':'0 0 40px rgba(255,59,59,.9)';el.classList.add('pop');const sf=document.getElementById('screenFlash');sf.className='flash-'+( col==='green'?'green':col==='gold'?'gold':'red');setTimeout(()=>{el.classList.remove('pop');sf.className='';},3000);}
+
+// ── SPEECH ──
+function showSpeech(txt,dur=5500){const el=document.getElementById('speechBubble');el.textContent=txt;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),dur);}
+
+// ── SVG HELPERS ──
+const SVG_NS='http://www.w3.org/2000/svg';
+function svgEl(tag,attrs){const el=document.createElementNS(SVG_NS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));return el;}
+function txt(x,y,str,fill,size,weight,family){const t=svgEl('text',{x,y,'text-anchor':'middle','font-family':family||"'Nunito',sans-serif",'font-size':size||'11','font-weight':weight||'800',fill});t.textContent=str;return t;}
+function rect(x,y,w,h,rx,fill,stroke,sw){return svgEl('rect',{x,y,width:w,height:h,rx:rx||'8',fill,stroke:stroke||'none','stroke-width':sw||'1.5'});}
+function circle(cx,cy,r,fill,stroke,sw){return svgEl('circle',{cx,cy,r,fill,stroke:stroke||'none','stroke-width':sw||'1.5'});}
+function line(x1,y1,x2,y2,stroke,sw,dash){const l=svgEl('line',{x1,y1,x2,y2,stroke,'stroke-width':sw||'1.5'});if(dash)l.setAttribute('stroke-dasharray',dash);return l;}
+function path(d,fill,stroke,sw,dash){const p=svgEl('path',{d,fill:fill||'none',stroke:stroke||'none','stroke-width':sw||'1.5'});if(dash)p.setAttribute('stroke-dasharray',dash);return p;}
+// Plane SVG shape
+function planeSVG(x,y,size,color,rot,id){
+  const g=svgEl('g',{transform:`translate(${x},${y}) rotate(${rot||0})`,filter:'url(#sglow)'});
+  if(id)g.setAttribute('id',id);
+  const s=size||12;
+  // body
+  g.appendChild(path(`M0,${-s} L${s*.3},${s*.5} L0,${s*.2} L${-s*.3},${s*.5} Z`,color,'none',0));
+  // wings
+  g.appendChild(path(`M0,0 L${s*1.1},${s*.4} L${s*.3},${s*.5} Z`,color,'none',0));
+  g.appendChild(path(`M0,0 L${-s*1.1},${s*.4} L${-s*.3},${s*.5} Z`,color,'none',0));
+  // tail
+  g.appendChild(path(`M0,${s*.2} L${s*.4},${s*.7} L${-s*.4},${s*.7} Z`,color,'none',0));
+  return g;
+}
+function radarCircles(cx,cy,maxR,col){
+  const g=svgEl('g',{});
+  [.25,.5,.75,1].forEach(f=>{
+    const c=circle(cx,cy,maxR*f,'none',col,.8);
+    c.setAttribute('stroke-opacity','.3');
+    c.setAttribute('stroke-dasharray','4 4');
+    g.appendChild(c);
+  });
+  return g;
+}
+
+// ── CHAPTER ANIMATION FUNCTIONS ──
+function clearAnim(){
+  document.getElementById('animMain').innerHTML='';
+  document.getElementById('fcNodes').innerHTML='';
+  document.getElementById('fcArrows').innerHTML='';
+}
+
+// ── CHAPTER 1: What is TCAS — radar intro ──
+function anim_radarIntro(){
+  const g=document.getElementById('animMain');
+  const cx=280,cy=230,R=160;
+  // Radar background glow
+  g.appendChild(svgEl('circle',{cx,cy,r:R,fill:'url(#radarGrad)'}));
+  g.appendChild(radarCircles(cx,cy,R,'rgba(58,224,255,.5)'));
+  // Sweeping radar line
+  const sweep=svgEl('line',{x1:cx,y1:cy,x2:cx,y2:cy-R,stroke:'rgba(58,224,255,.6)','stroke-width':'2'});
+  sweep.style.transformOrigin=`${cx}px ${cy}px`;
+  sweep.style.animation='radarSweep 3s linear infinite';
+  g.appendChild(sweep);
+  // Radar trail (sector)
+  const trail=svgEl('path',{d:`M${cx},${cy} L${cx},${cy-R} A${R},${R} 0 0,1 ${cx+R*.5},${cy-R*.87} Z`,fill:'rgba(58,224,255,.05)',stroke:'none'});
+  trail.style.transformOrigin=`${cx}px ${cy}px`;
+  trail.style.animation='radarSweep 3s linear infinite';
+  g.appendChild(trail);
+  // Own aircraft at center
+  const own=planeSVG(cx,cy,14,'rgba(255,255,255,.9)',0,'own-ac');
+  g.appendChild(own);
+  g.appendChild(txt(cx,cy+28,'OWN AIRCRAFT','rgba(255,255,255,.6)','9'));
+  // Other traffic at various positions
+  const traffics=[
+    {x:cx+80,y:cy-60,col:'rgba(0,255,240,.8)',lbl:'OTHER TRAFFIC'},
+    {x:cx-90,y:cy+40,col:'rgba(0,255,240,.8)',lbl:'TRAFFIC'},
+    {x:cx+20,y:cy+110,col:'rgba(255,170,0,.8)',lbl:'PROXIMATE'},
+    {x:cx-60,y:cy-100,col:'rgba(0,255,240,.8)',lbl:'TRAFFIC'},
+  ];
+  traffics.forEach((t,i)=>{
+    const g2=svgEl('g',{opacity:'0'});
+    g2.style.animation=`nodeIn .5s ${.4+i*.3}s both`;
+    const ping=circle(t.x,t.y,18,'none',t.col,'1');ping.setAttribute('stroke-dasharray','3 3');g2.appendChild(ping);
+    g2.appendChild(planeSVG(t.x,t.y,10,t.col,i*30,''));
+    g2.appendChild(txt(t.x,t.y+24,t.lbl,t.col,'8'));
+    g.appendChild(g2);
+  });
+  // Range rings label
+  g.appendChild(txt(cx+R*.25+4,cy+4,'2nm','rgba(58,224,255,.4)','8'));
+  g.appendChild(txt(cx+R*.5+4,cy+4,'4nm','rgba(58,224,255,.4)','8'));
+  g.appendChild(txt(cx+R*.75+4,cy+4,'8nm','rgba(58,224,255,.4)','8'));
+  // Box: what TCAS does
+  const bx=svgEl('g',{opacity:'0'});bx.style.animation='nodeIn .7s 1.5s both';
+  bx.appendChild(rect(480,30,148,100,10,'rgba(0,20,50,.85)','rgba(58,224,255,.25)','1.5'));
+  ['📡 Monitors all nearby','aircraft in airspace','⚠️ Issues Traffic','Advisories (TA)','🚨 Issues Resolution','Advisories (RA)'].forEach((ln,i)=>{
+    const t2=svgEl('text',{x:'490',y:String(52+i*14),'font-family':"'Nunito',sans-serif",'font-size':'9','font-weight':'800',fill:i<2?'#3ae0ff':i<4?'#ffaa00':'#ff3b3b'});t2.textContent=ln;bx.appendChild(t2);
+  });
+  g.appendChild(bx);
+}
+
+// ── CHAPTER 2: TCAS I vs II — comparison ──
+function anim_tcasTypes(){
+  const g=document.getElementById('animMain');
+  // TCAS I box
+  const t1=svgEl('g',{opacity:'0'});t1.style.animation='nodeIn .6s .1s both';
+  t1.appendChild(rect(40,60,250,160,12,'rgba(0,30,60,.85)','rgba(58,224,255,.4)','2'));
+  t1.appendChild(txt(165,90,'TCAS I','rgba(58,224,255,.9)','18','900',"'Fredoka One'"));
+  ['Traffic Advisories ONLY','• Shows where traffic IS','• Says: traffic, traffic','• No manoeuvre advice','• Helps CREW IDENTIFY','  intruder traffic'].forEach((ln,i)=>{
+    const te=svgEl('text',{x:'55',y:String(114+i*16),'font-family':"'Nunito',sans-serif",'font-size':'10','font-weight':'800',fill:i===0?'#3ae0ff':'#6688aa'});te.textContent=ln;t1.appendChild(te);
+  });
+  g.appendChild(t1);
+  // VS divider
+  const vs=svgEl('g',{opacity:'0'});vs.style.animation='nodeIn .4s .5s both';
+  vs.appendChild(line(315,80,315,240,'rgba(58,224,255,.2)','1','5 4'));
+  vs.appendChild(rect(295,150,40,30,15,'rgba(10,30,60,.9)','rgba(58,224,255,.3)','1'));
+  vs.appendChild(txt(315,170,'VS','rgba(58,224,255,.7)','13','900',"'Fredoka One'"));
+  g.appendChild(vs);
+  // TCAS II box
+  const t2=svgEl('g',{opacity:'0'});t2.style.animation='nodeIn .6s .7s both';
+  t2.appendChild(rect(330,60,260,160,12,'rgba(40,20,0,.85)','rgba(255,200,50,.4)','2'));
+  t2.appendChild(txt(460,90,'TCAS II','rgba(255,200,50,.9)','18','900',"'Fredoka One'"));
+  ['Traffic + Resolution Adv.','• Shows WHERE + HOW FAR','• Says: climb! descend!','• Gives EXACT manoeuvre','• Coordinated with other','  TCAS — COMPLEMENT!'].forEach((ln,i)=>{
+    const te=svgEl('text',{x:'345',y:String(114+i*16),'font-family':"'Nunito',sans-serif",'font-size':'10','font-weight':'800',fill:i===0?'#ffc832':'#887755'});te.textContent=ln;t2.appendChild(te);
+  });
+  g.appendChild(t2);
+  // Mode S required note
+  const note=svgEl('g',{opacity:'0'});note.style.animation='nodeIn .6s 1.2s both';
+  note.appendChild(rect(80,245,480,70,10,'rgba(10,40,20,.85)','rgba(46,204,113,.3)','1.5'));
+  const nt=svgEl('text',{x:'90',y:'265','font-family':"'Nunito',sans-serif",'font-size':'10','font-weight':'800',fill:'#2ecc71'});nt.textContent='✅ TCAS II REQUIRES: Mode S ATC Transponder';note.appendChild(nt);
+  const nt2=svgEl('text',{x:'90',y:'283','font-family':"'Nunito',sans-serif",'font-size':'9.5','font-weight':'700',fill:'#446644'});nt2.textContent='Computers coordinate guidance — giving COMPLEMENTARY manoeuvres to both aircraft!';note.appendChild(nt2);
+  const nt3=svgEl('text',{x:'90',y:'300','font-family':"'Nunito',sans-serif",'font-size':'9','font-weight':'700',fill:'#2a4a2a'});nt3.textContent='Aircraft NOT fitted with a transponder are NOT tracked by TCAS!';note.appendChild(nt3);
+  g.appendChild(note);
+  // Plane pair showing coordination
+  const pair=svgEl('g',{opacity:'0'});pair.style.animation='nodeIn .6s 1.6s both';
+  pair.appendChild(planeSVG(180,380,13,'rgba(58,224,255,.8)',-10,''));
+  pair.appendChild(planeSVG(450,380,13,'rgba(255,200,50,.8)',170,''));
+  const arr=svgEl('g',{});
+  arr.appendChild(svgEl('line',{x1:'210',y1:'375',x2:'415',y2:'375',stroke:'rgba(46,204,113,.5)','stroke-width':'1.5','stroke-dasharray':'6 3','marker-end':'url(#arrG)'}));
+  arr.appendChild(svgEl('line',{x1:'415',y1:'385',x2:'210',y2:'385',stroke:'rgba(46,204,113,.5)','stroke-width':'1.5','stroke-dasharray':'6 3','marker-end':'url(#arrG)'}));
+  pair.appendChild(arr);
+  pair.appendChild(txt(312,368,'COORDINATED TCAS II','rgba(46,204,113,.7)','9'));
+  g.appendChild(pair);
+}
+
+// ── CHAPTER 3: Traffic Warning Icons ──
+function anim_trafficIcons(){
+  const g=document.getElementById('animMain');
+  const icons=[
+    {x:100,y:100,shape:'plane',col:'rgba(255,255,255,.8)',label:'OWN AIRCRAFT',sub:'White or Cyan',bg:'rgba(10,30,60,.8)',bc:'rgba(255,255,255,.3)'},
+    {x:260,y:100,shape:'diamond',col:'rgba(0,255,240,.8)',label:'NON-INTRUDING',sub:'Altitude Unknown',bg:'rgba(0,30,50,.8)',bc:'rgba(0,255,240,.3)'},
+    {x:420,y:100,shape:'diamond-small',col:'rgba(0,255,240,.8)',label:'PROXIMITY TRAFFIC',sub:'200ft below, desc.',bg:'rgba(0,30,50,.8)',bc:'rgba(0,255,240,.3)'},
+    {x:180,y:280,shape:'circle',col:'rgba(255,170,0,.9)',label:'TRAFFIC ADVISORY',sub:'700ft above, level',bg:'rgba(40,20,0,.8)',bc:'rgba(255,170,0,.4)'},
+    {x:380,y:280,shape:'square',col:'rgba(255,59,59,.9)',label:'RESOLUTION ADVISORY',sub:'100ft below, climbing',bg:'rgba(40,0,0,.8)',bc:'rgba(255,59,59,.4)'},
+  ];
+  icons.forEach((ic,i)=>{
+    const grp=svgEl('g',{opacity:'0'});grp.style.animation=`nodeIn .5s ${i*.18}s both`;
+    // bg card
+    grp.appendChild(rect(ic.x-70,ic.y-58,140,130,10,ic.bg,ic.bc,'1.5'));
+    // shape
+    if(ic.shape==='plane'){grp.appendChild(planeSVG(ic.x,ic.y-10,16,ic.col,0,''));}
+    else if(ic.shape==='diamond'||ic.shape==='diamond-small'){
+      const s=ic.shape==='diamond-small'?14:18;
+      grp.appendChild(svgEl('polygon',{points:`${ic.x},${ic.y-s-10} ${ic.x+s},${ic.y-10} ${ic.x},${ic.y+s-10} ${ic.x-s},${ic.y-10}`,fill:'none',stroke:ic.col,'stroke-width':'2'}));
+    }
+    else if(ic.shape==='circle'){
+      grp.appendChild(circle(ic.x,ic.y-10,16,'none',ic.col,'2.5'));
+      // altitude tag
+      const at=svgEl('text',{x:String(ic.x+6),y:String(ic.y-8),'font-family':"'Share Tech Mono'",'font-size':'9','font-weight':'800',fill:ic.col});at.textContent='+07';grp.appendChild(at);
+    }
+    else if(ic.shape==='square'){
+      grp.appendChild(rect(ic.x-16,ic.y-28,32,32,3,'none',ic.col,'2.5'));
+      const at=svgEl('text',{x:String(ic.x+8),y:String(ic.y-10),'font-family':"'Share Tech Mono'",'font-size':'9','font-weight':'800',fill:ic.col});at.textContent='-01↑';grp.appendChild(at);
+    }
+    // label
+    grp.appendChild(txt(ic.x,ic.y+32,ic.label,ic.col,'9'));
+    grp.appendChild(txt(ic.x,ic.y+44,ic.sub,'rgba(100,130,150,.8)','8'));
+    g.appendChild(grp);
+  });
+  // Colour key
+  const key=svgEl('g',{opacity:'0'});key.style.animation='nodeIn .6s 1.2s both';
+  key.appendChild(rect(15,370,610,70,10,'rgba(0,12,30,.9)','rgba(58,224,255,.15)','1.5'));
+  key.appendChild(svgEl('text',{x:'25',y:'390','font-family':"'Fredoka One'",'font-size':'11',fill:'#3ae0ff'})).textContent='COLOUR CODE:';
+  [['WHITE/CYAN','Non-threat traffic','#3ae0ff'],['AMBER','Traffic Advisory (TA)','#ffaa00'],['RED','Resolution Advisory (RA)','#ff3b3b']].forEach(([c,d,col],i)=>{
+    const bx=svgEl('text',{x:String(130+i*170),y:'390','font-family':"'Nunito',sans-serif",'font-size':'10','font-weight':'800',fill:col});bx.textContent='● '+c;key.appendChild(bx);
+    const bx2=svgEl('text',{x:String(130+i*170),y:'405','font-family':"'Nunito',sans-serif",'font-size':'9','font-weight':'700',fill:'#445566'});bx2.textContent=d;key.appendChild(bx2);
+  });
+  // altitude indicator arrows
+  const ai=svgEl('g',{opacity:'0'});ai.style.animation='nodeIn .6s 1.5s both';
+  ai.appendChild(rect(500,320,125,40,8,'rgba(5,20,45,.8)','rgba(58,224,255,.2)','1'));
+  ai.appendChild(svgEl('text',{x:'510',y:'336','font-size':'9','font-weight':'800',fill:'#3ae0ff','font-family':"'Nunito',sans-serif"})).textContent='↑ ABOVE host acft';
+  ai.appendChild(svgEl('text',{x:'510',y:'352','font-size':'9','font-weight':'800',fill:'#446655','font-family':"'Nunito',sans-serif"})).textContent='↓ BELOW host acft';
+  g.appendChild(key);g.appendChild(ai);
+}
+
+// ── CHAPTER 4: IVSI Display ──
+function anim_ivsiDisplay(){
+  const g=document.getElementById('animMain');
+  // IVSI instrument face
+  const cx=220,cy=230,R=130;
+  const bg2=circle(cx,cy,R,'rgba(10,20,40,.9)','rgba(58,224,255,.4)','2');
+  g.appendChild(bg2);
+  g.appendChild(circle(cx,cy,R+8,'none','rgba(58,224,255,.1)','1'));
+  // Tick marks
+  for(let a=-90;a<=90;a+=15){const rad=a*Math.PI/180,x1=cx+R*.85*Math.sin(rad),y1=cy-R*.85*Math.cos(rad),x2=cx+R*.98*Math.sin(rad),y2=cy-R*.98*Math.cos(rad);g.appendChild(line(x1,y1,x2,y2,'rgba(58,224,255,.4)','1'));}
+  // VSI needle (pointing up — climb)
+  const needle=path(`M${cx},${cy-10} L${cx-5},${cy+30} L${cx},${cy+20} L${cx+5},${cy+30} Z`,'rgba(255,200,50,.9)','none',0);
+  needle.style.transformOrigin=`${cx}px ${cy}px`;
+  needle.setAttribute('transform',`translate(${cx},${cy}) rotate(-45) translate(${-cx},${-cy})`);
+  g.appendChild(needle);
+  // RA BANDS — green (safe) and red (avoid)
+  // Green arc top
+  const ga=svgEl('path',{d:`M${cx-40},${cy-R*.7} A${R*.75},${R*.75} 0 0,1 ${cx+40},${cy-R*.7}`,fill:'none',stroke:'rgba(46,204,113,.5)','stroke-width':'18'});
+  g.appendChild(ga);
+  // Red arc middle-high
+  const ra1=svgEl('path',{d:`M${cx-80},${cy-R*.4} A${R*.75},${R*.75} 0 0,1 ${cx-40},${cy-R*.7}`,fill:'none',stroke:'rgba(255,59,59,.4)','stroke-width':'14'});
+  g.appendChild(ra1);
+  // Labels on IVSI
+  g.appendChild(txt(cx,cy-R*.55,'GREEN = FLY HERE','rgba(46,204,113,.8)','8'));
+  g.appendChild(txt(cx-58,cy-R*.28,'RED = AVOID','rgba(255,59,59,.7)','8'));
+  // Center dot
+  g.appendChild(circle(cx,cy,5,'rgba(255,255,255,.8)','none',0));
+  // IVSI title
+  g.appendChild(txt(cx,cy+R+20,'IVSI — INSTANTANEOUS VSI','rgba(58,224,255,.7)','10'));
+
+  // Side explanation
+  const ex=svgEl('g',{opacity:'0'});ex.style.animation='nodeIn .6s .8s both';
+  ex.appendChild(rect(380,50,238,340,12,'rgba(5,18,42,.88)','rgba(58,224,255,.2)','1.5'));
+  ex.appendChild(txt(499,75,'IVSI GUIDANCE','rgba(58,224,255,.9)','13','900',"'Fredoka One'"));
+  [
+    ['🟢 GREEN ARC','Fly HERE for safe sep.','#2ecc71','#446644'],
+    ['🔴 RED ARC','Stay OUT of this band','#ff3b3b','#664444'],
+    ['⬆️ CLIMB RA','Needle points UP','#ffc832','#665500'],
+    ['⬇️ DESCEND RA','Needle points DOWN','#ffc832','#665500'],
+    ['↕️ ALTITUDE TAG','±ft relative to host','#3ae0ff','#334455'],
+    ['✅ CLEAR RA','All arcs removed!','#2ecc71','#446644'],
+  ].forEach(([title,desc,tc,dc],i)=>{
+    const te=svgEl('text',{x:'392',y:String(100+i*44),'font-family':"'Nunito',sans-serif",'font-size':'10','font-weight':'800',fill:tc});te.textContent=title;ex.appendChild(te);
+    const de=svgEl('text',{x:'392',y:String(116+i*44),'font-family':"'Nunito',sans-serif",'font-size':'9','font-weight':'700',fill:dc});de.textContent=desc;ex.appendChild(de);
+  });
+  g.appendChild(ex);
+}
+
+// ── CHAPTER 5: EHSI / EFIS Display ──
+function anim_ehsiDisplay(){
+  const g=document.getElementById('animMain');
+  // EHSI face — rectangular moving map style
+  const ex=80,ey=60,ew=300,eh=300;
+  g.appendChild(rect(ex,ey,ew,eh,14,'rgba(5,18,40,.92)','rgba(58,224,255,.35)','2'));
+  // heading tape at top
+  g.appendChild(rect(ex,ey,ew,24,6,'rgba(0,12,30,.9)','rgba(58,224,255,.2)','1'));
+  g.appendChild(txt(ex+ew/2,ey+16,'HDG 140°M','rgba(58,224,255,.9)','11','800',"'Share Tech Mono'"));
+  // own aircraft symbol in center
+  const oacx=ex+ew/2,oacy=ey+eh/2;
+  g.appendChild(planeSVG(oacx,oacy,14,'rgba(255,255,255,.9)',0,''));
+  g.appendChild(line(oacx,oacy-50,oacx,oacy-80,'rgba(255,255,255,.3)','1'));// heading line
+  // Traffic icons on EHSI
+  const ehTraffic=[
+    {x:oacx+40,y:oacy-70,col:'rgba(0,255,240,.8)',shape:'diamond',alt:'+14'},
+    {x:oacx-55,y:oacy+35,col:'rgba(255,170,0,.9)',shape:'circle',alt:'+07'},
+    {x:oacx+65,y:oacy+50,col:'rgba(0,255,240,.8)',shape:'diamond',alt:'-12'},
+    {x:oacx-30,y:oacy-90,col:'rgba(255,59,59,.9)',shape:'square',alt:'-01↑'},
+  ];
+  ehTraffic.forEach((t,i)=>{
+    const tg=svgEl('g',{opacity:'0'});tg.style.animation=`nodeIn .4s ${.4+i*.25}s both`;
+    if(t.shape==='diamond')tg.appendChild(svgEl('polygon',{points:`${t.x},${t.y-12} ${t.x+12},${t.y} ${t.x},${t.y+12} ${t.x-12},${t.y}`,fill:'none',stroke:t.col,'stroke-width':'2'}));
+    else if(t.shape==='circle'){tg.appendChild(circle(t.x,t.y,10,'none',t.col,'2.5'));}
+    else {tg.appendChild(rect(t.x-10,t.y-10,20,20,2,'none',t.col,'2.5'));}
+    const at=svgEl('text',{x:String(t.x+14),y:String(t.y+4),'font-family':"'Share Tech Mono'",'font-size':'8','font-weight':'800',fill:t.col});at.textContent=t.alt;tg.appendChild(at);
+    g.appendChild(tg);
+  });
+  // OFFSCALE indicator
+  const os=svgEl('g',{opacity:'0'});os.style.animation='nodeIn .5s 1.2s both';
+  os.appendChild(rect(ex+5,ey+100,80,30,6,'rgba(20,10,0,.9)','rgba(255,170,0,.4)','1.5'));
+  os.appendChild(svgEl('text',{x:String(ex+12),y:String(ey+115),'font-family':"'Share Tech Mono'",'font-size':'8',fill:'#ffaa00'})).textContent='OFFSCALE';
+  os.appendChild(svgEl('text',{x:String(ex+12),y:String(ey+127),'font-family':"'Share Tech Mono'",'font-size':'7.5',fill:'#ffaa00'})).textContent='TRAFFIC ▲';
+  g.appendChild(os);
+  // TA/RA indication area
+  const tara=svgEl('g',{opacity:'0'});tara.style.animation='nodeIn .5s 1.4s both';
+  tara.appendChild(rect(ex+5,ey+eh-40,80,32,6,'rgba(30,0,0,.9)','rgba(255,59,59,.4)','1.5'));
+  tara.appendChild(svgEl('text',{x:String(ex+12),y:String(ey+eh-23),'font-family':"'Share Tech Mono'",'font-size':'8',fill:'#ff3b3b'})).textContent='TA 11.5 +17↑';
+  g.appendChild(tara);
+  // Side labels
+  const sl=svgEl('g',{opacity:'0'});sl.style.animation='nodeIn .6s 1.6s both';
+  sl.appendChild(rect(400,60,210,340,12,'rgba(5,18,42,.88)','rgba(58,224,255,.2)','1.5'));
+  sl.appendChild(txt(505,85,'EHSI FEATURES','rgba(58,224,255,.9)','13','900',"'Fredoka One'"));
+  ['System ON/OFF status','Self-test indications','🔵 Traffic icons (coloured)','⚠️ TA/RA notifications','📍 OFFSCALE: traffic','   outside display range','✈️ Heading tape + route'].forEach((ln,i)=>{
+    const te=svgEl('text',{x:'412',y:String(108+i*34),'font-family':"'Nunito',sans-serif",'font-size':'10','font-weight':i<2?'800':'700',fill:i<2?'#3ae0ff':i<4?'#ffaa00':'#556677'});te.textContent=ln;sl.appendChild(te);
+  });
+  g.appendChild(sl);
+}
+
+// ── CHAPTER 6: Traffic Advisory (TA) ──
+function anim_trafficAdvisory(){
+  const g=document.getElementById('animMain');
+  const cx=240,cy=230,R=140;
+  g.appendChild(circle(cx,cy,R,'rgba(30,15,0,.5)','rgba(255,170,0,.2)','1'));
+  g.appendChild(radarCircles(cx,cy,R,'rgba(255,170,0,.3)'));
+  // Own aircraft
+  g.appendChild(planeSVG(cx,cy,14,'rgba(255,255,255,.9)',0,''));
+  g.appendChild(txt(cx,cy+24,'HOST AIRCRAFT','rgba(255,255,255,.5)','8'));
+  // Protected airspace ring
+  const pa=circle(cx,cy,R*.6,'none','rgba(255,170,0,.35)','1.5');
+  pa.setAttribute('stroke-dasharray','6 3');pa.style.animation='blink 1.5s infinite';
+  g.appendChild(pa);
+  g.appendChild(txt(cx,cy-R*.62-8,'PROTECTED AIRSPACE','rgba(255,170,0,.6)','8'));
+  // Intruder entering
+  const intr=svgEl('g',{});
+  intr.appendChild(planeSVG(cx+R*.8,cy-R*.3,13,'rgba(255,170,0,.9)',150,''));
+  // TA circle
+  const tac=circle(cx+R*.8,cy-R*.3,20,'none','rgba(255,170,0,.6)','2');
+  tac.style.animation='blink .8s infinite';intr.appendChild(tac);
+  // Altitude tag
+  const at=svgEl('text',{x:String(cx+R*.8+24),y:String(cy-R*.3+4),'font-family':"'Share Tech Mono'",'font-size':'9','font-weight':'800',fill:'#ffaa00'});at.textContent='+07↕';intr.appendChild(at);
+  g.appendChild(intr);
+  // Dashed approach line
+  g.appendChild(line(cx+R*.8,cy-R*.3,cx+R*.35,cy-R*.14,'rgba(255,170,0,.5)','1.5','5 4'));
+  // TA aural callout
+  const aural=svgEl('g',{opacity:'0'});aural.style.animation='nodeIn .6s .8s both';
+  aural.appendChild(rect(380,50,240,110,12,'rgba(40,20,0,.92)','rgba(255,170,0,.4)','2'));
+  aural.appendChild(txt(500,75,'⚠️ TRAFFIC ADVISORY','rgba(255,170,0,.9)','12','900',"'Fredoka One'"));
+  ['🔊 "TRAFFIC, TRAFFIC"','Announced ONCE per TA','Amber circle on display','Shows: where + altitude','→ Crew visually identifies'].forEach((ln,i)=>{
+    const te=svgEl('text',{x:'395',y:String(98+i*15),'font-family':"'Nunito',sans-serif",'font-size':'10','font-weight':'800',fill:i===0?'#ffaa00':'#886644'});te.textContent=ln;aural.appendChild(te);
+  });
+  g.appendChild(aural);
+  // Key point box
+  const kp=svgEl('g',{opacity:'0'});kp.style.animation='nodeIn .6s 1.4s both';
+  kp.appendChild(rect(25,350,590,90,10,'rgba(30,20,0,.88)','rgba(255,170,0,.25)','1.5'));
+  kp.appendChild(svgEl('text',{x:'40',y:'372','font-family':"'Fredoka One'",'font-size':'12',fill:'#ffaa00'})).textContent='⚠️ TA = TRAFFIC ADVISORY';
+  kp.appendChild(svgEl('text',{x:'40',y:'390','font-family':"'Nunito',sans-serif",'font-size':'10','font-weight':'800',fill:'#886644'})).textContent='TCAS has detected an intruder within the PROTECTED AIRSPACE.';
+  kp.appendChild(svgEl('text',{x:'40',y:'407','font-family':"'Nunito',sans-serif",'font-size':'10','font-weight':'700',fill:'#665533'})).textContent='TA HELPS the crew to VISUALLY IDENTIFY the intruder. It DOES NOT give manoeuvre advice.';
+  kp.appendChild(svgEl('text',{x:'40',y:'424','font-family':"'Nunito',sans-serif",'font-size':'9','font-weight':'700',fill:'#554422'})).textContent='⚠️ Aural warnings are INHIBITED below 500 feet above ground level!';
+  g.appendChild(kp);
+}
+
+// ── CHAPTER 7: Resolution Advisory (RA) ──
+function anim_resolutionAdvisory(){
+  const g=document.getElementById('animMain');
+  // Two aircraft on collision course
+  const ac1x=160,ac1y=220;
+  const ac2x=460,ac2y=250;
+  // Collision path
+  g.appendChild(line(ac1x,ac1y,ac2x,ac2y,'rgba(255,59,59,.3)','1','5 4'));
+  // RA warning zone
+  const warn=circle(310,235,80,'rgba(255,59,59,.08)','rgba(255,59,59,.4)','2');
+  warn.style.animation='blink .6s infinite';
+  g.appendChild(warn);
+  g.appendChild(txt(310,235,'⚠️','rgba(255,59,59,.9)','24'));
+  g.appendChild(txt(310,270,'COLLISION THREAT','rgba(255,59,59,.7)','9'));
+  // Aircraft 1 (host — climbing)
+  const host=svgEl('g',{});
+  host.appendChild(planeSVG(ac1x,ac1y,15,'rgba(255,255,255,.9)',-10,''));
+  // Climb arrow
+  const carr=path(`M${ac1x},${ac1y} L${ac1x-10},${ac1y-60} L${ac1x},${ac1y-50} L${ac1x+10},${ac1y-60} Z`,'rgba(46,204,113,.7)','none',0);
+  host.appendChild(carr);
+  host.appendChild(txt(ac1x,ac1y-70,'CLIMB! ↑','rgba(46,204,113,.9)','10','800',"'Fredoka One'"));
+  host.appendChild(txt(ac1x,ac1y+24,'HOST (RA: CLIMB)','rgba(255,255,255,.5)','8'));
+  g.appendChild(host);
+  // Aircraft 2 (intruder — descending)
+  const intr=svgEl('g',{});
+  intr.appendChild(planeSVG(ac2x,ac2y,15,'rgba(255,59,59,.9)',170,''));
+  const darr=path(`M${ac2x},${ac2y} L${ac2x-10},${ac2y+60} L${ac2x},${ac2y+50} L${ac2x+10},${ac2y+60} Z`,'rgba(255,59,59,.7)','none',0);
+  intr.appendChild(darr);
+  intr.appendChild(txt(ac2x,ac2y+80,'DESCEND! ↓','rgba(255,59,59,.9)','10','800',"'Fredoka One'"));
+  intr.appendChild(txt(ac2x,ac2y-18,'RA THREAT','rgba(255,59,59,.5)','8'));
+  g.appendChild(intr);
+  // SAFE after RA
+  const after=svgEl('g',{opacity:'0'});after.style.animation='nodeIn .8s 1.2s both';
+  after.appendChild(rect(15,335,600,80,12,'rgba(0,30,15,.88)','rgba(46,204,113,.3)','1.5'));
+  after.appendChild(svgEl('text',{x:'30',y:'358','font-family':"'Fredoka One'",'font-size':'13',fill:'#2ecc71'})).textContent='✅ RESOLUTION ADVISORY — HOW IT WORKS:';
+  after.appendChild(svgEl('text',{x:'30',y:'376','font-family':"'Nunito',sans-serif",'font-size':'10','font-weight':'800',fill:'#447755'})).textContent='IVSI shows RED + GREEN bands. Pilot flies to GREEN arc (safe path). RED = forbidden vertical speed range.';
+  after.appendChild(svgEl('text',{x:'30',y:'394','font-family':"'Nunito',sans-serif",'font-size':'10','font-weight':'700',fill:'#335544'})).textContent='RA is CLEARED when separation is safe. Aircraft with EADI get "fly-out-of" guidance via red boundary box.';
+  g.appendChild(after);
+  // RA sounds callout
+  const sound=svgEl('g',{opacity:'0'});sound.style.animation='nodeIn .6s .6s both';
+  sound.appendChild(rect(405,30,220,90,10,'rgba(30,0,0,.9)','rgba(255,59,59,.4)','2'));
+  sound.appendChild(txt(515,52,'🚨 AURAL RA','rgba(255,59,59,.9)','12','900',"'Fredoka One'"));
+  ['"CLIMB, CLIMB"','"DESCEND, DESCEND"','"MONITOR VERTICAL SPEED"','"CLEAR OF CONFLICT" ✅'].forEach((ln,i)=>{
+    const te=svgEl('text',{x:'415',y:String(70+i*14),'font-family':"'Share Tech Mono'",'font-size':'8.5','font-weight':'800',fill:i<3?'#ff6666':'#2ecc71'});te.textContent=ln;sound.appendChild(te);
+  });
+  g.appendChild(sound);
+}
+
+// ── CHAPTER 8: TCAS Aural Annunciations Table ──
+function anim_auralTable(){
+  const g=document.getElementById('animMain');
+  const entries=[
+    ['Climb, climb','Achieve climb rate in GREEN arc','#2ecc71'],
+    ['Descend, descend','Achieve descent rate in GREEN arc','#2ecc71'],
+    ['Monitor vertical speed','Check speed is OUT of RED arc','#ffaa00'],
+    ['Adjust vertical speed','Achieve speed within GREEN arc','#ffaa00'],
+    ['Climb, crossing climb','Cross intruder flight path safely','#2ecc71'],
+    ['Descend, crossing descend','Cross intruder flight path safely','#2ecc71'],
+    ['Maintain vertical speed','Stay in green arc, don\'t change','#2ecc71'],
+    ['Increase climb / descent','More urgency — bigger separation','#ff6666'],
+    ['Climb now / Descend now','After failed RA — URGENT!','#ff3b3b'],
+    ['Clear of conflict ✅','Separation adequate! RA removed','#2ecc71'],
+  ];
+  g.appendChild(rect(15,20,610,40,8,'rgba(0,30,60,.9)','rgba(58,224,255,.3)','1.5'));
+  g.appendChild(txt(320,44,'📢 TCAS AURAL ANNUNCIATIONS — TABLE 22.2','rgba(58,224,255,.9)','13','900',"'Fredoka One'"));
+  entries.forEach((e,i)=>{
+    const gg=svgEl('g',{opacity:'0'});gg.style.animation=`nodeIn .3s ${.05+i*.08}s both`;
+    const bg2=rect(15,65+i*38,610,34,5,i%2===0?'rgba(0,15,35,.7)':'rgba(0,10,28,.7)','rgba(58,224,255,.05)','1');gg.appendChild(bg2);
+    const t1=svgEl('text',{x:'25',y:String(82+i*38),'font-family':"'Share Tech Mono'",'font-size':'9.5','font-weight':'800',fill:e[2]});t1.textContent=e[0];gg.appendChild(t1);
+    const t2=svgEl('text',{x:'240',y:String(82+i*38),'font-family':"'Nunito',sans-serif",'font-size':'9.5','font-weight':'700',fill:'#4a6680'});t2.textContent=e[1];gg.appendChild(t2);
+    g.appendChild(gg);
+  });
+  // Footer
+  const ft=svgEl('g',{opacity:'0'});ft.style.animation='nodeIn .5s 1.2s both';
+  ft.appendChild(rect(15,430,610,22,6,'rgba(20,30,0,.9)','rgba(46,204,113,.2)','1'));
+  ft.appendChild(svgEl('text',{x:'25',y:'446','font-family':"'Nunito',sans-serif",'font-size':'9','font-weight':'800',fill:'#2ecc71'})).textContent='🔊 Aural via dedicated TCAS speakers in cockpit OR aircraft audio system. RA words listed in Table 22.2.';
+  g.appendChild(ft);
+}
+
+// ── CHAPTER 9: TCAS Surveillance ──
+function anim_surveillance(){
+  const g=document.getElementById('animMain');
+  const cx=250,cy=230,R=170;
+  // Outer surveillance ring — 14nm
+  g.appendChild(circle(cx,cy,R,'rgba(58,224,255,.04)','rgba(58,224,255,.2)','1.5'));
+  g.appendChild(txt(cx+R-16,cy,'14nm','rgba(58,224,255,.5)','9'));
+  // Inner 5nm ring
+  g.appendChild(circle(cx,cy,R*.37,'none','rgba(58,224,255,.15)','1'));
+  g.appendChild(txt(cx+R*.37-16,cy,'5nm','rgba(58,224,255,.3)','8'));
+  // Own aircraft
+  g.appendChild(planeSVG(cx,cy,15,'rgba(255,255,255,.9)',0,''));
+  g.appendChild(txt(cx,cy+24,'TCAS HOST','rgba(255,255,255,.5)','8'));
+  // 30+ transponder-equipped aircraft
+  const angles=[20,50,80,120,150,180,210,240,270,300,330,360,35,95,165,225,285,345,10,60,100,140,200,250,310,15,75,135,195,255];
+  angles.forEach((a,i)=>{
+    const dist=.3+Math.random()*.6;
+    const rad=a*Math.PI/180;
+    const px=cx+R*dist*Math.cos(rad),py=cy+R*dist*Math.sin(rad);
+    const tg=svgEl('g',{opacity:'0'});tg.style.animation=`nodeIn .3s ${.05+i*.04}s both`;
+    tg.appendChild(planeSVG(px,py,7,'rgba(0,255,240,.5)',a+90,''));
+    g.appendChild(tg);
+  });
+  // Interrogation frequency label
+  const freq=svgEl('g',{opacity:'0'});freq.style.animation='nodeIn .6s .8s both';
+  freq.appendChild(rect(420,40,200,180,12,'rgba(5,18,42,.9)','rgba(58,224,255,.25)','1.5'));
+  freq.appendChild(txt(520,64,'SURVEILLANCE','rgba(58,224,255,.9)','12','900',"'Fredoka One'"));
+  ['📡 Range: 14 nm','👥 Tracks 30+ aircraft','⚡ Inner 5nm: 24 acft','📻 TX: 1030 MHz','📻 RX: 1090 MHz','➕ Replies decoded:','  range + bearing','  altitude + speed','🎯 Antenna Diversity!'].forEach((ln,i)=>{
+    const te=svgEl('text',{x:'432',y:String(84+i*15),'font-family':"'Nunito',sans-serif",'font-size':'9.5','font-weight':'800',fill:i===0?'#3ae0ff':i<3?'#2ecc71':'#445566'});te.textContent=ln;freq.appendChild(te);
+  });
+  g.appendChild(freq);
+  // Antenna diversity note
+  const ad=svgEl('g',{opacity:'0'});ad.style.animation='nodeIn .6s 1.5s both';
+  ad.appendChild(rect(20,380,380,62,10,'rgba(0,20,50,.9)','rgba(58,224,255,.2)','1'));
+  ad.appendChild(svgEl('text',{x:'30',y:'400','font-family':"'Fredoka One'",'font-size':'11',fill:'#3ae0ff'})).textContent='📡 ANTENNA DIVERSITY';
+  ad.appendChild(svgEl('text',{x:'30',y:'417','font-family':"'Nunito',sans-serif",'font-size':'9.5','font-weight':'800',fill:'#445577'})).textContent='When interrogated by a TCAS II aircraft, the transponder';
+  ad.appendChild(svgEl('text',{x:'30',y:'432','font-family':"'Nunito',sans-serif",'font-size':'9.5','font-weight':'700',fill:'#334455'})).textContent='selects the BEST antenna to reply — improves accuracy!';
+  g.appendChild(ad);
+}
+
+// ── CHAPTER 10: Mode S Surveillance ──
+function anim_modeS(){
+  const g=document.getElementById('animMain');
+  // Timeline/flow
+  const steps=[
+    {x:80,y:80,w:160,h:46,label:'MODE S AIRCRAFT',sub:'Sends SQUITTER',col:'rgba(58,224,255,.9)',bg:'rgba(0,20,50,.85)',bc:'rgba(58,224,255,.3)'},
+    {x:80,y:180,w:160,h:46,label:'SQUITTER CONTAINS',sub:'Unique Mode S address',col:'rgba(58,224,255,.7)',bg:'rgba(0,20,50,.8)',bc:'rgba(58,224,255,.2)'},
+    {x:80,y:280,w:160,h:46,label:'TCAS RESPONDS',sub:'Interrogates that address',col:'rgba(255,170,0,.9)',bg:'rgba(40,20,0,.85)',bc:'rgba(255,170,0,.3)'},
+    {x:80,y:380,w:160,h:46,label:'MODE S REPLIES',sub:'Range, bearing, altitude',col:'rgba(46,204,113,.9)',bg:'rgba(0,30,15,.85)',bc:'rgba(46,204,113,.3)'},
+    {x:350,y:80,w:170,h:46,label:'SQUITTER RATE',sub:'Once per second',col:'rgba(58,224,255,.7)',bg:'rgba(0,15,40,.8)',bc:'rgba(58,224,255,.2)'},
+    {x:350,y:180,w:170,h:46,label:'INTERROGATION RATE',sub:'Once per 5 sec (far)',col:'rgba(255,170,0,.7)',bg:'rgba(35,18,0,.8)',bc:'rgba(255,170,0,.2)'},
+    {x:350,y:280,w:170,h:46,label:'NEAR PROTECTED',sub:'Rate → 1 per second!',col:'rgba(255,59,59,.8)',bg:'rgba(35,0,0,.8)',bc:'rgba(255,59,59,.2)'},
+    {x:350,y:380,w:170,h:46,label:'SELECTIVE ADDRESS',sub:'Reduces congestion',col:'rgba(46,204,113,.7)',bg:'rgba(0,25,12,.8)',bc:'rgba(46,204,113,.2)'},
+  ];
+  steps.forEach((s,i)=>{
+    const sg=svgEl('g',{opacity:'0'});sg.style.animation=`nodeIn .4s ${i*.12}s both`;
+    sg.appendChild(rect(s.x,s.y,s.w,s.h,9,s.bg,s.bc,'1.5'));
+    const t1=svgEl('text',{x:String(s.x+s.w/2),y:String(s.y+18),'text-anchor':'middle','font-family':"'Nunito',sans-serif",'font-size':'10','font-weight':'800',fill:s.col});t1.textContent=s.label;sg.appendChild(t1);
+    const t2=svgEl('text',{x:String(s.x+s.w/2),y:String(s.y+33),'text-anchor':'middle','font-family':"'Nunito',sans-serif",'font-size':'9','font-weight':'700',fill:'#334455'});t2.textContent=s.sub;sg.appendChild(t2);
+    g.appendChild(sg);
+  });
+  // Arrows between left column
+  for(let i=0;i<3;i++){
+    const ay=80+i*100+46;
+    const arr=svgEl('line',{x1:'160',y1:String(ay),x2:'160',y2:String(ay+54),'stroke':'rgba(58,224,255,.3)','stroke-width':'1.5','marker-end':'url(#arrC)'});
+    g.appendChild(arr);
+  }
+  // Centre divider
+  g.appendChild(line(320,40,320,440,'rgba(58,224,255,.1)','1','5 5'));
+  const ct=txt(320,30,'MODE S SURVEILLANCE','rgba(58,224,255,.6)','10','800',"'Fredoka One'");g.appendChild(ct);
+  // WHISPER-SHOUT teaser
+  const ws=svgEl('g',{opacity:'0'});ws.style.animation='nodeIn .6s 1.3s both';
+  ws.appendChild(rect(260,205,65,55,8,'rgba(40,0,60,.9)','rgba(180,79,255,.4)','2'));
+  ws.appendChild(txt(292,228,'WHISPER','rgba(180,79,255,.9)','8','800',"'Fredoka One'"));
+  ws.appendChild(txt(292,242,'SHOUT!','rgba(180,79,255,.9)','8','800',"'Fredoka One'"));
+  ws.appendChild(txt(292,256,'Ch.11 →','rgba(180,79,255,.5)','7'));
+  g.appendChild(ws);
+}
+
+// ── CHAPTER 11: Whisper-Shout ──
+function anim_whisperShout(){
+  const g=document.getElementById('animMain');
+  const cx=260,cy=230;
+  // Concentric power rings
+  const powers=[{r:40,col:'rgba(180,79,255,.7)',lbl:'HIGH POWER\n(close aircraft)'},{r:90,col:'rgba(180,79,255,.5)',lbl:'MED POWER'},{r:140,col:'rgba(180,79,255,.3)',lbl:'LOW POWER\n(far aircraft)'},{r:185,col:'rgba(180,79,255,.15)',lbl:''}];
+  powers.forEach(p=>{
+    const c=circle(cx,cy,p.r,'none',p.col,'1.5');c.setAttribute('stroke-dasharray','5 4');g.appendChild(c);
+    if(p.lbl)g.appendChild(txt(cx+p.r+8,cy,p.lbl,p.col,'8'));
+  });
+  // TCAS at center
+  g.appendChild(planeSVG(cx,cy,16,'rgba(255,255,255,.9)',0,''));
+  g.appendChild(txt(cx,cy+28,'TCAS HOST','rgba(255,255,255,.5)','8'));
+  // Aircraft at various distances showing power
+  const acPlanes=[{x:cx+35,y:cy-20,pow:'HIGH',col:'rgba(180,79,255,.9)'},{x:cx+75,y:cy+30,pow:'MED',col:'rgba(180,79,255,.6)'},{x:cx-100,y:cy-60,pow:'LOW',col:'rgba(180,79,255,.4)'},{x:cx-130,y:cy+50,pow:'LOW',col:'rgba(180,79,255,.4)'}];
+  acPlanes.forEach((ap,i)=>{
+    const ag=svgEl('g',{opacity:'0'});ag.style.animation=`nodeIn .4s ${.3+i*.2}s both`;
+    ag.appendChild(planeSVG(ap.x,ap.y,10,ap.col,60,''));
+    ag.appendChild(txt(ap.x,ap.y-18,ap.pow,ap.col,'8'));
+    g.appendChild(ag);
+  });
+  // Explanation panel
+  const ep=svgEl('g',{opacity:'0'});ep.style.animation='nodeIn .7s .8s both';
+  ep.appendChild(rect(420,40,205,280,12,'rgba(20,0,40,.92)','rgba(180,79,255,.35)','2'));
+  ep.appendChild(txt(522,64,'WHISPER-SHOUT','rgba(180,79,255,.9)','12','900',"'Fredoka One'"));
+  ['📻 TCAS varies power','   on PROGRESSIVE basis:','','🔊 CLOSE aircraft:','   HIGH power interrogation','🔉 FAR aircraft:','   LOW power interrogation','','➡️ Next: suppress aircraft','   that already replied','','❌ FRUIT: unwanted replies','   (false replies) — discarded'].forEach((ln,i)=>{
+    const te=svgEl('text',{x:'432',y:String(84+i*15),'font-family':"'Nunito',sans-serif",'font-size':'9.5','font-weight':ln.startsWith('🔊')||ln.startsWith('🔉')||ln.startsWith('❌')||ln.startsWith('📻')?'800':'700',fill:ln.startsWith('🔊')?'#b44fff':ln.startsWith('🔉')?'#7733bb':ln.startsWith('❌')?'#ff3b3b':ln.startsWith('📻')?'#c088ff':'#4a3a5a'});te.textContent=ln;ep.appendChild(te);
+  });
+  g.appendChild(ep);
+  // Garble area circle
+  const garble=svgEl('g',{opacity:'0'});garble.style.animation='nodeIn .6s 1.4s both';
+  garble.appendChild(rect(20,380,380,62,10,'rgba(20,0,0,.9)','rgba(255,59,59,.2)','1'));
+  garble.appendChild(svgEl('text',{x:'30',y:'400','font-family':"'Fredoka One'",'font-size':'11',fill:'#ff3b3b'})).textContent='⚠️ SYNCHRONOUS GARBLE';
+  garble.appendChild(svgEl('text',{x:'30',y:'417','font-family':"'Nunito',sans-serif",'font-size':'9.5','font-weight':'800',fill:'#663333'})).textContent='When multiple aircraft reply simultaneously → overlapping signals';
+  garble.appendChild(svgEl('text',{x:'30',y:'432','font-family':"'Nunito',sans-serif",'font-size':'9','font-weight':'700',fill:'#4a2222'})).textContent='Whisper-shout REDUCES this by suppressing already-replied aircraft!';
+  g.appendChild(garble);
+}
+
+// ── CHAPTER 12: Mode A/C Surveillance ──
+function anim_modeAC(){
+  const g=document.getElementById('animMain');
+  // All-call broadcast
+  const cx=200,cy=200;
+  // Broadcast wave animation
+  [60,100,140,175].forEach((r,i)=>{
+    const c=svgEl('circle',{cx,cy,r,'fill':'none','stroke':'rgba(58,224,255,.25)','stroke-width':'1.5','stroke-dasharray':'5 4'});
+    c.style.animation=`nodeIn .4s ${i*.15}s both`;g.appendChild(c);
+  });
+  g.appendChild(planeSVG(cx,cy,16,'rgba(255,200,50,.9)',0,''));
+  g.appendChild(txt(cx,cy+28,'TCAS HOST','rgba(255,200,50,.6)','8'));
+  g.appendChild(txt(cx,cy-190,'ALL-CALL: 1030 MHz','rgba(58,224,255,.7)','9','800',"'Share Tech Mono'"));
+  // Mode C aircraft replying
+  const mc=[{x:330,y:130},{x:380,y:230},{x:310,y:310},{x:120,y:330},{x:100,y:130}];
+  mc.forEach((p,i)=>{
+    const mg=svgEl('g',{opacity:'0'});mg.style.animation=`nodeIn .4s ${.4+i*.15}s both`;
+    mg.appendChild(planeSVG(p.x,p.y,10,'rgba(0,255,240,.7)',0,''));
+    g.appendChild(line(p.x,p.y,cx,cy,'rgba(0,255,240,.2)','1','4 4'));
+    mg.appendChild(txt(p.x+18,p.y+4,'1090→','rgba(0,255,240,.4)','8'));
+    g.appendChild(mg);
+  });
+  // Right side: Mode A vs Mode C comparison
+  const comp=svgEl('g',{opacity:'0'});comp.style.animation='nodeIn .7s .8s both';
+  comp.appendChild(rect(415,40,210,380,12,'rgba(5,18,42,.9)','rgba(58,224,255,.2)','1.5'));
+  comp.appendChild(txt(520,64,'MODE A/C','rgba(58,224,255,.9)','12','900',"'Fredoka One'"));
+  comp.appendChild(txt(520,80,'SURVEILLANCE','rgba(58,224,255,.6)','10','800',"'Fredoka One'"));
+  comp.appendChild(rect(425,90,185,80,8,'rgba(0,15,40,.8)','rgba(58,224,255,.2)','1'));
+  comp.appendChild(svgEl('text',{x:'435',y:'108','font-family':"'Fredoka One'",'font-size':'10',fill:'#3ae0ff'})).textContent='MODE A';
+  ['Identity code only','No altitude data!','Slower nominal rate'].forEach((ln,i)=>{const te=svgEl('text',{x:'435',y:String(124+i*14),'font-family':"'Nunito',sans-serif",'font-size':'9.5','font-weight':'800',fill:'#334455'});te.textContent='• '+ln;comp.appendChild(te);});
+  comp.appendChild(rect(425,185,185,80,8,'rgba(0,25,10,.8)','rgba(46,204,113,.2)','1'));
+  comp.appendChild(svgEl('text',{x:'435',y:'203','font-family':"'Fredoka One'",'font-size':'10',fill:'#2ecc71'})).textContent='MODE C';
+  ['Altitude + identity','1 reply per second','RANGE: ±1.7 nm accuracy'].forEach((ln,i)=>{const te=svgEl('text',{x:'435',y:String(219+i*14),'font-family':"'Nunito',sans-serif",'font-size':'9.5','font-weight':'800',fill:'#2a4a2a'});te.textContent='• '+ln;comp.appendChild(te);});
+  // FRUIT
+  comp.appendChild(rect(425,280,185,60,8,'rgba(30,0,0,.8)','rgba(255,59,59,.25)','1'));
+  comp.appendChild(svgEl('text',{x:'435',y:'298','font-family':"'Fredoka One'",'font-size':'10',fill:'#ff3b3b'})).textContent='FRUIT';
+  ['False replies from','unsynchronised TX','→ DMTL filters these!'].forEach((ln,i)=>{const te=svgEl('text',{x:'435',y:String(312+i*13),'font-family':"'Nunito',sans-serif",'font-size':'9','font-weight':'800',fill:'#553333'});te.textContent=ln;comp.appendChild(te);});
+  // DMTL
+  comp.appendChild(rect(425,355,185,50,8,'rgba(20,10,0,.8)','rgba(255,170,0,.25)','1'));
+  comp.appendChild(svgEl('text',{x:'435',y:'373','font-family':"'Fredoka One'",'font-size':'9.5',fill:'#ffaa00'})).textContent='DMTL';
+  comp.appendChild(svgEl('text',{x:'435',y:'388','font-family':"'Nunito',sans-serif",'font-size':'9','font-weight':'800',fill:'#554422'})).textContent='Dynamic min. triggering';
+  comp.appendChild(svgEl('text',{x:'435',y:'400','font-family':"'Nunito',sans-serif",'font-size':'9','font-weight':'700',fill:'#443311'})).textContent='level — discards junk!';
+  g.appendChild(comp);
+}
+
+// ── CHAPTER 13: Full System — putting it all together ──
+function anim_fullSystem(){
+  const g=document.getElementById('animMain');
+  const cx=310,cy=230,R=170;
+  // Large radar
+  g.appendChild(circle(cx,cy,R,'rgba(58,224,255,.03)','rgba(58,224,255,.15)','1.5'));
+  g.appendChild(radarCircles(cx,cy,R,'rgba(58,224,255,.2)'));
+  // Radar sweep
+  const sw=svgEl('line',{x1:cx,y1:cy,x2:cx,y2:cy-R,stroke:'rgba(58,224,255,.4)','stroke-width':'2'});
+  sw.style.transformOrigin=`${cx}px ${cy}px`;sw.style.animation='radarSweep 3s linear infinite';g.appendChild(sw);
+  // Own aircraft
+  g.appendChild(planeSVG(cx,cy,18,'rgba(255,255,255,.95)',0,''));
+  // Traffic array
+  const fullTraffic=[
+    {x:cx+60,y:cy-80,col:'rgba(0,255,240,.7)',shape:'diamond',alt:'+12',lbl:'OTHER'},
+    {x:cx-80,y:cy-50,col:'rgba(0,255,240,.7)',shape:'diamond',alt:'-5↓',lbl:'TRAFFIC'},
+    {x:cx+100,y:cy+50,col:'rgba(0,255,240,.6)',shape:'diamond',alt:'+3',lbl:''},
+    {x:cx-50,y:cy+90,col:'rgba(0,255,240,.6)',shape:'diamond',alt:'-8',lbl:''},
+    {x:cx+30,y:cy+110,col:'rgba(255,170,0,.9)',shape:'circle',alt:'+7↕',lbl:'TA'},
+    {x:cx-100,y:cy+60,col:'rgba(255,59,59,.9)',shape:'square',alt:'-1↑',lbl:'RA!'},
+  ];
+  fullTraffic.forEach((t,i)=>{
+    const tg=svgEl('g',{opacity:'0'});tg.style.animation=`nodeIn .35s ${.15+i*.15}s both`;
+    if(t.shape==='diamond')tg.appendChild(svgEl('polygon',{points:`${t.x},${t.y-11} ${t.x+11},${t.y} ${t.x},${t.y+11} ${t.x-11},${t.y}`,fill:'none',stroke:t.col,'stroke-width':'2'}));
+    else if(t.shape==='circle'){const c=circle(t.x,t.y,11,'none',t.col,'2.5');if(t.lbl==='TA')c.style.animation='blink .8s infinite';tg.appendChild(c);}
+    else{const r=rect(t.x-11,t.y-11,22,22,2,'none',t.col,'2.5');r.style.animation='blink .5s infinite';tg.appendChild(r);}
+    const at=svgEl('text',{x:String(t.x+15),y:String(t.y+4),'font-family':"'Share Tech Mono'",'font-size':'8','font-weight':'800',fill:t.col});at.textContent=t.alt;tg.appendChild(at);
+    if(t.lbl)tg.appendChild(txt(t.x,t.y-20,t.lbl,t.col,'9'));
+    g.appendChild(tg);
+  });
+  // Summary boxes
+  const boxes=[
+    {x:20,y:340,w:150,h:100,title:'✅ WHAT TCAS DOES',items:['Interrogates at 1030MHz','Receives at 1090MHz','Tracks 30+ aircraft','Issues TA + RA warnings'],col:'rgba(46,204,113,.9)',bc:'rgba(46,204,113,.3)'},
+    {x:185,y:340,w:160,h:100,title:'⚠️ TA vs RA',items:['TA: Traffic spotted!','→ Crew looks for it','RA: Immediate threat!','→ Pilot manoeuvres NOW'],col:'rgba(255,170,0,.9)',bc:'rgba(255,170,0,.3)'},
+    {x:360,y:340,w:145,h:100,title:'📡 SURVEILLANCE',items:['Mode S: selective','Mode A/C: all-call','Whisper-shout power','FRUIT filtered out'],col:'rgba(58,224,255,.9)',bc:'rgba(58,224,255,.3)'},
+    {x:520,y:340,w:105,h:100,title:'🛡️ RESULT',items:['14nm range','Coordinated RAs','Antenna diversity','Skies SAFE! ✈️'],col:'rgba(180,79,255,.9)',bc:'rgba(180,79,255,.3)'},
+  ];
+  boxes.forEach((b,i)=>{
+    const bg2=svgEl('g',{opacity:'0'});bg2.style.animation=`nodeIn .5s ${.7+i*.2}s both`;
+    bg2.appendChild(rect(b.x,b.y,b.w,b.h,9,'rgba(3,10,25,.9)',b.bc,'1.5'));
+    bg2.appendChild(svgEl('text',{x:String(b.x+8),y:String(b.y+16),'font-family':"'Fredoka One'",'font-size':'9.5',fill:b.col})).textContent=b.title;
+    b.items.forEach((it,j)=>{const te=svgEl('text',{x:String(b.x+8),y:String(b.y+32+j*16),'font-family':"'Nunito',sans-serif",'font-size':'9','font-weight':'700',fill:'#445566'});te.textContent=it;bg2.appendChild(te);});
+    g.appendChild(bg2);
+  });
+}
+
+// ── CHAPTER DATA ──
+let chapter=0;const total=13;
+const chapters=[
+  {id:1,title:'CH 1: WHAT IS TCAS?',story:`<span class="h">NARRATOR:</span> <span class="n">TCAS stands for Traffic Alert & Collision Avoidance System! 🛡️ It's a super-smart computer onboard an aircraft that WATCHES all nearby aircraft, warns the crew, and even tells pilots EXACTLY what to do to stay safe! It uses radar signals to track everyone — like a guardian angel for the skies!</span>`,narr:"TCAS is the sky's ultimate guardian! It watches ALL nearby aircraft and keeps everyone safe with smart warnings!",speak:"T C A S stands for Traffic Alert and Collision Avoidance System. It monitors all nearby aircraft, and if there's a potential conflict, it gives a visual and audible warning to the crew.",stats:{aw:25,det:15,res:10,pro:20,mas:8},stars:1,quote:"TCAS interrogates aircraft within a surveillance volume and obtains their flight path details.",facts:"Full name: Traffic Alert &\nCollision Avoidance System\nPurpose: Prevent mid-air\ncollisions\nMethod: Transponder-based\nDisplays: IVSI or EFIS\nAural + visual warnings",ach:{i:"🛡️",t:"GUARDIAN ONLINE!",d:"TCAS system overview understood"},badge:{era:"CH 1 · INTRO",mode:"MODE: ACTIVE"},alert:false,burst:"TCAS! 🛡️",coins:['🛡️','✈️','📡'],animFn:anim_radarIntro},
+  {id:2,title:'CH 2: TCAS I vs TCAS II',story:`<span class="h">SYSTEM:</span> <span class="n">There are TWO types! TCAS I gives TRAFFIC ADVISORIES only — it says "hey, there's traffic nearby!" TCAS II is much more powerful — it gives RESOLUTION ADVISORIES too, telling pilots EXACTLY what manoeuvre to make! TCAS II even COORDINATES with other TCAS planes — they get complementary (different!) instructions!</span>`,narr:"TCAS I = Traffic warnings. TCAS II = Traffic + EXACT manoeuvre instructions! TCAS II needs Mode S transponder!",speak:"There are two types. TCAS one gives traffic advisories only. TCAS two gives both traffic and resolution advisories, with coordinated manoeuvre guidance. TCAS two requires a Mode S ATC transponder.",stats:{aw:40,det:30,res:25,pro:35,mas:18},stars:1,quote:"In TCAS II, computers coordinate so both aircraft get COMPLEMENTARY manoeuvres — not the same one!",facts:"TCAS I: Traffic Advisory only\nTCAS II: TA + Resolution Adv.\nMode S required: TCAS II only\nComplementary manoeuvres:\nboth aircraft get DIFFERENT\ninstructions simultaneously!\nNo transponder = NOT tracked",ach:{i:"✈️",t:"TCAS TYPES UNLOCKED!",d:"TCAS I vs II — got it!"},badge:{era:"CH 2 · TYPES",mode:"TCAS II ACTIVE"},alert:false,burst:"LEVEL UP! ⚡",coins:['⚡','🛡️','⭐'],animFn:anim_tcasTypes},
+  {id:3,title:'CH 3: TRAFFIC WARNING ICONS',story:`<span class="h">DISPLAY:</span> <span class="n">TCAS uses special COLOUR-CODED icons on the display! ⚪ WHITE/CYAN = just other traffic, no threat. 🟡 AMBER CIRCLE = Traffic Advisory (TA) — intruder nearby! 🔴 RED SQUARE = Resolution Advisory (RA) — IMMEDIATE THREAT! Each icon also shows altitude difference — is the other plane ABOVE or BELOW you?</span>`,narr:"Colour code: White/Cyan = safe. Amber circle = TA warning. Red square = RA emergency! Plus altitude tags!",speak:"Traffic icons are colour coded. White or cyan means non-threatening traffic. An amber circle means a traffic advisory. A red square means a resolution advisory, which is an immediate threat requiring action.",stats:{aw:55,det:45,res:35,pro:40,mas:28},stars:2,quote:"Traffic icons are colour-coded to depict threat level. Amber = TA (Traffic Advisory). Red = RA (Resolution Advisory).",facts:"White/Cyan diamond:\nNon-intruding traffic\nCyan with altitude: Proximate\nAmber circle: Traffic Advisory\nRed square: Resolution Adv.\nAltitude tag: ± hundreds ft\n↑ = climbing  ↓ = descending",ach:{i:"🎨",t:"ICON DECODER!",d:"All TCAS icons and colours known"},badge:{ta:"TA: AMBER",ra:"RA: RED"},alert:false,burst:"COLOUR CODE! 🎨",coins:['🎨','⭐','✨'],animFn:anim_trafficIcons},
+  {id:4,title:'CH 4: IVSI DISPLAY',story:`<span class="h">PILOT:</span> <span class="n">The IVSI (Instantaneous Vertical Speed Indicator) is where TCAS shows its guidance! 🟢 GREEN arc = FLY HERE — safe vertical speed. 🔴 RED arc = DANGER ZONE, stay away! The needle shows where you are NOW. For a CLIMB RA, stay in the green zone by climbing. For a DESCEND RA, go to the green zone below! The IVSI also shows all traffic icons!</span>`,narr:"IVSI: Green arc = fly here. Red arc = danger zone. Needle shows current VS. Stay in the GREEN to be safe!",speak:"The IVSI display shows green and red bands. The green arc is where the pilot should fly for safe separation. The red arc is the forbidden vertical speed range. Traffic icons and TA and RA indications also appear on the IVSI.",stats:{aw:65,det:55,res:45,pro:55,mas:38},stars:2,quote:"The IVSI will indicate red and green bands around the display to guide the pilot into a safe flight path.",facts:"IVSI: Instantaneous VSI\nGreen arc: Target VS range\nRed arc: Forbidden VS zone\nAlso shows: traffic icons\nTA + RA indications\nAltitude tags on all traffic\nNeedle = current vert. speed",ach:{i:"🟢",t:"IVSI PILOT!",d:"Green arc, red arc — understood!"},badge:{era:"CH 4 · IVSI"},alert:false,burst:"GREEN ZONE! 🟢",coins:['🟢','📊','✈️'],animFn:anim_ivsiDisplay},
+  {id:5,title:'CH 5: EHSI / EFIS DISPLAY',story:`<span class="h">DISPLAY:</span> <span class="n">Modern aircraft use the EHSI (Electronic Horizontal Situation Indicator) as part of the EFIS cockpit! The EHSI shows a moving MAP view. TCAS traffic icons appear right on the map — so pilots can see WHERE the other aircraft IS relative to their heading! It also shows OFFSCALE warnings (traffic outside the display range) and TA/RA text messages!</span>`,narr:"EHSI = Moving map + TCAS icons! Shows heading, route, traffic position, OFFSCALE warnings, and TA/RA notifications!",speak:"The EHSI display shows traffic icons relative to the aircraft's heading and position. It also has a display area for TCAS system indications, including off-scale warnings and TA and RA notifications.",stats:{aw:72,det:62,res:52,pro:62,mas:45},stars:2,quote:"The EHSI has a display area for TCAS system indications: system off, self-testing, traffic icons, and TA/RA indications.",facts:"EHSI = Electronic HSI\nPart of: EFIS cockpit system\nShows: moving map + traffic\nOFFSCALE: traffic outside\n  display range\nTA/RA messages shown\nHeading tape included\nColour-coded icons same as IVSI",ach:{i:"🗺️",t:"EHSI NAVIGATOR!",d:"EHSI display layout mastered"},badge:{era:"CH 5 · EHSI"},alert:false,burst:"MAP VIEW! 🗺️",coins:['🗺️','📡','⭐'],animFn:anim_ehsiDisplay},
+  {id:6,title:'CH 6: TRAFFIC ADVISORY (TA)',story:`<span class="h">TCAS:</span> <span class="n">⚠️ TRAFFIC ADVISORY! When TCAS detects an intruder ENTERING the protected airspace — it triggers a TA! The aural callout is: <span class="w">"TRAFFIC, TRAFFIC"</span> — announced ONCE per TA. An AMBER CIRCLE appears on the display. The crew now knows where the intruder is and can look for it visually! A TA does NOT tell pilots to manoeuvre — it just says "look out!"</span>`,narr:"TA = Traffic in your protected airspace! Hear TRAFFIC TRAFFIC. See amber circle. Look for the intruder visually!",speak:"A Traffic Advisory means TCAS has detected an intruder aircraft within the protected airspace. The aural callout is traffic, traffic, announced once per TA. An amber circle appears on the display to help the crew identify the intruder.",stats:{aw:80,det:72,res:60,pro:70,mas:55},stars:3,quote:"TCAS I issues traffic advisories (TA) — these assist the crew in visually identifying intruder traffic.",facts:"TA = Traffic Advisory\nTrigger: intruder in protected\n  airspace\nAural: 'traffic, traffic'\nAnnounced: ONCE per TA\nDisplay: amber circle\nAltitude shown: ± hundreds ft\nInhibited: below 500ft AGL!\nAction: look — no manoeuvre yet",ach:{i:"⚠️",t:"TA DETECTED!",d:"Traffic Advisory system mastered"},badge:{ta:"TA: ARMED ⚠️",era:"CH 6 · TA"},alert:true,alertCol:'amber',alertTxt:"⚠️ TRAFFIC, TRAFFIC!",burst:"TA! ⚠️",coins:['⚠️','📡','👀'],animFn:anim_trafficAdvisory},
+  {id:7,title:'CH 7: RESOLUTION ADVISORY (RA)',story:`<span class="h">TCAS:</span> <span class="n">🚨 RESOLUTION ADVISORY! This is the BIG one! When TCAS identifies an intruder as a THREAT, it issues an RA! The IVSI shows RED and GREEN bands. The pilot MUST fly to the GREEN arc IMMEDIATELY! Typical calls: <span class="w">"CLIMB CLIMB"</span> or <span class="w">"DESCEND DESCEND"</span>! Aircraft with EADI get a red boundary box — fly OUTSIDE it! When safe: <span class="g">"CLEAR OF CONFLICT"</span>!</span>`,narr:"RA = Immediate action required! Fly to GREEN arc NOW! Climb or descend as commanded. Clear of conflict when safe!",speak:"A Resolution Advisory means TCAS has identified a threat requiring immediate pilot action. The IVSI shows green and red bands. The pilot must fly into the green arc immediately. The aural callout is climb climb or descend descend. When separation is safe, clear of conflict is announced.",stats:{aw:85,det:80,res:80,pro:80,mas:65},stars:3,quote:"TCAS II issues both traffic advisories (TA) and resolution advisories (RA). The RA provides recommended manoeuvres needed to increase or maintain vertical separation.",facts:"RA = Resolution Advisory\nTrigger: flight path conflict\nIVSI: red arc + green arc\nGreen arc: FLY HERE!\nRed arc: FORBIDDEN zone\nAural: 'climb climb' etc.\nEADI: 'fly-out-of' red box\nCleared: 'clear of conflict'\nTCAS II: coordinated RAs!",ach:{i:"🚨",t:"RA RESPONDER!",d:"Resolution Advisory action mastered"},badge:{ra:"RA: ARMED 🚨",era:"CH 7 · RA"},alert:true,alertCol:'red',alertTxt:"🚨 CLIMB! CLIMB!",burst:"RA! 🚨",coins:['🚨','⬆️','✅'],animFn:anim_resolutionAdvisory},
+  {id:8,title:'CH 8: ALL AURAL ANNUNCIATIONS',story:`<span class="h">AUDIO SYSTEM:</span> <span class="n">TCAS has a whole LIBRARY of aural warnings! Each one tells the pilot something specific. <span class="w">"Monitor vertical speed"</span> = check you're out of the red arc. <span class="w">"Increase climb"</span> = climb FASTER, more urgency! <span class="w">"Climb now"</span> = previous RA failed, EMERGENCY! <span class="g">"Clear of conflict"</span> = you're safe now! All announced via dedicated TCAS speakers or the aircraft audio system!</span>`,narr:"TCAS has 13+ different aural warnings! Each one is a specific command. Learn them — they keep skies safe!",speak:"TCAS has many aural annunciations. Climb climb, descend descend, monitor vertical speed, clear of conflict. Increase climb means extra urgency. Climb now means the previous RA has failed and an emergency manoeuvre is needed.",stats:{aw:88,det:83,res:85,pro:85,mas:72},stars:3,quote:"Aural warnings are produced via dedicated TCAS speakers in the cockpit, or through the aircraft's audio system.",facts:"'climb, climb': green arc\n'descend, descend': green arc\n'monitor vertical speed'\n'adjust vertical speed'\n'crossing climb/descend'\n'maintain vertical speed'\n'increase climb/descent'\n'climb now/descend now'\n'clear of conflict' ✅",ach:{i:"🔊",t:"AUDIO MASTER!",d:"All 13 aural annunciations known"},badge:{era:"CH 8 · AURAL"},alert:false,burst:"CLEAR! ✅",coins:['🔊','✅','🌟'],animFn:anim_auralTable},
+  {id:9,title:'CH 9: TCAS SURVEILLANCE RANGE',story:`<span class="h">RADAR:</span> <span class="n">TCAS has an IMPRESSIVE surveillance range! 📡 It can see up to 14 NAUTICAL MILES! The host aircraft simultaneously tracks at least 30 transponder-equipped aircraft. In a 5nm bubble around the host, TCAS can track UP TO 24 AIRCRAFT. It interrogates nearby planes at 1030 MHz and receives replies at 1090 MHz! The replies give: range, altitude, bearing!</span>`,narr:"14 nautical miles range! 30+ aircraft tracked! 1030MHz out, 1090MHz back! Range + altitude + bearing decoded!",speak:"TCAS has a surveillance range of 14 nautical miles. It can simultaneously track at least 30 transponder-equipped aircraft, with up to 24 aircraft within a 5 nautical mile radius. Interrogations are at 1030 megahertz and replies are received at 1090 megahertz.",stats:{aw:92,det:87,res:88,pro:88,mas:78},stars:4,quote:"TCAS has an effective and reliable surveillance range of 14nm. The host aircraft can simultaneously track at least 30 transponder-equipped aircraft.",facts:"Surveillance range: 14nm\nSimultaneous tracking: 30+\nInner 5nm zone: up to 24\nInterrogation: 1030 MHz\nReply frequency: 1090 MHz\nData decoded: range,\n  bearing, altitude\nAntenna diversity used!\nConflict analysis: software",ach:{i:"📡",t:"RADAR EXPERT!",d:"Full TCAS surveillance range known"},badge:{surv:"SURV: 14NM ✅",era:"CH 9 · SURV"},alert:false,burst:"14NM! 📡",coins:['📡','🎯','⭐'],animFn:anim_surveillance},
+  {id:10,title:'CH 10: MODE S SURVEILLANCE',story:`<span class="h">MODE S:</span> <span class="n">Mode S aircraft are SPECIAL! They automatically broadcast a SQUITTER signal once every second — no prompting needed! The squitter contains the aircraft's UNIQUE Mode S address. When TCAS sees a squitter, it directly interrogates THAT specific aircraft. The aircraft replies with range, bearing, and altitude. As the aircraft gets CLOSER, the interrogation rate increases from once per 5 seconds to ONCE PER SECOND!</span>`,narr:"Mode S squitters once per second. Has a unique address. TCAS interrogates it directly. Rate increases as it gets closer!",speak:"Mode S aircraft transmit a squitter signal once per second. This contains the aircraft's unique Mode S address. TCAS uses this address to interrogate the aircraft directly. As the aircraft approaches, the interrogation rate increases to once per second.",stats:{aw:93,det:90,res:90,pro:90,mas:82},stars:4,quote:"TCAS sends a Mode S interrogation to the address contained in the squitter. The Mode S transponder replies with range, bearing and altitude.",facts:"Squitter: auto TX, 1/sec\nContains: unique Mode S addr\nTCAS response: selective\n  interrogation of that aircraft\nFar range: 1 per 5 seconds\nNear protected zone: 1/sec!\nReduces 1030/1090 congestion\nStraightforward + reliable",ach:{i:"📻",t:"MODE S MASTER!",d:"Mode S surveillance understood"},badge:{era:"CH 10 · MODE S"},alert:false,burst:"SELECTIVE! 📻",coins:['📻','🎯','💡'],animFn:anim_modeS},
+  {id:11,title:'CH 11: WHISPER-SHOUT TECHNIQUE',story:`<span class="h">WHISPER-SHOUT:</span> <span class="n">This is a CLEVER trick TCAS uses! 🔊 When interrogating aircraft, TCAS varies its POWER level on a PROGRESSIVE basis. Aircraft that are CLOSE get HIGH power interrogations. Aircraft that are FAR get LOW power. After an aircraft replies, TCAS SUPPRESSES it — so it doesn't reply again! This stops OVERLAPPING replies — called SYNCHRONOUS GARBLING. False replies from other interrogators are called FRUIT — they're automatically discarded!</span>`,narr:"Whisper-shout = variable power! Close aircraft get HIGH power. Far ones get LOW power. Already-replied ones are suppressed!",speak:"The whisper-shout technique varies the power level of interrogations progressively. Aircraft close to the host get high power. Aircraft farther away get low power. Aircraft that have already replied are suppressed. This reduces synchronous garbling.",stats:{aw:94,det:92,res:92,pro:92,mas:86},stars:4,quote:"Whisper-shout varies the power level of interrogations on a progressive basis; aircraft close to the host send their replies first, then the next interrogation suppresses those that already replied.",facts:"Whisper-shout (WS) purpose:\nReduce synchronous garbling\nMethod: progressive power\nClose: HIGH power TX\nFar: LOW power TX\nAlready replied: suppressed!\nSynchronous garble: multiple\n  simultaneous replies\nFRUIT: false replies\n  from other interrogators\nFRUIT: discarded by algorithm",ach:{i:"🔉",t:"WHISPER-SHOUT!",d:"Power management technique mastered"},badge:{era:"CH 11 · WS"},alert:false,burst:"WHISPER! 🔉",coins:['🔉','📡','🔬'],animFn:anim_whisperShout},
+  {id:12,title:'CH 12: MODE A/C SURVEILLANCE',story:`<span class="h">RADAR:</span> <span class="n">Mode A/C is DIFFERENT to Mode S! TCAS sends an ALL-CALL at 1030 MHz — and ALL nearby Mode A/C transponders reply at 1090 MHz! Mode A gives identity code only (no altitude). Mode C gives altitude too! Reply message is 21 microseconds long — at the speed of radar pulses, that's a range accuracy of ±1.7nm. Problem: FRUIT from false replies and SYNCHRONOUS GARBLING. Solution: DMTL (Dynamic Minimum Triggering Level) filters out junk!</span>`,narr:"Mode A/C: all-call broadcast. Everyone replies! Mode C gives altitude. FRUIT = false replies. DMTL filters them out!",speak:"TCAS uses a Mode C only all-call to interrogate nearby Mode A and C aircraft. The nominal reply rate is once per second. The 21 microsecond reply length gives a range accuracy of plus or minus 1.7 nautical miles. False replies, called FRUIT, are filtered by the DMTL algorithm.",stats:{aw:95,det:94,res:93,pro:93,mas:89},stars:5,quote:"All Mode C transponders within ±1.7nm from the host aircraft will send replies that overlap — this is synchronous garbling.",facts:"Mode A/C: all-call broadcast\nFrequency out: 1030 MHz\nFrequency in: 1090 MHz\nMode A: identity only\nMode C: identity + altitude\nReply length: 21 microseconds\nRange accuracy: ±1.7nm\nFRUIT: unsynchronised false\n  replies — transitory\nDMTL: filters lower-power\n  and delayed replies",ach:{i:"📶",t:"MODE A/C EXPERT!",d:"All surveillance modes mastered"},badge:{era:"CH 12 · A/C",mode:"ALL MODES ✅"},alert:false,burst:"ALL-CALL! 📶",coins:['📶','🔬','⭐'],animFn:anim_modeAC},
+  {id:13,title:'CH 13: FULL TCAS SYSTEM',story:`<span class="h">SYSTEM:</span> <span class="n">YOU DID IT! 🎉 Let's put it ALL together! TCAS monitors 14nm of airspace using 1030/1090 MHz signals. It tracks 30+ aircraft. When it finds a threat — first a TA (amber, "traffic traffic"), then if it's serious, an RA (red square, climb/descend!). TCAS II coordinates with other TCAS planes so both get DIFFERENT manoeuvre instructions. Whisper-shout keeps interrogations clean. Mode S, A, and C all work together. The skies are SAFE!</span>`,narr:"ALL SYSTEMS GO! TA + RA + Surveillance + Whisper-Shout + Mode S/A/C. TCAS = the sky's ultimate guardian!",speak:"You have completed the full TCAS course! TCAS monitors 14 nautical miles, tracks 30 aircraft, issues traffic and resolution advisories, coordinates manoeuvres, and uses whisper-shout to keep communications clean. The skies are safe because of TCAS!",stats:{aw:100,det:100,res:100,pro:100,mas:100},stars:5,quote:"TCAS interrogates aircraft within a surveillance volume and obtains their flight path details. If there is a potential conflict — a visual AND audible warning is given to the crew!",facts:"Range: 14nm surveillance\nTracks: 30+ aircraft\nTA: amber circle, 'traffic'\nRA: red square, climb/descend\nTCAS II: coordinates both acft\nMode S: selective address\nMode A/C: all-call broadcast\nWhisper-shout: power vary\nFRUIT/garble: filtered\nAntenna diversity: best TX\nDMTL: cleans Mode C replies\nInhibited: below 500ft AGL",ach:{i:"👑",t:"TCAS SKY GUARDIAN!",d:"Complete TCAS mastery achieved!"},badge:{era:"CH 13 · COMPLETE",mode:"GUARDIAN ✅",ta:"TA: EXPERT",ra:"RA: EXPERT",surv:"SURV: MASTER"},alert:true,alertCol:'green',alertTxt:"✅ SKIES ARE SAFE!",burst:"SKY GUARDIAN! 👑",coins:['👑','🛡️','🌟'],animFn:anim_fullSystem,landing:true},
+];
+
+// ── RENDER ──
+function renderChapter(idx){
+  const c=chapters[idx];if(!c)return;
+  const pct=(idx/(total-1))*100;
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('xpf').style.width=pct+'%';
+  document.getElementById('chapNum').textContent=`CHAPTER ${idx+1} OF ${total}`;
+  document.getElementById('chapDisp').textContent=`${idx+1}/${total}`;
+  const nb=document.getElementById('nextBtn');
+  if(idx>=total-1){nb.textContent='— COMPLETE —';nb.disabled=true;}else{nb.textContent='NEXT ▶';nb.disabled=false;}
+  document.getElementById('storyText').innerHTML=c.story;
+  setStats(c.stats);setStars(c.stars);
+  document.getElementById('keyQuote').innerHTML=`"${c.quote}"<span>— TCAS System</span>`;
+  document.getElementById('factBox').innerHTML=c.facts.split('\n').map(l=>`<div>${l}</div>`).join('');
+  // Achievement
+  const ab=document.getElementById('achBox');
+  document.getElementById('aIcon').textContent=c.ach.i;
+  document.getElementById('aTitle').textContent=c.ach.t;
+  document.getElementById('aDesc').textContent=c.ach.d;
+  ab.classList.remove('show');setTimeout(()=>{ab.classList.add('show');chime();},900);
+  // Badges
+  Object.entries(c.badge).forEach(([k,v])=>{const el=document.getElementById('b-'+k);if(el)el.textContent=v;});
+  // SVG title
+  document.getElementById('titleTxt').textContent=c.title;
+  // Animate
+  clearAnim();
+  c.animFn();
+  // Burst + coins + effects
+  setTimeout(()=>showBurst(c.burst),200);
+  const area=document.getElementById('radarArea');
+  c.coins.forEach((em,i)=>setTimeout(()=>{spawnFloat(em,area);ping();},300+i*160));
+  const r=area.getBoundingClientRect();
+  setTimeout(()=>spawnP(r.width*.45,r.height*.45,'#3ae0ff',10),400);
+  // Alert
+  if(c.alert) setTimeout(()=>{showAlert(c.alertTxt,c.alertCol||'red');alarm();},900);
+  // Speech
+  showSpeech(c.narr,6000);
+  setTimeout(()=>speak(c.speak),1100);
+  if(c.stats.mas>60)setTimeout(()=>lvlUp(),1600);
+  // Final
+  if(c.landing){
+    setTimeout(()=>{
+      document.getElementById('successOverlay').style.display='flex';
+      win();
+      setTimeout(()=>speak("Congratulations! You have mastered T C A S — the Traffic Alert and Collision Avoidance System! The skies are safe because of this technology!"),800);
+    },4500);
+  }
+}
+
+function startGame(){
+  if(window.speechSynthesis)window.speechSynthesis.getVoices();
+  document.getElementById('intro').style.opacity='0';
+  setTimeout(()=>{document.getElementById('intro').style.display='none';document.getElementById('game').style.display='flex';resPC();renderChapter(0);},900);
+}
+function nextChapter(){if(chapter>=total-1)return;chapter++;renderChapter(chapter);}
+window.addEventListener('load',()=>{if(window.speechSynthesis){window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();}});
+</script>
+</body>
+</html>

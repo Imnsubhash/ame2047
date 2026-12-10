@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motor and Generator Masterclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: task-card bench. Header, live simulation beside its controls, then record table, reference and quiz. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --panel-2:#f3f6f9; --ink:#15202b; --muted:#56626f; --line:#ccd4dc;
+  --accent:#1d4f91; --accent-soft:#dfe8f5; --on-accent:#ffffff; --hl:#e0a100;
+  --ok:#1d7f46; --ok-soft:#dff2e6; --mid:#a8670f; --mid-soft:#fbefd9; --bad:#b8322a; --bad-soft:#fbe6e3;
+  --steel:#9aa5b0; --steel-d:#5f6b77; --copper:#c46a2b; --carbon:#34363c; --alu:#cdd4db; --flux:#3b7dd8; --force:#c0392b;
+  --pa:#c0392b; --pb:#b98a00; --pc:#1d4f91;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --carbon:#202226; --alu:#8b97a3; --flux:#6aa6ff; --force:#ff7a6b;
+  --pa:#ff7a6b; --pb:#ffc93c; --pc:#7fb0ec;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --steel:#6e7a86; --steel-d:#4a5560; --copper:#d9803f; --carbon:#202226; --alu:#8b97a3; --flux:#6aa6ff; --force:#ff7a6b;
+  --pa:#ff7a6b; --pb:#ffc93c; --pc:#7fb0ec;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;padding:20px 16px 48px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.15rem;font-weight:600;letter-spacing:.02em}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:68ch;color:var(--muted);margin-top:6px}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.grid2.wide{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media (max-width:960px){.grid2,.grid2.wide{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted)}
+.note{font-size:.8rem;color:var(--muted);font-style:italic}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:.74rem;padding:7px 10px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg button:disabled{opacity:.4;cursor:default}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center}
+.row .lab{font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.15}
+.row .lab small{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+@media (max-width:480px){.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.warn{background:transparent;border-color:var(--bad);color:var(--bad)}
+.btn.warn[aria-pressed="true"]{background:var(--bad);color:var(--panel)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn:disabled{opacity:.45;cursor:default}
+canvas{display:block;width:100%;max-width:100%}
+.ctrl{display:grid;grid-template-columns:130px minmax(0,1fr) 84px;align-items:center;gap:12px}
+.ctrl label{font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.15}
+.ctrl label span{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;color:var(--muted)}
+.ctrl output{font-family:var(--f-mono);font-size:.9rem;text-align:right;font-variant-numeric:tabular-nums}
+.ctrl.off{opacity:.45}
+input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:480px){.ctrl{grid-template-columns:92px minmax(0,1fr) 70px;gap:8px}}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0}
+.reads.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.reads div{background:var(--panel);padding:8px 10px;min-width:0}
+.reads dt{font-family:var(--f-mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.reads dd{margin:2px 0 0;font-family:var(--f-mono);font-size:.98rem;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.reads,.reads.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.explain{background:var(--accent-soft);border-radius:6px;padding:12px 14px;font-size:.93rem}
+.explain.bad{background:var(--bad-soft);color:var(--bad);font-weight:500}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border-radius:50%}
+.legend i.ln{height:3px;width:18px;border-radius:2px;vertical-align:middle}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.n{background:var(--panel-2);color:var(--muted)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:6px;max-height:420px}
+table.rec{border-collapse:collapse;width:100%;font-size:.86rem}
+table.rec th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-family:var(--f-mono);font-weight:600;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.rec td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}
+table.rec td.n{font-family:var(--f-mono);color:var(--muted)}
+table.rec td.empty{color:var(--muted);font-style:italic}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem}
+.checks li{display:flex;gap:10px;align-items:baseline}
+.checks li::before{content:"";flex:none;width:14px;height:14px;border:1.5px solid var(--muted);border-radius:3px;transform:translateY(2px)}
+.checks li.done{color:var(--ok)}
+.checks li.done::before{background:var(--ok);border-color:var(--ok)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:6px;align-content:start;font-size:.92rem}
+.fig{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:640px;height:auto}
+.fig text{font-family:var(--f-mono);font-size:12px;fill:var(--ink)}
+.fig text.cap{fill:var(--muted);font-size:11px}
+.info{display:grid;gap:10px;align-content:start}
+.info .nm{font-family:var(--f-display);font-size:1.6rem;font-weight:700;line-height:1.05}
+.info dl{margin:0;display:grid;gap:8px}
+.info dt{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.info dd{margin:0;font-size:.94rem}
+.q{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.q .opts{display:flex;flex-wrap:wrap;gap:6px}
+.q .opts button{font:inherit;font-size:.88rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer;text-align:left}
+.q .opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.q .opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.q .why{font-size:.88rem;color:var(--muted)}
+.qfoot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-family:var(--f-mono);font-size:.9rem;font-weight:600}
+</style>
+</head><body>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],TAU=Math.PI*2;
+function theme(){const s=getComputedStyle(document.documentElement),o={};
+  for(const k of['bg','panel','panel-2','ink','muted','line','accent','accent-soft','hl','ok','mid','bad','steel','steel-d','copper','carbon','alu','flux','force','pa','pb','pc'])
+    o[k.replace(/-(.)/g,(m,c)=>c.toUpperCase())]=s.getPropertyValue('--'+k).trim();
+  return o}
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return{g,w:r.width,h:r.height}}
+function seg(el,cb){el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cb(b.dataset.v)})}
+function setSeg(el,v){el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===String(v)?'true':'false'))}
+function arrow(g,x1,y1,x2,y2,col,lw){const a=Math.atan2(y2-y1,x2-x1),s=5+(lw||2)*1.6;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=lw||2;
+  g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+  g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-s*Math.cos(a-.45),y2-s*Math.sin(a-.45));g.lineTo(x2-s*Math.cos(a+.45),y2-s*Math.sin(a+.45));g.closePath();g.fill()}
+function quiz(el,qs){function build(){el.innerHTML='';let done=0,score=0;
+  const foot=document.createElement('div');foot.className='qfoot';
+  const sc=document.createElement('span'),rs=document.createElement('button');rs.type='button';rs.className='btn ghost sm';rs.textContent='Reset quiz';rs.onclick=build;
+  const show=()=>{sc.textContent='Score '+score+' / '+qs.length+(done===qs.length?(score===qs.length?' · all correct':' · read the explanations, then reset and retry'):'')};
+  qs.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+    d.innerHTML='<p><b>'+(i+1)+'.</b> '+q.q+'</p><div class="opts"></div><p class="why" hidden></p>';
+    const o=d.querySelector('.opts');
+    q.o.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+      b.onclick=()=>{if(d.dataset.done)return;d.dataset.done='1';done++;
+        if(j===q.a){score++;b.classList.add('right')}else{b.classList.add('wrong');o.children[q.a].classList.add('right')}
+        const w=d.querySelector('.why');w.hidden=false;w.textContent=q.why;show()};
+      o.appendChild(b)});
+    el.appendChild(d)});
+  foot.append(sc,rs);el.appendChild(foot);show()}
+  build()}
+function loop(fn){let last=performance.now();function f(t){const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);requestAnimationFrame(f)}requestAnimationFrame(f)}
+</script>
+<style>
+/* Layout: one long teaching page. Sticky section bar, then the machine explorer (animation over three "in / doorway / out" cards), then one panel per topic, drills last. */
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap}
+.bar a{font-family:var(--f-mono);font-size:.72rem;padding:5px 9px;border:1px solid var(--line);border-radius:4px;color:var(--ink);background:var(--panel);text-decoration:none}
+.bar a:hover{border-color:var(--accent);color:var(--accent)}
+.cvwrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel-2)}
+#mx{aspect-ratio:12/5;min-width:760px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}}
+.flow .card h3{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.flow .card.door{border-color:var(--hl);border-width:2px}
+.rem{font-family:var(--f-display);font-size:1.5rem;font-weight:700;line-height:1.15;border-left:5px solid var(--hl);padding:6px 0 6px 14px}
+table.rec td b.k{color:var(--accent)}
+#cg,#ph{aspect-ratio:16/9}
+#ar{aspect-ratio:1/1;max-width:360px;margin:0 auto}
+.sch svg{display:block;width:100%;height:auto}
+.sch text{font-family:var(--f-mono);font-size:12px;fill:var(--ink)}
+.sch .w{fill:none;stroke:var(--ink);stroke-width:2}
+.sch .cu{fill:none;stroke:var(--copper);stroke-width:3}
+.sch .flowa{fill:none;stroke:var(--force);stroke-width:2.5}
+.meter{height:14px;border-radius:7px;background:var(--panel-2);border:1px solid var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--bad);width:0}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.chain .nd{cursor:pointer}
+.chain .nd rect{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.chain .nd.sel rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3}
+.chain .nd text{text-anchor:middle;pointer-events:none;font-size:11px}
+.chain .gap{stroke:var(--flux);stroke-width:2.5;stroke-dasharray:5 4;fill:none}
+.chain .wire{stroke:var(--ink);stroke-width:2;fill:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+ul.pl{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.93rem}
+</style>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Module 3 · Electrical Fundamentals · 3.12 DC machines · 3.17 AC generators · 3.18 AC motors</p>
+  <h1>Motor and Generator Masterclass</h1>
+  <p class="lede">Every rotating electrical machine has a magnetic field, a winding that works inside it and one doorway between the turning part and the outside world. Learn which doorway each machine uses and you know how supply gets into a motor and how current comes out of a generator.</p>
+  <div class="badge-row"><span class="tag">AME · B1 and B2</span><span class="tag">DC generator</span><span class="tag">DC motor</span><span class="tag">Alternator</span><span class="tag">AC motors</span></div>
+</header>
+
+<nav class="bar" aria-label="Sections">
+  <a href="#machines">1 Six machines</a><a href="#doorways">2 Doorway table</a><a href="#rules">3 Hand rules</a><a href="#backemf">4 Back EMF</a><a href="#fields">5 Series, shunt, compound</a><a href="#reaction">6 Armature reaction</a><a href="#alternator">7 Alternator</a><a href="#acmotors">8 AC motors</a><a href="#parts">9 Parts and care</a><a href="#drill">10 Drill and quiz</a>
+</nav>
+
+<section class="panel" id="machines">
+  <div class="phead"><h2>1 · Six machines, one picture</h2><span class="hint">Left: the machine. Middle: the doorway. Right: the outside circuit and what an oscilloscope sees.</span></div>
+  <div class="seg" id="sMode">
+    <button data-v="dcg" aria-pressed="true">DC generator</button><button data-v="dcm" aria-pressed="false">DC motor</button><button data-v="acg" aria-pressed="false">AC generator · revolving armature</button><button data-v="acf" aria-pressed="false">AC generator · revolving field</button><button data-v="ind" aria-pressed="false">AC induction motor</button><button data-v="syn" aria-pressed="false">Synchronous motor</button>
+  </div>
+  <div class="cvwrap"><canvas id="mx" role="img" aria-label="Animated diagram of the selected machine, its commutator or slip rings, the external circuit and the waveforms"></canvas></div>
+  <div class="tools">
+    <button class="btn" id="xPause" type="button">Pause</button>
+    <button class="btn ghost" id="xStep" type="button">Step a quarter turn</button>
+    <span class="hint">Speed</span><input type="range" id="xSpd" min="0.3" max="2.2" step="0.1" value="1" style="width:160px" aria-label="Speed">
+    <span id="xOptCoils" class="tools"><span class="hint">Armature coils</span><span class="seg" id="sCoils"><button data-v="1" aria-pressed="true">1</button><button data-v="2" aria-pressed="false">2</button><button data-v="4" aria-pressed="false">4</button><button data-v="8" aria-pressed="false">8</button></span></span>
+    <button class="btn warn" id="xSR" type="button" aria-pressed="false" hidden>Replace the commutator with slip rings</button>
+  </div>
+  <div class="explain" id="xPos"></div>
+  <div class="flow">
+    <div class="card"><h3>Energy in</h3><p id="xIn"></p></div>
+    <div class="card door"><h3>The doorway</h3><p id="xDoor"></p></div>
+    <div class="card"><h3>Energy out</h3><p id="xOut"></p></div>
+  </div>
+  <p class="rem" id="xRem"></p>
+</section>
+
+<section class="panel" id="doorways">
+  <h2>2 · The doorway table</h2>
+  <p class="hint">If students remember one table, make it this one.</p>
+  <div class="tablewrap" style="max-height:none"><table class="rec"><thead><tr><th>Machine</th><th>What turns</th><th>Electrical connection to the turning part</th><th>How supply goes in</th><th>How output is taken</th></tr></thead><tbody>
+    <tr><td><b>DC generator</b></td><td>Armature</td><td><b class="k">Commutator + brushes</b></td><td>Mechanical drive on the shaft. DC to the field coils (fixed)</td><td>DC from the brushes. The commutator turns the coil's AC into DC</td></tr>
+    <tr><td><b>DC motor</b></td><td>Armature</td><td><b class="k">Brushes + commutator</b></td><td>DC to the brushes, through the commutator into the armature. DC to the field</td><td>Torque on the shaft</td></tr>
+    <tr><td><b>AC generator, revolving armature</b></td><td>Armature</td><td><b class="k">Slip rings + brushes</b></td><td>Mechanical drive. DC to the fixed field</td><td>AC, unchanged, through the slip rings. Low power only</td></tr>
+    <tr><td><b>AC generator, revolving field</b> (aircraft alternator)</td><td>Field</td><td><b class="k">Slip rings for field DC only</b>, or none (brushless)</td><td>Mechanical drive. Small DC into the rotor field</td><td>AC straight from the fixed stator terminals. No sliding contact carries load current</td></tr>
+    <tr><td><b>AC induction motor</b></td><td>Squirrel-cage rotor</td><td><b class="k">None</b></td><td>Three-phase AC straight to the stator terminals</td><td>Torque. Rotor current is induced across the air gap</td></tr>
+    <tr><td><b>Synchronous motor</b></td><td>DC-excited or magnet rotor</td><td><b class="k">Slip rings for rotor DC</b> (none with a magnet rotor)</td><td>AC to the stator and DC to the rotor</td><td>Torque at exactly synchronous speed</td></tr>
+    <tr><td><b>AC series (universal) motor</b></td><td>Armature</td><td><b class="k">Brushes + commutator</b></td><td>AC or DC through field and armature in series</td><td>Torque. Used in drills, grinders, fans</td></tr>
+  </tbody></table></div>
+  <div class="two">
+    <div class="card"><h3>Commutator</h3><p>A slip ring cut into insulated segments. It switches the coil ends at the neutral plane. In a generator it works as a mechanical rectifier. In a motor it reverses the coil current every half turn so the torque never changes direction.</p></div>
+    <div class="card"><h3>Slip ring</h3><p>A complete ring joined to one end of a winding. It passes whatever is on the winding straight through, AC or DC, with no switching.</p></div>
+    <div class="card"><h3>Why aircraft alternators turn the field</h3><p>With the output winding fixed, the heavy load current leaves through bolted terminals. Only the small field current has to cross sliding contacts, and a brushless machine removes even those.</p></div>
+  </div>
+</section>
+
+<section class="panel" id="rules">
+  <div class="phead"><h2>3 · Which hand?</h2><div class="seg" id="sHand"><button data-v="e" aria-pressed="true">Electron flow (Module 3 notes)</button><button data-v="c" aria-pressed="false">Conventional current (Fleming)</button></div></div>
+  <div class="two">
+    <div class="card"><h3>Motor</h3><p class="rem" id="hM"></p><p>Finds the direction a current-carrying conductor is pushed.</p></div>
+    <div class="card"><h3>Generator</h3><p class="rem" id="hG"></p><p>Finds the direction of the induced current.</p></div>
+    <div class="card"><h3>Fingers</h3><p><b>F</b>irst finger: <b>F</b>ield, north to south.<br>Se<b>C</b>ond finger: <b>C</b>urrent.<br>Thu<b>M</b>b: <b>M</b>otion or force.</p><p class="note" id="hN"></p></div>
+  </div>
+</section>
+
+<section class="panel" id="backemf">
+  <div class="phead"><h2>4 · Every motor is also a generator: back EMF</h2><span class="hint">28 V motor, armature resistance 0.1 Ω</span></div>
+  <div class="ctrl"><label for="bSp">Armature speed<span>percent of rated</span></label><input type="range" id="bSp" min="0" max="100" step="1" value="0"><output id="bSpO"></output></div>
+  <dl class="reads">
+    <div><dt>Applied voltage</dt><dd>28.0 V</dd></div>
+    <div><dt>Back EMF</dt><dd id="bE"></dd></div>
+    <div><dt>Armature current = (V − Eb) ÷ R</dt><dd id="bI"></dd></div>
+  </dl>
+  <div class="meter" aria-hidden="true"><i id="bBar"></i></div>
+  <div class="explain" id="bEx"></div>
+</section>
+
+<section class="panel" id="fields">
+  <div class="phead"><h2>5 · Series, shunt and compound</h2>
+    <div class="tools"><div class="seg" id="sFM"><button data-v="gen" aria-pressed="true">Generator</button><button data-v="mot" aria-pressed="false">Motor</button></div>
+    <div class="seg" id="sFT"><button data-v="series" aria-pressed="false">Series</button><button data-v="shunt" aria-pressed="true">Shunt</button><button data-v="comp" aria-pressed="false">Compound</button></div></div></div>
+  <div class="grid2">
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="sch fig" id="sch"></div>
+      <div class="explain" id="fEx"></div>
+    </div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <canvas id="cg" role="img" aria-label="Characteristic curves for series, shunt and compound machines"></canvas>
+      <div class="ctrl"><label for="fL">Load<span>percent of rated</span></label><input type="range" id="fL" min="0" max="100" step="1" value="60"><output id="fLO"></output></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="reaction">
+  <div class="phead"><h2>6 · Armature reaction and commutation</h2>
+    <div class="seg" id="sRM"><button data-v="gen" aria-pressed="true">Generator</button><button data-v="mot" aria-pressed="false">Motor</button></div></div>
+  <div class="grid2">
+    <canvas id="ar" role="img" aria-label="Neutral plane shifting as armature current rises"></canvas>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="ctrl"><label for="rL">Armature current<span>load</span></label><input type="range" id="rL" min="0" max="100" step="1" value="70"><output id="rLO"></output></div>
+      <div class="tools"><button class="btn ghost" id="rIP" type="button" aria-pressed="false">Fit interpoles</button><span id="rChip" class="chip n"></span></div>
+      <div class="explain" id="rEx"></div>
+      <ul class="pl">
+        <li>Armature current makes its own flux, which distorts and weakens the main field.</li>
+        <li>The neutral plane moves, so the brushes short coils that still have EMF in them: sparking.</li>
+        <li><b>Interpoles</b>: small poles between the main poles, few turns of heavy wire, in series with the armature.</li>
+        <li><b>Compensating windings</b>: coils in the main pole faces, in series with the armature, cancelling its flux.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="alternator">
+  <h2>7 · The aircraft alternator</h2>
+  <div class="grid2">
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="phead"><h3>Phases</h3><div class="seg" id="sPh"><button data-v="1" aria-pressed="false">Single</button><button data-v="2" aria-pressed="false">Two (90° apart)</button><button data-v="3" aria-pressed="true">Three (120° apart)</button></div></div>
+      <canvas id="ph" role="img" aria-label="Output waveforms for the selected number of phases"></canvas>
+      <p class="hint" id="phT"></p>
+      <div class="phead"><h3>Frequency = poles × rpm ÷ 120</h3></div>
+      <div class="row"><span class="lab">Poles</span><div class="seg" id="sFP"><button data-v="2" aria-pressed="false">2</button><button data-v="4" aria-pressed="false">4</button><button data-v="6" aria-pressed="true">6</button><button data-v="8" aria-pressed="false">8</button><button data-v="12" aria-pressed="false">12</button></div></div>
+      <div class="ctrl"><label for="fN">Rotor speed</label><input type="range" id="fN" min="500" max="12000" step="100" value="8000"><output id="fNO"></output></div>
+      <dl class="reads"><div><dt>Frequency</dt><dd id="fHz"></dd></div><div><dt>Status</dt><dd id="fSt"></dd></div><div><dt>Speed for 400 Hz</dt><dd id="f400"></dd></div></dl>
+      <p class="note">Frequency depends only on speed and poles, so a constant speed drive (CSD or IDG) holds the alternator at one speed while the engine speed varies.</p>
+    </div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="phead"><h3>Star (wye) and delta</h3><div class="seg" id="sYD"><button data-v="y" aria-pressed="true">Star</button><button data-v="d" aria-pressed="false">Delta</button></div></div>
+      <div class="sch fig" id="yd"></div>
+      <div class="ctrl"><label for="yV">Phase voltage</label><input type="range" id="yV" min="20" max="240" step="1" value="115"><output id="yVO"></output></div>
+      <div class="ctrl"><label for="yI">Phase current</label><input type="range" id="yI" min="5" max="150" step="1" value="50"><output id="yIO"></output></div>
+      <dl class="reads"><div><dt>Line voltage</dt><dd id="yLV"></dd></div><div><dt>Line current</dt><dd id="yLI"></dd></div><div><dt>Total power, unity pf</dt><dd id="yP"></dd></div></dl>
+      <div class="explain" id="yEx"></div>
+    </div>
+  </div>
+  <div style="display:grid;gap:12px">
+      <div class="phead"><h3>Brushless alternator</h3><span class="hint">Click each stage</span></div>
+      <div class="fig chain" id="chain"></div>
+      <div class="explain" id="chEx"></div>
+      <p class="note">Rated in kVA at a stated power factor, for example 31.5 kVA, 115/200 V, 400 Hz, three phase. Heating in the windings sets the limit.</p>
+  </div>
+</section>
+
+<section class="panel" id="acmotors">
+  <h2>8 · AC motors</h2>
+  <div class="grid2">
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="phead"><h3>Synchronous speed = 120 × f ÷ P</h3></div>
+      <div class="row"><span class="lab">Frequency</span><div class="seg" id="sMF"><button data-v="50" aria-pressed="false">50 Hz</button><button data-v="60" aria-pressed="false">60 Hz</button><button data-v="400" aria-pressed="true">400 Hz</button></div></div>
+      <div class="row"><span class="lab">Poles</span><div class="seg" id="sMP"><button data-v="2" aria-pressed="false">2</button><button data-v="4" aria-pressed="true">4</button><button data-v="6" aria-pressed="false">6</button><button data-v="8" aria-pressed="false">8</button></div></div>
+      <div class="ctrl"><label for="mS">Slip<span>rises with load</span></label><input type="range" id="mS" min="0" max="10" step="0.1" value="3"><output id="mSO"></output></div>
+      <dl class="reads"><div><dt>Field speed</dt><dd id="mNs"></dd></div><div><dt>Rotor speed</dt><dd id="mNr"></dd></div><div><dt>Rotor frequency</dt><dd id="mFr"></dd></div></dl>
+      <div class="explain" id="mEx"></div>
+    </div>
+    <div style="display:grid;gap:8px;align-content:start">
+      <h3>Faults and reversal</h3>
+      <ul class="pl">
+        <li><b>Reverse a three-phase motor:</b> interchange any two supply leads.</li>
+        <li><b>Reverse a two-phase motor:</b> reverse the connections to one phase.</li>
+        <li><b>Reverse a single-phase motor:</b> reverse the starting winding connections.</li>
+        <li><b>Shaded-pole motor:</b> cannot be reversed. The shading ring position fixes the direction.</li>
+        <li><b>One lead of a three-phase motor opens while running:</b> it keeps running at about one-third power. It will not start like this and it growls.</li>
+        <li><b>Why 400 Hz:</b> about seven times the speed of a 60 Hz motor with the same poles, 6,000 to 24,000 rpm, so the motor is small and light.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tablewrap" style="max-height:none"><table class="rec"><thead><tr><th>Type</th><th>How supply reaches it</th><th>How it starts</th><th>Speed</th><th>Aircraft use</th></tr></thead><tbody>
+    <tr><td><b>Three-phase induction (squirrel cage)</b></td><td>Three phases to the stator. Nothing to the rotor</td><td>Self-starting on the rotating field</td><td>Just below synchronous</td><td>Starters, flaps, landing gear, hydraulic pumps</td></tr>
+    <tr><td><b>Single-phase shaded pole</b></td><td>One phase to the stator</td><td>Copper shading ring delays part of each pole's flux. Very low starting torque</td><td>Below synchronous</td><td>Small fans</td></tr>
+    <tr><td><b>Single-phase split phase</b></td><td>One phase to run and start windings 90° apart</td><td>High-resistance start winding, cut out by a centrifugal switch</td><td>Below synchronous</td><td>Surface locks, shutters, shut-off valves</td></tr>
+    <tr><td><b>Single-phase capacitor start</b></td><td>One phase, capacitor in series with the start winding</td><td>Capacitor gives the phase shift. High starting torque. Centrifugal switch</td><td>Below synchronous</td><td>Loads that start heavy</td></tr>
+    <tr><td><b>Synchronous</b></td><td>AC to the stator, DC to the rotor by slip rings, or a magnet rotor</td><td>Not self-starting. Squirrel-cage start winding or a starting motor, then DC applied</td><td>Exactly synchronous</td><td>Flux gate compass, propeller synchroniser, clocks</td></tr>
+    <tr><td><b>AC series (universal)</b></td><td>Through brushes and commutator, field in series</td><td>Self-starting, high torque</td><td>Varies with load</td><td>Portable tools, fans</td></tr>
+  </tbody></table></div>
+  <p class="note">Centrifugal switch: the Module 3 notes give about 25 % of rated speed for the cut-out. Many motor textbooks quote about 75 %. Use the figure your examining text gives.</p>
+</section>
+
+<section class="panel" id="parts">
+  <h2>9 · Parts and care</h2>
+  <div class="two">
+    <div class="card"><h3>Field frame and poles</h3><p>The frame holds the field coils and completes the magnetic circuit. Pole pieces are laminated to cut eddy-current loss and they concentrate the flux.</p></div>
+    <div class="card"><h3>Armature</h3><p>Coils in the slots of a laminated soft-iron drum on a steel shaft. <b>Lap winding</b>: parallel paths, high current, several brushes. <b>Wave winding</b>: series paths, high voltage.</p></div>
+    <div class="card"><h3>Commutator</h3><p>Copper segments insulated with mica. The surface is kept polished. Never use oil or grease on it.</p></div>
+    <div class="card"><h3>Brushes</h3><p>High-grade carbon, held by springs, free to slide in their holders, joined to the circuit by a braided copper pigtail. Check length, spring tension and free movement.</p></div>
+    <div class="card"><h3>Slip rings</h3><p>Copper rings that carry current to or from a rotating winding. Smooth a rough or pitted ring with 000 sandpaper, then polish with a clean dry cloth.</p></div>
+    <div class="card"><h3>Losses</h3><p><b>Copper</b>: I²R in the windings. <b>Iron</b>: hysteresis and eddy currents in the armature core. <b>Mechanical</b>: bearing and brush friction, windage.</p></div>
+    <div class="card"><h3>Listen and feel</h3><p>Too hot for the hand is too hot. An even hum is healthy. A grunt means overload. A growl with no rotation means a three-phase motor has lost a lead. Knocking means a loose coil or worn bearings.</p></div>
+    <div class="card"><h3>Starter-generator</h3><p>One machine on the engine: a motor fed from the bus to start it, then a generator feeding the bus once the engine runs. Same armature, same brushes, energy flowing the other way.</p></div>
+  </div>
+</section>
+
+<section class="panel" id="drill">
+  <h2>10 · Doorway drill</h2>
+  <div id="q1"></div>
+</section>
+<section class="panel">
+  <h2>Exam-style questions</h2>
+  <div id="q2"></div>
+</section>
+<p class="note">Built from the Module 3 notes (sub-modules 12, 17 and 18). Diagrams are simplified to one coil and two poles. Model values are for teaching, not for maintenance.</p>
+</div>
+
+<script>
+/* ================= 1. machine explorer ================= */
+const mx=$('#mx'),D={W:960,H:400,cx:170,cy:200,R:128,rr:60,dx:410,dy:200};
+const X={mode:'dcg',th:.4,w:0,spd:1,pause:false,coils:1,sr:false,dot:0,dot2:0,tr:0};
+const INFO={
+ dcg:{i:'Mechanical. The engine turns the armature inside a fixed magnetic field. A little DC feeds the field coils.',d:'Commutator and carbon brushes. The EMF inside the coil is AC. The commutator swaps the coil ends at the neutral plane, so each brush always keeps the same polarity.',o:'DC from the brushes to the bus and battery, 14 V or 28 V on aircraft.',r:'Commutator in a generator = mechanical rectifier.'},
+ dcm:{i:'DC supply connected to the two brushes.',d:'Brushes and commutator carry the supply into the turning armature and reverse the coil current every half turn, so the force under each pole always pushes the same way.',o:'Torque on the shaft.',r:'Same machine as the generator with the energy flowing the other way.'},
+ acg:{i:'Mechanical. The armature turns inside a fixed field.',d:'Two slip rings, one joined to each end of the coil, each with its own brush. Nothing is switched.',o:'AC, exactly as it is generated. Only used for small outputs because the whole load current has to cross the sliding contacts.',r:'Slip ring = straight-through door.'},
+ acf:{i:'Mechanical drive, plus a small DC fed into the rotor field through two slip rings. A brushless machine sends it by a shaft-mounted exciter and rotating rectifier instead.',d:'The slip rings carry only the small field current IN. The load current never crosses a sliding contact.',o:'AC taken straight from the fixed stator winding through bolted terminals.',r:'Aircraft alternator: the field turns, the output stands still.'},
+ ind:{i:'Three-phase AC connected straight to the stator terminals.',d:'None. The rotating stator field cuts the rotor bars and induces the rotor current across the air gap, like the secondary of a transformer.',o:'Torque. The rotor always runs a little slower than the field. That difference is the slip.',r:'Induction motor: no doorway. The current jumps the gap.'},
+ syn:{i:'Three-phase AC to the stator, plus DC to the rotor.',d:'Slip rings feed DC to the rotor field. Small clock-type motors use a permanent-magnet rotor and need no connection at all.',o:'Torque at exactly synchronous speed. It is not self-starting.',r:'A synchronous motor is an alternator run backwards.'}};
+function vals(ph){const c=Math.cos(ph);
+  switch(X.mode){
+    case'dcg':{let v=0;for(let k=0;k<X.coils;k++)v=Math.max(v,Math.abs(Math.cos(ph+k*Math.PI/X.coils)));return{t1:c,t2:v}}
+    case'acg':return{t1:c,t2:c};
+    case'dcm':return{t1:X.sr?1:(Math.abs(c)<.05?0:Math.sign(c)),t2:X.sr||Math.abs(c)>=.05?.8:0};
+    case'acf':return{t1:.5,t2:c};
+    default:return{t1:X.mode==='syn'?.5:null,t2:c,three:[c,Math.cos(ph-TAU/3),Math.cos(ph+TAU/3)]}}}
+function line(g,pts,col,lw,dash){g.strokeStyle=col;g.lineWidth=lw||2;g.setLineDash(dash||[]);g.lineJoin='round';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.setLineDash([])}
+function dots(g,pts,off,col){const seg=[];let L=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
+  const sp=26,o=((off%sp)+sp)%sp;g.fillStyle=col;
+  for(let d=o;d<L;d+=sp){let r=d,i=0;while(i<seg.length&&r>seg[i]){r-=seg[i];i++}if(i>=seg.length)break;
+    const t=r/seg[i];g.beginPath();g.arc(pts[i][0]+(pts[i+1][0]-pts[i][0])*t,pts[i][1]+(pts[i+1][1]-pts[i][1])*t,3.2,0,TAU);g.fill()}}
+function sym(g,x,y,r,out,col){g.strokeStyle=col;g.fillStyle=col;g.lineWidth=2.2;
+  if(out){g.beginPath();g.arc(x,y,r*.32,0,TAU);g.fill()}else{g.beginPath();g.moveTo(x-r*.48,y-r*.48);g.lineTo(x+r*.48,y+r*.48);g.moveTo(x+r*.48,y-r*.48);g.lineTo(x-r*.48,y+r*.48);g.stroke()}}
+function txt(g,s,x,y,col,f,al){g.fillStyle=col;g.font=f||'11px "JetBrains Mono",monospace';g.textAlign=al||'center';g.textBaseline='middle';g.fillText(s,x,y)}
+const BIG='700 22px "Barlow Condensed",sans-serif',MID='600 14px "Barlow Condensed",sans-serif';
+function mFixed(g,T){const {cx,cy,R,rr}=D,c=Math.cos(X.th),s=Math.sin(X.th),m=X.mode;
+  g.lineWidth=14;g.strokeStyle=T.steel;g.beginPath();g.arc(cx,cy,R-7,0,TAU);g.stroke();
+  const pw=R-14-rr-8;g.fillStyle=T.bad;g.fillRect(cx-R+14,cy-36,pw,72);g.fillStyle=T.accent;g.fillRect(cx+rr+8,cy-36,pw,72);
+  txt(g,'N',cx-R+14+pw/2,cy,T.panel,BIG);txt(g,'S',cx+rr+8+pw/2,cy,T.panel,BIG);
+  g.fillStyle=T.panel;g.strokeStyle=T.ink;g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,rr,0,TAU);g.fill();g.stroke();
+  g.globalAlpha=.55;for(const dy of[-24,0,24])line(g,[[cx-rr-6,cy+dy],[cx+rr+6,cy+dy]],T.flux,1.4,[5,4]);g.globalAlpha=1;
+  const ax=cx+c*rr*.78,ay=cy+s*rr*.78,bx=cx-c*rr*.78,by=cy-s*rr*.78;
+  line(g,[[ax,ay],[cx,cy]],T.pa,4);line(g,[[cx,cy],[bx,by]],T.pb,4);
+  g.fillStyle=T.steelD;g.beginPath();g.arc(cx,cy,7,0,TAU);g.fill();
+  for(const [x,y,col,isA,nm] of[[ax,ay,T.pa,true,'A'],[bx,by,T.pb,false,'B']]){
+    g.fillStyle=col;g.beginPath();g.arc(x,y,10,0,TAU);g.fill();
+    let show=Math.abs(c)>.05,cross=x>cx;
+    if(m==='dcm'&&X.sr){show=true;cross=isA}
+    if(show){g.globalAlpha=m==='dcm'?1:.35+.65*Math.abs(c);sym(g,x,y,10,!cross,T.panel);g.globalAlpha=1;
+      if(m==='dcm'){const dir=cross?1:-1;arrow(g,x,y+dir*13,x,y+dir*44,T.force,3)}}
+    txt(g,nm,cx+(x-cx)*.5-s*12,cy+(y-cy)*.5+c*12,T.ink,MID)}
+  txt(g,m==='dcm'?'Force on each coil side':'× into page   • out of page',cx,cy+R+16,T.muted)}
+function mField(g,T){const {cx,cy,R,rr}=D,c=Math.cos(X.th);
+  g.lineWidth=24;g.strokeStyle=T.steel;g.beginPath();g.arc(cx,cy,R-12,0,TAU);g.stroke();
+  for(const sd of[1,-1]){const x=cx+sd*(R-40);g.fillStyle=T.copper;g.beginPath();g.arc(x,cy,12,0,TAU);g.fill();
+    if(Math.abs(c)>.05){g.globalAlpha=.35+.65*Math.abs(c);sym(g,x,cy,12,(sd*c)<0,T.panel);g.globalAlpha=1}}
+  rotorMagnet(g,T,X.th);txt(g,'Fixed stator winding (copper)',cx+14,cy+R+16,T.muted,null,'left')}
+function rotorMagnet(g,T,a){const {cx,cy,rr}=D;g.save();g.translate(cx,cy);g.rotate(a);
+  g.fillStyle=T.accent;g.fillRect(-rr*.95,-17,rr*.95,34);g.fillStyle=T.bad;g.fillRect(0,-17,rr*.95,34);
+  g.fillStyle=T.copper;g.fillRect(-13,-23,26,46);
+  txt(g,'N',rr*.62,0,T.panel,MID);txt(g,'S',-rr*.62,0,T.panel,MID);g.restore();
+  g.fillStyle=T.steelD;g.beginPath();g.arc(cx,cy,6,0,TAU);g.fill()}
+function m3ph(g,T){const {cx,cy,R,rr}=D,I=vals(X.th).three,col=[T.pa,T.pb,T.pc];let fx=0,fy=0;
+  g.lineWidth=24;g.strokeStyle=T.steel;g.beginPath();g.arc(cx,cy,R-12,0,TAU);g.stroke();
+  for(let k=0;k<3;k++){const axs=-Math.PI/2+k*TAU/3;fx+=I[k]*Math.cos(axs);fy+=I[k]*Math.sin(axs);
+    for(const sd of[1,-1]){const a=axs+sd*Math.PI/2,x=cx+Math.cos(a)*(R-40),y=cy+Math.sin(a)*(R-40);
+      g.globalAlpha=.3+.7*Math.abs(I[k]);g.fillStyle=col[k];g.beginPath();g.arc(x,y,11,0,TAU);g.fill();g.globalAlpha=1;
+      if(Math.abs(I[k])>.08)sym(g,x,y,11,sd*I[k]>0,T.panel)}}
+  const fa=Math.atan2(fy,fx);
+  if(X.mode==='syn')rotorMagnet(g,T,fa-.3);
+  else{g.fillStyle=T.panel;g.strokeStyle=T.ink;g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,rr,0,TAU);g.fill();g.stroke();
+    g.save();g.translate(cx,cy);g.rotate(X.tr);for(let i=0;i<12;i++){const a=i*TAU/12;g.fillStyle=T.alu;g.strokeStyle=T.steelD;g.lineWidth=1;g.beginPath();g.arc(Math.cos(a)*rr*.82,Math.sin(a)*rr*.82,6,0,TAU);g.fill();g.stroke()}
+    line(g,[[10,0],[rr*.62,0]],T.hl,4);g.restore()}
+  g.globalAlpha=X.mode==='syn'?.55:1;arrow(g,cx-Math.cos(fa)*rr*.9,cy-Math.sin(fa)*rr*.9,cx+Math.cos(fa)*rr*.9,cy+Math.sin(fa)*rr*.9,T.flux,X.mode==='syn'?2.5:4);g.globalAlpha=1;
+  txt(g,X.mode==='syn'?'Rotor locked to the rotating field':'Blue arrow: rotating field · yellow: rotor mark',cx,cy+R+16,T.muted)}
+function brush(g,T,x,y,w,h){g.fillStyle=T.carbon;g.fillRect(x-w/2,y-h/2,w,h)}
+function dComm(g,T){const {dx,dy}=D,r=38,gap=.14,a=X.th-Math.PI/2,c=Math.cos(X.th);
+  line(g,[[D.cx+D.R+2,dy-3],[dx-r-9,dy-3]],T.pa,2.5);line(g,[[D.cx+D.R+2,dy+3],[dx-r-9,dy+3]],T.pb,2.5);
+  g.lineWidth=18;g.lineCap='butt';
+  g.strokeStyle=T.pa;g.beginPath();g.arc(dx,dy,r,a-Math.PI/2+gap,a+Math.PI/2-gap);g.stroke();
+  g.strokeStyle=T.pb;g.beginPath();g.arc(dx,dy,r,a+Math.PI/2+gap,a+3*Math.PI/2-gap);g.stroke();
+  g.fillStyle=T.panel;g.strokeStyle=T.ink;g.lineWidth=1;g.beginPath();g.arc(dx,dy,r-10,0,TAU);g.fill();g.stroke();
+  brush(g,T,dx,dy-r-18,20,18);brush(g,T,dx,dy+r+18,20,18);
+  const on=Math.abs(c)>.05||(X.mode==='dcm'&&X.sr);
+  txt(g,'+',dx+22,dy-r-18,T.ink,MID);txt(g,'−',dx+22,dy+r+18,T.ink,MID);
+  txt(g,'COMMUTATOR',dx-68,dy+r+40,T.ink,MID);txt(g,on?(c>0?'top brush on A':'top brush on B'):'brushes on the gap',dx-68,dy+r+56,T.muted)}
+function dSlip(g,T,field){const {dx,dy}=D,r=26,ya=dy-42,yb=dy+42;
+  const ca=field?T.copper:T.pa,cb=field?T.copper:T.pb;
+  line(g,[[D.cx+D.R+2,dy-3],[dx-70,dy-3],[dx-70,ya],[dx-r-6,ya]],ca,2.5);line(g,[[D.cx+D.R+2,dy+3],[dx-60,dy+3],[dx-60,yb],[dx-r-6,yb]],cb,2.5);
+  for(const [y,col] of[[ya,ca],[yb,cb]]){g.lineWidth=12;g.strokeStyle=col;g.beginPath();g.arc(dx,y,r,0,TAU);g.stroke();
+    g.fillStyle=T.panel;g.strokeStyle=T.ink;g.lineWidth=1;g.beginPath();g.arc(dx,y,r-6,0,TAU);g.fill();g.stroke();
+    line(g,[[dx+Math.cos(X.th)*(r-6),y+Math.sin(X.th)*(r-6)],[dx+Math.cos(X.th)*(r+6),y+Math.sin(X.th)*(r+6)]],T.ink,2)}
+  if(field){brush(g,T,dx+r+15,ya,18,16);brush(g,T,dx+r+15,yb,18,16);
+    const p=[[dx+r+24,ya],[dx+84,ya],[dx+84,yb],[dx+r+24,yb]];line(g,p,T.ink,2);dots(g,p,X.dot2,T.copper);
+    g.fillStyle=T.panel2;g.fillRect(dx+70,dy-13,28,26);line(g,[[dx+72,dy-5],[dx+96,dy-5]],T.ink,3);line(g,[[dx+78,dy+5],[dx+90,dy+5]],T.ink,3);
+    txt(g,'+',dx+104,dy-7,T.ink,MID);txt(g,'SLIP RINGS',dx,dy+92,T.ink,MID);txt(g,'small DC in to the rotor field',dx+12,dy+108,T.muted)}
+  else{brush(g,T,dx,ya-r-15,20,16);brush(g,T,dx,yb+r+15,20,16);txt(g,'SLIP RINGS',dx-62,dy+92,T.ink,MID);txt(g,'ring A · ring B',dx-62,dy+108,T.muted)}}
+function dNone(g,T){const {dx,dy}=D;txt(g,'NO DOORWAY',dx,dy-34,T.ink,BIG);
+  ['no brushes','no slip rings','no commutator'].forEach((s,i)=>txt(g,s,dx,dy-8+i*16,T.muted));
+  txt(g,'rotor current is induced',dx,dy+50,T.flux,MID);txt(g,'across the air gap',dx,dy+66,T.flux,MID)}
+function scope(g,T){const x0=520,y0=100,w=330,h=200,mid=y0+h/2,m=X.mode;
+  g.fillStyle=T.panel;g.strokeStyle=T.line;g.lineWidth=1;g.fillRect(x0,y0,w,h);g.strokeRect(x0,y0,w,h);
+  line(g,[[x0,mid],[x0+w,mid]],T.line,1);
+  const tr=(fn,col,lw,dash)=>{g.strokeStyle=col;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();
+    for(let i=0;i<=165;i++){const ph=X.th-2*TAU*(1-i/165),v=fn(ph),x=x0+i/165*w,y=mid-v*h*.38;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.setLineDash([])};
+  if(m==='ind'||m==='syn'){[T.pa,T.pb,T.pc].forEach((c,k)=>tr(p=>vals(p).three[k],c,2));if(m==='syn')tr(()=>.5,T.copper,2,[6,4])}
+  else{tr(p=>vals(p).t1,T.muted,2,[6,4]);tr(p=>vals(p).t2,T.ok,3)}
+  const L={dcg:['EMF inside the coil: AC','At the brushes: DC'],dcm:['Current in coil side A','Supply current: DC'],acg:['EMF inside the coil: AC','At the brushes: the same AC'],acf:['Rotor field current: DC in','Stator output: AC'],ind:['','Three-phase supply to the stator'],syn:['Rotor field current: DC','Three-phase supply to the stator']}[m];
+  if(L[0]){line(g,[[x0+8,y0+13],[x0+30,y0+13]],m==='syn'?T.copper:T.muted,2,[6,4]);txt(g,L[0],x0+36,y0+13,T.muted,null,'left')}
+  line(g,[[x0+8,y0+h-13],[x0+30,y0+h-13]],T.ok,3);txt(g,L[1],x0+36,y0+h-13,T.ink,null,'left');txt(g,'now →',x0+w-6,mid-9,T.muted,null,'right')}
+function meter(g,T,x,y,v){g.fillStyle=T.panel;g.strokeStyle=T.ink;g.lineWidth=1.5;g.beginPath();g.arc(x,y,20,0,TAU);g.fill();g.stroke();
+  const a=-Math.PI/2+v*1.1;line(g,[[x,y+8],[x+Math.cos(a)*17,y+8+Math.sin(a)*17]],T.bad,2.5);txt(g,'0',x,y-13,T.muted,'9px "JetBrains Mono",monospace')}
+function lamp(g,T,x,y,b){g.fillStyle=T.panel;g.beginPath();g.arc(x,y,18,0,TAU);g.fill();g.globalAlpha=Math.min(1,Math.abs(b));g.fillStyle=T.hl;g.beginPath();g.arc(x,y,18,0,TAU);g.fill();g.globalAlpha=1;
+  g.strokeStyle=T.ink;g.lineWidth=1.5;g.beginPath();g.arc(x,y,18,0,TAU);g.stroke();line(g,[[x-12,y-12],[x+12,y+12]],T.ink,1.5);line(g,[[x+12,y-12],[x-12,y+12]],T.ink,1.5)}
+function drawX(){const {g,w,h}=fit(mx),T=theme(),s=w/D.W,m=X.mode,v=vals(X.th);g.clearRect(0,0,w,h);g.save();g.scale(s,s);
+  if(m!=='ind')line(g,[[D.cx,D.cy],[D.dx-72,D.cy]],T.steelD,7,[10,4]);
+  if(m==='dcg'||m==='dcm'||m==='acg')mFixed(g,T);else if(m==='acf')mField(g,T);else m3ph(g,T);
+  let loop;
+  if(m==='dcg'||m==='dcm'){dComm(g,T);loop=[[410,135],[410,60],[900,60],[900,340],[410,340],[410,265]]}
+  else if(m==='acg'){dSlip(g,T,false);loop=[[410,109],[410,60],[900,60],[900,340],[410,340],[410,291]]}
+  else if(m==='acf'){dSlip(g,T,true);loop=[[170,84],[170,45],[900,45],[900,355],[170,355],[170,316]]}
+  else{if(m==='syn')dSlip(g,T,true);else dNone(g,T)}
+  if(loop){line(g,loop,T.ink,2);dots(g,loop,X.dot,m==='dcm'?T.bad:T.ok);
+    const ty=loop[1][1];
+    if(m==='dcm'){g.fillStyle=T.panel2;g.fillRect(884,178,32,44);line(g,[[882,190],[918,190]],T.ink,3);line(g,[[890,202],[910,202]],T.ink,3);
+      txt(g,'+',926,186,T.ink,MID);txt(g,'28 V DC',908,240,T.ink,MID,'left');txt(g,'supply',908,256,T.muted,null,'left');txt(g,'SUPPLY IN ←',640,ty-14,T.bad,MID)}
+    else{lamp(g,T,900,200,v.t2);txt(g,'Load',924,200,T.ink,MID,'left');txt(g,m==='dcg'?'DC OUT →':'AC OUT ⇄',640,ty-14,T.ok,MID)}
+    meter(g,T,760,ty,m==='dcm'?v.t2:v.t2*.9)}
+  else{const col=[T.pa,T.pb,T.pc];
+    for(let k=0;k<3;k++){const y=40+k*9,xe=150+k*20,p=[[868,170+k*30],[862-k*4,170+k*30],[862-k*4,y],[xe,y],[xe,84]];
+      line(g,p,col[k],2);dots(g,p,X.dot3[k],col[k])}
+    g.fillStyle=T.panel;g.strokeStyle=T.ink;g.lineWidth=1.5;g.fillRect(868,150,84,100);g.strokeRect(868,150,84,100);
+    txt(g,'3-PHASE',910,180,T.ink,MID);txt(g,'SUPPLY',910,197,T.ink,MID);txt(g,'115/200 V',910,218,T.muted);txt(g,'400 Hz',910,232,T.muted);txt(g,'SUPPLY IN ←',640,24,T.bad,MID)}
+  scope(g,T);g.restore()}
+function stepX(dt){const m=X.mode;if(X.pause)return;
+  if(m==='dcm'){const c=Math.cos(X.th);if(!X.sr&&Math.abs(c)<.03&&Math.abs(X.w)<.02)X.th+=.06;
+    const tq=(X.sr?c:Math.abs(c))*2.4*X.spd-1.1*X.w;X.w+=tq/.35*dt;X.th+=X.w*dt}
+  else{X.w=1.5*X.spd;X.th+=X.w*dt}
+  const v=vals(X.th);X.tr+=X.w*.88*dt;X.dot+=v.t2*(m==='dcm'?-1:1)*dt*70;X.dot2+=dt*30;
+  if(v.three)X.dot3=X.dot3.map((d,k)=>d+v.three[k]*dt*70)}
+X.dot3=[0,0,0];
+function infoX(){const m=X.mode,I=INFO[m],c=Math.cos(X.th);$('#xIn').textContent=I.i;$('#xDoor').textContent=I.d;$('#xOut').textContent=I.o;$('#xRem').textContent=I.r;
+  $('#xOptCoils').hidden=m!=='dcg';$('#xSR').hidden=m!=='dcm';let t;
+  if(m==='dcg')t=Math.abs(c)>.92?'Coil sides A and B are passing the pole faces and cutting the most flux: maximum EMF.':Math.abs(c)<.15?'Coil sides are in the neutral plane, moving along the flux: EMF is zero. This is the instant the brushes change segments, so no spark.':'The top brush is always joined to whichever coil side is on the right, moving down. So its polarity never changes although the coil EMF is alternating.'+(X.coils>1?' With '+X.coils+' coils the dips fill in and the ripple shrinks.':'');
+  else if(m==='acg')t=Math.abs(c)<.15?'Neutral plane: zero EMF, and the output is passing through zero.':'Ring A is always joined to coil side A. When A moves from the S pole side to the N pole side its EMF reverses, so the output reverses: alternating current.';
+  else if(m==='dcm')t=X.sr?(Math.abs(X.w)<.05?'Stopped. With slip rings the coil current never reverses, so the coil swings to the neutral plane and stays there. This is exactly why a DC motor needs a commutator.':'With slip rings the current in each coil side keeps one direction. The coil turns only until it lines up, overshoots and swings back.'):(Math.abs(c)<.15?'Neutral plane: the brushes are changing segments and the coil current reverses. Momentum carries the coil across. Real armatures have many coils so torque never drops to zero.':'The coil side on the right always carries current into the page, so the force on it is always down. The commutator reverses the current in each coil side every half turn to keep it that way.');
+  else if(m==='acf')t='The rotor is an electromagnet fed with DC. As its poles sweep past the fixed stator winding they induce AC in it. The output wires never move, so no brush has to carry the load.';
+  else if(m==='ind')t='Three currents 120° apart in three windings 120° apart add up to one field of constant strength that rotates. The cage rotor follows it, always slipping slightly behind.';
+  else t='The rotor is a DC electromagnet that locks onto the rotating stator field and turns in step with it. Add load and it drops back by a small angle but never slips.';
+  $('#xPos').textContent=t}
+seg($('#sMode'),v=>{X.mode=v;X.sr=false;X.w=0;X.th=.4;$('#xSR').setAttribute('aria-pressed','false');$('#xSR').textContent='Replace the commutator with slip rings'});
+seg($('#sCoils'),v=>X.coils=+v);
+$('#xSpd').addEventListener('input',e=>X.spd=+e.target.value);
+$('#xPause').onclick=()=>{X.pause=!X.pause;$('#xPause').textContent=X.pause?'Run':'Pause'};
+$('#xStep').onclick=()=>{X.pause=true;$('#xPause').textContent='Run';X.th=(Math.floor(X.th/(Math.PI/2)+1e-6)+1)*Math.PI/2};
+$('#xSR').onclick=()=>{X.sr=!X.sr;$('#xSR').setAttribute('aria-pressed',X.sr?'true':'false');$('#xSR').textContent=X.sr?'Put the commutator back':'Replace the commutator with slip rings';if(!X.sr&&Math.abs(X.w)<.05)X.th+=.5};
+
+/* ================= 3. hand rules ================= */
+function hand(v){$('#hM').textContent=v==='e'?'Right-hand motor rule':'Fleming\'s left-hand rule';$('#hG').textContent=v==='e'?'Left-hand generator rule':'Fleming\'s right-hand rule';
+  $('#hN').textContent=v==='e'?'The Module 3 notes treat current as electron flow, negative to positive, so they use the right hand for motors.':'Conventional current flows positive to negative. Both conventions give the same direction of force. Never mix them in one answer.'}
+seg($('#sHand'),hand);hand('e');
+
+/* ================= 4. back EMF ================= */
+function bemf(){const sp=+$('#bSp').value,E=27.6*sp/100,I=(28-E)/.1;$('#bSpO').textContent=sp+' %';$('#bE').textContent=E.toFixed(1)+' V';$('#bI').textContent=I.toFixed(0)+' A';$('#bBar').style.width=(I/280*100)+'%';
+  $('#bEx').textContent=sp===0?'At standstill there is no back EMF. Only the 0.1 Ω armature limits the current: 28 ÷ 0.1 = 280 A. This is why starting current is so high.':sp<99?'As the armature speeds up, its conductors cut the field and generate a voltage that opposes the supply. The current falls.':'At rated speed the back EMF is only a fraction of a volt below the supply and the motor draws about 4 A. Add load: the motor slows, back EMF falls and the current rises to carry the load.'}
+$('#bSp').addEventListener('input',bemf);bemf();
+
+/* ================= 5. field connections ================= */
+const FS={m:'gen',t:'shunt',L:.6};
+const coilH=(x1,x2,y)=>{const n=Math.round((x2-x1)/12);let d='M'+x1+' '+y;for(let i=0;i<n;i++)d+='q6 -16 12 0';return'<path class="cu" d="'+d+'"/>'};
+const coilV=(x,y1,y2)=>{const n=Math.round((y2-y1)/12);let d='M'+x+' '+y1;for(let i=0;i<n;i++)d+='q16 6 0 12';return'<path class="cu" d="'+d+'"/>'};
+function sch(){const {m,t}=FS,ser=t!=='shunt',sh=t!=='series',gen=m==='gen';
+  let s='<svg viewBox="0 0 440 230" role="img" aria-label="'+t+' '+(gen?'generator':'motor')+' circuit">';
+  s+='<path class="w" d="M110 84V40H'+(ser?150:370)+'"/>'+(ser?coilH(150,234,40)+'<path class="w" d="M234 40H370"/><text x="192" y="18" text-anchor="middle">Series field</text>':'');
+  s+='<path class="w" d="M370 40V85M370 145V190H110V146"/>';
+  if(sh){const x=ser?290:230;s+='<path class="w" d="M'+x+' 40V67M'+x+' 163V190"/>'+coilV(x,67,163)+'<text x="'+(x+24)+'" y="118">Shunt</text><text x="'+(x+24)+'" y="133">field</text>'}
+  s+='<circle cx="110" cy="115" r="28" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="110" y="120" text-anchor="middle" style="font-size:16px;font-weight:600">A</text><rect x="103" y="80" width="14" height="8" fill="var(--carbon)"/><rect x="103" y="142" width="14" height="8" fill="var(--carbon)"/><text x="60" y="76" text-anchor="middle">+</text><text x="60" y="160" text-anchor="middle">−</text>';
+  s+='<rect x="340" y="85" width="60" height="60" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="370" y="112" text-anchor="middle" style="font-weight:600">'+(gen?'LOAD':'28 V DC')+'</text><text x="370" y="130" text-anchor="middle">'+(gen?'and bus':'supply')+'</text>';
+  const ax=gen?[250,330]:[330,250];s+='<path class="flowa" d="M'+ax[0]+' 60H'+ax[1]+'"/><path d="M'+ax[1]+' 60l'+(gen?-10:10)+' -6v12z" fill="var(--force)"/><text x="290" y="78" text-anchor="middle" fill="var(--force)" style="fill:var(--force)">'+(gen?'current out':'supply in')+'</text>';
+  $('#sch').innerHTML=s+'</svg>';
+  $('#fEx').textContent={gen:{series:'Field in series with the load. More load current means more field and more voltage, so regulation is very poor. Never used as an aircraft generator.',shunt:'Field in parallel with the armature. Voltage falls a little as load rises because of armature resistance and armature reaction. A field rheostat, in practice the voltage regulator, controls the output.',comp:'One series and one shunt field. The series field strengthens with load and makes up for the shunt droop. A flat-compounded machine holds nearly constant voltage from no load to full load.'},
+   mot:{series:'The same current flows through field and armature, so starting torque is very high. Speed falls sharply with load and the motor races if the load is removed. Engine starters, landing gear, flaps, cowl flaps.',shunt:'The field is straight across the supply, so the flux is constant. Speed changes very little with load. Starting torque is lower. Used where constant speed matters.',comp:'Cumulative compound: starting torque and speed drop lie between shunt and series. Used for loads that change suddenly. Differential compound (dashed) holds speed but is unstable and rarely used on aircraft.'}}[m][t]}
+const CUR={gen:{series:x=>1.25*(1-Math.exp(-2.2*x)),shunt:x=>1-.14*x-.08*x*x,comp:x=>1+.03*Math.sin(Math.PI*x)},mot:{series:x=>Math.min(2.2,.42/(x+.14)),shunt:x=>1.04-.07*x,comp:x=>1.22-.36*x}};
+const cg=$('#cg');
+function drawCg(){const {g,w,h}=fit(cg),T=theme(),{m,t,L}=FS,l=62,r=12,tp=14,b=34,pw=w-l-r,ph=h-tp-b,ym=m==='gen'?1.5:2.2,Xp=x=>l+x*pw,Y=v=>tp+ph-Math.min(v,ym)/ym*ph;
+  g.clearRect(0,0,w,h);line(g,[[l,tp],[l,tp+ph],[l+pw,tp+ph]],T.muted,1);
+  line(g,[[l,Y(1)],[l+pw,Y(1)]],T.line,1,[4,4]);txt(g,'100 %',l-6,Y(1),T.muted,null,'right');txt(g,'0',l-6,tp+ph,T.muted,null,'right');
+  txt(g,m==='gen'?'Load current →':'Load →',l+pw/2,tp+ph+18,T.muted);g.save();g.translate(11,tp+ph/2);g.rotate(-Math.PI/2);txt(g,m==='gen'?'Terminal voltage':'Speed',0,0,T.muted);g.restore();
+  const plot=(fn,col,lw,dash)=>{g.strokeStyle=col;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();for(let i=0;i<=60;i++){const x=i/60;i?g.lineTo(Xp(x),Y(fn(x))):g.moveTo(Xp(x),Y(fn(x)))}g.stroke();g.setLineDash([])};
+  for(const k of['series','shunt','comp']){const sel=k===t;plot(CUR[m][k],sel?T.accent:T.muted,sel?3.5:1.5);txt(g,{series:'Series',shunt:'Shunt',comp:'Compound'}[k],Xp(1)-4,Y(CUR[m][k](1))+(k==='comp'?11:-9),sel?T.accent:T.muted,null,'right')}
+  if(m==='mot'&&t==='comp')plot(x=>1+.12*x,T.accent,2,[6,4]);
+  const y=CUR[m][t](L);line(g,[[Xp(L),tp],[Xp(L),tp+ph]],T.line,1,[2,3]);g.fillStyle=T.accent;g.strokeStyle=T.panel;g.lineWidth=2;g.beginPath();g.arc(Xp(L),Y(y),7,0,TAU);g.fill();g.stroke();
+  txt(g,(y>=2.2?'races':Math.round(y*100)+' %'),Xp(L)+(L>.8?-12:12),Y(y)-14,T.ink,MID,L>.8?'right':'left');$('#fLO').textContent=Math.round(L*100)+' %'}
+seg($('#sFM'),v=>{FS.m=v;sch()});seg($('#sFT'),v=>{FS.t=v;sch()});$('#fL').addEventListener('input',e=>FS.L=e.target.value/100);sch();
+
+/* ================= 6. armature reaction ================= */
+const AR={m:'gen',L:.7,ip:false,th:0};const arc=$('#ar');
+function drawAr(){const {g,w,h}=fit(arc),T=theme(),cx=w/2,cy=h/2,R=Math.min(w,h)*.46,rr=R*.42,al=(AR.ip?0:AR.L*.42)*(AR.m==='gen'?1:-1);
+  g.clearRect(0,0,w,h);g.lineWidth=R*.08;g.strokeStyle=T.steel;g.beginPath();g.arc(cx,cy,R*.95,0,TAU);g.stroke();
+  g.fillStyle=T.bad;g.fillRect(cx-R*.9,cy-R*.26,R*.9-rr-8,R*.52);g.fillStyle=T.accent;g.fillRect(cx+rr+8,cy-R*.26,R*.9-rr-8,R*.52);
+  txt(g,'N',cx-R*.62,cy,T.panel,BIG);txt(g,'S',cx+R*.62,cy,T.panel,BIG);
+  if(AR.ip){const gen=AR.m==='gen';for(const [sy,isS] of[[-1,gen],[1,!gen]]){g.fillStyle=isS?T.accent:T.bad;g.fillRect(cx-R*.09,sy>0?cy+rr+16:cy-R*.9,R*.18,R*.9-rr-16);txt(g,isS?'s':'n',cx,cy+sy*R*.7,T.panel,MID)}}
+  g.fillStyle=T.panel;g.strokeStyle=T.ink;g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,rr,0,TAU);g.fill();g.stroke();
+  g.save();g.translate(cx,cy);g.rotate(AR.th);for(let i=0;i<10;i++){const a=i*TAU/10;line(g,[[Math.cos(a)*rr*.5,Math.sin(a)*rr*.5],[Math.cos(a)*rr*.9,Math.sin(a)*rr*.9]],T.steelD,1.5)}g.restore();
+  line(g,[[cx,cy-R*1.02],[cx,cy+R*1.02]],T.muted,1.5,[6,5]);
+  g.save();g.translate(cx,cy);g.rotate(al);line(g,[[0,-R*.86],[0,R*.86]],T.hl,3.5);g.restore();
+  brush(g,T,cx,cy-rr-9,R*.1,14);brush(g,T,cx,cy+rr+9,R*.1,14);
+  const spark=Math.abs(al)>.07;if(spark)for(const sy of[-1,1])for(let i=0;i<6;i++){const a=Math.random()*TAU,d=6+Math.random()*10;line(g,[[cx,cy+sy*(rr+2)],[cx+Math.cos(a)*d,cy+sy*(rr+2)+Math.sin(a)*d]],T.bad,1.5)}
+  g.strokeStyle=T.ink;g.lineWidth=2;g.beginPath();g.arc(cx,cy,rr*.3,-2.4,-.6);g.stroke();arrow(g,cx+Math.cos(-.75)*rr*.3,cy+Math.sin(-.75)*rr*.3,cx+Math.cos(-.5)*rr*.3,cy+Math.sin(-.5)*rr*.3,T.ink,2);
+  $('#rLO').textContent=Math.round(AR.L*100)+' %';const ch=$('#rChip');ch.className='chip '+(spark?'bad':'ok');ch.textContent=spark?'Brushes sparking':'Clean commutation';
+  $('#rEx').textContent=AR.ip?'Interpoles are in series with the armature, so their strength rises with the load and they hold the neutral plane (yellow) on the brushes at every load. '+(AR.m==='gen'?'In a generator each interpole has the polarity of the next main pole in the direction of rotation.':'In a motor each interpole has the polarity of the main pole behind it.'):(AR.m==='gen'?'Generator: as load rises the neutral plane (yellow) moves forward, in the direction of rotation, away from the brushes on the dashed no-load plane.':'Motor: the neutral plane (yellow) moves backward, against the direction of rotation, away from the brushes.')}
+seg($('#sRM'),v=>AR.m=v);$('#rL').addEventListener('input',e=>AR.L=e.target.value/100);
+$('#rIP').onclick=()=>{AR.ip=!AR.ip;$('#rIP').setAttribute('aria-pressed',AR.ip?'true':'false');$('#rIP').textContent=AR.ip?'Remove interpoles':'Fit interpoles'};
+
+/* ================= 7. alternator ================= */
+const AL={ph:3,P:6,N:8000,yd:'y',V:115,I:50,nd:0,t:0};const phc=$('#ph');
+function drawPh(){const {g,w,h}=fit(phc),T=theme(),mid=h/2,col=[T.pa,T.pb,T.pc],sh=AL.ph===2?[0,Math.PI/2]:AL.ph===3?[0,TAU/3,2*TAU/3]:[0];
+  g.clearRect(0,0,w,h);line(g,[[8,mid],[w-8,mid]],T.line,1);
+  sh.forEach((s,k)=>{g.strokeStyle=col[k];g.lineWidth=2.5;g.beginPath();for(let i=0;i<=200;i++){const x=8+i/200*(w-16),y=mid-Math.sin(i/200*2*TAU-s)*h*.38;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();txt(g,'ABC'[k],8+((.25*TAU+s)/(2*TAU))*(w-16),mid-h*.38-9,col[k],MID)});
+  const cxp=8+((AL.t%1))*(w-16);line(g,[[cxp,6],[cxp,h-6]],T.muted,1,[3,3]);
+  $('#phT').textContent={1:'One winding. The power delivered pulsates, which many loads cannot accept.',2:'Two windings set so their voltages are 90° apart. When one is at maximum the other is at zero.',3:'Three windings 120° apart. Standard on aircraft: steady power, less copper for the same output, and it makes a rotating field for motors.'}[AL.ph]}
+function freq(){const f=AL.P*AL.N/120;$('#fNO').textContent=AL.N.toLocaleString('en-IN')+' rpm';$('#fHz').textContent=f.toFixed(0)+' Hz';
+  $('#fSt').innerHTML=Math.abs(f-400)<=7?'<span class="chip ok">Aircraft 400 Hz</span>':Math.abs(f-60)<1||Math.abs(f-50)<1?'<span class="chip n">Ground supply</span>':'<span class="chip mid">Off frequency</span>';$('#f400').textContent=(48000/AL.P).toLocaleString('en-IN')+' rpm'}
+function yd(){const y=AL.yd==='y',VL=y?AL.V*1.732:AL.V,IL=y?AL.I:AL.I*1.732;$('#yVO').textContent=AL.V+' V';$('#yIO').textContent=AL.I+' A';
+  $('#yLV').textContent=VL.toFixed(0)+' V';$('#yLI').textContent=IL.toFixed(1)+' A';$('#yP').textContent=(3*AL.V*AL.I/1000).toFixed(2)+' kW';
+  const c=(a,b,d,e)=>'<path class="cu" d="M'+a+' '+b+'L'+d+' '+e+'"/>';
+  $('#yd').innerHTML='<svg viewBox="0 0 440 190" role="img" aria-label="'+(y?'Star':'Delta')+' connection">'+(y?c(150,95,150,30)+c(150,95,94,150)+c(150,95,206,150)+'<circle cx="150" cy="95" r="5" fill="var(--ink)"/><path class="w" d="M150 30H330M206 150H330M94 150V172H330M150 95H330" stroke-dasharray="0"/><text x="336" y="34">Line A</text><text x="336" y="99">Neutral</text><text x="336" y="154">Line B</text><text x="336" y="176">Line C</text><text x="60" y="80">phase</text><text x="60" y="95">winding</text>':c(150,30,90,150)+c(90,150,210,150)+c(210,150,150,30)+'<path class="w" d="M150 30H330M210 150H330M90 150V172H330"/><text x="336" y="34">Line A</text><text x="336" y="154">Line B</text><text x="336" y="176">Line C</text><text x="20" y="95">no neutral</text>')+'</svg>';
+  $('#yEx').textContent=y?'Star: one end of each phase joined at the neutral. Line voltage = 1.73 × phase voltage. Line current = phase current. With 115 V phases this gives the aircraft 115/200 V four-wire system: 115 V line to neutral and a nominal 200 V line to line (115 × 1.73 = 199 V).':'Delta: the phases joined end to end in a ring. Line voltage = phase voltage. Line current = 1.73 × phase current. No neutral point.'}
+const ND=[['PMG rotor','permanent magnets',10,164,'r','Permanent magnets on the shaft. They need no supply, so the machine builds up voltage by itself as soon as it turns. No field flashing is needed.'],
+ ['PMG stator','AC out',10,34,'s','A fixed winding. The turning magnets induce AC in it across the air gap. This is the pilot exciter output, sent to the voltage regulator.'],
+ ['Voltage regulator','rectify + control',160,34,'s','Rectifies the pilot exciter AC and decides how much DC to send to the exciter field. This is where output voltage is controlled.'],
+ ['Exciter field','DC in, fixed',310,34,'s','A fixed field winding on the stator. Stronger DC here means more exciter output and so a stronger main field.'],
+ ['Exciter armature','3-phase AC',310,164,'r','A three-phase winding on the shaft, turning inside the exciter field. AC is induced in it across the air gap.'],
+ ['Rotating rectifier','diodes in the shaft',460,164,'r','A three-phase full-wave bridge of silicon diodes mounted in the rotor shaft. It turns the exciter AC into DC without any brush or commutator.'],
+ ['Main field','DC, on the rotor',610,164,'r','The main rotating electromagnet. It receives DC from the rotating rectifier through wires that turn with it.'],
+ ['Main stator','115/200 V 400 Hz',610,34,'s','The fixed three-phase output winding, star connected with the neutral grounded. The rotating main field induces the output here and it leaves through fixed terminals.']];
+function chain(){let s='<svg viewBox="0 0 752 250" role="img" aria-label="Brushless alternator excitation chain"><defs><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="cb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--flux)"/></marker></defs>';
+  s+='<text x="14" y="20" class="cap">STATOR · fixed</text><text x="14" y="240" class="cap">ROTOR SHAFT · turning</text><path d="M4 125H748" stroke="var(--muted)" stroke-dasharray="3 5"/><text x="366" y="121" text-anchor="middle" class="cap" dx="76">air gap</text>';
+  s+='<path class="gap" marker-end="url(#cb)" d="M76 164V88"/><path class="wire" marker-end="url(#ca)" d="M142 60H160"/><path class="wire" marker-end="url(#ca)" d="M292 60H310"/><path class="gap" marker-end="url(#cb)" d="M376 86V162"/><path class="wire" marker-end="url(#ca)" d="M442 190H460"/><path class="wire" marker-end="url(#ca)" d="M592 190H610"/><path class="gap" marker-end="url(#cb)" d="M676 164V88"/><path class="wire" marker-end="url(#ca)" d="M676 34V8"/><text x="664" y="18" class="cap" text-anchor="end">output to the bus</text>';
+  ND.forEach((n,i)=>{s+='<g class="nd'+(i===AL.nd?' sel':'')+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+n[0]+'"><rect x="'+n[2]+'" y="'+n[3]+'" width="132" height="52" rx="5"/><text x="'+(n[2]+66)+'" y="'+(n[3]+23)+'" style="font-weight:600">'+n[0]+'</text><text class="cap" x="'+(n[2]+66)+'" y="'+(n[3]+40)+'">'+n[1]+'</text></g>'});
+  $('#chain').innerHTML=s+'</svg>';$('#chEx').textContent=(AL.nd+1)+' of 8 · '+ND[AL.nd][5]+(AL.nd===7?' Energy crossed the air gap three times by magnetism and never through a brush.':'')}
+const pickNd=e=>{const t=e.target.closest('.nd');if(t){AL.nd=+t.dataset.i;chain()}};
+$('#chain').addEventListener('click',pickNd);$('#chain').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickNd(e)}});
+seg($('#sPh'),v=>AL.ph=+v);seg($('#sFP'),v=>{AL.P=+v;freq()});$('#fN').addEventListener('input',e=>{AL.N=+e.target.value;freq()});
+seg($('#sYD'),v=>{AL.yd=v;yd()});$('#yV').addEventListener('input',e=>{AL.V=+e.target.value;yd()});$('#yI').addEventListener('input',e=>{AL.I=+e.target.value;yd()});
+freq();yd();chain();
+
+/* ================= 8. AC motor speed ================= */
+const AM={f:400,P:4,s:3};
+function acm(){const Ns=120*AM.f/AM.P,Nr=Ns*(1-AM.s/100);$('#mSO').textContent=AM.s.toFixed(1)+' %';$('#mNs').textContent=Ns.toLocaleString('en-IN')+' rpm';$('#mNr').textContent=Math.round(Nr).toLocaleString('en-IN')+' rpm';$('#mFr').textContent=(AM.s/100*AM.f).toFixed(1)+' Hz';
+  $('#mEx').textContent=AM.s===0?'Zero slip cannot last under load. With no relative motion the field does not cut the rotor bars, so there is no rotor current and no torque, and the rotor slows down.':'The field overtakes the rotor bars at '+Math.round(Ns-Nr).toLocaleString('en-IN')+' rpm. That relative speed is what induces the rotor current. Slip = (field speed − rotor speed) ÷ field speed.'}
+seg($('#sMF'),v=>{AM.f=+v;acm()});seg($('#sMP'),v=>{AM.P=+v;acm()});$('#mS').addEventListener('input',e=>{AM.s=+e.target.value;acm()});acm();
+
+/* ================= 10. quizzes ================= */
+quiz($('#q1'),[
+ {q:'In a DC generator, how does current get from the turning armature to the load?',o:['Through slip rings','Through the commutator and brushes','Straight from the field coils','By induction across the air gap'],a:1,why:'The commutator and brushes are the only link to the armature. The commutator also changes the coil\'s AC into DC.'},
+ {q:'How does the supply reach the armature of a DC motor?',o:['Through the brushes and commutator','Through slip rings','Through the field winding only','It does not need a supply'],a:0,why:'Supply goes brush, commutator segment, armature coil, opposite segment, other brush.'},
+ {q:'In a revolving-armature AC generator the output is taken through:',o:['A commutator','Slip rings and brushes','Fixed stator terminals','A rotating rectifier'],a:1,why:'One slip ring per coil end passes the AC out unchanged.'},
+ {q:'In an aircraft revolving-field alternator, where is the load current taken from?',o:['The slip rings','The commutator','The fixed stator winding','The exciter armature'],a:2,why:'The output winding does not move, so the load is connected through fixed terminals with no sliding contact.'},
+ {q:'In that same alternator, what do the slip rings carry?',o:['The three-phase output','DC into the rotor field','Nothing, they are spare','AC to the voltage regulator'],a:1,why:'Only the small DC excitation for the rotating field crosses the slip rings.'},
+ {q:'How does current reach the rotor bars of a squirrel-cage induction motor?',o:['Through brushes','Through slip rings','By induction from the rotating stator field','From the battery'],a:2,why:'There is no connection to the rotor. The rotating field induces the rotor current, as in a transformer.'},
+ {q:'In a brushless alternator, how does DC reach the main rotating field?',o:['Through carbon brushes','From an exciter armature and rectifier turning on the same shaft','Through a commutator','From the aircraft battery through slip rings'],a:1,why:'The exciter armature and the diode bridge rotate with the main field, so the DC never has to cross a sliding contact.'}
+]);
+quiz($('#q2'),[
+ {q:'The voltage induced in the armature coils of a DC generator is:',o:['Steady DC','Pulsating DC','AC','Zero'],a:2,why:'Each coil side passes a north then a south pole, so its EMF alternates. The commutator makes the output DC.'},
+ {q:'Ripple in the output of a DC generator is reduced by:',o:['Using more armature coils and commutator segments','Using fewer brushes','Reducing the field current','Raising the speed'],a:0,why:'With more coils, one is always near its maximum, so the dips between peaks fill in.'},
+ {q:'A lap-wound armature is used where the generator must give:',o:['High voltage','High current','High frequency','Low ripple only'],a:1,why:'Lap winding gives several parallel paths, so it suits high current and needs several brushes. Wave winding suits high voltage.'},
+ {q:'A series-wound generator is not used on aircraft because:',o:['It is too heavy','Its voltage regulation is very poor','It cannot be driven by an engine','It produces AC'],a:1,why:'Its field current is the load current, so the output voltage rises and falls with the load.'},
+ {q:'A DC motor draws a very high current at the instant of starting because:',o:['The field is weak','There is no back EMF until the armature turns','The brushes are cold','The supply voltage rises'],a:1,why:'At standstill only the small armature resistance limits the current. Back EMF builds as speed rises.'},
+ {q:'The two supply leads of a series DC motor are interchanged. The direction of rotation:',o:['Reverses','Stays the same','Depends on the load','Becomes unstable'],a:1,why:'Both the field and the armature current reverse, so the torque keeps the same direction. Reverse one of them only.'},
+ {q:'A series motor that loses its load will:',o:['Stop','Run at constant speed','Overspeed and may fly apart','Reverse'],a:2,why:'Light load means small current, weak field and a very high speed.'},
+ {q:'Armature reaction is corrected by:',o:['Interpoles and compensating windings','Laminating the armature','Using carbon brushes','A larger commutator'],a:0,why:'Both are in series with the armature and oppose its flux, so the correction follows the load.'},
+ {q:'A six-pole alternator turns at 8,000 rpm. Its frequency is:',o:['200 Hz','400 Hz','533 Hz','800 Hz'],a:1,why:'f = poles × rpm ÷ 120 = 6 × 8,000 ÷ 120 = 400 Hz.'},
+ {q:'In a star-connected alternator the line voltage is:',o:['Equal to the phase voltage','1.73 times the phase voltage','Three times the phase voltage','Half the phase voltage'],a:1,why:'Two phases are in series between any two lines, 120° apart, giving 1.73 × phase voltage: 115 V becomes 200 V.'},
+ {q:'An induction motor has a synchronous speed of 1,800 rpm and runs at 1,750 rpm. Its slip is:',o:['0.28 %','2.78 %','5 %','50 %'],a:1,why:'Slip = (1,800 − 1,750) ÷ 1,800 = 50 ÷ 1,800 = 2.78 %.'},
+ {q:'A three-phase motor is switched on with one supply lead disconnected. It will:',o:['Start and run at one-third power','Refuse to turn and growl','Run in reverse','Run at double speed'],a:1,why:'It will keep running at about one-third power if the lead opens while running, but it cannot start on two leads.'},
+ {q:'The rotor of a large synchronous motor is supplied with:',o:['Three-phase AC','DC through slip rings','Nothing','AC through a commutator'],a:1,why:'The DC makes the rotor an electromagnet that locks onto the rotating stator field.'},
+ {q:'Which single-phase motor cannot be reversed?',o:['Capacitor start','Split phase','Shaded pole','Universal'],a:2,why:'Its direction is fixed by where the copper shading rings sit on the poles.'},
+ {q:'Aircraft generator and motor brushes are made of:',o:['Copper','High-grade carbon','Mica','Soft iron'],a:1,why:'Carbon is soft enough not to wear the commutator and conducts well enough when the brush is large.'}
+]);
+
+/* ================= main loop ================= */
+loop(dt=>{stepX(dt);drawX();infoX();drawCg();AR.th+=dt*1.2;drawAr();AL.t+=dt*.12;drawPh()});
+</script>
+</body></html>

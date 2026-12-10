@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 3.18: AC Motors | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 3.18: AC Motors</h1>
+  <p>DGCA AME Module 3 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m3-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=3" style="color:#fff">Module 3</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 39 old DGCA questions on AC Motors, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "3.18-1", "name": "Induction motors & slip", "car": "CAR 66-3.18", "qs": [{"q": "A simple basic induction motor has", "o": ["poor starting torque, good running torque", "good starting torque, poor running torque", "poor starting torque, poor running torque"], "a": 0, "l": "L1", "e": "A simple induction motor has poor starting torque (a single-phase one has none), but runs well once up to speed."}, {"q": "In an induction motor", "o": ["the armature and field coils are connected in series", "a DC –energised rotor follows a rotating magnetic field", "a rotor with no connections follows a rotating magnetic field"], "a": 2, "l": "L1", "e": "The rotor has no external connections; its currents are induced by the rotating stator field, which it follows."}, {"q": "In shaded pole induction motor if the supply current is reversed the motor will", "o": ["change direction", "maintain direction", "stop"], "a": 1, "l": "L1", "e": "Reversing the supply reverses the flux in both the shaded and unshaded parts, so the sweep is unchanged and the motor keeps its direction."}, {"q": "The slip speed of an induction motor is", "o": ["stator speed - rotor speed", "stator speed + rotor speed", "stator speed rotor speed"], "a": 0, "l": "L1", "e": "Slip speed is the synchronous (stator field) speed minus the rotor speed."}, {"q": "The speed of a single phase induction motor is dependant on", "o": ["the strength of the field", "the number of pairs of poles", "the strength of the armature current"], "a": 1, "l": "L1", "e": "Induction motor speed is set by the supply frequency and the number of pole pairs (synchronous speed = 120f/P, less a little slip)."}, {"q": "Slip is maximum during", "o": ["start up", "normal running", "shut down"], "a": 0, "l": "L1", "e": "At start-up the rotor is stationary, so slip = (Ns − 0)/Ns = 100%, which is the maximum."}]}, {"id": "3.18-2", "name": "Synchronous motors", "car": "CAR 66-3.18", "qs": [{"q": "in a synchronous motor, when the motor is running the slip is", "o": ["100%", "5%", "0%"], "a": 2, "l": "L1", "e": "A synchronous motor runs exactly at synchronous speed, so its slip is zero."}, {"q": "Slip on a synchronous motor on start is", "o": ["0%", "50%", "100%"], "a": 2, "l": "L1", "e": "At the instant of starting the rotor is stationary, so slip = (Ns - 0)/Ns = 100%."}, {"q": "The principal characteristic of a synchronous motor is", "o": ["it rotates at a speed that is synchronised with the applied ac current", "it must have a synchronised 3 phase supply to operate", "it rotates at a speed that is synchronised with the applied dc current"], "a": 0, "l": "L1", "e": "A synchronous motor rotates exactly in step with the frequency of the AC supply."}, {"q": "The speed of a synchronous motor is determined by the", "o": ["applied load and field strength", "induced emf reaction with the core windings", "number of field poles and supply frequency"], "a": 2, "l": "L1", "e": "Ns = 120f/P, so synchronous speed is set by the number of field poles and the supply frequency."}]}, {"id": "3.18-3", "name": "Single-phase motors (shaded pole, capacitor start)", "car": "CAR 66-3.18", "qs": [{"q": "A shaded pole motor used in many light load application is a", "o": ["universal motor that can operate on dc and ac", "two phase induction motor", "single phase induction motor"], "a": 2, "l": "L1", "e": "A shaded-pole motor has a single winding on a single-phase supply and works on induction, so it is a single-phase induction motor."}, {"q": "A shaded pole motor has shaded poles to", "o": ["increase efficiency", "create a rotating field", "reduce interference"], "a": 1, "l": "L1", "e": "The shading rings delay the flux in part of each pole, producing a weak rotating (sweeping) field that starts the motor."}, {"q": "A capacitor in a single phase motor is to", "o": ["provide a phase shift", "prevent sparking at the switch", "provide smoothing"], "a": 0, "l": "L1", "e": "The capacitor puts the start-winding current out of phase with the main winding, creating the rotating field needed to start."}, {"q": "The main disadvantage of a split-phase motor is", "o": ["very low starting current therefore small torque", "the motor cannot be made to reverse direction", "exceptionally high starting current"], "a": 0, "l": "L1", "e": "The split-phase motor's windings give only a small phase shift, so its starting torque is low, which is its main disadvantage."}]}, {"id": "3.18-4", "name": "Two & three-phase motors, rotating field", "car": "CAR 66-3.18", "qs": [{"q": "The phases in supply to a 2 phase motor are electrically", "o": ["90 degrees apart from each other", "180 degrees apart from each other", "120 degrees apart from each other"], "a": 0, "l": "L1", "e": "The two phases supplying a two-phase motor are 90° apart."}, {"q": "In a 3 phase motor, if 1 phase is lost, the motor", "o": ["remains at the same speed", "runs at 1 third speed", "runs at 2 thirds speed"], "a": 0, "l": "L1", "e": "If one phase is lost while running, a three-phase motor keeps running at about the same speed (single-phasing), though it draws more current and overheats. It cannot restart."}, {"q": "Disconnecting one of the phases from a 3-phase motor will cause the motor to", "o": ["stop", "run a 2/3 speed", "run at the same speed"], "a": 2, "l": "L1", "e": "A running three-phase motor keeps running at about the same speed on two phases (single-phasing), but will overheat and cannot start again."}, {"q": "If a connection to an AC motor is disconnected, the motor will", "o": ["slow down and stop", "continue to run", "stop"], "a": 1, "l": "L1", "e": "A running three-phase motor that loses one connection continues to run on the remaining phases, though it overheats."}, {"q": "The speed of an AC motor can be affected by the", "o": ["field current", "pairs of poles", "armature current"], "a": 1, "l": "L1", "e": "AC motor speed depends on the supply frequency and the number of pole pairs."}, {"q": "The speed of an ac motor can be affected by varying the", "o": ["field current", "armature current", "number of pairs of poles"], "a": 2, "l": "L1", "e": "Ns = 120f/P, so changing the number of pole pairs changes the motor speed."}, {"q": "Which of the following applications would require a \"continuously rated\" motor?", "o": ["Flap drive actuator", "Fuel pump motor", "Cargo door actuator"], "a": 1, "l": "L1", "e": "A fuel pump runs continuously, so it needs a continuously rated motor. Flap and cargo door actuators only run for short periods (intermittent rating)."}, {"q": "A 2Ф induction motor control phase", "o": ["provides a constant magnitude value of signal", "is phase conscious in its operation", "is always anti-phase to the reference phase"], "a": 1, "l": "L2", "e": "Whether the control phase is in phase or anti-phase (180°) sets the direction of rotation, so the motor is phase conscious."}, {"q": "A 3 phase induction motor can be reversed by", "o": ["isolating one phase", "reversing the rotor connections", "changing over any two phases"], "a": 2, "l": "L1", "e": "Swapping any two of the three supply phases reverses the direction of the rotating field, reversing the motor."}, {"q": "A 3 phase induction motor can be reversed by", "o": ["changing any 2 phases", "reversing the supply", "changing all three phases"], "a": 0, "l": "L1", "e": "Swapping any two phases reverses the rotating field and the motor."}, {"q": "A three phase induction motor obtains its magnetic field by a", "o": ["rotating DC electromagnet", "three phase supply to the stator", "capacitor in series with one winding"], "a": 1, "l": "L1", "e": "Three windings fed with 3-phase currents 120° apart produce a rotating magnetic field in the stator."}, {"q": "A two phase induction motor reference phase", "o": ["provides a constant magnitude value of signal", "is phase conscious in its operation", "is always anti-phase to the reference phase"], "a": 0, "l": "L1", "e": "In a two-phase servo motor the reference phase is fed with a constant-amplitude, fixed-phase supply."}, {"q": "An ac motor which rotates at the same speed as supply frequency is called", "o": ["a universal machine", "an induction motor", "synchronous motor"], "a": 2, "l": "L1", "e": "A synchronous motor runs at a speed locked to the supply frequency."}, {"q": "An AC motor which rotates at the same speed as the supply frequency is called", "o": ["a universal motor", "an induction motor", "a synchronous motor"], "a": 2, "l": "L1", "e": "A synchronous motor runs at a speed locked to the supply frequency."}, {"q": "In a 2 phase induction motor, the control winding is fed with a", "o": ["fixed value ac supply", "variable value ac supply", "variable value amplitude supply only"], "a": 1, "l": "L2", "e": "The control winding is fed by an amplifier with AC of variable amplitude (and phase), which controls the speed and direction."}, {"q": "To change the direction of a 3-phase induction motor you would", "o": ["swap two of the stator connections", "swap all of the input connections", "remove one of the input connections"], "a": 0, "l": "L1", "e": "Swapping any two stator supply connections reverses the rotating field and so the motor."}, {"q": "On a linear actuator, the field cutoff coil will be energized when", "o": ["the actuator is running", "the actuator is not running", "only as the actuator commences movement"], "a": 0, "l": "L1", "e": "In a split-field actuator the field cut-off (brake) coil is energised while the actuator is running, releasing the brake. It de-energises to apply the brake when power is removed."}, {"q": "The purpose of end travel microswitch in a linear actuator is to", "o": ["remain closed and opens at end travel only", "remain open and closes at end travel only", "remain open during normal operation and only close if the actuator overruns its stops"], "a": 0, "l": "L1", "e": "End-of-travel microswitches stay closed during normal travel and open at the end of travel to cut power to the motor."}, {"q": "A capacitor in a single phase AC motor is to", "o": ["prevent spikes", "block DC", "provide a phase shift"], "a": 2, "l": "L1", "e": "The capacitor shifts the phase of the start-winding current to create a rotating field."}, {"q": "The speed of a 3-phase AC motor can be affected by", "o": ["field current", "pairs of poles", "armature current"], "a": 1, "l": "L1", "e": "AC motor speed depends on the supply frequency and the number of pole pairs."}, {"q": "A three phase AC motor is running at speed on constant load and if one phase goes open circuit, the motor will run at", "o": ["⅓ speed", "⅔ speed", "same speed"], "a": 2, "l": "L1", "e": "With one phase open the motor runs single-phased at nearly the same speed, drawing more current, but it would not start from rest."}, {"q": "A three phase ac motor is running at speed on constant load and if one phase goes open circuit, the motor will run at", "o": ["13 speed", "23 speed", "same speed"], "a": 2, "l": "L1", "e": "With one phase open the motor runs single-phased at nearly the same speed, drawing more current, but it would not start from rest."}, {"q": "A synchronous ac motor is most useful for applications requiring", "o": ["constant speed such as ventilation fans", "varying loads such as fuel booster pumps", "intermittent loads such as control surface or door operations"], "a": 0, "l": "L1", "e": "A synchronous motor runs at constant speed whatever the load (up to pull-out), which suits constant-speed drives such as fans."}, {"q": "A three-phase motor has the windings", "o": ["120° apart", "90° apart", "180°apart"], "a": 0, "l": "L1", "e": "The three windings of a three-phase motor are spaced 120° apart."}, {"q": "A two phase motor has", "o": ["four poles at 90º", "three pairs of poles at 120º", "two poles at 180º"], "a": 0, "l": "L1", "e": "A two-phase motor has two windings, each forming a pair of poles, placed 90° apart, giving four poles at 90°."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m3-18";
+const QUIZ_TITLE = "DGCA Questions 3.18: AC Motors";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m3_18_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m3_18_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

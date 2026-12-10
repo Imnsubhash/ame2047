@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 6.1: Aircraft Materials: Ferrous | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 6.1: Aircraft Materials: Ferrous</h1>
+  <p>DGCA AME Module 6 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m6-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=6" style="color:#fff">Module 6</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 124 old DGCA questions on Aircraft Materials: Ferrous, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "6.1-1", "name": "Material testing: hardness, tensile, impact, fatigue", "car": "CAR 66-6.1", "qs": [{"q": "Tempering steel gives", "o": ["greater hardness", "greater brittleness", "relief of internal stress after hardening"], "a": 2, "l": "L1", "e": "Tempering reheats hardened steel to relieve internal stress and reduce brittleness, at some loss of hardness."}, {"q": "The addition of chromium to steel will produce", "o": ["toughness", "ductility", "hardness"], "a": 2, "l": "L1", "e": "Chromium raises the hardness and hardenability of steel and, in larger amounts, its corrosion resistance."}, {"q": "Brinell hardness testing measures", "o": ["depth", "diameter", "area"], "a": 1, "l": "L1", "e": "In the Brinell test the diameter of the ball impression is measured to find the hardness number."}, {"q": "Impact resistance measures the", "o": ["material toughness", "material hardness", "material ductility"], "a": 0, "l": "L1", "e": "Impact tests (Izod, Charpy) measure toughness, the energy a material absorbs before breaking."}, {"q": "The fatigue limit of steel is about", "o": ["0.2x ultimate tensile strenght", "0.5x ultimate tensile strength", "0.9x ultimate tensile strength", "simontaneously equal to U.T.S."], "a": 1, "l": "L1", "e": "For steel the fatigue (endurance) limit is roughly 0.5 times the ultimate tensile strength."}, {"q": "The drop of beam method is used to determine", "o": ["hardness", "yield point", "shear"], "a": 1, "l": "L1", "e": "In a tensile test the drop of the testing machine beam marks the yield point."}, {"q": "Which element in steel increases hardness and tensile strength without decreasing ductility?", "o": ["nickel chromium", "nickel", "chrome molybdenum", "chrome vanadium"], "a": 1, "l": "L1", "e": "Nickel increases hardness and tensile strength of steel without reducing its ductility."}, {"q": "The fatigue limit of steel is about", "o": ["0.2 x UTS", "0.5 x UTS", "0.9 x UTS", "Equal to UTS"], "a": 1, "l": "L1", "e": "The fatigue limit of steel is roughly 0.5 times its ultimate tensile strength."}, {"q": "The Charpy and Izod tests are used for", "o": ["Hardness", "Impact", "Brittleness"], "a": 1, "l": "L1", "e": "Charpy and Izod tests are impact tests."}, {"q": "Mark the correct statement about Rockwell penetrators", "o": ["120° diamond point for hard metal and 1/16 inch steel ball for soft metal", "120° diamond point for soft metal", "1/16 inch steel ball for hard metal and 120° diamond for soft metal", "1/16 inch steel ball for all metals"], "a": 0, "l": "L1", "e": "Rockwell uses a 120° diamond cone (brale) for hard metals and a 1/16 inch steel ball for soft metals."}, {"q": "Adding nickel to steel increases its", "o": ["hardness", "tensile strength", "both hardness and tensile strength", "ductility only"], "a": 2, "l": "L1", "e": "Nickel adds both hardness and tensile strength to steel without reducing ductility."}, {"q": "The ability of a material to resist abrasion, penetration and cutting action is", "o": ["Strength", "Hardness", "Ductility"], "a": 1, "l": "L1", "e": "Hardness is the ability to resist abrasion, penetration, cutting and wear."}, {"q": "Izod and Charpy tests are", "o": ["impact tests", "bending tests", "hardness tests"], "a": 0, "l": "L1", "e": "Izod and Charpy tests are impact tests that measure toughness."}, {"q": "The divider method is used to find the", "o": ["Yield point", "Hardness", "Yield strength"], "a": 0, "l": "L1", "e": "The divider method marks the specimen and watches for sudden stretch, giving the yield point."}, {"q": "The drop of beam method gives the", "o": ["Hardness", "Yield point", "Yield strength"], "a": 1, "l": "L1", "e": "The drop of beam method in tensile testing gives the yield point."}, {"q": "The fatigue limit of steel is about", "o": ["0.2 uts", "0.5 uts", "0.9 uts"], "a": 1, "l": "L1", "e": "The fatigue limit of steel is roughly 0.5 x UTS."}, {"q": "The hardness of steel may be roughly determined by", "o": ["File test", "Spark test", "Compression test"], "a": 0, "l": "L1", "e": "The file test gives a quick indication of the hardness of steel."}, {"q": "The drop of the beam method determines the", "o": ["Brittleness", "Yield point", "Hardness"], "a": 1, "l": "L1", "e": "The drop of the beam in a tensile test marks the yield point."}, {"q": "Mark the correct statement about the Rockwell tester", "o": ["A 120° diamond cone is used for soft metal", "A 1/16 inch steel ball is used for hard material", "A 120° diamond cone is used for hard metal and a 1/16 inch ball for soft metal"], "a": 2, "l": "L1", "e": "Rockwell uses a 120° diamond cone for hard metals and a 1/16 inch steel ball for soft metals."}, {"q": "A hardness test made with a diamond penetrator in the form of a square-based pyramid is the", "o": ["Brinell", "Rockwell", "Vickers"], "a": 2, "l": "L1", "e": "The Vickers test uses a 136° square-based diamond pyramid."}, {"q": "A file test determines hardness by", "o": ["trying to cut into the material with the corner of a file", "trying to cut into it without the corner of a file", "both"], "a": 0, "l": "L1", "e": "A file test judges hardness by trying to cut into the material with the edge or corner of a file."}, {"q": "The rotating beam or rotating cantilever test is a", "o": ["Impact test", "Torsion test", "Fatigue test"], "a": 2, "l": "L1", "e": "The rotating beam (rotating cantilever) test is the common fatigue test."}, {"q": "Cast iron is", "o": ["heavy and brittle", "very malleable", "tough"], "a": 0, "l": "L1", "e": "Cast iron (about 2 to 4 % carbon) is heavy and brittle."}, {"q": "Normalising steels", "o": ["increases the hardness", "relieves the stresses", "increases toughness"], "a": 1, "l": "L1", "e": "Normalising (air cooling from above the critical range) refines grain and relieves internal stresses."}, {"q": "When metal is first heated slightly above its critical temperature and then cooled rapidly it is common that the metal will increase", "o": ["brittleness", "hardness", "both of the above"], "a": 2, "l": "L1", "e": "Heating steel above its critical temperature and quenching increases both hardness and brittleness."}, {"q": "If a steel component is operated below the fatigue limit the fatigue life is", "o": ["finite", "infinite", "depend on its proof stress"], "a": 1, "l": "L1", "e": "Below the fatigue (endurance) limit a steel part can in theory withstand an infinite number of cycles."}, {"q": "Malleable material are", "o": ["easy to forge", "highly ductile", "easy to cast"], "a": 0, "l": "L1", "e": "A malleable metal can be hammered, rolled or forged into shape without cracking."}, {"q": "Which method is used to check the hardness of steel?", "o": ["Spark test", "Izod", "Bending", "None of these"], "a": 3, "l": "L1", "e": "Spark test identifies steels, Izod tests impact and bending tests ductility; hardness is found with Brinell, Rockwell or Vickers testers."}, {"q": "The fatigue test is done by", "o": ["Izod and Charpy tests", "Rotating beam and cantilever tests", "None of the above"], "a": 1, "l": "L1", "e": "Fatigue strength is found with rotating beam or rotating cantilever machines."}, {"q": "Izod and Charpy tests determine", "o": ["Fatigue strength", "Impact strength", "Hardness"], "a": 1, "l": "L1", "e": "Izod and Charpy are notched bar impact tests."}, {"q": "The rotating beam or rotating cantilever test is used to find", "o": ["Hardness", "Impact strength", "Fatigue strength"], "a": 2, "l": "L1", "e": "These machines apply reversed bending to find fatigue limit."}, {"q": "Which hardness tester is used on non-ferrous material?", "o": ["Rockwell", "Brinell", "Barcol tester"], "a": 2, "l": "L1", "e": "The Barcol tester is a portable tester for aluminium alloys and other soft materials."}, {"q": "Which of these is a hardness testing method?", "o": ["Izod", "Rotating beam", "Vickers", "None of the above"], "a": 2, "l": "L1", "e": "Vickers is a hardness test; Izod is impact and rotating beam is fatigue."}, {"q": "The diameter of the ball penetrator used in Rockwell testing (B scale) is", "o": ["1/16 inch", "1/8 inch", "1/32 inch"], "a": 0, "l": "L1", "e": "The Rockwell B scale uses a 1/16 inch steel ball."}, {"q": "The angle of the square-based pyramid used in the Vickers test is", "o": ["120 degrees", "145 degrees", "136 degrees"], "a": 2, "l": "L1", "e": "The Vickers diamond pyramid has a 136 degree included angle."}, {"q": "Annealing makes steel", "o": ["Soft and ductile, but does not relieve stress and strain", "Soft and ductile, relieving stress only", "Soft and ductile, relieving strain only", "Soft and ductile, relieving stress and strain"], "a": 3, "l": "L1", "e": "Annealing softens steel, increases ductility and removes internal stresses and strain hardening."}, {"q": "A common means of identifying the various ferrous metals is the", "o": ["electrochemical test", "spark test", "burning test"], "a": 1, "l": "L1", "e": "The spark test identifies ferrous metals by the spark pattern on a grinding wheel."}, {"q": "The hardening process of steel increases its", "o": ["Hardness", "Hardness and strength", "Hardness and strength, and makes it less ductile"], "a": 2, "l": "L1", "e": "Hardening raises hardness and strength but reduces ductility."}, {"q": "Mark the correct statement. (i) By heat treatment a metal can be made harder, stronger and more resistant to impact. (ii) Heat treatment can also make a metal softer and more ductile.", "o": ["Only (i) is correct", "Only (ii) is correct", "Both are correct"], "a": 2, "l": "L1", "e": "Heat treatment can harden and strengthen, or soften (anneal) a metal."}, {"q": "The method used to find the results of heat treatment, and the state of a metal before it, is called", "o": ["Heat treatment", "Case hardening", "Hardness testing"], "a": 2, "l": "L1", "e": "Hardness testing checks heat treatment results."}, {"q": "Mark the correct statement. (i) In the Brinell tester, a load of 3,000 kg is used for ferrous metals and held for at least 30 seconds. (ii) A load of 500 kg is used for non-ferrous metals and held for at least 10 seconds.", "o": ["Only (i) is correct", "Only (ii) is correct", "Both are correct", "Neither is correct"], "a": 3, "l": "L1", "e": "The times are reversed: 3,000 kg for ferrous metals for at least 10 seconds, and 500 kg for non-ferrous metals for at least 30 seconds."}, {"q": "In a Brinell test, a larger impression diameter on the test metal means the metal is", "o": ["Soft", "Hard", "Very hard"], "a": 0, "l": "L1", "e": "A larger impression means a softer metal and a lower Brinell number."}, {"q": "Mark the correct statement. (i) Rockwell hardness numbers are based on the difference in penetration depth between the major and minor loads. (ii) The greater this difference, the lower the number and the softer the material.", "o": ["Only (i) is correct", "Only (ii) is correct", "Both are correct"], "a": 2, "l": "L1", "e": "Both are true."}, {"q": "The penetrators used with the Rockwell tester are", "o": ["A diamond cone only", "A diamond cone and a hardened steel ball", "Diamond cone, steel ball and a 10 mm ball"], "a": 1, "l": "L1", "e": "Rockwell uses a diamond cone (C scale) or a 1/16 inch steel ball (B scale)."}, {"q": "The diameter of the impression in the Brinell test is measured with a", "o": ["Microscope", "Calibrated microscope", "Scale"], "a": 1, "l": "L1", "e": "A calibrated (Brinell) microscope measures the impression."}]}, {"id": "6.1-2", "name": "Heat treatment of steel", "car": "CAR 66-6.1", "qs": [{"q": "The purpose of case hardening is to", "o": ["produce a hard case over a tough core", "introduce carbon into the steel", "reduce the carbon in the steel"], "a": 0, "l": "L1", "e": "Case hardening gives a hard, wear-resistant outer case over a tough, ductile core."}, {"q": "At normal temperatures HC steel is harder because", "o": ["it has more austenite", "it has less austenite", "of the % of carbon in the granules"], "a": 2, "l": "L1", "e": "High carbon steel is harder mainly because of its higher carbon content."}, {"q": "Nitriding is", "o": ["case hardening", "anodising", "tempering"], "a": 0, "l": "L1", "e": "Nitriding is a case-hardening process that diffuses nitrogen into the surface of alloy steel."}, {"q": "Hammering and pressing metal to shape is called", "o": ["Nitriding", "Forging", "Cold rolling"], "a": 1, "l": "L1", "e": "Shaping metal by hammering or pressing is forging."}, {"q": "The strength of chrome vanadium steel can be increased by", "o": ["Cold rolling", "Heat treatment"], "a": 1, "l": "L1", "e": "Chrome vanadium steel is strengthened by heat treatment."}, {"q": "The critical point (range) of steel is about", "o": ["1,300 to 1,600 °F", "1,500 to 1,800 °F", "1,800 to 2,500 °F"], "a": 0, "l": "L1", "e": "The critical range of steel, where its structure changes to austenite, is about 1,300 to 1,600 °F."}, {"q": "The fusing temperatures of steel and aluminium are respectively about", "o": ["1,100 °F and 2,500 °F", "2,500 °F and 1,100 °F", "2,500 °F and 1,000 °F"], "a": 1, "l": "L1", "e": "Steel fuses at about 2,500 °F and aluminium at about 1,100 to 1,200 °F."}, {"q": "Forming metal by pressing and hammering is called", "o": ["Forging", "Die casting", "Extruding"], "a": 0, "l": "L1", "e": "Forging shapes metal by pressing or hammering."}, {"q": "Forming metal by pressing or hammering is known as", "o": ["Rolling", "Forging", "Extrusion"], "a": 1, "l": "L1", "e": "Forming metal by pressing or hammering is forging."}, {"q": "Which process gives a wear-resisting surface (case) over a strong, tough core?", "o": ["Annealing", "normalising", "Case hardening"], "a": 2, "l": "L1", "e": "Case hardening gives a wear-resisting surface over a strong, tough core."}, {"q": "The hardest structure of steel is", "o": ["Sorbite", "Pearlite", "Martensite"], "a": 2, "l": "L1", "e": "Martensite is the hardest structure produced in steel by quenching."}, {"q": "Steel is tempered", "o": ["after hardening", "before hardening", "to increase hardening"], "a": 0, "l": "L1", "e": "Steel is tempered after hardening to relieve stress and reduce brittleness."}, {"q": "Case hardening can be carried out on", "o": ["duralumin", "titanium", "any ferrous metal"], "a": 2, "l": "L1", "e": "Case hardening (carburising, nitriding and so on) is applied to ferrous metals, mainly low carbon and alloy steels."}, {"q": "The critical process of heat treatment is", "o": ["method of heating only", "temperature and method of heating only", "temperature, method of heating and cooling"], "a": 2, "l": "L1", "e": "Heat treatment depends on the temperature, the method (rate and time) of heating and the rate of cooling."}, {"q": "After a product has been manufactured and all heat treatment has been carried out the stress remaining if any is termed as", "o": ["working stress", "residual stress", "applied stress"], "a": 1, "l": "L1", "e": "Stress remaining in a finished part with no external load is residual stress."}, {"q": "Arrange quenching media from most severe (fastest) to least", "o": ["Brine, oil, water, air", "Water, brine, oil, air", "Brine, water, oil, air"], "a": 2, "l": "L1", "e": "Brine cools fastest, then water, then oil, then air."}, {"q": "Pressing and hammering come under", "o": ["Forging", "Swaging", "Rolling", "Extrusion"], "a": 0, "l": "L1", "e": "Forging shapes metal by hammering or pressing."}, {"q": "Removing material by planing, shaping, turning, milling or otherwise with machine tools is called", "o": ["Machining", "Forging", "Pressing"], "a": 0, "l": "L1", "e": "Machining removes material with machine tools."}, {"q": "Brine used as a quenching medium is usually made of a ___ solution of salt in water.", "o": ["5 to 20 percent", "10 to 20 percent", "5 to 10 percent"], "a": 2, "l": "L1", "e": "Brine is usually a 5 to 10 percent salt solution."}, {"q": "At elevated temperature, carbon is dissolved in the iron matrix in the form of a solid solution called", "o": ["Martensite", "Austenite", "Ferrite"], "a": 1, "l": "L1", "e": "Above the critical range, carbon dissolves in iron to form austenite."}, {"q": "As the carbon content increases, the ability of steel to be hardened increases, but this is limited to about", "o": ["0.75 percent", "0.95 percent", "0.85 percent"], "a": 2, "l": "L1", "e": "Hardenability increases with carbon only up to about 0.85 percent."}, {"q": "For most steels, the hardening treatment consists of heating the steel to a temperature just", "o": ["Above the critical point", "Above the upper critical point", "Above the lower critical point"], "a": 1, "l": "L1", "e": "Steel is heated just above the upper critical point and then quenched."}, {"q": "When hardening carbon steel, it must be cooled to below ___ in less than ___.", "o": ["1000 degrees F, 2 seconds", "1000 degrees F, 1 second", "100 degrees F, 1 second"], "a": 1, "l": "L1", "e": "Plain carbon steel must be cooled below about 1,000 degrees F in less than 1 second to harden fully."}, {"q": "Mark the correct statement. (i) Tempering never follows, always precedes, hardening. (ii) Tempering always follows, never precedes, hardening.", "o": ["Only (i) is correct", "Only (ii) is correct", "Both are correct"], "a": 1, "l": "L1", "e": "Tempering is done after hardening to relieve brittleness."}, {"q": "Tempering of steel is always done at a temperature", "o": ["Just above the upper critical point", "Just below the upper critical point", "Below the lower critical point"], "a": 2, "l": "L1", "e": "Tempering is done below the lower critical point."}, {"q": "Tempered steels used in aircraft work have an ultimate tensile strength of", "o": ["150,000 to 250,000 psi", "125,000 to 200,000 psi", "120,000 to 200,000 psi"], "a": 1, "l": "L1", "e": "Tempered aircraft steels have about 125,000 to 200,000 psi tensile strength."}, {"q": "Mark the correct statement. (i) The minimum soaking time at tempering temperature should be one hour. (ii) If the part is over 1 inch thick, the time is increased by one hour for each additional inch.", "o": ["Only (i) is correct", "Only (ii) is correct", "Both are correct"], "a": 2, "l": "L1", "e": "Both are the standard tempering soak rules."}, {"q": "In which heat treatment does steel have its lowest strength?", "o": ["Tempering", "Annealing", "Normalising"], "a": 1, "l": "L1", "e": "Annealed steel is in its softest, lowest strength condition."}, {"q": "Which heat treatment of steel removes internal stresses set up by welding, casting, forming or machining?", "o": ["Annealing", "Case hardening", "Normalising"], "a": 2, "l": "L1", "e": "Normalising relieves internal stresses and refines the grain; it is air cooled."}, {"q": "A series of operations involving heating and cooling of metals in the solid state is called", "o": ["Case hardening", "Heat treatment", "Hardening", "None of these"], "a": 1, "l": "L1", "e": "That is the definition of heat treatment."}, {"q": "The most common forms of heat treatment for ferrous metals are", "o": ["Hardening and tempering", "Hardening, tempering, normalising and annealing", "Hardening, tempering, normalising, annealing and case hardening"], "a": 2, "l": "L1", "e": "All five are common heat treatments of steel."}, {"q": "Mark the correct statement. (i) A pure metal can be hardened by heat treatment because its internal structure changes when heated. (ii) Most alloys respond to heat treatment because their structures change with heating and cooling.", "o": ["Only (i) is correct", "Only (ii) is correct", "Both are correct"], "a": 1, "l": "L1", "e": "Pure metals cannot be hardened by heat treatment because their structure does not change; alloys can."}, {"q": "Electric furnaces using resistor bars of sintered carbides commonly operate at a maximum temperature of", "o": ["2,000 degrees F", "2,500 degrees F", "1,500 degrees F"], "a": 1, "l": "L1", "e": "Sintered carbide resistor furnaces operate up to about 2,500 degrees F."}, {"q": "The temperature in a heat treating furnace is measured by a thermoelectric instrument called a", "o": ["Thermocouple", "Thermometer", "Pyrometer"], "a": 2, "l": "L1", "e": "A pyrometer (using a thermocouple) measures furnace temperature."}, {"q": "The operating temperature range of salt baths for hardening and tempering is", "o": ["225 to 2,350 degrees F", "325 to 2,450 degrees F", "425 to 2,550 degrees F"], "a": 1, "l": "L1", "e": "Salt baths operate from about 325 to 2,450 degrees F."}, {"q": "The operating temperature range of a lead bath is", "o": ["650 to 1,700 degrees F", "750 to 1,800 degrees F", "850 to 1,900 degrees F"], "a": 0, "l": "L1", "e": "Lead baths operate from about 650 to 1,700 degrees F."}, {"q": "Carburising, cyaniding and nitriding are forms of", "o": ["Heat treatment only", "Hardening", "Case hardening"], "a": 2, "l": "L1", "e": "All three are case hardening processes."}, {"q": "In which case hardening process is ammonia gas circulated in a specially built furnace chamber?", "o": ["Carburising", "Gas carburising", "Nitriding"], "a": 2, "l": "L1", "e": "Nitriding uses ammonia gas, which breaks down to give nitrogen."}, {"q": "In nitriding, soaking periods as long as ___ are often needed to produce the desired case thickness.", "o": ["72 hours", "62 hours", "82 hours"], "a": 0, "l": "L1", "e": "Nitriding is slow and may need about 72 hours."}, {"q": "In pack carburising, when steel is soaked for 8 hours the carbon penetrates to a depth of about", "o": ["0.062 inch", "0.082 inch", "0.052 inch"], "a": 0, "l": "L1", "e": "About 0.062 inch (1/16 inch) of case is obtained after 8 hours."}, {"q": "Pack, gas and liquid carburising are processes of", "o": ["Heat treatment only", "Hardening", "Case hardening"], "a": 2, "l": "L1", "e": "They are all carburising (case hardening) methods."}, {"q": "In which carburising method is the steel placed in a molten salt bath containing the chemicals?", "o": ["Liquid carburising", "Gas carburising", "Pack carburising"], "a": 0, "l": "L1", "e": "Liquid carburising uses a molten salt bath."}, {"q": "Case hardening is carried out on aircraft parts such as", "o": ["Gears", "Cylinder liners", "Camshafts", "All of these"], "a": 3, "l": "L1", "e": "Case hardening gives wear resistant surfaces on gears, cylinder barrels and camshafts."}, {"q": "In general, annealing is the opposite of", "o": ["Tempering", "Hardening", "Both"], "a": 1, "l": "L1", "e": "Annealing softens steel; hardening makes it hard."}, {"q": "A carburised steel has a ___ carbon surface and a ___ carbon interior.", "o": ["Low, high", "High, low", "High, medium"], "a": 1, "l": "L1", "e": "Carburising adds carbon to the surface, leaving a low carbon tough core."}]}, {"id": "6.1-3", "name": "Steels and alloying elements", "car": "CAR 66-6.1", "qs": [{"q": "Chromium added to plain carbon steel", "o": ["turns it into a non-ferrous alloy", "makes the metal softer", "increases it's resistance to corrosion"], "a": 2, "l": "L1", "e": "Chromium added to steel increases its corrosion resistance (and hardness); above about 12 % it becomes stainless."}, {"q": "Medium carbon steels have a carbon content of", "o": ["0.3 - 0.5 %", "0.5 - 0.8 %", "0.8- 1.05 %"], "a": 0, "l": "L1", "e": "Medium carbon steel has about 0.3 to 0.5 % carbon (low below 0.3 %, high above 0.5 %)."}, {"q": "In the tensile strength test", "o": ["the material is pulled to limit of elasticity", "the material is pulled to until it breaks", "the material is pulled until it reaches its UTS"], "a": 1, "l": "L1", "e": "In a tensile test the specimen is pulled until it breaks, giving yield, UTS and elongation."}, {"q": "A ferrous metal contains", "o": ["iron", "aluminium", "magnesium"], "a": 0, "l": "L1", "e": "Ferrous metals are those whose main constituent is iron."}, {"q": "Bolts, terminals, keys, clevises and pins are made of", "o": ["SAE2330", "SAE1095", "SAE1050"], "a": 0, "l": "L1", "e": "SAE 2330 nickel steel is used for bolts, terminals, keys, clevises and pins."}, {"q": "Which steel is mostly used for welded structures?", "o": ["Chrome vanadium", "Molybdenum", "Chrome molybdenum"], "a": 2, "l": "L1", "e": "Chrome molybdenum steel (such as 4130) is readily welded and is widely used for welded tube structures."}, {"q": "The melting point of steel is about", "o": ["2,600 °F", "1,100 °F", "1,300 to 1,600 °F"], "a": 0, "l": "L1", "e": "Steel melts at about 2,600 °F (about 1,430 to 1,500 °C)."}, {"q": "Chrome vanadium steel is made of about", "o": ["18 % chromium", "1 % chromium", "18 % vanadium and 1 % chromium"], "a": 2, "l": "L1", "e": "Chrome vanadium steel is made with about 18 % vanadium and about 1 % chromium (FAA handbook figures)."}, {"q": "Antifriction ball and roller bearings are made from", "o": ["Chromium steel", "Nickel steel", "Chrome molybdenum steel", "Chrome vanadium steel"], "a": 0, "l": "L1", "e": "Chromium steel (such as SAE 52100) is very hard and wear resistant and is used for ball and roller bearings."}, {"q": "In 18-8 stainless steel, the chromium content is", "o": ["18 %", "8 %"], "a": 0, "l": "L1", "e": "18-8 stainless steel has 18 % chromium and 8 % nickel."}, {"q": "Steel with carbon from 0.30 to 0.50 % is classed as", "o": ["Lowe carbon steel", "High carbon steel", "Medium carbon steel"], "a": 2, "l": "L1", "e": "Steel with 0.30 to 0.50 % carbon is medium carbon steel."}, {"q": "Steel in sheet form used for secondary structural parts and clamps is", "o": ["Low carbon steel", "Medium carbon steel", "High carbon steel"], "a": 0, "l": "L1", "e": "Low carbon steel sheet is used for secondary structural parts and clamps."}, {"q": "Which steel is used extensively for aircraft parts such as bolts, terminals, keys, clevises and pins?", "o": ["SAE 6150", "SAE 2330", "SAE 6195"], "a": 1, "l": "L1", "e": "SAE 2330 nickel steel is used for bolts, terminals, keys, clevises and pins."}, {"q": "The four-numeral SAE series is used to designate", "o": ["Al", "Plain carbon & alloy steel", "Titanium"], "a": 1, "l": "L1", "e": "The SAE/AISI four-numeral series designates plain carbon and alloy steels."}, {"q": "The chemical formula of cementite is", "o": ["Fe3C", "Fe2C", "FeC3"], "a": 0, "l": "L1", "e": "Cementite is iron carbide, Fe3C."}, {"q": "Which steel is especially adaptable for welding?", "o": ["Chrome-vanadium steel", "Chrome-molybdenum steel", "Stainless steel"], "a": 1, "l": "L1", "e": "Chrome-molybdenum (4130) steel welds easily and is used for welded tube structures."}, {"q": "Low carbon steel contains carbon of", "o": ["0.10 to 0.30 percent", "0.30 to 0.50 percent", "0.50 to 1.05 percent"], "a": 0, "l": "L1", "e": "Low carbon steel has about 0.10 to 0.30 percent carbon."}, {"q": "Which steel has practically replaced carbon steel for fuselage tubing, engine mounts, landing gear and other structural parts?", "o": ["Chrome-vanadium steel", "Chrome-molybdenum steel", "Stainless steel"], "a": 1, "l": "L1", "e": "Chrome-molybdenum (4130) steel is used for these parts because it is strong and weldable."}, {"q": "The numerical index system that identifies the chemical composition of structural steels is sponsored by", "o": ["AISI and SAE", "SAE only", "AISI and BSI", "None"], "a": 0, "l": "L1", "e": "The SAE-AISI four-digit numerical index identifies steel composition."}, {"q": "In SAE 1030, the first digit indicates the", "o": ["type of steel", "iron content", "carbon content", "None"], "a": 0, "l": "L1", "e": "The first digit gives the type of steel (1 = carbon steel); the last two give carbon in hundredths of a percent."}, {"q": "Safety wire, certain nuts, cable bushings and threaded rod ends are made of", "o": ["high carbon steel", "low carbon steel", "medium carbon steel"], "a": 1, "l": "L1", "e": "Low carbon steel is used for safety wire, some nuts, cable bushings and threaded rod ends."}, {"q": "Mark the correct statement. (i) Stainless steel may be rolled, drawn, bent or formed to any shape. (ii) Stainless steel expands about 50 % more than mild steel and conducts heat only about 40 % as rapidly.", "o": ["Only (i) is correct", "Only (ii) is correct", "Both (i) and (ii) are correct", "Neither is correct"], "a": 2, "l": "L1", "e": "Both are properties of corrosion-resistant steel given in the FAA handbook."}, {"q": "SAE 1095 is used for making", "o": ["flat springs (sheet form)", "As A, and coil springs (wire form)", "As B, and watch springs"], "a": 1, "l": "L1", "e": "SAE 1095 high carbon steel is used in sheet form for flat springs and in wire form for coil springs."}, {"q": "SAE 3xxx (e.g. SAE 3365) is which type of steel?", "o": ["Nickel chromium steel", "Nickel steel", "Chromium steel"], "a": 0, "l": "L1", "e": "In the SAE system 3xxx is nickel-chromium steel; 2xxx nickel and 5xxx chromium steel."}, {"q": "SAE 5xxx (e.g. SAE 5170) is which type of steel?", "o": ["Nickel steel", "Chromium steel", "Vanadium steel"], "a": 1, "l": "L1", "e": "SAE 5xxx is chromium steel."}, {"q": "The term ferrous applies to the group of metals having which as their principal constituent?", "o": ["Steel", "Aluminium", "Iron", "All of these"], "a": 2, "l": "L1", "e": "Ferrous metals are those whose principal constituent is iron."}, {"q": "Steel containing 0.30 to 0.50 percent carbon is classified as", "o": ["Low carbon steel", "Medium carbon steel", "High carbon steel"], "a": 1, "l": "L1", "e": "Medium carbon steel contains about 0.30 to 0.50 percent carbon."}, {"q": "High carbon steel contains carbon of", "o": ["0.50 to 1.00 percent", "1.05 to 1.50 percent", "0.50 to 1.05 percent"], "a": 2, "l": "L1", "e": "High carbon steel contains about 0.50 to 1.05 percent carbon."}, {"q": "SAE 2330 is a", "o": ["Carbon steel", "Chromium steel", "Nickel steel"], "a": 2, "l": "L1", "e": "The first digit 2 in the SAE number means nickel steel (about 3 percent nickel here)."}, {"q": "The corrosion resistant steel most often used in aircraft construction is known as", "o": ["18-10 steel", "18-8 steel", "8-28 steel"], "a": 1, "l": "L1", "e": "18-8 stainless steel (18 percent chromium, 8 percent nickel) is the most common CRES in aircraft."}, {"q": "SAE 6150 and SAE 6195 are which type of steel?", "o": ["Molybdenum steel", "Chrome-vanadium steel", "Chrome-nickel steel"], "a": 1, "l": "L1", "e": "SAE 6xxx is chromium-vanadium steel."}, {"q": "In 18-8 steel, the percentages of chromium and nickel are", "o": ["18 percent nickel and 8 percent chromium", "18 percent chromium and 8 percent nickel", "Both are correct"], "a": 1, "l": "L1", "e": "18-8 stainless steel has 18 percent chromium and 8 percent nickel."}, {"q": "When two or more elements or compounds are mixed but can be identified under a microscope, it is called a", "o": ["Solid solution", "Mechanical mixture", "Both are correct"], "a": 1, "l": "L1", "e": "In a mechanical mixture the constituents remain separately visible under a microscope."}, {"q": "A complete pyrometer consists of", "o": ["Four parts", "Five parts", "Three parts"], "a": 2, "l": "L1", "e": "A pyrometer has a thermocouple, extension leads and an indicating meter."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m6-01";
+const QUIZ_TITLE = "DGCA Questions 6.1: Aircraft Materials: Ferrous";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m6_01_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m6_01_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

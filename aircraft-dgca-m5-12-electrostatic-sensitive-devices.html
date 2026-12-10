@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 5.12: Electrostatic Sensitive Devices | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 5.12: Electrostatic Sensitive Devices</h1>
+  <p>DGCA AME Module 5 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m5-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=5" style="color:#fff">Module 5</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 49 old DGCA questions on Electrostatic Sensitive Devices, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "5.12-1", "name": "Static generation and the triboelectric series", "car": "CAR 66-5.12", "qs": [{"q": "With a relative humidity of 10% to 20%, if you walked over a carpet what electrostatic voltage value would you expect to see?", "o": ["35,000 volts", "6,000 volts", "12,000 volts"], "a": 0, "l": "L1", "e": "At 10 to 20% relative humidity, walking across a carpet can generate about 35,000 V."}, {"q": "A humid atmosphere", "o": ["reduces static charge", "eliminates static charge", "has no effect on the level of charge"], "a": 0, "l": "L1", "e": "Moisture in the air makes surfaces slightly conductive, so a humid atmosphere reduces static charge (it does not eliminate it)."}, {"q": "Electrostatic discharge occurs when", "o": ["the ground lead on a wrist strap touches the skin", "materials are rubbed together or pulled apart", "materials of different potential are brought in close proximity to each other"], "a": 2, "l": "L1", "e": "Electrostatic discharge happens when objects at different potentials come close enough for charge to jump between them."}, {"q": "The static voltage generated when a person walks across a carpet can be:", "o": ["no more than about 10 kV", "between 10 kV and 20 kV", "more than 20 kV"], "a": 2, "l": "L1", "e": "In dry conditions, walking across a carpet can generate more than 20 kV (up to about 35 kV)."}, {"q": "Which of the materials listed is positive on the triboelectric scale?", "o": ["Wood", "Glass", "Polyester", "Nickel"], "a": 1, "l": "L1", "e": "Glass is near the positive end of the triboelectric series; polyester and nickel are on the negative side, wood is near neutral."}, {"q": "Which one of the following items of clothing is most likely to cause static problems?", "o": ["nylon overalls", "a cotton T-shirt", "polyester-cotton trousers"], "a": 0, "l": "L1", "e": "Nylon is high on the triboelectric scale and readily builds up static, so nylon overalls cause the most static problems."}, {"q": "The purpose of an ionizer at an ESD workstation is to:", "o": ["neutralise (discharge) static charges on insulating materials", "make the environment humid", "ground the technician"], "a": 0, "l": "L1", "e": "An ionizer neutralises static charge on insulating materials that cannot be grounded."}, {"q": "Which material is positive on the triboelectric scale?", "o": ["Polyester", "Nickel", "Glass"], "a": 2, "l": "L1", "e": "Glass is on the positive side of the triboelectric series."}, {"q": "When materials of the same type (same triboelectric position) are rubbed together:", "o": ["a large electric charge develops", "practically no electric charge develops", "a magnetic field develops"], "a": 1, "l": "L1", "e": "Materials at the same triboelectric position exchange practically no charge when rubbed together."}, {"q": "The electrostatic voltages generated in typical situations depend strongly on which factor that must be considered in ESDS handling?", "o": ["ESDS gloves", "ESDS straps and bands", "ESDS mat or carpet", "humidity of the working environment"], "a": 3, "l": "L1", "e": "Static voltages depend strongly on humidity; dry air gives much higher voltages."}, {"q": "On the triboelectric series, which of the following is said to be neutral?", "o": ["Cotton", "Glass", "Polyester"], "a": 0, "l": "L1", "e": "Cotton is close to neutral in the triboelectric series."}, {"q": "An ESD-controlled (static-free) work environment should have a relative humidity of about:", "o": ["10% to 20%", "50% to 60%", "80% to 90%"], "a": 1, "l": "L1", "e": "A relative humidity of about 50 to 60% reduces static generation without causing moisture problems."}, {"q": "The triboelectric series classifies different materials according to how well they create:", "o": ["static electricity when rubbed with another material", "static electricity when rubbed with the same material", "current when heated"], "a": 0, "l": "L1", "e": "The triboelectric series ranks materials by how they charge when rubbed with another material."}, {"q": "When two different materials are rubbed together:", "o": ["an electrostatic field (charge) is created", "no electrostatic voltage is created", "a light wave is created"], "a": 0, "l": "L1", "e": "Rubbing two different materials together transfers charge, creating an electrostatic charge."}, {"q": "Very large electrostatic potentials are generated by rubbing materials together in a room filled with:", "o": ["moist air", "a vacuum", "dry air"], "a": 2, "l": "L1", "e": "Dry air lets charge build up, so very large potentials are generated."}, {"q": "The maximum static charge is generated when a person is:", "o": ["walking across a wool or nylon carpet", "removing shrink-wrap packaging", "working at a bench", "sliding a plastic box across a carpet"], "a": 0, "l": "L1", "e": "Walking across a wool or nylon carpet generates the highest static charge (up to about 35 kV in dry air)."}, {"q": "What has a pronounced effect on static build-up?", "o": ["Dry weather", "Rainy weather", "Moist weather", "Humid weather"], "a": 0, "l": "L1", "e": "Dry weather greatly increases static build-up."}]}, {"id": "5.12-2", "name": "Wrist straps and handling precautions", "car": "CAR 66-5.12", "qs": [{"q": "What precautions are required when removing ESDS equipment?", "o": ["Wear a wrist strap connected to an approved ground point", "No special precautions are required", "Keep one hand on the airframe"], "a": 0, "l": "L1", "e": "Before removing ESDS equipment, wear a wrist strap connected to an approved ground point so you are at the same potential as the aircraft."}, {"q": "A flight deck CRT LRU is being replaced. What does the ESDS label indicate?", "o": ["Wrist straps should be worn", "Do not touch plug pins or leave them exposed", "Remove power before connecting"], "a": 1, "l": "L1", "e": "The ESDS label warns not to touch the connector pins and not to leave them exposed; fit protective caps."}, {"q": "During an EFIS screen fit", "o": ["dont touch terminals", "no tooling is required", "use bonding strap"], "a": 0, "l": "L1", "e": "When fitting an ESDS display unit, do not touch the connector terminals."}, {"q": "The resistance of the wrist strap used as part of anti static precautions should be", "o": ["0 - 200 ohm", "20 megohm - 200 megohm", "250 kilohm - 1.5 megohm"], "a": 2, "l": "L1", "e": "The wrist strap includes a resistor (typically about 1 megohm, range about 250 kilohm to 1.5 megohm) that limits current for the wearer's safety while still draining static."}, {"q": "A wrist band must be worn when working with ESDS devices", "o": ["to dissipate and prevent static build-up on the operator", "to prevent the operator from getting an electric shock", "to dissipate static charge on the device"], "a": 0, "l": "L1", "e": "The wrist strap drains static from the operator and prevents it building up."}, {"q": "A simbol generator displays ESDs warning. During replacement", "o": ["you must wear a wrist strap connected to an approved earth point", "make sure the pins are not touched and covers fitted", "you must earth the unit to the airframe structure"], "a": 1, "l": "L1", "e": "When replacing an ESDS-labelled unit, do not touch the pins, and fit protective covers to the connectors."}, {"q": "When using a wrist strap, before touching the LRU the resistance should be measured from your skin to the end of the earth probe. This should be", "o": ["more than 10 kilohms", "less than 10 kilohms", "less than 1 ohm"], "a": 0, "l": "L1", "e": "The wrist strap has a built-in series resistor, so the skin-to-earth resistance must be well above 10 kilohm (typically about 1 megohm) for safety."}, {"q": "What are the values of an ESDS wrist strap?", "o": ["250 kilohms to 1.5 megohms", "2 megohms to 5 megohms", "2 gigohms to 4 gigohms"], "a": 0, "l": "L1", "e": "The wrist strap resistance is about 250 kilohm to 1.5 megohm (nominally 1 megohm)."}, {"q": "A static wrist strap has poor contact to ground, resulting in greater than normal resistance to ground. A possible consequence if it is used could be", "o": ["Electric shock to the personnel", "Damage to electrostatic sensitive components", "No adverse effects, the strap would function as normal"], "a": 1, "l": "L1", "e": "If the strap's ground resistance is too high, static is not drained from the wearer, so sensitive components could be damaged."}, {"q": "How are the equipment with ESDS devices identified:", "o": ["They are enclosed in orange boxes", "ESDS device identifier labels are installed on the equipment", "Both of the above"], "a": 1, "l": "L1", "e": "Equipment containing ESDS devices is identified by ESDS warning labels fitted to it."}, {"q": "The typical resistance of a wrist strap lead is:", "o": ["1 Ω", "1 kΩ", "1 MΩ"], "a": 2, "l": "L1", "e": "A wrist strap lead has a resistance of about 1 megohm."}, {"q": "When transporting ESDS devices it is important to:", "o": ["keep them in a conductive package", "remove them and place them in metal foil", "place them in an insulated plastic package"], "a": 0, "l": "L1", "e": "ESDS devices are transported in conductive (static-shielding) packaging, which keeps all pins at the same potential."}, {"q": "To reduce the risk of damaging an ESD during soldering it is important to:", "o": ["use only a low- voltage soldering iron", "use only a mains operated soldering iron", "use only a low-temperature soldering iron"], "a": 0, "l": "L1", "e": "Use a low-voltage soldering iron with a grounded bit, so no leakage voltage reaches the device."}, {"q": "In which case will an ESD-sensitive device NOT be damaged?", "o": ["Keeping two ESDS devices side by side on a grounded ESD mat", "Keeping ESDS devices in an unprotected ESD-prone area"], "a": 0, "l": "L1", "e": "Devices on a grounded ESD mat are all at the same potential, so they are protected from damage."}, {"q": "A wrist strap tester shows that the strap is working correctly when its indicator LED is:", "o": ["green", "red", "yellow"], "a": 0, "l": "L1", "e": "A wrist strap tester shows green (pass) when the strap resistance is within limits."}, {"q": "While handling ESDS equipment:", "o": ["a wrist strap should be worn", "the grounding lead should be kept short", "both of the above"], "a": 2, "l": "L1", "e": "Wear a wrist strap, and keep the grounding lead short."}, {"q": "ESD protection measures include:", "o": ["heel straps that work in a similar way to wrist straps", "static-dissipative mats and benches", "grounded test equipment", "all of these"], "a": 3, "l": "L1", "e": "Heel straps, static-dissipative mats and benches, and grounded test equipment are all ESD protection measures."}, {"q": "A soldering iron used on ESDS devices should be:", "o": ["low voltage with the bit grounded", "low voltage with the bit not grounded", "high voltage with the bit grounded", "high voltage with the bit not grounded"], "a": 0, "l": "L1", "e": "A low-voltage soldering iron with its bit grounded prevents leakage voltages reaching ESDS devices."}]}, {"id": "5.12-3", "name": "ESD-sensitive devices", "car": "CAR 66-5.12", "qs": [{"q": "Which of the following ESDS devices can withstand higher static electricity voltage?", "o": ["MOSFET", "SCR", "ECL"], "a": 1, "l": "L1", "e": "An SCR is a robust bipolar power device and withstands much higher static voltages than MOSFET or ECL devices."}, {"q": "When removing a PC card from an ESDS assembly ensure a low current path between", "o": ["aircraft and ground", "you and the assembly", "you and the aircraft"], "a": 2, "l": "L1", "e": "You must be bonded to the aircraft (low-resistance path between you and the aircraft) so you are at the same potential before touching the card."}, {"q": "A particular problem with the build-up of static charge is that:", "o": ["it is worse when wet", "it is invariably lethal", "it cannot easily be detected"], "a": 2, "l": "L1", "e": "Static charge cannot easily be seen or felt until it discharges, so devices can be damaged without anyone noticing."}, {"q": "which one of the following devices is most susceptible to damage from stray static charges:", "o": ["a power rectifier", "a TTL logic gate", "a MOSFET transistor"], "a": 2, "l": "L1", "e": "A MOSFET's very thin gate oxide is easily punctured by static, so it is the most susceptible of these devices."}, {"q": "ESDS class II devices are damaged by voltages in the range:", "o": ["100 to 1000 V", "1000 to 4000 V"], "a": 1, "l": "L1", "e": "ESDS Class 2 devices are damaged by voltages of about 2,000 to 4,000 V; of the options given, 1,000 to 4,000 V fits."}, {"q": "The susceptibility of a device to ESD damage depends upon:", "o": ["the size (geometry) of the component", "nothing; it is independent of size"], "a": 0, "l": "L1", "e": "Susceptibility depends on device geometry: smaller features and thinner oxides are damaged more easily."}, {"q": "Which one of the following devices is most susceptible to damage from stray static charges?", "o": ["MOS / VLSI microprocessor / MOSFET transistor", "Bipolar junction transistor", "SCR"], "a": 0, "l": "L1", "e": "MOS devices (MOSFETs, VLSI MOS microprocessors) have thin gate oxides and are the most static-sensitive."}, {"q": "Static-sensitive components are invariably marked with warning notices in:", "o": ["black text on a yellow background", "red text on a white background", "white text on a blue background"], "a": 0, "l": "L1", "e": "ESDS warning notices are black text and symbols on a yellow background."}, {"q": "The susceptibility of components to ESD damage increases with:", "o": ["a decrease in the physical size of the component (device geometry)", "an increase in the physical size of the component", "nothing; it does not depend on physical size"], "a": 0, "l": "L1", "e": "Smaller device geometry means thinner insulation and finer tracks, so susceptibility increases as size decreases."}, {"q": "The devices most prone to ESD damage are based on:", "o": ["field effect technology", "magnetic tape", "bipolar junction technology"], "a": 0, "l": "L1", "e": "Field effect (MOS) devices are the most prone to ESD damage."}, {"q": "Printed circuit boards are prone to which type of damage?", "o": ["Electromagnetic charge", "Electrostatic charge", "Neither"], "a": 1, "l": "L1", "e": "Printed circuit boards carrying semiconductor devices are prone to electrostatic damage."}, {"q": "Smaller junctions in semiconductor devices are susceptible to damage due to:", "o": ["creeping current", "electrostatic voltage", "high temperature only"], "a": 1, "l": "L1", "e": "Small semiconductor junctions and thin oxides are easily damaged by electrostatic voltage."}, {"q": "Antistatic materials include:", "o": ["cardboard and cotton", "glass", "polyester"], "a": 0, "l": "L1", "e": "Cardboard and cotton are antistatic (they do not readily hold a static charge); glass and polyester charge easily."}, {"q": "Which device is easily damaged by static electricity?", "o": ["Static sensitive device (ESDS)", "High voltage device", "High current device"], "a": 0, "l": "L1", "e": "Electrostatic sensitive devices (ESDS) are easily damaged by static electricity."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m5-12";
+const QUIZ_TITLE = "DGCA Questions 5.12: Electrostatic Sensitive Devices";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m5_12_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m5_12_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

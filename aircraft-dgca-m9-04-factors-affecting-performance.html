@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 9.4: Factors Affecting Performance | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 9.4: Factors Affecting Performance</h1>
+  <p>DGCA AME Module 9 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m9-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=9" style="color:#fff">Module 9</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 97 old DGCA questions on Factors Affecting Performance, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "9.4-1", "name": "Alcohol, drugs and medication", "car": "CAR 66-9.4", "qs": [{"q": "Effects of toxins and other foreign substances include", "o": ["Carbon monoxide poisoning", "Alcohol", "Illicit drugs", "All of the above"], "a": 3, "l": "L2", "e": "Carbon monoxide, alcohol and illicit drugs are all toxins and foreign substances that affect fitness and performance."}, {"q": "After drinking alcohol, absorption is dependant on", "o": ["Age", "Weight", "Time"], "a": 2, "l": "L1", "e": "Absorption of alcohol into the blood depends on time (CAP 716 App.R); the level peaks some time after drinking."}, {"q": "A stimulant allowed to be taken without a doctor's prescription is", "o": ["Bromine", "Caffeine", "Antihistamine"], "a": 1, "l": "L1", "e": "Caffeine is a mild stimulant that can be taken without prescription."}, {"q": "AWN 47 does not mention", "o": ["Sudafed", "Pep's", "Melatonin"], "a": 2, "l": "L1", "e": "AWN 47 deals with drugs such as Sudafed and pep pills; melatonin is covered in CAP 715, not AWN 47."}, {"q": "Consumption of alcohol", "o": ["Increases mental and physical reaction times", "Decreases mental and physical reaction times", "Has no affect upon mental and physical reaction times"], "a": 0, "l": "L1", "e": "Alcohol slows mental and physical reactions, so reaction times increase."}, {"q": "Consumption of 3 - 4 units of alcohol before sleep can", "o": ["Increase the quality of sleep", "Decrease the quality of sleep", "Increase REM sleep"], "a": 1, "l": "L1", "e": "Alcohol before sleep reduces REM sleep and so decreases the quality of sleep."}, {"q": "If an average adult has consumed the equivalent of four units of alcohol, how long will it take for this level to drop to two units", "o": ["Eight hours", "Two hours", "Four hours"], "a": 1, "l": "L1", "e": "The body removes about one unit of alcohol per hour, so four units drop to two in about two hours."}, {"q": "If you have been prescribed new medicine by your doctor you should", "o": ["Continue with your normal shift pattern", "Give the new medication a 24 hour trial", "Take 3 days off work to try out the new medication"], "a": 1, "l": "L1", "e": "AWN 47 advises giving new medication a 24-hour trial before working, to check for side effects."}, {"q": "Information for certifying staff when medically unfit is found in", "o": ["ANO", "AWN 3", "AWN 47"], "a": 2, "l": "L1", "e": "AWN 47 gives guidance for certifying staff on medical fitness."}, {"q": "Information on drugs and alcohol can be found in", "o": ["AWN 3", "AWN 47", "BCARs"], "a": 1, "l": "L1", "e": "AWN 47 covers drugs, alcohol and medication for certifying staff."}, {"q": "It should be no surprise to the aircraft maintenance engineer that his performance will be affected by", "o": ["Alcohol", "Medication", "Illicit drugs", "All the above"], "a": 3, "l": "L2", "e": "Alcohol, medication and illicit drugs can all affect an engineer's performance."}, {"q": "Large amounts of caffeine can", "o": ["Cause anxiety, headaches and stress", "Improve alertness and increase awareness", "Reduce anxiety and stress"], "a": 0, "l": "L1", "e": "Too much caffeine can cause anxiety, headaches and stress-like symptoms."}, {"q": "Mark the correct statement about alcohol", "o": ["It is a depressant for the nervous system", "It has a soporific effect", "It disturbs normal sleep patterns", "All of the above"], "a": 3, "l": "L2", "e": "Alcohol is a nervous system depressant, makes you drowsy (soporific) and disturbs normal sleep patterns."}, {"q": "One unit of alcohol is equivalent to", "o": ["Two pints of beer", "One pint of beer", "Half a pint of beer"], "a": 2, "l": "L2", "e": "In the UK one unit of alcohol is about half a pint of ordinary-strength beer."}, {"q": "AMEs can take common-sense steps to maintain their fitness and health, such as", "o": ["Eating regular meals and a well-balanced diet", "Taking regular exercise", "Sensible alcohol intake", "All the above"], "a": 3, "l": "L2", "e": "Regular balanced meals, regular exercise and sensible alcohol intake all help keep engineers fit."}, {"q": "With smoking, carbon monoxide builds up in the bloodstream and allows less oxygen to be carried to the eyes. This is known as", "o": ["Hypoxia", "Presbyopia", "Myopia"], "a": 0, "l": "L2", "e": "Carbon monoxide from smoking reduces the oxygen carried by the blood, causing hypoxia."}, {"q": "Removal of alcohol from the blood stream", "o": ["Can be speeded up by drinking strong coffee", "Can be speeded up by sleeping", "Cannot be speeded up"], "a": 2, "l": "L1", "e": "Alcohol leaves the blood at a fixed rate; coffee or sleep cannot speed it up."}, {"q": "Sleeping tablets can", "o": ["Help REM sleep and realign circadian rhythms", "Slow reaction time and dull the senses", "Increase alertness after waking the following morning"], "a": 1, "l": "L1", "e": "Sleeping tablets can slow reaction time and dull the senses the next day."}, {"q": "Smoking Cannabis", "o": ["Subtly impairs performance for up to 24 hours", "Has only a short term affect upon performance", "Has a noticeable affect on a person behavior and performance for up to 24 hours"], "a": 0, "l": "L1", "e": "Cannabis can subtly impair performance for up to 24 hours."}, {"q": "The blood/alcohol limit is", "o": ["20 milligrams of alcohol per 100 milliliters of blood for commercial aircrew, air traffic controllers and 40 milligrams of alcohol per 100 milliliters of blood for maintenance engineers", "40 milligrams of alcohol per 100 milliliters of blood", "20 milligrams of alcohol per 100 milliliters of blood for commercial aircrew, air traffic controllers and maintenance engineers"], "a": 2, "l": "L1", "e": "UK law (Railways and Transport Safety Act 2003) sets 20 mg/100 ml for aircrew, air traffic controllers and licensed engineers."}, {"q": "The intake of caffeine in moderate quantities can result in", "o": ["Lack of sleep and subsequent disruption to the circadian rhythms", "A temporary increase in the ability to sustain vigilance and increased alertness", "Anxiety, headaches and negative mood states"], "a": 1, "l": "L1", "e": "Moderate caffeine temporarily increases alertness and vigilance."}, {"q": "The leading cause of dementia is", "o": ["Alzheimer's disease", "Parkinson's disease", "Drug and alcohol abuse"], "a": 0, "l": "L2", "e": "Alzheimer's disease is the leading cause of dementia."}, {"q": "The only permitted stimulant is", "o": ["Caffeine", "Bromine", "Amphetamine"], "a": 0, "l": "L1", "e": "Caffeine (e.g. coffee) is the only stimulant engineers may use; pep pills are not allowed."}, {"q": "The use of 'pep' pills by an aircraft engineer", "o": ["Is recommended only when working late or on night shift as they stimulate the senses and make you less prone to accidents", "Can only be used if prescribed by your doctor", "Should never be done (except for coffee)"], "a": 2, "l": "L1", "e": "Pep pills must never be used; only caffeine (coffee) is acceptable."}, {"q": "When taking medicine for the first time", "o": ["Take the first dose at least 24 hours before any duty to ensure that it does not have any adverse effects", "Consult a doctor if you need to carry out any duties", "Absent yourself from work for the duration of use of the medicine"], "a": 0, "l": "L1", "e": "AWN 47: take the first dose of a new medicine at least 24 hours before duty to check for side effects."}, {"q": "When working on aircraft, the consumption of alcohol", "o": ["A certain amount is permissible", "Is permissible providing the drink driving limit is not exceeded", "You cannot work on aircraft even 8 hours after consuming large quantities of alcohol"], "a": 2, "l": "L1", "e": "Large amounts of alcohol may still impair you 8 hours or more later; alcohol leaves the body slowly."}, {"q": "Which of the following is an acceptable substance, with regard to aircraft maintenance?", "o": ["Penicillin", "Caffeine", "Beta Blockers"], "a": 1, "l": "L2", "e": "Caffeine is acceptable; beta blockers and antibiotics such as penicillin can affect fitness to work."}, {"q": "You are taking prescribed drugs", "o": ["Carry on working, as long as you know the primary and secondary side effects", "Do not work", "Work and don't care about other things"], "a": 0, "l": "L2", "e": "CAP 715: work on prescribed drugs only if you know their primary and secondary effects and they do not impair you."}, {"q": "You are taking SUDAFED to relief nasal congestion. You should", "o": ["Continue to take them at work because SUDAFED has no side effects", "Stay away from work until you no longer require the SUDAFED", "Avoid making engineering decisions or performing licensed duties"], "a": 2, "l": "L1", "e": "Decongestants such as Sudafed can cause drowsiness; avoid engineering decisions and licensed duties while taking them."}, {"q": "Your doctor has prescribed you tranquillizers as you are suffering from depression. You should", "o": ["Tell your employer and carry on work as normal", "Not work at all when taking the tranquillizers", "Not tell your employer and carry on work as normal"], "a": 1, "l": "L1", "e": "AWN 47: do not work while taking tranquillisers."}]}, {"id": "9.4-2", "name": "Sleep, fatigue and shift work", "car": "CAR 66-9.4", "qs": [{"q": "A condition where a person has difficulty in sleeping", "o": ["Circadian arrhythmia", "Sleep depriviation", "Insomnia", "None of the above"], "a": 2, "l": "L2", "e": "Insomnia is difficulty in falling or staying asleep."}, {"q": "A good rule of thumb for an adequate amount of sleep is", "o": ["Two hours of high quality sleep is good for one hour of activity", "One hour of high quality sleep is good for one hour of activity", "One hour of high quality sleep is good for two hours of activity"], "a": 2, "l": "L1", "e": "Rule of thumb: one hour of good quality sleep is good for two hours of activity."}, {"q": "Alertness and performance is reduced when the body temperature is", "o": ["Below normal", "Above normal", "Either above or below normal"], "a": 0, "l": "L1", "e": "Alertness and performance fall when body temperature is low (it is lowest in the early morning)."}, {"q": "Without external time cues, the free-running circadian rhythm has a cycle of about", "o": ["23 hours", "24 hours", "25 hours"], "a": 2, "l": "L1", "e": "Without external time cues (free-running), the circadian cycle lengthens to about 25 hours."}, {"q": "Clinical insomnia can be caused by", "o": ["A change of environment", "Jet lag", "Caffeine"], "a": 2, "l": "L2", "e": "Clinical insomnia can be caused by stimulants such as caffeine; jet lag and new surroundings cause situational sleep loss."}, {"q": "Cycles of sleep repeat", "o": ["Approximately each 4 hours", "Approximately each 90 minutes", "Approximately each 20 minutes"], "a": 1, "l": "L1", "e": "A complete sleep cycle (stages 1-4 and REM) repeats about every 90 minutes."}, {"q": "Factors affecting fitness: which one is NOT detrimental?", "o": ["Diet", "Unpatterned sleep", "Physical exercise", "Fatigue"], "a": 2, "l": "L2", "e": "Regular physical exercise improves fitness; poor diet, irregular sleep and fatigue harm it."}, {"q": "Due to our circadian rhythms, maintenance errors are more likely to occur when the body temperature", "o": ["Reaches its lowest point", "Is mid-way between its highest and lowest point", "Reaches its highest point"], "a": 0, "l": "L2", "e": "Errors are most likely when body temperature is at its lowest (early morning), when alertness is lowest."}, {"q": "Fatigue induced by long duty periods or by a string of particularly demanding tasks performed in a short term is called", "o": ["Acute fatigue", "Chronic fatigue", "Mental fatigue"], "a": 0, "l": "L2", "e": "Acute fatigue follows long duty periods or a short string of demanding tasks; chronic fatigue builds up over time."}, {"q": "Finding that familiar tasks (such as programming the video recorder) seems more complicated than usual, could be an early indication of", "o": ["Acute stress", "Chronic fatigue", "A cold or flu"], "a": 1, "l": "L1", "e": "Finding familiar tasks harder than usual can be an early sign of chronic fatigue."}, {"q": "For a person with normal Circadian rhythms, the body temperature will be lowest", "o": ["At midday", "Upon waking", "Between 4 and 6 o'clock in the morning"], "a": 2, "l": "L1", "e": "Core body temperature is lowest between about 4 and 6 a.m."}, {"q": "How many stages of sleep are there?", "o": ["5", "3", "4"], "a": 0, "l": "L1", "e": "There are five stages of sleep: stages 1 to 4 and REM sleep."}, {"q": "Human error can be caused by", "o": ["High body temperature", "Low body temperature", "Normal body temperature"], "a": 1, "l": "L1", "e": "Errors are more likely when body temperature is low, as in the early morning (CAP 716)."}, {"q": "If you see a person with erratic moods and short-term memory problems, you conclude that", "o": ["The person is enjoying the work", "The person is experiencing fatigue", "The person is angry with you", "You need not bother at all"], "a": 1, "l": "L2", "e": "Mood swings and short-term memory problems are typical symptoms of fatigue."}, {"q": "In the stages of sleep, the sleep is deeper but it is still fairly easy to wake someone. This is", "o": ["Stage 1", "Stage 2", "Stage 3"], "a": 1, "l": "L2", "e": "Stage 2 is deeper sleep than stage 1 but the sleeper can still be woken fairly easily."}, {"q": "In theory, human error is most likely to occur", "o": ["When the body temperature is stable", "During very hot weather", "When the body temperature is at its lowest"], "a": 2, "l": "L1", "e": "Alertness is poorest, and errors most likely, when core body temperature is lowest (about 4-6 a.m.)."}, {"q": "Long shift work", "o": ["Decreases the ability to recognize defects", "Increases the ability to recognize defects", "Has no effect on the ability to recognize defects"], "a": 0, "l": "L1", "e": "Long shifts cause fatigue, which reduces the ability to spot defects."}, {"q": "Long shift work will", "o": ["Always increase your diagnostic and maintenance ability", "Always decrease your diagnostic and maintenance ability", "Initially decrease your diagnostic and maintenance ability but eventually increase your diagnostic and maintenance ability as you get used to it"], "a": 1, "l": "L1", "e": "Long shifts lead to fatigue, which always reduces diagnostic and maintenance ability."}, {"q": "Missing a break in an effort to get a job done within a certain time frame", "o": ["Can be done by those actually doing the job providing the supervisors take regular breaks", "Can be done providing adequate rest period is available at the end of the shift", "Can be counterproductive, as fatigue diminishes motor skills, perception, awareness and standards"], "a": 2, "l": "L1", "e": "Skipping breaks is counterproductive: fatigue reduces motor skills, perception, awareness and standards."}, {"q": "Missing a break in an effort to get a job done within a certain time frame can be counterproductive, as", "o": ["Fatigue will cause diminshed motor skills", "Awareness will be very high", "Perception standards will be optimum"], "a": 0, "l": "L2", "e": "Skipping breaks is counterproductive because fatigue diminishes motor skills."}, {"q": "Most individuals need how many hours of sleep in a 24-hour period?", "o": ["6 hours", "7 hours", "8 hours"], "a": 2, "l": "L2", "e": "Most adults need around 8 hours of sleep in 24 hours."}, {"q": "Mark the correct statement(s)", "o": ["Acute fatigue is induced by long duty periods", "Chronic fatigue is induced by the cumulative effects of fatigue over the longer term", "Both 1 and 2 are correct", "Insomnia is a condition where a person has good sleep quality"], "a": 2, "l": "L2", "e": "Acute fatigue comes from long duty periods; chronic fatigue is the cumulative long-term effect. Insomnia means poor sleep."}, {"q": "Normal body temperature is about", "o": ["37°C", "36°C", "30°C"], "a": 0, "l": "L2", "e": "Normal core body temperature is about 37°C."}, {"q": "Paradoxical sleep is also known as", "o": ["Stage 3 sleep", "Stage 4 sleep", "REM sleep"], "a": 2, "l": "L1", "e": "REM sleep is called paradoxical sleep: the brain is active while the body is relaxed."}, {"q": "Phase 3/4 sleep", "o": ["Can be induced by alcohol", "Occurs only once per sleep cycle", "Is most beneficial for the body's restoration"], "a": 2, "l": "L1", "e": "Deep (stage 3/4) sleep is the most restorative for the body."}, {"q": "REM sleep can also be referred to as", "o": ["Paranormal sleep", "Paradoxical sleep", "Slow wave sleep"], "a": 1, "l": "L1", "e": "REM sleep is also called paradoxical sleep."}, {"q": "Sleep is a natural state of reduced consciousness involving changes in the", "o": ["Body", "Brain", "Both are correct"], "a": 2, "l": "L2", "e": "Sleep involves changes in both the body and the brain."}, {"q": "Sleep stages 1 to 4 are collectively known as", "o": ["Paradoxical sleep", "REM sleep", "Non-REM sleep"], "a": 2, "l": "L2", "e": "Stages 1 to 4 are non-REM sleep."}, {"q": "Term for Disturbance or desynchronization of body rhythms and refers to the lack of well-being experienced after long-distance trans-meridian air travel", "o": ["Insomnia", "Jet Lag", "Sleep deprivation", "Disturbed sleep"], "a": 1, "l": "L2", "e": "Jet lag is the desynchronisation of body rhythms after long-distance trans-meridian travel."}, {"q": "The constant body temperature that the body tries to maintain during maintenance work is", "o": ["30 °C", "28 °C", "37 °C"], "a": 2, "l": "L2", "e": "The body tries to keep core temperature at about 37°C."}, {"q": "The cycles of body temperature, sleep requirement and alertness are called", "o": ["Earth cycles", "Ecto - meridian cycles", "Circadian rhythms"], "a": 2, "l": "L1", "e": "Daily cycles of body temperature, sleep need and alertness are circadian rhythms."}, {"q": "The likelihood of human error increases when", "o": ["Workload is excessive", "Weather is harsh", "Working during the window of circadian low (WOCL)", "All are correct"], "a": 3, "l": "L2", "e": "Excessive workload, harsh weather and working in the window of circadian low all raise the chance of error."}, {"q": "Vital health indicators are", "o": ["Heart rate, body temperature, blood pressure", "Sleep debt, sleep credit and sleep inertia", "Weight, height and body mass index"], "a": 0, "l": "L2", "e": "Vital signs are heart rate, body temperature and blood pressure."}, {"q": "The well-being of operational personnel is affected by", "o": ["Fatigue, body rhythms and sleep deprivation", "As in (a), and noise, temperature, humidity, light and vibration", "Both are incorrect"], "a": 1, "l": "L2", "e": "Well-being is affected by fatigue, body rhythms and sleep loss, and by noise, temperature, humidity, light and vibration."}, {"q": "What is slow wave sleep?", "o": ["Stage 2- 4 sleep", "REM", "Paradoxical sleep"], "a": 0, "l": "L1", "e": "Slow-wave sleep is deep non-REM sleep (stages 3 and 4), not REM or paradoxical sleep."}, {"q": "Which is a sleep disorder?", "o": ["Dementia", "Hypoxia", "Insomnia"], "a": 2, "l": "L2", "e": "Insomnia is a sleep disorder."}, {"q": "Which is important in sleep?", "o": ["Quality", "Quantity", "Both"], "a": 2, "l": "L1", "e": "Both the quality and the quantity of sleep matter."}, {"q": "Working excessively long shifts during unsociable hours can lead to", "o": ["Decreased ability to detect defects during aircraft maintenance", "Increased ability to detect defects during aircraft maintenance", "An increased immunity to stress"], "a": 0, "l": "L1", "e": "Long shifts at unsociable hours cause fatigue, which reduces the ability to detect defects."}]}, {"id": "9.4-3", "name": "Stress, arousal and workload", "car": "CAR 66-9.4", "qs": [{"q": "Acute stress is", "o": ["Typically intense but of short duration", "A frequently reoccurring stress or of long duration", "Intense stress of long duration"], "a": 0, "l": "L1", "e": "Acute stress is typically intense but of short duration; chronic stress is long-lasting or recurring."}, {"q": "Acute stress is a result of a", "o": ["Traumatic event", "Jet lag", "Working during circadian low"], "a": 0, "l": "L2", "e": "Acute stress is a short, intense reaction to a sudden (traumatic) event."}, {"q": "An individual suffering from stress when confronted with a task within his capability is likely to think the task is", "o": ["Too demanding", "Someone else's responsibility", "Not demanding enough"], "a": 1, "l": "L1", "e": "Under stress, a person may avoid extra load by seeing a task as someone else's responsibility."}, {"q": "Domestic stress typically results from major life changes at home such as", "o": ["Marriage or the birth of a child", "A son or daughter leaving home", "Bereavement, marital problems or divorce", "All of the above"], "a": 3, "l": "L2", "e": "Domestic stress comes from major life changes: marriage or a birth, children leaving home, bereavement, marital problems or divorce."}, {"q": "Events and stresses like death in the family or financial problems as well as relationships with others relate to", "o": ["Psychological factors", "Physiological factors", "Psychosocial factors"], "a": 2, "l": "L2", "e": "Life events such as bereavement, money problems and relationships are psychosocial factors."}, {"q": "Following will reduce detrimental effects of stress on human performance", "o": ["Regular meals having high fat amount", "Interrupted sleep", "Regular Stretching", "Intake of caffeine"], "a": 2, "l": "L2", "e": "Regular stretching and exercise reduce the harmful effects of stress; caffeine, fatty meals and broken sleep do not."}, {"q": "If a person feels personal stress, what will happen?", "o": ["Concentration reduces", "Sleepiness", "Both a and b"], "a": 0, "l": "L2", "e": "Personal stress distracts the mind and reduces concentration."}, {"q": "Narrowing of attention occurs at", "o": ["High levels of arousal", "Low levels of arousal", "Both high and low levels of arousal"], "a": 0, "l": "L1", "e": "At high arousal attention narrows onto a few cues."}, {"q": "Narrowing of attention occurs in states of", "o": ["Low arousal", "High arousal", "Optimum arousal"], "a": 1, "l": "L1", "e": "At high arousal attention narrows onto a few cues."}, {"q": "Performance is", "o": ["Directly proportional to the individual's state of arousal", "Inversely proportional to the individual's state of arousal", "Greatest only at one optimum level of arousal but diminishes as arousal decreases or increases"], "a": 2, "l": "L1", "e": "Performance peaks at an optimum level of arousal and falls off when arousal is too low or too high."}, {"q": "The readiness of a person for performing work is known as", "o": ["Arousal", "Optimum arousal", "Over-arousal"], "a": 0, "l": "L2", "e": "Arousal is a person's readiness to perform work."}, {"q": "Stress can be felt when carrying out tasks that are particularly", "o": ["Challenging", "Difficult", "Both are correct"], "a": 2, "l": "L2", "e": "Tasks that are challenging or difficult can cause stress."}, {"q": "The amount of stress experienced with a particular task is dependent on", "o": ["The perceived demand and perceived ability", "The actual demand and actual ability", "The perceived demand and actual ability"], "a": 0, "l": "L2", "e": "Stress depends on the perceived demand compared with one's perceived ability to cope."}, {"q": "The presence of something damaging to ones health would be an example of a", "o": ["Psychological stressor", "Reactive stressor", "Physical stressor"], "a": 2, "l": "L1", "e": "Something physically damaging to health, such as noise or fumes, is a physical stressor."}, {"q": "The symptoms of stress are", "o": ["Indications of improved work performance", "Violence, sickness, absence from work, drug and alcohol abuse", "Irritability, forgetfulness, sickness, absence from work, drug and alcohol abuse"], "a": 2, "l": "L1", "e": "Stress symptoms include irritability, forgetfulness, sickness, absence from work and drug or alcohol abuse."}, {"q": "Time pressure is mainly because of", "o": ["Poor planning", "Unscheduled maintenance", "Competitive commercial aviation", "All of the above"], "a": 3, "l": "L2", "e": "Time pressure comes from poor planning, unscheduled maintenance and commercial competition."}]}, {"id": "9.4-4", "name": "Fitness and health", "car": "CAR 66-9.4", "qs": [{"q": "After a general anaesthetic you should", "o": ["Return to work as soon as possible", "Take at least 7 days off work", "Not return to work for at least 24 to 48 hours (depending on the individual)"], "a": 2, "l": "L1", "e": "After a general anaesthetic do not return to work for at least 24 to 48 hours (AWN 47)."}, {"q": "Aircraft engineers can take common sense steps to maintain their fitness and health. These are known as", "o": ["Positive self-improvement", "Positive measures", "Self-improvement measures"], "a": 1, "l": "L1", "e": "Common-sense steps to keep fit and healthy are called positive measures (CAP 715 Ch.4)."}, {"q": "An engineer has a body mass index of 28. This would normally be classed as", "o": ["Underweight with no real risk of developing health problems", "A healthy weight with no real risk of developing health problems", "Overweight and at a risk of developing health problems"], "a": 2, "l": "L1", "e": "A BMI of 25 to 30 is overweight, with a raised risk of health problems."}, {"q": "AWN 47 states that the engineer", "o": ["Is responsible for the work he has signed for", "Is responsible for health and safety", "Does not report for work if unfit"], "a": 2, "l": "L1", "e": "AWN 47 says an engineer must not report for work if unfit (alcohol, drugs, illness)."}, {"q": "Day-to-day fitness and health can be reduced through", "o": ["Physical illness", "Mental illness", "Injury", "All of the above"], "a": 3, "l": "L2", "e": "Day-to-day fitness can be reduced by physical illness, mental illness or injury."}, {"q": "Heart rate is expressed in", "o": ["Cycles per minute", "Beats per minute", "Hertz"], "a": 1, "l": "L2", "e": "Heart rate is measured in beats per minute."}, {"q": "If a maintenance engineer has a cold or flu he should", "o": ["Only absent himself from duty if his work contract includes sick pay", "Only absent himself from duty if there are no staff shortages at his workplace", "Absent himself from duty until fully recovered, regardless of other factors"], "a": 2, "l": "L1", "e": "With a cold or flu, an engineer should stay off duty until fully recovered."}, {"q": "The BMI of a person 6 feet tall weighing 165 pounds is approximately", "o": ["29", "22", "18"], "a": 1, "l": "L2", "e": "BMI = weight (kg) / height (m)²: 75 kg / (1.83 m)² ≈ 22."}, {"q": "The holder of an AME licence shall not exercise its privileges if he knows or suspects that his", "o": ["Physical condition renders him unfit", "Mental condition renders him unfit", "Physical or mental condition renders him unfit"], "a": 2, "l": "L2", "e": "A licence holder must not use the licence privileges if their physical or mental condition makes them unfit."}, {"q": "To minimise the chances of heart disease, it is recommended that a minimum amount of exercise should be", "o": ["5 times a week with the heart rate doubling the normal rate for at least 20 minutes", "3 times a week with the heart rate doubling the normal rate for at least 20 minutes", "Once a day for thirty minutes"], "a": 1, "l": "L2", "e": "CAP 715 recommends exercise at least 3 times a week, raising the heart rate for at least 20 minutes."}, {"q": "What happens to an engineer as he gets older?", "o": ["The musculoskeletal system stiffens", "Muscles become weaker", "As in (a) and (b), and injuries take longer to heal"], "a": 2, "l": "L2", "e": "With age the musculoskeletal system stiffens, muscles weaken and injuries heal more slowly."}, {"q": "What is the CAA standard for vision?", "o": ["Acceptable uncorrected vision", "Acceptable corrected vision", "18/20 vision"], "a": 1, "l": "L1", "e": "AWN 47: vision must be acceptable, with correction (glasses or lenses) if needed."}, {"q": "What is the main effect of having hypertension?", "o": ["Migraine", "Angina", "Stroke"], "a": 2, "l": "L2", "e": "Untreated high blood pressure greatly raises the risk of stroke."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m9-04";
+const QUIZ_TITLE = "DGCA Questions 9.4: Factors Affecting Performance";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m9_04_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m9_04_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

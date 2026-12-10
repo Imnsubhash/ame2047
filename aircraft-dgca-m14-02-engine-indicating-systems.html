@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 14.2: Engine Indicating Systems | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 14.2: Engine Indicating Systems</h1>
+  <p>DGCA AME Module 14 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m14-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=14" style="color:#fff">Module 14</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 184 old DGCA questions on Engine Indicating Systems, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "14.2-1", "name": "Temperature measurement (EGT, thermocouples, ratiometers)", "car": "CAR 66-14.2", "qs": [{"q": "A range between 2 fixed points, the ice point and steam point at 760 mm pressure, is called", "o": ["Melting point", "Boiling point", "Fundamental interval", "All above"], "a": 2, "l": "L2", "e": "The range between the ice point and the steam point is the fundamental interval."}, {"q": "Heat energy converted to electrical energy is", "o": ["Seebeck effect", "Thomson effect", "Peltier effect"], "a": 0, "l": "L2", "e": "Conversion of heat into electrical energy at a junction of dissimilar metals is the Seebeck effect."}, {"q": "Heat is a form of energy possessed by a substance and is associated with the motion of", "o": ["Atom", "Proton", "Electron", "Molecule"], "a": 3, "l": "L2", "e": "Heat is the energy of molecular motion."}, {"q": "In CHT, the resistor used with iron and constantan type is", "o": ["Eureka", "Manganin", "Copper", "Iron"], "a": 0, "l": "L2", "e": "For an iron-constantan CHT system the series resistor is eureka."}, {"q": "1. 0 K = -273 C 2. 0 C = 273 K 3. 0 R = -459 F 4. 32 F = 491 R", "o": ["1 is correct", "1, 2 correct", "1, 2, 3 correct", "1, 2, 3, 4 all correct"], "a": 3, "l": "L2", "e": "All four conversions are correct (0 K = -273 C, 0 C = 273 K, 0 R = -459 F, 32 F = 491 R)."}, {"q": "The transfer of heat from one substance to another may take place by", "o": ["Conduction", "Convection", "Radiation", "All above"], "a": 3, "l": "L2", "e": "Heat transfers by conduction, convection and radiation."}, {"q": "Which statement is true", "o": ["0 K = -273.15 C", "0 C = 273.15 K", "32 F = 491.67 R", "A, b, c all correct"], "a": 3, "l": "L2", "e": "All three conversions are correct."}, {"q": "An EMF is produced by a thermocouple. This is sensed", "o": ["At the hot junction", "At the cold junction", "Between the hot and cold junctions"], "a": 1, "l": "L1", "e": "Thermocouple EMF is sensed at the cold (reference) junction by the indicator."}, {"q": "A sensing element goes open circuit in a ratiometer. What will be happen", "o": ["Temperature indicates below ambient", "Full scale deflection", "Hairspring takes indicator off scale"], "a": 1, "l": "L1", "e": "An open circuit bulb makes the ratiometer go to full scale (high)."}, {"q": "A short circuit in a d.c ratiometer will give", "o": ["Max scale reading", "Zero scale reading", "Min scale reading"], "a": 2, "l": "L1", "e": "A short circuit in a ratiometer bulb gives a minimum (low) scale reading."}, {"q": "A temperature indicating system incorporating a resistance bulb on a selected range has pointer movement", "o": ["Proportional to bulb resistance", "Inversely proportional to bulb resistance", "Resistance does not affect pointer movement"], "a": 0, "l": "L1", "e": "In a resistance bulb indicator pointer movement is proportional to bulb resistance."}, {"q": "A thermocouple indication is taken from the", "o": ["Hot junction", "Cold junction", "Difference between the hot junction and the cold junction"], "a": 1, "l": "L1", "e": "The thermocouple reading is taken at the cold (reference) junction in the indicator."}, {"q": "A thermocouple indicator is basically a", "o": ["Millivoltmeter", "Milliohmeter", "Milliameter"], "a": 0, "l": "L1", "e": "A thermocouple indicator is basically a millivoltmeter."}, {"q": "A thermocouple is constructed of", "o": ["Two dissimilar metals welded together", "Two dissimilar metals with an air gap between them", "Three dissimilar metals welded together"], "a": 0, "l": "L1", "e": "Two dissimilar metals joined (welded) at the hot junction."}, {"q": "A thermocouple sensing system test set requires", "o": ["A serviceable battery", "No power", "24V DC"], "a": 0, "l": "L1", "e": "Thermocouple test sets need a serviceable battery."}, {"q": "Calibration for a ratiometer type temperature indicator takes into account", "o": ["The material of the coils", "The material of the sensing element", "The type of representation on the dial"], "a": 1, "l": "L1", "e": "Ratiometer calibration depends on the material of the sensing element."}, {"q": "Chromel and alumel type thermocouples are used to measure temperature up to", "o": ["400 C", "800 C", "1100 C", "1400 C"], "a": 2, "l": "L2", "e": "Chromel-alumel thermocouples are used up to about 1100 C."}, {"q": "Devices used for temperature compensation due to change in ambient temperature are", "o": ["Bi-metal", "Thermo magnetic shunt", "Thermistor", "All above correct"], "a": 3, "l": "L2", "e": "Bi-metal strips, thermo-magnetic shunts and thermistors all compensate for ambient temperature."}, {"q": "100 divisions on Celsius scale correspond to ____ divisions of Fahrenheit", "o": ["180", "212", "273"], "a": 0, "l": "L2", "e": "100 Celsius divisions equal 180 Fahrenheit divisions."}, {"q": "EGT external resistance is", "o": ["Resistance of thermocouple", "Resistance of extension lead", "Resistance of manganin wire", "It includes all above"], "a": 3, "l": "L2", "e": "EGT external resistance includes thermocouple, extension lead and manganin resistor."}, {"q": "EGT thermocouple", "o": ["Alumel +ve, chromel -ve", "Chromel +ve, alumel -ve", "Cu +ve, constantan -ve", "Pt +ve, rhodium -ve"], "a": 1, "l": "L2", "e": "In a K-type EGT thermocouple chromel is positive and alumel negative."}, {"q": "EGT thermocouples are usually made of", "o": ["Nickel and platinum", "Chromel and platinum", "Chromel and alumel"], "a": 2, "l": "L1", "e": "EGT thermocouples are chromel-alumel."}, {"q": "Electrical thermometer indicating systems fall in which category", "o": ["Variable resistance", "Thermo-electric", "Radiation type", "A and b both"], "a": 3, "l": "L2", "e": "Electrical thermometers are variable resistance or thermoelectric types."}, {"q": "Exhaust gas temperature gauges are designed to work with specific value of external resistance", "o": ["8 ohm", "25 ohm", "A or b any one", "None is correct"], "a": 2, "l": "L2", "e": "EGT gauges work with a fixed external resistance of 8 or 25 ohms."}, {"q": "For measurement of actual turbine temperature the technique used is", "o": ["Variable resistance type", "Expansion type", "Radiation type"], "a": 2, "l": "L2", "e": "Actual turbine blade temperature is measured by radiation pyrometer."}, {"q": "For measuring cylinder head temperature, thermocouple used is", "o": ["Stagnation type", "Rapid response type", "Surface contact type", "Immersion type"], "a": 2, "l": "L2", "e": "CHT uses a surface contact (washer) thermocouple."}, {"q": "For measuring temperature, two fundamental equilibrium conditions are selected and they are", "o": ["Melting point and freezing point", "Melting point and boiling point", "Boiling point and steam point"], "a": 1, "l": "L2", "e": "The two fixed points are the melting (ice) point and boiling (steam) point of water."}, {"q": "If the radiation is measured and emissivity is known, the temp of body can be determined by the method", "o": ["Pressure type", "Electrical", "Radiation pyrometry"], "a": 2, "l": "L2", "e": "Knowing emissivity, temperature is found by radiation pyrometry."}, {"q": "Immersion type temperature probe is used on", "o": ["Turbojet", "Turbofan", "Turboprop", "All"], "a": 3, "l": "L2", "e": "Immersion probes are used on all gas turbine types."}, {"q": "Immersion type thermocouple is classified as", "o": ["Surface contact and stagnation type", "Stagnation and rapid response type", "Surface contact and rapid response type"], "a": 1, "l": "L2", "e": "Immersion thermocouples are stagnation or rapid response types."}, {"q": "In a multiple probe thermocouple system, what is the effect if one probe fails", "o": ["No noticeable effect", "Reduction in temp reading", "Increase in temp reading"], "a": 0, "l": "L1", "e": "Probes are in parallel, so one failure has no noticeable effect."}, {"q": "In a servo EGT indicator, the power-off flag will also appear if 115 V AC falls below", "o": ["90 V AC", "100 V AC", "110 V AC"], "a": 1, "l": "L2", "e": "The power-off flag appears if the 115 V AC supply falls below about 100 V."}, {"q": "In a temperature sensing ratiometer what determines the actual temperature", "o": ["The material of the sensor", "The material of the sensing coil", "The material of the balancing coil"], "a": 0, "l": "L1", "e": "The sensor material determines the temperature reading."}, {"q": "In a 24 thermocouple system, one thermocouple goes open circuit. What error is detected at the indicator", "o": ["None", "No indication", "Gauge freezes at last known reading"], "a": 0, "l": "L1", "e": "With many probes in parallel, one open circuit gives no noticeable error."}, {"q": "In a thermocouple temperature sensing system, what is the purpose of the compensating resistor", "o": ["To standardize the reading for different engine types", "To correct for varying ambient temperatures at the cold junction", "To correct for varying ambient temperatures at the hot junction"], "a": 1, "l": "L1", "e": "The compensating resistor corrects for ambient temperature changes at the cold junction."}, {"q": "In DC ratiometer, if the pins are shorted, what indication", "o": ["Full scale reading", "Zero reading", "Minimum deflection"], "a": 1, "l": "L2", "e": "Shorted pins in a DC ratiometer give a zero (low) reading."}, {"q": "In EGT, adjustable series resistor is", "o": ["Manganin", "Eureka", "Copper", "Iron"], "a": 0, "l": "L2", "e": "The EGT adjustable series resistor is manganin."}, {"q": "In EGT/JPT/CHT, adjustable series resistor is of", "o": ["Eureka or manganin", "Chromel or alumel", "Copper or constantan", "Iron or constantan"], "a": 0, "l": "L2", "e": "Adjustable series resistors are eureka or manganin."}, {"q": "In EGT thermocouples, alumel is the", "o": ["Positive terminal", "Negative terminal", "Neutral wire"], "a": 1, "l": "L2", "e": "Alumel is the negative lead."}, {"q": "In radiation type pyrometer, conversion of optical signal into electrical signal is effected by", "o": ["Diode", "SCR", "Silicon photo cell", "Transformer"], "a": 2, "l": "L2", "e": "A silicon photocell converts the radiation signal to electrical output."}, {"q": "In ratiometer, spring is used to", "o": ["Provide damping", "Bring needle to zero position when engine is stopped"], "a": 1, "l": "L2", "e": "The hairspring returns the pointer to zero (off scale) when power is off."}, {"q": "In thermocouple, if cold junction temp increases the gauge will", "o": ["No effect", "Over read", "Under read"], "a": 2, "l": "L2", "e": "A higher cold junction temperature reduces the EMF, so the gauge under-reads unless compensated."}, {"q": "____ is a measure of hotness or coldness of a substance", "o": ["Radiation", "Heat", "Conduction", "Temperature"], "a": 3, "l": "L2", "e": "Temperature is the measure of hotness or coldness."}, {"q": "Leads to measure thermocouple temperature are", "o": ["Calibrated for circuit in used and cannot be shortened", "Affected by Magnetic and electrical interference", "Insulated by heat legging device to reduce errors in the indication end"], "a": 0, "l": "L1", "e": "Thermocouple leads are calibrated for the circuit and must not be shortened."}, {"q": "Manganin wire is connected to", "o": ["Chromel or positive line", "Alumel or negative line", "Copper or positive line", "Constantan or negative line"], "a": 0, "l": "L2", "e": "The manganin series resistor is in the chromel (positive) lead."}, {"q": "Mark the true statement", "o": ["Chromel positive colour white", "Alumel negative colour green", "Copper positive colour red", "A, b, c all correct"], "a": 3, "l": "L2", "e": "Chromel (+) white, alumel (-) green, copper (+) red per the source."}, {"q": "Mark the true statement", "o": ["Thermocouple type indicators do not require external power", "Thermocouple type indicators require 28 V DC", "Thermocouple type indicators require 115 V AC"], "a": 0, "l": "L2", "e": "Thermocouple indicators generate their own EMF and need no external power."}, {"q": "Mark the true statement", "o": ["Resistance thermometers are independent of any external electrical supply", "The form of energy conversion in a thermocouple is known as Seebeck effect", "Both"], "a": 1, "l": "L2", "e": "Thermocouples work by the Seebeck effect; resistance thermometers do need a supply."}, {"q": "Method used for temperature measurement are", "o": ["Expansion type", "Electrical type", "Radiation type", "All above"], "a": 3, "l": "L2", "e": "Temperature is measured by expansion, electrical or radiation methods."}, {"q": "No power to EGT is indicated by", "o": ["Yellow flag in front counter", "Bug moves in the x direction", "Bug moves in the y direction"], "a": 0, "l": "L1", "e": "A power-off flag (yellow) appears when the EGT indicator loses power."}, {"q": "On a thermocouple circuit on a non FADEC engine, what is the purpose of the ballast resistor", "o": ["To compensate for ambient temperatures", "To standardise both engine's EGT readings", "To compensate for altitude"], "a": 1, "l": "L1", "e": "The ballast resistor standardises EGT readings between engines."}, {"q": "One degree on the Celsius scale is what fraction of the fundamental interval", "o": ["0 C", "100 C", "1/100"], "a": 2, "l": "L2", "e": "One Celsius degree is 1/100 of the fundamental interval."}, {"q": "Pure jet engines use", "o": ["Stagnation thermocouples", "Rapid response", "Variable resistance thermocouples"], "a": 0, "l": "L1", "e": "Pure jets use stagnation thermocouples."}, {"q": "Purpose of hair spring in ratio meter type indicator is", "o": ["Controlling force", "Zero adjuster and supply", "Bring back pointer to zero or off scale when deflecting force is removed", "All a, b, c correct"], "a": 3, "l": "L2", "e": "The hairspring provides controlling force, zero adjustment and supply connection."}, {"q": "Purpose of thermo-magnetic shunt in RPM / temperature indicator is", "o": ["To increase sensitivity", "To prevent error due to temperature increase", "To provide damping"], "a": 1, "l": "L2", "e": "A thermo-magnetic shunt prevents errors from rising temperature."}, {"q": "Rapid response thermocouple is used in EGT system of which engine", "o": ["Pure jet", "Turbofan", "Turbo propeller"], "a": 2, "l": "L2", "e": "Rapid response thermocouples are used on turboprops."}, {"q": "Ratiometer pointer movement is achieved by", "o": ["One coil providing a torque against a permanent magnet", "Two opposing coils providing a torque in a varying magnetic field", "Two opposing coils providing a torque in a permanent magnetic field"], "a": 2, "l": "L1", "e": "Two opposing coils turn in a permanent (non-uniform) magnetic field."}, {"q": "Ratio meter type gauge is used to measure", "o": ["Oil temp", "Fuel temp", "EGT", "A and b correct"], "a": 3, "l": "L2", "e": "Ratiometers measure oil and fuel temperatures."}, {"q": "Response time for stagnation type thermocouple is", "o": ["1-2 sec", "0.5 sec to 1.0 sec", "2-3 sec", "5 sec"], "a": 0, "l": "L2", "e": "Stagnation thermocouples respond in about 1 to 2 seconds."}, {"q": "Stagnation type thermocouple is used in", "o": ["Pure jet engine", "Turbofan", "Turboprop"], "a": 0, "l": "L2", "e": "Stagnation thermocouples are used on pure jet engines."}, {"q": "The physical law used for calibrating a thermocouple indicator depends on", "o": ["The materials of the sensing element", "The materials of the coils in the meter", "The range that the meter is required to read - i.e. operating scale"], "a": 0, "l": "L2", "e": "Thermocouple calibration depends on the sensing element materials."}, {"q": "The principle of operation of a DC ratio meter is", "o": ["One coil moving in a uniform magnetic field", "Two coils moving in a uniform magnetic field", "Two coils moving in a non-uniform magnetic field"], "a": 2, "l": "L1", "e": "A DC ratiometer has two coils moving in a non-uniform magnetic field."}, {"q": "The quantity of heat possessed by a substance depends upon its", "o": ["Temperature", "Mass", "Nature of material of body", "All above"], "a": 3, "l": "L2", "e": "Heat content depends on temperature, mass and material."}, {"q": "The radiation emitted by any body at any wavelength is a function of the temperature of the body and what is termed as", "o": ["Conductivity", "Resistivity", "Emissivity", "Fusibility"], "a": 2, "l": "L2", "e": "Emitted radiation depends on temperature and emissivity."}, {"q": "Thermocouple harness probes are always connected in", "o": ["Series", "Parallel", "Series-parallel"], "a": 1, "l": "L2", "e": "Thermocouple probes are connected in parallel."}, {"q": "The temperature at which solid and liquid can exist together in equilibrium is", "o": ["Heat", "Temp", "Melting point", "Boiling point"], "a": 2, "l": "L2", "e": "Solid and liquid coexist at the melting point."}, {"q": "To check/test a temperature indicator you would", "o": ["Connect a decade box in place of the temperature sensing element", "Connect a decade box in series with the temperature sensing element", "Connect a decade box in parallel with the temperature sensing element"], "a": 0, "l": "L1", "e": "A decade box replaces the sensing element to test the indicator."}, {"q": "To measure oil temperature, which of the following would most likely be used", "o": ["Resistance temperature measurement", "Thermocouple measurement", "Optical pyrometer"], "a": 0, "l": "L1", "e": "Oil temperature is measured by resistance bulbs."}, {"q": "Turboprop thermocouple probes are", "o": ["Rapid response", "Stagnation", "Surface mounted"], "a": 0, "l": "L1", "e": "Turboprops use rapid response thermocouples."}, {"q": "What exactly does a thermocouple measure", "o": ["The difference between the hot and cold junction", "Hot junction temperature", "Cold junction temperature"], "a": 0, "l": "L1", "e": "A thermocouple's EMF depends on the temperature difference between hot and cold junctions."}, {"q": "What is the temperature which is common or same on both Celsius and Fahrenheit scale", "o": ["0", "32", "40", "-40"], "a": 3, "l": "L2", "e": "-40 is the same on both Celsius and Fahrenheit scales."}, {"q": "What power supply is required for a thermocouple system to work", "o": ["Direct current", "Alternating current", "Neither of the above"], "a": 2, "l": "L1", "e": "A thermocouple needs no power supply."}, {"q": "When an EGT harness goes through a bulkhead disconnect you must ensure that", "o": ["Pins and sockets are of the same material as the thermocouple leads", "The pins etc should be silver soldered and their connections properly made", "Pins and sockets must be correctly crimped or braised and tested using a 250 Volt megger"], "a": 0, "l": "L2", "e": "Pins and sockets through a disconnect must be of the same material as the thermocouple leads."}, {"q": "When a thermocouple fails, the temperature reading will", "o": ["Over read", "Under read", "Stay the same"], "a": 2, "l": "L1", "e": "With probes in parallel, one failure leaves the reading essentially unchanged."}, {"q": "When terminating connections for a EGT sensing system", "o": ["Ensure that the pins and sockets are correctly crimped and brazed", "Ensure that all connections are silver soldered", "Ensure that the pins and sockets are of the same material as the leads"], "a": 2, "l": "L1", "e": "Pins and sockets must be the same material as the thermocouple leads."}, {"q": "When using a test set to test an EGT thermocouple circuit", "o": ["No compensation for ambient temperature is required", "Only consider ambient temperature compensation if the ambient temperature is over 20oC", "Always compensate for ambient temperature"], "a": 0, "l": "L1", "e": "Per the bank, the test set needs no ambient temperature compensation."}, {"q": "Where is EGT measured", "o": ["In the combustion chamber", "Downstream of the combustion chamber", "Upstream of the combustion chamber"], "a": 1, "l": "L1", "e": "EGT is measured downstream of the combustion chamber (turbine exit)."}, {"q": "Where is the hot junction of a EGT thermocouple system found", "o": ["In the indicator", "Upstream of the combustion chamber", "Downstream of the combustion chamber"], "a": 2, "l": "L1", "e": "The hot junction is in the gas stream downstream of the combustor."}]}, {"id": "14.2-2", "name": "Speed and synchroscope", "car": "CAR 66-14.2", "qs": [{"q": "With reciprocating engine the speed measured is of", "o": ["Turbine shaft", "Crank shaft", "Compressor shaft"], "a": 1, "l": "L2", "e": "Reciprocating engine speed is crankshaft rpm."}, {"q": "Advantage of tacho probe", "o": ["Supply separate electrical output and indicate speed", "No moving parts", "Both"], "a": 2, "l": "L2", "e": "A tacho probe has no moving parts and gives separate electrical outputs for indication and other systems."}, {"q": "A synchroscope provides", "o": ["Colour display", "Quantitative display", "Qualitative display"], "a": 2, "l": "L2", "e": "A synchroscope only shows whether engines are in sync and which is faster, a qualitative display."}, {"q": "A tachometer is required for", "o": ["Piston engine", "Turbojet engine", "Turboprop engine", "A, b, c all correct"], "a": 3, "l": "L2", "e": "Tachometers are used on piston, turbojet and turboprop engines."}, {"q": "A tachometer used to measure Rev/Min in turbine engines", "o": ["Develops its own power for the system", "28V DC is required", "115V AC is required"], "a": 0, "l": "L1", "e": "A tachogenerator system develops its own power."}, {"q": "A tacho pointer is moved by", "o": ["Drag cup coupling", "AC servo motor", "Synchronous motor"], "a": 0, "l": "L1", "e": "The tacho pointer is moved through a drag cup (eddy current) coupling."}, {"q": "Connection to a tachogenerator", "o": ["3 phase star", "3 phase delta", "2 phase star"], "a": 0, "l": "L1", "e": "A tachogenerator stator is wound three-phase star."}, {"q": "Electrically operated tachometer indicator consists of a", "o": ["DC motor", "Induction motor", "Synchronous motor", "Hysteresis motor"], "a": 2, "l": "L2", "e": "An electrically operated tachometer indicator uses a synchronous motor."}, {"q": "Fan blade speed is measured by", "o": ["Phonic wheel", "Drag cup and tachometer", "Eddy currents"], "a": 0, "l": "L1", "e": "Fan speed is sensed by a speed probe and phonic wheel."}, {"q": "For percentage RPM indicator, various types of engine with various optimum speed produce a fixed RPM at the generator drive gear box of", "o": ["4200 RPM", "420 RPM", "42000 RPM", "100 RPM"], "a": 0, "l": "L2", "e": "Percentage rpm tachogenerator drive gives 4200 rpm at 100 percent."}, {"q": "For servo operated tacho generator is of", "o": ["4 pole type", "2 pole type", "12 pole type", "None"], "a": 2, "l": "L2", "e": "Servo operated tachogenerators are 12-pole type."}, {"q": "How is power indicated on a fixed pitch propeller", "o": ["RPM gauge", "Torque gauge", "Horsepower gauge"], "a": 0, "l": "L1", "e": "With a fixed pitch propeller, power is shown by the rpm gauge."}, {"q": "How is power known on an aircraft with a fixed pitch propeller", "o": ["Fuel flow", "Oil pressure", "Engine speed"], "a": 2, "l": "L2", "e": "With a fixed pitch propeller engine speed (rpm) indicates power."}, {"q": "How is the N1 and N2 measured on a triple spool engine", "o": ["Pulse type speed probes", "Tachometer connected to the external gearbox", "Tachometer connected to the internal gearbox"], "a": 0, "l": "L1", "e": "N1 and N2 are measured by pulse type speed probes."}, {"q": "If a tachogenerator indicated in reverse, the probable cause is", "o": ["Wrong input frequency", "Two phases cross connected", "Supply and transmitter cross connected"], "a": 1, "l": "L1", "e": "Reversed indication means two phases are cross connected."}, {"q": "In order to facilitate manual adjustment of engine speed, an additional instrument is provided called", "o": ["Tachometer", "Torque meter", "Synchroscope"], "a": 2, "l": "L2", "e": "A synchroscope helps the pilot match engine speeds."}, {"q": "In synchroscope, stator winding is connected to the output of tachogenerator of", "o": ["Master engine", "Slave engine", "A and b both"], "a": 1, "l": "L2", "e": "The synchroscope stator is fed by the slave engine tachogenerator."}, {"q": "In tacho generator, poles of 4 pole rotor are angled so that when one end of pole leaves one stator tooth the other end is entering the next tooth. This produces", "o": ["Best wave form", "Even driving torque", "Induces maximum voltage", "All above correct"], "a": 3, "l": "L2", "e": "Angled poles give a good waveform, even driving torque and maximum voltage."}, {"q": "In tachometer, drag cup is attached to", "o": ["Pointer", "Controlling spring", "A and b both", "None"], "a": 2, "l": "L2", "e": "The drag cup carries the pointer and is restrained by the hairspring."}, {"q": "In tachometer indicator, pointer is attached to", "o": ["Magnet", "Drag cup", "Synchronous motor", "All above"], "a": 1, "l": "L2", "e": "The pointer is attached to the drag cup."}, {"q": "Motor in electrically operated tachometer is directly connected to", "o": ["Magnet", "Drag cup", "Pointer"], "a": 0, "l": "L2", "e": "The indicator motor directly drives the magnet."}, {"q": "On a fixed pitch propeller single engine aircraft, what is indicated as a measure of power", "o": ["Oil pressure", "Engine speed", "Cylinder head temperature"], "a": 1, "l": "L2", "e": "Engine speed indicates power on a fixed pitch propeller aircraft."}, {"q": "Propeller speed is measured from", "o": ["A slip ring pulse probe", "A tachometer on the LP turbine shaft", "A pulse probe at the engine side of the reduction gear"], "a": 0, "l": "L1", "e": "Propeller speed is measured by a pulse probe (slip ring arrangement per source)."}, {"q": "Synchroscope designed for use with four engine aircraft will have", "o": ["Four induction motors", "2 induction motors", "3 induction motors", "One is sufficient"], "a": 2, "l": "L2", "e": "A four-engine synchroscope has three induction motors."}, {"q": "Tacho generator consists of a permanent magnet rotor which may have", "o": ["4 pole type", "2 pole type", "12 pole type", "All above correct"], "a": 3, "l": "L2", "e": "Tachogenerator rotors may be 2, 4 or 12 pole."}, {"q": "Tachogenerator indication is measured in", "o": ["RPM", "% of RPM"], "a": 1, "l": "L2", "e": "Gas turbine speed is shown as percent rpm."}, {"q": "Tachogenerators can be used in", "o": ["Only high bypass engines", "Where convenient location is available near accessory gearbox", "On engine in case phonic wheel installation is not possible"], "a": 1, "l": "L2", "e": "Tachogenerators are used where a convenient location is available near the accessory gearbox."}, {"q": "Tachometer consists of", "o": ["AC generator and 3 phase induction motor", "AC generator and 3 phase synchronous motor"], "a": 1, "l": "L2", "e": "A tachometer is an AC generator and 3-phase synchronous motor indicator."}, {"q": "The tacho generator output has", "o": ["A fixed frequency", "A Variable frequency", "A DC Current output"], "a": 1, "l": "L1", "e": "Tachogenerator output frequency varies with engine speed."}, {"q": "What is the supply voltage to tacho generators", "o": ["28vdc", "115vac", "It has no supply"], "a": 2, "l": "L1", "e": "A tachogenerator needs no supply; it generates its own output."}, {"q": "With an aircraft with a fixed pitch propeller, what indication has the pilot got of the output power", "o": ["Fuel flow", "Oil pressure", "Engine speed indicator"], "a": 2, "l": "L1", "e": "With a fixed pitch propeller rpm indicates power output."}, {"q": "Working principle of synchroscope is", "o": ["DC motor", "Induction motor", "Synchronous motor", "Universal motor"], "a": 1, "l": "L2", "e": "A synchroscope works on the induction motor principle."}]}, {"id": "14.2-3", "name": "Pressure, EPR, torque, fuel flow and oil", "car": "CAR 66-14.2", "qs": [{"q": "Boost pressure is", "o": ["Atmospheric above ambient", "Atmospheric below ambient", "The absolute of the manifold chamber"], "a": 2, "l": "L1", "e": "Per the source bank, boost is read from the absolute pressure in the induction manifold."}, {"q": "Boost pressure is measured in", "o": ["Inches of Hg", "Inches of water", "PSI"], "a": 0, "l": "L1", "e": "Boost and manifold pressure are measured in inches of mercury (in Hg)."}, {"q": "Oil systems consists of", "o": ["2 systems", "3 systems", "4 systems"], "a": 1, "l": "L1", "e": "A gas turbine oil system has three sub-systems: pressure, scavenge and breather (vent)."}, {"q": "Piezo electric transducers convert", "o": ["A tensile stress into a current output", "A pressure input into a resistance output", "A force input into a voltage output"], "a": 2, "l": "L1", "e": "A piezoelectric transducer turns a force (vibration) into a voltage."}, {"q": "Relative permeability of fuel is also known as", "o": ["Density of the fuel", "Weight of the fuel", "Dielectric constant of the fuel"], "a": 2, "l": "L1", "e": "Relative permittivity of fuel is its dielectric constant, used in capacitance fuel gauging."}, {"q": "A boost gauge measures", "o": ["Absolute pressure on the inlet port", "Brake mean effective pressure", "Gauge pressure at the injector"], "a": 0, "l": "L1", "e": "A boost gauge measures absolute pressure at the inlet manifold."}, {"q": "A fuel flow transmitter requires a motor or a synchronous motor to have a", "o": ["Constant voltage within small tolerances", "Constant frequency within small tolerances", "Low EMF as it is immersed in fuel"], "a": 1, "l": "L1", "e": "A synchronous motor in a fuel flow transmitter needs a constant supply frequency."}, {"q": "A full flow oil system has", "o": ["A single fixed minimum oil pressure", "A hot and cold oil pressure limit", "A variable oil pressure dependant upon throttle setting"], "a": 2, "l": "L1", "e": "In a full flow system oil pressure varies with engine speed (throttle setting)."}, {"q": "An EPR gauge indicates '1'. You should", "o": ["Adjust the indicator back to zero", "Replace the indicator, there is no adjustment", "Do nothing this is what it should read with the engine shut down"], "a": 2, "l": "L1", "e": "With engine shut down inlet and exhaust pressures are equal, so EPR reads 1."}, {"q": "An EPR system reads slightly over 1, this would mean", "o": ["The transmitter datum point has moved and needs replacing", "No action required this is normal", "The indicator needs re-calibrating back to 1"], "a": 1, "l": "L1", "e": "A reading slightly over 1 when shut down is normal and needs no action."}, {"q": "An increase in fuel flow through the impeller type fuel flow transmitter is measured by", "o": ["Drum lags impeller", "Impeller lags turbine", "Decreasing angle between the two"], "a": 1, "l": "L1", "e": "Per the source bank, higher fuel flow makes the impeller lag the turbine further."}, {"q": "A synchro pressure measuring system requires", "o": ["Alternating current", "Direct current", "Either AC or DC"], "a": 0, "l": "L1", "e": "Synchro (Desynn/Autosyn) pressure systems need AC."}, {"q": "A synchro pressure measuring system works on the principle of changes in pressure related to changes in", "o": ["Frequency", "Voltage", "Flux"], "a": 2, "l": "L1", "e": "In a synchro pressure system the pressure change moves the transmitter rotor, changing the magnetic flux pattern."}, {"q": "A torque pressure measuring indicator is fed by", "o": ["Direct oil pressure", "Differential pneumatic pressure", "Servo operated"], "a": 0, "l": "L1", "e": "A torque pressure indicator is fed by direct (torquemeter) oil pressure."}, {"q": "Basic oil quantity measurement is by", "o": ["Float switch", "Reed switch"], "a": 1, "l": "L2", "e": "Oil quantity is sensed by reed switches operated by a magnetic float."}, {"q": "Boost pressure is a measure of", "o": ["Manifold pressure", "Atmospheric pressure plus turbocharger inlet pressure", "Atmospheric pressure less turbocharger inlet pressure"], "a": 0, "l": "L1", "e": "Boost pressure is a measure of manifold pressure."}, {"q": "Damping in an integrated fuel flow meter is by", "o": ["Gravity", "Eddy current damper", "Counterweight"], "a": 2, "l": "L2", "e": "Per the recall papers, damping in the integrated flow meter is by counterweight."}, {"q": "EPR is a measure of", "o": ["Exhaust pressure compared to compressor inlet pressure", "Exhaust pressure compared to combustor pressure", "Combustion pressure compared to compressor inlet pressure"], "a": 0, "l": "L1", "e": "EPR is exhaust (turbine discharge) pressure divided by compressor inlet pressure."}, {"q": "EPR is a ratio of", "o": ["P1 to P4", "P1 to Pfan", "P1 to P6"], "a": 2, "l": "L1", "e": "EPR compares exhaust pressure with inlet pressure; in this numbering, P1 to P6."}, {"q": "EPR is measured between inlet and", "o": ["Jet pipe", "Cold and hot exhaust", "Front of turbine"], "a": 0, "l": "L1", "e": "EPR is measured between the engine inlet and the jet pipe."}, {"q": "From where is manifold pressure taken on a supercharged engine", "o": ["Between the carburetor and the supercharger", "Between the supercharger and the throttle", "Between the carburetor and the induction ports"], "a": 2, "l": "L1", "e": "Per the bank, manifold pressure is taken between carburettor (supercharger output) and induction ports."}, {"q": "Fuel flow meter (integrated) torque motor flowing is", "o": ["Single phase", "2 phase", "3 phase"], "a": 1, "l": "L2", "e": "The integrated fuel flow meter uses a two-phase motor."}, {"q": "How does a boost gauge compensate for altitude changes", "o": ["Spring sealed bellows", "Two bellows against atmospheric pressure", "There is no compensation"], "a": 0, "l": "L1", "e": "A boost gauge uses an evacuated (sealed) capsule/bellows so it reads absolute pressure."}, {"q": "In a dive, with the throttles fixed, the EPR will", "o": ["Increase", "Decrease", "Not change"], "a": 2, "l": "L1", "e": "Per the bank, in a dive with throttles fixed EPR does not change."}, {"q": "In EPR indicating system, sensor used is", "o": ["E and I bar", "RVDT", "Moving vane", "LVDT"], "a": 3, "l": "L2", "e": "EPR transmitters use an LVDT."}, {"q": "Integrated fuel flow gives", "o": ["Fuel flow and acceleration", "Average fuel flow", "Total fuel consumed"], "a": 2, "l": "L2", "e": "Integrating fuel flow over time gives total fuel used."}, {"q": "In the Fuel flow Indicating/measurement system, the input voltage 115v single phase 400 Hz is converted into", "o": ["60V 8 Hz Two Phase Output", "36v 50Hz", "36v 400 Hz"], "a": 0, "l": "L1", "e": "In the fuel flow system the 115 V 400 Hz supply is converted to a 2-phase low frequency output to drive the impeller motor."}, {"q": "In the fuel flow indicator, which type of motor is used for the impeller", "o": ["DC", "1 phase AC", "2 phase AC"], "a": 2, "l": "L2", "e": "The fuel flow impeller is driven by a 2-phase AC motor."}, {"q": "In torque pressure indicating system, the bourdon tube free end is connected to the", "o": ["Rotor of CX", "Rotor of CT", "Stator of CX", "Stator of CT"], "a": 0, "l": "L2", "e": "The bourdon tube free end moves the rotor of the torque synchro transmitter (CX)."}, {"q": "Manifold pressure gauge is used in", "o": ["Turbojet", "Turboprop", "Piston engine with supercharger", "All"], "a": 2, "l": "L2", "e": "Manifold pressure gauges are used on supercharged piston engines."}, {"q": "Manifold pressure gauges are calibrated to measure", "o": ["Gauge pressure", "Atmospheric pressure", "Absolute pressure"], "a": 2, "l": "L2", "e": "Manifold pressure gauges read absolute pressure."}, {"q": "Manifold pressure is measured", "o": ["At inlet port above and below ambient conditions", "At inlet port above and below standard atmosphere at sea level", "At inlet port indicating boost pressure"], "a": 0, "l": "L1", "e": "Manifold pressure is measured at the inlet port and can be above or below ambient."}, {"q": "Manifold pressure is measured in", "o": ["Direct absolute pressure in Bars", "Differential pressure in millibars", "Direct absolute pressure in inch of Hg"], "a": 2, "l": "L1", "e": "Manifold pressure is read as absolute pressure in inches of mercury."}, {"q": "Modern oil pressure servo transmitters sense", "o": ["Differential pressure", "Absolute pressure", "HP oil pressure"], "a": 0, "l": "L1", "e": "Oil pressure transmitters sense differential pressure (oil pressure relative to sump/vent)."}, {"q": "On a fuel flow measuring device located on the engine", "o": ["No adjustments can be made", "External adjustments can be made for maximum rate fuel flow", "External adjustments can be made for minimum rate fuel flow"], "a": 0, "l": "L1", "e": "No adjustments can be made on an engine-mounted fuel flow device."}, {"q": "Propeller torque is analogous to", "o": ["Engine RPM", "Shaft horsepower", "Propeller RPM"], "a": 1, "l": "L1", "e": "Propeller torque relates directly to shaft horsepower."}, {"q": "Rotating vane fuel flow transmitter oscillation is removed by", "o": ["Counter balance", "Eddy current damper", "Hair spring"], "a": 0, "l": "L2", "e": "Counterbalance stops vane oscillation."}, {"q": "Strain gauges may be used to measure", "o": ["Thrust", "Torque", "Pressure"], "a": 1, "l": "L1", "e": "Strain gauges can measure torque."}, {"q": "Synchronous transmission-type Oil pressure indicating system uses", "o": ["Torque synchro TX and RX", "Control synchro TX and RX", "Servo motors at TX and RX"], "a": 0, "l": "L1", "e": "Synchro oil pressure systems use torque synchro transmitter and receiver."}, {"q": "The EPR reading is taken from a ratio of", "o": ["Jet pipe pressure to compressor inlet pressure", "Compressor delivery pressure to compressor inlet pressure", "Turbine inlet pressure to compressor delivery pressure"], "a": 0, "l": "L1", "e": "EPR is jet pipe pressure over compressor inlet pressure."}, {"q": "The fuel flow transmitter is downstream of", "o": ["Prsov", "H.p pump", "L.p pump"], "a": 2, "l": "L1", "e": "Per the bank, the fuel flow transmitter is downstream of the LP pump."}, {"q": "The swirling motion in fuel flow indicating system is due to", "o": ["Impeller", "Straight flow"], "a": 0, "l": "L2", "e": "An impeller gives swirl to the fuel in a mass flow transmitter."}, {"q": "The vane on a vane type fuel flow measuring device becomes stuck. What safety backup is available for the engine fuel flow", "o": ["A fuel bleed valve", "A bypass valve", "A differential pressure bypass valve"], "a": 2, "l": "L1", "e": "A differential pressure bypass valve passes fuel if the vane sticks."}, {"q": "Thrust in a high bypass engine is measured by measuring", "o": ["N3 RPM", "Fuel flow", "Neither of the above, thrust is not indicated in flight"], "a": 2, "l": "L1", "e": "Per the bank, thrust is not directly indicated in flight."}, {"q": "Thrust in a high bypass fan engine is indicated by", "o": ["N1 RPM or EPR", "N3 RPM or P1/P4 ratio", "N1 RPM or N3 RPM"], "a": 0, "l": "L1", "e": "High bypass thrust is indicated by N1 or EPR."}, {"q": "Thrust produced by an axial compressor engine is measured by measuring the", "o": ["RPM and EGT", "Compressor intake pressure and compressor outlet pressure ratio", "Intake pressure and temperature ratio", "Outlet pressure and temperature ratio"], "a": 1, "l": "L2", "e": "Thrust is measured by EPR (compressor outlet to inlet ratio per source)."}, {"q": "Torque is a useful measure", "o": ["On engines where a portion of thrust produces torque", "On engines which only produce thrust", "On all engines"], "a": 0, "l": "L1", "e": "Torque is useful where power is taken as shaft torque."}, {"q": "Torque is measured in gas turbine engines", "o": ["Never", "Where there is a free turbine providing the power", "On small pure jet engines"], "a": 1, "l": "L1", "e": "Torque is measured on free turbine (turboprop/turboshaft) engines."}, {"q": "Torque measurement is taken from the", "o": ["Free turbine shaft", "Reduction gearbox", "Prop shaft"], "a": 1, "l": "L1", "e": "Torque is measured in the reduction gearbox."}, {"q": "Torque pressure indication is required for", "o": ["Jet engine", "Turbojet engine", "Turboprop engine", "All"], "a": 2, "l": "L2", "e": "Turboprops need torque indication."}, {"q": "Torque pressure indication to measure power output of an engine is", "o": ["Used in all Gas Turbine engines", "Not used in Gas Turbine engines", "Only used when engine output pressure is used for torque not for thrust"], "a": 2, "l": "L1", "e": "Torque indication is used only where engine output drives a shaft."}, {"q": "Typically a torque pressure indication system is", "o": ["Differential pressure type", "Remote synchronous type", "Direct Oil Pressure sensing type"], "a": 2, "l": "L1", "e": "Torque systems typically sense direct oil pressure."}, {"q": "What are the units of manifold pressure on a normally aspirated engine", "o": ["PSI", "Inches of water", "Inches of mercury"], "a": 2, "l": "L1", "e": "Manifold pressure is in inches of mercury."}, {"q": "What indication does the pilot receive that thrust reversers have deployed", "o": ["A feeling of rapid deceleration", "An audible warning", "A sequence of lights"], "a": 2, "l": "L2", "e": "Reverser deployment is shown by a sequence of indicator lights (unlock, in transit, deployed)."}, {"q": "When engine is shut down, EPR reading would be", "o": ["Less than 1", "Equal to 1", "Will read ambient pressure"], "a": 1, "l": "L2", "e": "With the engine shut down inlet and exhaust pressures are equal, so EPR is 1."}, {"q": "Oil quantity is transmitted to the EICAS by", "o": ["A float switch in the oil tank", "A reed switch ladder activated by magnetic float in the oil tank", "A belt type capacitor system"], "a": 1, "l": "L1", "e": "Oil quantity uses a reed switch ladder actuated by a magnetic float."}, {"q": "The Fuel quantity indication system uses", "o": ["Potentiometer", "Capacitor", "Flow type"], "a": 1, "l": "L1", "e": "Fuel quantity indication uses capacitance probes."}]}, {"id": "14.2-4", "name": "EICAS, vibration and fire detection", "car": "CAR 66-14.2", "qs": [{"q": "Event recording switch is used to", "o": ["Activate DFDR", "Activate CVR", "Record suspected malfunction of equipment"], "a": 2, "l": "L2", "e": "The event record switch lets the crew record data for a suspected equipment malfunction."}, {"q": "Gas type fire wires operate by utilizing", "o": ["The change in the gas pressure", "The change in the gas dielectric level", "The change in the electrical resistance of the gas"], "a": 0, "l": "L2", "e": "Gas-type (pneumatic) fire detectors work on the rise of gas pressure in the sensing tube."}, {"q": "Message requiring immediate crew awareness and possible action", "o": ["Level A", "Level B", "Level C"], "a": 0, "l": "L2", "e": "EICAS Level A (warning, red) needs immediate crew awareness and action."}, {"q": "Monitored malfunction of engine can be selected by", "o": ["Activate FDR switch", "Activate CVR", "Event record switch to enable flight crew"], "a": 2, "l": "L2", "e": "The event record switch lets the crew record data for a suspected malfunction."}, {"q": "The test switch of a continuous loop fire detector gives a", "o": ["Continuity check", "Bonding check", "Insulation check"], "a": 0, "l": "L1", "e": "The test switch on a continuous loop detector checks loop continuity."}, {"q": "What are the types of continuous fire detection system", "o": ["Capacitive and resistive", "Capacitive", "Inductive and capacitive"], "a": 0, "l": "L1", "e": "Continuous fire detection loops are capacitive or resistive types."}, {"q": "A broadband vibration reading indicates", "o": ["The N1 vibration", "The average vibration", "The peak allowable vibration"], "a": 1, "l": "L1", "e": "A broadband reading shows overall (average) vibration, not a single spool."}, {"q": "EICAS, lower display fails", "o": ["Alert message on upper part of lower display", "Alert message on upper part of upper display"], "a": 1, "l": "L2", "e": "If the lower EICAS display fails, alerts show on the upper part of the upper display."}, {"q": "For vibration monitoring, following sensor is used", "o": ["Accelerometer", "Pulse type pickups"], "a": 0, "l": "L2", "e": "Vibration is sensed by accelerometers (piezoelectric)."}, {"q": "In EICAS, crew awareness and further action is", "o": ["Level A warning", "Level B caution", "Level C advisory"], "a": 1, "l": "L2", "e": "Level B (caution, amber) requires crew awareness and future action."}, {"q": "In EICAS, immediate crew awareness and response", "o": ["Level A", "Level B", "Level C"], "a": 0, "l": "L2", "e": "Level A warnings need immediate awareness and action."}, {"q": "In EICAS maximum range is shown by", "o": ["Amber colour", "Green colour", "Red colour"], "a": 2, "l": "L2", "e": "Maximum limit is shown in red."}, {"q": "Maximum limit marks on an instrument scale are", "o": ["Green", "Amber", "Red"], "a": 2, "l": "L2", "e": "Limits are marked in red."}, {"q": "Output voltage from one stage of the servo amplifier is also fed to a loop monitor. Its purpose is", "o": ["To detect any failure of the loop to back off error", "To amplify the error signal", "To drive the pointer directly"], "a": 0, "l": "L2", "e": "The loop monitor detects any failure of the servo loop to back off the error."}, {"q": "Vibration analysers determine which component is vibrating by analysing", "o": ["Frequency", "Amplitude", "Voltage"], "a": 0, "l": "L1", "e": "Frequency identifies which component is vibrating."}, {"q": "Compact display message is removed by", "o": ["Engine switch", "Starter switch", "Record switch"], "a": 0, "l": "L2", "e": "The engine switch (on the display select panel) cancels the compact format."}, {"q": "Compact format of upper EICAS can be cancelled by", "o": ["Engine switch", "Starter switch", "Event switch"], "a": 0, "l": "L2", "e": "The upper EICAS compact format is cancelled with the engine switch."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m14-02";
+const QUIZ_TITLE = "DGCA Questions 14.2: Engine Indicating Systems";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m14_02_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m14_02_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

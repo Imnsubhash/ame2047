@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 9.8: Human Error | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 9.8: Human Error</h1>
+  <p>DGCA AME Module 9 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m9-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=9" style="color:#fff">Module 9</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 75 old DGCA questions on Human Error, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "9.8-1", "name": "Error models: Reason, Swiss cheese and error chain", "car": "CAR 66-9.8", "qs": [{"q": "An accident happens not from a single error but from a combination of", "o": ["Human actions (active failures)", "Machine failure", "Latent failures", "Both (a) and (c)"], "a": 3, "l": "L2", "e": "Reason's model: accidents rarely come from one error; active failures (human actions) combine with latent failures already in the system."}, {"q": "Active failure", "o": ["A pilot does not brake in time and crashes into another aircraft, causing damage", "A person taxiing too fast hits another parked aircraft, causing damage", "Both (a) and (b)"], "a": 2, "l": "L2", "e": "Both are active failures: unsafe acts by people at the sharp end with an immediate effect."}, {"q": "Aircraft accidents occur for various reasons. To minimise accidents, minimise the", "o": ["Organisational error", "Individual error", "Both (a) and (b)"], "a": 2, "l": "L2", "e": "Accident prevention needs both organisational (latent) and individual (active) errors to be reduced."}, {"q": "Failures caused by those in direct contact with the system are described as", "o": ["Routine failures", "Latent failures", "Active failures"], "a": 2, "l": "L2", "e": "Active failures are made by people in direct contact with the system (the 'sharp end')."}, {"q": "Failures which are present in the system well before an accident", "o": ["Active failures", "Latent Failures", "Dormant Failure", "Recurring failure"], "a": 1, "l": "L2", "e": "Latent failures lie dormant in the system long before an accident."}, {"q": "In the Swiss cheese model of Prof. Reason", "o": ["Each slice represents a layer of defence", "Each hole represents a deficiency", "If a slice has no hole in it, that layer stops the error", "All of the above are correct"], "a": 3, "l": "L2", "e": "In Reason's model each slice is a defence, each hole a weakness, and a slice without a hole stops the error."}, {"q": "The \"error chain\" theory refers to", "o": ["A company is only as good as its weakest employee or employees, and removal of that/those employee from the chain should prevent errors", "Errors are caused by a chain of linked events, and the breaking of one link in the chain will prevent the error", "A chain of errors within an organizations can be investigated, and similar errors prevented by determining a common link between them"], "a": 1, "l": "L1", "e": "Error chain: an accident results from linked events, and breaking any link prevents it."}, {"q": "What happens when you break the 'chain of error'?", "o": ["Accident happens", "Pilot submits report within 72 hours", "Accident does not happen"], "a": 2, "l": "L2", "e": "Breaking any link in the error chain prevents the accident."}, {"q": "What is a latent failure?", "o": ["Receiving bad instruction from a manager who is out of touch with maintenance", "A failure which could not have been predicted", "A mistake that has already been made, but has not yet caused an accident"], "a": 2, "l": "L2", "e": "A latent failure is an error already made that has not yet caused an accident."}, {"q": "Which of the following is an active failure?", "o": ["A truck driver fails to apply the brake in time and rams a parked aircraft", "A technician fails to remove the tow-bar and it strikes the aircraft, causing it to strike another aircraft", "Both (a) and (b)"], "a": 2, "l": "L2", "e": "Active failures are unsafe acts by front-line people with an immediate effect; both cases are active failures."}]}, {"id": "9.8-2", "name": "Slips, lapses and mistakes", "car": "CAR 66-9.8", "qs": [{"q": "An engineer is performing a task in less than ideal conditions in order to meet an operational deadline is", "o": ["Committing a situational violation", "Committed a routine error", "Making a rule based slip"], "a": 0, "l": "L2", "e": "Breaking rules to meet an operational deadline in poor conditions is a situational violation."}, {"q": "An engineer is working on a wing and kicks a spanner off into an engine cowl and breaks a sensor, this is", "o": ["Skill based error", "Knowledge based error", "Rule based error"], "a": 0, "l": "L2", "e": "Accidentally kicking a spanner is a slip in a well-practised action: a skill-based error."}, {"q": "An experienced engineer fits the wrong seal during a routine component change, this is", "o": ["Skill based", "Knowledge based", "Rule based"], "a": 2, "l": "L2", "e": "Selecting a part from the IPC is rule-based behaviour, so fitting the wrong seal on a routine change is a rule-based error."}, {"q": "A wrongly set torque wrench would most likely produce a", "o": ["Type 1 error", "Constant error", "Variable error"], "a": 1, "l": "L2", "e": "A wrongly set torque wrench gives the same error every time: a constant error."}, {"q": "Complacency is a Dirty Dozen factor which causes", "o": ["Lack of alertness and over-confidence", "Amnesia", "Hypothermia"], "a": 0, "l": "L2", "e": "Complacency leads to lack of alertness and over-confidence."}, {"q": "Duplicate inspection (double check) is required for primary flight control and engine control systems to rule out", "o": ["Slips or lapses", "Skill-based errors", "Cognitive failure", "All of the above are true"], "a": 3, "l": "L2", "e": "A duplicate (independent) inspection is an error-capturing step that catches slips, lapses and other errors before flight."}, {"q": "If, during a ground-run, the engine catches fire, and the technician carries out the fire drill, this is", "o": ["Knowledge based action", "Skill based action", "Rule based action"], "a": 2, "l": "L2", "e": "Carrying out a practised drill (a known procedure for a familiar situation) is rule-based behaviour."}, {"q": "In an aircraft accident, from the maintenance point of view, which analysis should be done?", "o": ["Error analysis", "Misbehaviour analysis", "Manipulation analysis"], "a": 0, "l": "L2", "e": "After an accident, maintenance looks at what went wrong through error analysis (e.g. MEDA)."}, {"q": "In the 'slips, lapses and mistakes' definition of errors, a mistake would typically occur at the", "o": ["Execution stage", "Storage (memory) stage", "Planning stage"], "a": 2, "l": "L1", "e": "Mistakes occur at the planning stage: the plan itself is wrong."}, {"q": "In the 'slips, lapses and mistakes' definition of errors, forgetting to replace an engine cowling would be considered a", "o": ["Slip", "Lapse", "Mistake"], "a": 1, "l": "L1", "e": "Forgetting a step such as refitting a cowling is a memory failure, a lapse."}, {"q": "Investigators must collect information after an incident/accident", "o": ["Only of front line operators", "Which encompasses the decisions, actions and behaviour of all the people concerned", "Only of maintenance crew"], "a": 1, "l": "L2", "e": "Investigations should cover the decisions, actions and behaviour of everyone involved, not only front-line staff."}, {"q": "Lapses are mainly because of", "o": ["Distraction", "Fatigue", "Norms"], "a": 0, "l": "L2", "e": "Lapses (forgetting a step) are typically caused by distraction or interruption."}, {"q": "Missing out an item of a task listed in the procedure sheet is a", "o": ["Mistake", "Lapse", "Slip"], "a": 1, "l": "L2", "e": "Missing out a step is a memory failure, a lapse."}, {"q": "Which can be thought of as an action not carried out as intended or planned?", "o": ["Lapses", "Slips", "Mistakes", "All the above"], "a": 1, "l": "L2", "e": "A slip is an action not carried out as intended or planned."}, {"q": "Reversion is a type of error that involves", "o": ["Following outdated procedures (reverting to old habits)", "Working in night shift", "Lack of knowledge"], "a": 0, "l": "L2", "e": "Reversion means slipping back to old habits or outdated procedures."}, {"q": "Skill-based behaviour is associated with", "o": ["Rules", "Experience", "Motor programmes"], "a": 2, "l": "L2", "e": "Skill-based behaviour runs on motor programmes, almost without conscious thought."}, {"q": "Success breeds complacency. What does complacency breed?", "o": ["Failure", "Alertness", "Awareness"], "a": 0, "l": "L2", "e": "Success breeds complacency, and complacency breeds failure."}, {"q": "The difference between a mistake and a violation is", "o": ["A mistake is less serious than a violation", "A violation is not deliberate", "A mistake is unintentional and a violation is deliberate"], "a": 2, "l": "L2", "e": "A mistake is unintentional; a violation is deliberate."}, {"q": "When carrying out a cockpit drill in response to an engine fire warning you are using", "o": ["Rule-based behaviour", "Knowledge-based behaviour", "Skill-based behaviour"], "a": 0, "l": "L2", "e": "Following a practised drill for a familiar situation is rule-based behaviour."}, {"q": "Some actions appear to be human errors but differ from slips, lapses and mistakes because they are deliberate \"illegal\" actions. These are known as", "o": ["Rule-based errors", "Violations", "Omissions"], "a": 1, "l": "L2", "e": "Violations are deliberate \"illegal\" actions, unlike slips, lapses and mistakes."}, {"q": "Which error typically occurs at the task execution stage?", "o": ["Slips", "Mistakes", "All of the above"], "a": 0, "l": "L2", "e": "Slips happen at the execution stage."}, {"q": "Which type of human error is easiest to correct?", "o": ["Variable error", "Constant error", "Reversible error"], "a": 1, "l": "L1", "e": "Constant errors follow a predictable pattern, so they are easier to correct than variable errors."}]}, {"id": "9.8-3", "name": "Violations", "car": "CAR 66-9.8", "qs": [{"q": "An engineer who has developed his own way of performing a task", "o": ["Is in regular violation", "Should be commended for his resourcefulness", "Is improving maintenance efficiency"], "a": 0, "l": "L1", "e": "Using a personal method instead of the approved procedure is a routine (regular) violation."}, {"q": "A violation in an aircraft maintenance procedure", "o": ["Is always considered an act of vandalism or sabotage", "Is usually carried out with the best intentions from a genuine desire to 'get the job done'", "Is always carried out to satisfy some personal need, often unrelated to the actual task"], "a": 1, "l": "L1", "e": "Most violations are made with good intentions, from a genuine wish to get the job done."}, {"q": "A violation is", "o": ["A deliberate departure from the rules", "An unintentional error", "An intentional act of sabotage"], "a": 0, "l": "L1", "e": "A violation is a deliberate departure from rules or procedures."}, {"q": "Difference between error and violation: error is", "o": ["Intended", "Incorporated into human philosophy due to organisational culture, company safety culture etc", "Unintended"], "a": 2, "l": "L2", "e": "An error is unintended; a violation is a deliberate departure from rules."}, {"q": "If an engineer forgets to fit a seal to an engine drain plug, he or she has", "o": ["Made an error of commission", "Committed a violation", "Made an error of omission"], "a": 2, "l": "L2", "e": "Leaving out a required step or part is an error of omission."}, {"q": "On a task that is complex, an engineer uses his own procedures due to pressure. This is legally termed as", "o": ["Violation", "Initiative", "Modification"], "a": 0, "l": "L1", "e": "Deliberately departing from approved procedures is a violation, even under pressure."}, {"q": "Violation is", "o": ["An intentional error", "Breaking the rules", "Both a and b"], "a": 2, "l": "L1", "e": "A violation is an intentional departure from the rules."}, {"q": "Violations made to show off are categorised as", "o": ["Situational violations", "Exceptional violations", "Optimising violations"], "a": 2, "l": "L2", "e": "Violations done for thrills or to show off are optimising violations."}, {"q": "What is the difference between error and violation?", "o": ["No difference", "Violation is deliberate, error is not", "Error is deliberate, violation is not"], "a": 1, "l": "L2", "e": "A violation is deliberate; an error is not."}, {"q": "Which violations occur due to particular factors at the time, such as time pressure, high workload, unworkable procedures, inadequate tooling or poor working conditions?", "o": ["Optimising violations", "Situational violations", "Exceptional violations"], "a": 1, "l": "L2", "e": "Situational violations come from conditions at the time: time pressure, workload, unworkable procedures, poor tools or conditions."}, {"q": "Which violations are typified by particular tasks or operating circumstances that make violation inevitable?", "o": ["Exceptional violations", "Routine violations", "Situational violations", "All the above"], "a": 0, "l": "L2", "e": "Exceptional violations are typified by particular tasks or circumstances that make violation inevitable."}, {"q": "Who is most likely to deviate from standard procedure?", "o": ["Young, inexperienced man", "Old tired man", "Over confident, young man"], "a": 2, "l": "L1", "e": "Over-confident young men are the most likely to deviate from procedure."}]}, {"id": "9.8-4", "name": "Error management, MEDA and investigation", "car": "CAR 66-9.8", "qs": [{"q": "Accidents/incidents report causes of accidents attributed to the organisation", "o": ["Use the standard recommended practices", "Inadequate safety oversight", "Adhere to approved procedure"], "a": 1, "l": "L2", "e": "Investigation reports often attribute the organisational part of accident causes to inadequate safety oversight."}, {"q": "A corporate culture of getting the job done at all costs would fit which Dirty Dozen factor?", "o": ["Norms", "Pressure", "Stress"], "a": 1, "l": "L2", "e": "Pressure (to get the job done at all costs) is one of the Dirty Dozen."}, {"q": "A maintenance Error Management System (MEMS) is used to", "o": ["Process Mandatory Occurrence Reports (MORs) only", "Investigate reports on all incidents and accidents", "Investigate Confidential Human Incident Reports (CHIRP) only"], "a": 1, "l": "L2", "e": "A Maintenance Error Management System investigates all incidents and accidents involving maintenance error, not just MORs."}, {"q": "Classes of error management strategy include", "o": ["Error reduction", "Error tolerance", "Error capturing", "All of the above"], "a": 3, "l": "L2", "e": "Error management strategies are error reduction, error capturing and error tolerance."}, {"q": "'Confirmation bias' is", "o": ["The subconscious attention to evidence which confirms an engineer's beliefs, and inattention to evidence which contradicts his beliefs", "An inspection of work carried out by an independent inspector or supervisor", "Error in work carried out by a supervisor who has also inspected and signed for his own work"], "a": 0, "l": "L1", "e": "Confirmation bias is seeing evidence that supports your belief and overlooking evidence against it."}, {"q": "Error capturing include", "o": ["Pilot pre-flight inspection", "Post-task inspection", "Visual inspection"], "a": 1, "l": "L2", "e": "Error capturing finds errors after the task but before flight, e.g. a post-task inspection."}, {"q": "Error capturing strategies include", "o": ["Post-task inspection", "Verification steps within a task", "As in (a) and (b), and post-task functional/operational test", "As in (a), (b) and (c), assuming that no error is made"], "a": 2, "l": "L2", "e": "Error capturing includes post-task inspection, verification steps within a task and post-task functional/operational tests."}, {"q": "Error tolerance in maintenance progress refers to", "o": ["Ability of a system to remain functional after a maintenance error", "Process of eliminating the contributing factors to error", "Performance of tasks specifically designed to identify errors during a maintenance task"], "a": 0, "l": "L2", "e": "Error tolerance is the ability of a system to remain functional after a maintenance error."}, {"q": "If you are given a task that you are unsure of you should", "o": ["Ask someone thats done it before", "Consult the appropriate approved data", "Consult type course notes"], "a": 1, "l": "L2", "e": "When unsure of a task, always consult the approved maintenance data rather than memory or other people."}, {"q": "In airline maintenance, MESH stands for", "o": ["Managing Engineering Safety Health", "Managing Engineering Social Health", "Both"], "a": 0, "l": "L2", "e": "MESH (Managing Engineering Safety Health) is a proactive tool that measures local and organisational factors in maintenance."}, {"q": "According to the ADAMS project report, for effective learning to be achieved", "o": ["A different goal of maximising learning from problems and errors must be set", "Safety information should be used sparingly", "Closing the loop from audit or investigation to implementation and review of recommendations is necessary"], "a": 2, "l": "L2", "e": "Learning only happens if findings from audits or investigations are fed back into implemented and reviewed recommendations (closing the loop)."}, {"q": "It is essential to recognise the following basic fact about human nature and error as the foundation of the error management programme", "o": ["Actions are almost always constrained by factors beyond a person's immediate control", "People can easily avoid those actions that they did not intend to perform in the first place"], "a": 0, "l": "L2", "e": "Error management starts from accepting that actions are often constrained by factors beyond the person's immediate control."}, {"q": "Knowledge of incidents, whether they are investigated in depth or not", "o": ["Provides significant insight in accident prevention", "Provides the names of the people who are responsible for the accident", "Is of no use"], "a": 0, "l": "L2", "e": "Even incidents that are not investigated in depth give useful insight for accident prevention."}, {"q": "Little black books are", "o": ["Not to be used as information stored may be out of date", "A good time saving device for an engineer", "Ok as long as the information stored is from an approved source"], "a": 0, "l": "L2", "e": "Personal notebooks are not approved data and may be out of date, so they should not be used."}, {"q": "LOSA stands for", "o": ["Liable Operations Safety Audit", "Line Operations Safety Audit", "Lessor Operations Safety Audit"], "a": 1, "l": "L2", "e": "LOSA is the Line Operations Safety Audit."}, {"q": "Maintenance related accident contributing factor to accident", "o": ["Aircraft design", "Communication", "Improper procedures", "All of the above"], "a": 3, "l": "L1", "e": "Design, communication and improper procedures all contribute to maintenance-related accidents."}, {"q": "MEDA aims at finding the", "o": ["Root cause of maintenance error", "Individual's fault", "Employees' intentions"], "a": 0, "l": "L2", "e": "MEDA looks for the contributing factors and root cause of maintenance error, not individual blame."}, {"q": "MEDA means", "o": ["Maintenance Error Decision Aid", "Maintenance Error Decision Authority", "Maintenance Evaluation Development Authority", "Maintenance Engagement Development Attention"], "a": 0, "l": "L2", "e": "MEDA is Boeing's Maintenance Error Decision Aid."}, {"q": "MEDA stands for", "o": ["Maintenance Engineer Direct Assistance", "Maintenance Error Decision Aid", "Maintenance Error Deviation Action"], "a": 1, "l": "L2", "e": "MEDA is Boeing's Maintenance Error Decision Aid."}, {"q": "Mark the correct statement(s)", "o": ["Actions are almost always constrained by factors beyond a person's immediate control", "Errors have multiple causes: personal, task-related, situational and organisational", "Both 1 and 2 are correct", "Both 1 and 2 are wrong"], "a": 2, "l": "L2", "e": "Error management rests on two facts: actions are constrained by factors beyond the person's control, and errors have multiple causes."}, {"q": "NOSS stand for", "o": ["Nominal Operations Safety Survey", "Normal Operations Safety Survey", "National Operations Safety Survey"], "a": 1, "l": "L2", "e": "NOSS is the Normal Operations Safety Survey."}, {"q": "NTSB stands for", "o": ["Natural Turbulence Safety Board", "National Transportation Safety Board", "New Team Security Board"], "a": 1, "l": "L2", "e": "NTSB is the US National Transportation Safety Board."}, {"q": "In the BAC 1-11 windscreen accident, when the shift maintenance manager was identifying the replacement bolts, the problems were", "o": ["Poor lighting in the store", "Failure to wear spectacles", "Circadian effects", "All the above"], "a": 3, "l": "L2", "e": "In the BAC 1-11 windscreen accident, poor store lighting, not wearing spectacles and circadian effects all contributed to the wrong bolts being chosen."}, {"q": "Structured process used to investigate events caused by maintenance technician and/or inspector performance", "o": ["Criminal Investigation", "MEDA", "Fault Discovery Process", "Error Detection and Cause Identification (EDCI)"], "a": 1, "l": "L2", "e": "MEDA is the structured process for investigating events caused by technician or inspector performance."}, {"q": "The control of human error requires different approaches", "o": ["To minimize the occurrence of errors", "As in 1) & to reduce the consequences of remaining errors by cross monitoring and co-operation", "Carry out all task with dedication and determination"], "a": 1, "l": "L2", "e": "Error control means minimising errors and reducing the consequences of remaining errors through cross-monitoring and cooperation."}, {"q": "The incident in 1995 where a Boeing 737 lost oil pressure and had to divert was", "o": ["A typical human factors related error", "To be expected due to the number of flights each day", "Due to Murphy's law"], "a": 0, "l": "L2", "e": "The 1995 B737-400 double oil loss (borescope covers not refitted) was a typical human factors error."}, {"q": "The incident where a 737 lost oil from both engines is a direct result of", "o": ["Engine vibration", "Human factors", "Human error"], "a": 2, "l": "L1", "e": "The 1995 B737-400 oil loss on both engines was caused by human error: borescope covers were left unfitted."}, {"q": "Management's response to safety information is vital, since safety cannot be enhanced unless corrective action is", "o": ["Timely", "Effective", "Both"], "a": 2, "l": "L2", "e": "Safety only improves if management responds to safety information with corrective action that is both timely and effective."}, {"q": "What happened to contribute towards the incident in 1995 where a Boeing 737 lost oil pressure and had to divert?", "o": ["The borescope inspection had been inadequate", "The HP rotor drive covers of both engines had not been refitted after a boroscope inspection", "Both warning indications were faulty, due to crossed connections"], "a": 1, "l": "L1", "e": "In the 1995 B737-400 incident, the HP rotor drive covers on both engines were not refitted after a borescope inspection."}, {"q": "Which is not an element of the Dirty Dozen", "o": ["Lack of Assertiveness", "Lack of knowledge", "Stress", "Lack of punctuality"], "a": 3, "l": "L2", "e": "The Dirty Dozen include lack of assertiveness, lack of knowledge and stress, but not lack of punctuality."}, {"q": "Which of the following is not included in the Dirty Dozen?", "o": ["Window of circadian low", "Lack of awareness", "Fatigue"], "a": 0, "l": "L2", "e": "The Dirty Dozen include fatigue and lack of awareness, but not window of circadian low."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m9-08";
+const QUIZ_TITLE = "DGCA Questions 9.8: Human Error";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m9_08_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m9_08_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

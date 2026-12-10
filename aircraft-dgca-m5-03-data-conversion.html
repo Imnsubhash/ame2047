@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 5.3: Data Conversion | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 5.3: Data Conversion</h1>
+  <p>DGCA AME Module 5 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m5-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=5" style="color:#fff">Module 5</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 68 old DGCA questions on Data Conversion, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "5.3-1", "name": "Digital to analogue (DAC)", "car": "CAR 66-5.3", "qs": [{"q": "Within a computer controlled flight system, position feedback is converted from", "o": ["position feedback to rate feedback", "analogue to digital", "digital to analogue"], "a": 1, "l": "L2", "e": "Feedback from position transducers is analogue and must be converted to digital for the flight control computer."}, {"q": "A given transducer provides a voltage which corresponds to true heading. This voltage can beconverted to 'bits' by using a", "o": ["analogue to digital converter", "digital to analogue converter", "commutator"], "a": 0, "l": "L1", "e": "Converting an analogue voltage into bits requires an ADC."}, {"q": "An R-2R D to A converter uses", "o": ["two values of resistors whose precision is not important", "two values of precision resistors", "resistors whose values are logarithmic"], "a": 1, "l": "L1", "e": "An R-2R ladder uses only two resistor values, R and 2R, which must be precise."}, {"q": "An encoder using Grey code", "o": ["changes analogue to binary", "changes digital to analogue", "changes analogue to digital"], "a": 2, "l": "L1", "e": "A Gray code encoder converts a shaft (analogue) position into a digital code."}, {"q": "A digital to analogue converter that requires the output to range between 0v and -10v would have", "o": ["a non-inverting amplifier in line with the output with a resistor to ground", "an inverting amplifier in series with the output line", "a non-inverting amplifier in parallel with the output line"], "a": 1, "l": "L2", "e": "An inverting amplifier in series with the output inverts the range to 0 to −10 V."}, {"q": "An R-2R Converter has values or resistance", "o": ["whose relative precision are accurate", "whose precision are not accurate", "whose precision are accurate"], "a": 0, "l": "L1", "e": "Only two values of resistor are used and their relative precision must be accurate."}, {"q": "Op amps generally used in ADCs and DACs are normally", "o": ["high input impedance, high output impedance", "high input impedance, low output impedance", "low input impedance , how output impedance"], "a": 1, "l": "L1", "e": "Op amps used in converters have high input impedance and low output impedance."}, {"q": "A DAC uses a precision amplifier to", "o": ["ensure the output voltages remain accurate", "compensates for the variation of the feedback resistor due to temperature", "ensure the input remains accurate"], "a": 0, "l": "L1", "e": "The precision amplifier ensures the output voltages remain accurate."}, {"q": "A precision op- amp is used in a DAC to", "o": ["compensate for temperature variation", "give output at required level", "make output between 0 - 5V"], "a": 1, "l": "L1", "e": "The precision op amp gives the output at the required level."}, {"q": "In an R-2R ladder converter the values of resistors", "o": ["do not need to be of precise values", "only the first resistor need to be precise", "are precise"], "a": 2, "l": "L1", "e": "The ladder's accuracy depends on precise R and 2R resistor values."}, {"q": "A Digital to Analogue Converter has a resolution of 0.3 Volts. What will be the analogue output when the digital input is 10110", "o": ["6.6 Volts RMS", "-6.6 Volts DC.G36", "6.6 Volts DC"], "a": 2, "l": "L2", "e": "10110 = 22, and 22 × 0.3 V = 6.6 V DC."}, {"q": "Analogue to digital converter (ADC)", "o": ["Converts a continuously varying waveform into pulses", "Does not use a Digital to analogue converter (DAC) and a basic building block", "Used as a waveform generator"], "a": 0, "l": "L1", "e": "An ADC converts a continuously varying waveform into a series of coded pulses."}, {"q": "Transistors are used in Digital to Analogue converter to", "o": ["switch the input to \"ON\"", "switch the output to \"OFF\"", "connecting the output to earth"], "a": 0, "l": "L1", "e": "Transistor switches connect each input into the network ('ON')."}, {"q": "A DAC can produce 256 different output voltages. This DAC has a resolution of:", "o": ["8 bits", "128 bits", "256 bits"], "a": 0, "l": "L1", "e": "256 = 2⁸, so 8 bits."}, {"q": "The advantage of an R-2R ladder DAC is that:", "o": ["it uses fewer resistors overall", "it uses a smaller number of analogue switches", "it avoids having a large number of different value resistors"], "a": 2, "l": "L1", "e": "The R-2R ladder needs only two resistor values instead of many binary-weighted values."}, {"q": "A 10-bit DAC is capable of producing:", "o": ["10 different output levels", "100 different output levels", "1,024 different output levels"], "a": 2, "l": "L1", "e": "2¹⁰ = 1024 levels."}, {"q": "In a binary-weighted DAC the voltage gain for each digital input is determined by:", "o": ["a variable slope ramp", "a variable reference voltage", "resistors having different values"], "a": 2, "l": "L1", "e": "Each input resistor value is weighted in binary ratio and sets the gain for that bit."}, {"q": "The resolution of a DAC is stated in terms of:", "o": ["the accuracy of the voltage reference", "the open-loop gain of the comparator", "the number of bits used in the conversion"], "a": 2, "l": "L1", "e": "DAC resolution is stated by the number of bits."}, {"q": "The DAC used in a successive approximation ADC is usually of the:", "o": ["ramp type", "binary weighted type", "successive approximation type"], "a": 1, "l": "L1", "e": "A successive approximation ADC usually uses a binary-weighted DAC."}, {"q": "ICs that are used to convert signals from analogue to digital form are:", "o": ["ADCs", "DACs", "both ADCs and DACs"], "a": 0, "l": "L1", "e": "ADCs convert analogue signals into digital form."}, {"q": "The output of a digital-to-analogue converter depends on:", "o": ["the values of the resistances used", "the reference voltage used", "both the resistance values and the reference voltage"], "a": 2, "l": "L1", "e": "The DAC output depends on its weighting resistors and its reference voltage."}, {"q": "If more bits are used in a DAC, the greater will be its:", "o": ["resolution", "speed", "accuracy", "none of these"], "a": 0, "l": "L1", "e": "More bits give smaller steps, i.e. finer resolution."}, {"q": "Which filter is used at the output of a digital-to-analogue converter to smooth the output?", "o": ["Low-pass filter", "High-pass filter", "Band-stop filter"], "a": 0, "l": "L1", "e": "A low-pass filter smooths the stepped DAC output."}, {"q": "The resolution of a DAC depends on:", "o": ["a variable slope ramp", "a variable reference voltage", "resistors having different values", "none of these"], "a": 3, "l": "L2", "e": "DAC resolution depends on the number of bits, not on any of the items listed."}]}, {"id": "5.3-2", "name": "Analogue to digital (ADC)", "car": "CAR 66-5.3", "qs": [{"q": "Physical variables in quantitative forms, such as voltage or angular rotation of a shaft are", "o": ["digital", "analogue", "binary"], "a": 1, "l": "L1", "e": "Analogue quantities vary continuously, e.g. a voltage or a shaft angle."}, {"q": "If a signal has quantity in volts and physical position it is", "o": ["digital", "synchronous", "analogue"], "a": 2, "l": "L1", "e": "A signal expressed as a continuously variable voltage or physical position is analogue."}, {"q": "An A to D converter uses successive approximation to", "o": ["increase resolution", "increase accuracy", "increase speed"], "a": 2, "l": "L2", "e": "Successive approximation needs only n comparisons for n bits, so it is much faster than a counter/ramp converter."}, {"q": "The function of a commutator is to", "o": ["convert from analogue to binary form", "provide continuous availability of all parameters connected to the system", "provide a sampling in sequence of a number of parameters"], "a": 2, "l": "L1", "e": "A commutator samples a number of parameters in sequence."}, {"q": "An analogue to digital converter is as accurate as", "o": ["the frequency", "the sampling rate", "the amplitude"], "a": 1, "l": "L2", "e": "The faithfulness of the digital representation depends on how often the signal is sampled."}, {"q": "In an analogue to digital converter, the input voltage", "o": ["is switched by the digital input", "is intermittent", "stays on constantly"], "a": 2, "l": "L1", "e": "The analogue input to an ADC is applied continuously while it is being converted."}, {"q": "An analogue to digital converter where it counts up to binary state equal to the analogue input and then back down when this is reached is a", "o": ["a ramp type converter", "successive approximation counter", "flash type converter"], "a": 0, "l": "L2", "e": "A ramp (counter/tracking) converter counts up until the count equals the input and then follows it down."}, {"q": "What is the quickest method of analogue to digital conversion?", "o": ["Voltage to frequency", "Flash converter", "Single ramp method"], "a": 1, "l": "L1", "e": "The flash (parallel) converter is the fastest method."}, {"q": "A charge balancing ADC uses", "o": ["successive approximation logic circuit to control the output", "a closed loop system to compare the analogue input to give the required digital output", "a closed loop system to check the analogue input with the input sample"], "a": 1, "l": "L1", "e": "A charge-balancing ADC uses a closed loop to compare the analogue input and give the required output."}, {"q": "Sample and hold is a technique used in", "o": ["D to A conversion", "Moving coil instruments", "A to D conversion"], "a": 2, "l": "L1", "e": "Sample-and-hold keeps the input steady while the ADC converts it."}, {"q": "An analogue to digital converter (ADC) requires the following", "o": ["a reference voltage, an input gate, an internal counter, a comparitor", "a reference voltage, an input gate, a comparator", "a reference voltage, an input gate, an internal counter"], "a": 1, "l": "L1", "e": "An ADC needs a reference voltage, an input gate and a comparator."}, {"q": "What is the Resolution of A/D and D/A converters?", "o": ["Resolution of the Instrument which displays the values", "Number of discrete values that can be represented by the digital word", "Rate at which data is converted"], "a": 1, "l": "L1", "e": "Resolution is the number of discrete values that the digital word can represent."}, {"q": "A number represented as a physical quantity, e.g. voltage or speed of rotation is", "o": ["digital", "maximum value", "analogue"], "a": 2, "l": "L1", "e": "A number represented by a physical quantity is analogue."}, {"q": "A continuous balance ADC uses", "o": ["a closed loop system to compare the analogue input to give the required digital output", "a closed loop system to check the analogue input with the input sample", "successive approximation logic circuit to control the output Answers Question :1"], "a": 0, "l": "L1", "e": "A continuous-balance (tracking) ADC uses a closed loop to compare the analogue input with the DAC output."}, {"q": "The fastest technique of analog - to - digital ( A/D ) conversion is usually the", "o": ["Ramp generation A/D", "Successive approximation A/D", "Integration type A/D converter"], "a": 1, "l": "L1", "e": "Of the types listed, successive approximation is the fastest (flash would be faster still)."}, {"q": "In a bipolar ADC a logic 1 in the MSB position indicates:", "o": ["zero input voltage", "negative input voltage", "positive input voltage"], "a": 2, "l": "L1", "e": "In a bipolar ADC the MSB is the sign bit; 1 indicates a positive input."}, {"q": "Which one of the following types of ADC is the fastest?", "o": ["ramp type", "flash type", "successive approximation type"], "a": 1, "l": "L1", "e": "The flash ADC uses parallel comparators and is the fastest type."}, {"q": "The process of approximating an analogue signal to a series of discrete levels is referred to as:", "o": ["interfacing", "quantizing", "data conversion"], "a": 1, "l": "L1", "e": "Approximating to discrete levels is quantising."}, {"q": "The conversion time of a flash ADC is typically in the range:", "o": ["50 ns to 1 μs", "50 μs to 1 ms", "50 ms to 1 s"], "a": 0, "l": "L1", "e": "Flash ADCs convert in about 50 ns to 1 µs."}, {"q": "In a successive approximation ADC, the time interval between the SC (start conversion) and EOC (end of conversion) signals is:", "o": ["the clock time", "the cycle time", "the conversion time"], "a": 2, "l": "L1", "e": "The time from start of conversion to end of conversion is the conversion time."}, {"q": "An advantage of a dual-slope ADC is:", "o": ["a fast conversion time", "an inherent ability to reject noise", "the ability to operate without a clock"], "a": 1, "l": "L1", "e": "Integrating over a fixed period averages out noise, giving good noise rejection."}, {"q": "A dual-slope ADC is a type of:", "o": ["ramp (integrating) ADC", "successive approximation ADC", "flash ADC"], "a": 0, "l": "L1", "e": "A dual-slope converter is an integrating (ramp) type ADC."}, {"q": "The error inherent in the LSB of a converter (the uncertainty of ±½ LSB) is called:", "o": ["quantitative error", "quantisation error", "offset error"], "a": 1, "l": "L2", "e": "The ±½ LSB uncertainty inherent in converting a continuous signal to discrete levels is the quantisation error."}, {"q": "The resolution error of a 10-bit ADC, as a percentage of full scale, is about:", "o": ["0.1%", "2%", "10%"], "a": 0, "l": "L2", "e": "1/2¹⁰ = 1/1024 ≈ 0.1% of full scale."}, {"q": "Which one of the following ADC types uses a large number of comparators?", "o": ["ramp type", "flash type", "successive approximation type"], "a": 1, "l": "L1", "e": "A flash ADC uses 2ⁿ − 1 comparators."}, {"q": "In an analogue-to-digital converter, the input voltage:", "o": ["can vary continuously with time", "can have only two possible voltage levels", "can have only one fixed voltage level"], "a": 0, "l": "L1", "e": "The analogue input to an ADC can vary continuously."}, {"q": "The performance of a digital oscilloscope depends on:", "o": ["the analogue input bandwidth", "the sampling frequency", "both the analogue bandwidth and the sampling frequency"], "a": 2, "l": "L1", "e": "A digital oscilloscope's performance depends on both its analogue input bandwidth and its sampling frequency."}, {"q": "The basic analogue-to-digital converter (ADC) has:", "o": ["a single analogue input and a number of digital outputs", "two analogue inputs and a single digital output", "a single analogue input and a single digital output"], "a": 0, "l": "L1", "e": "The ADC has one analogue input and several digital (bit) outputs."}, {"q": "If the number of bits of an ADC is increased, its resolution is:", "o": ["increased", "decreased", "not affected"], "a": 0, "l": "L1", "e": "More bits give finer resolution."}, {"q": "Which type of ADC offers a high degree of accuracy (but slow conversion)?", "o": ["Ramp ADC", "Dual-slope ADC", "Flash ADC"], "a": 1, "l": "L1", "e": "The dual-slope ADC is very accurate and rejects noise, but it is slow."}, {"q": "A 4-bit ADC with an input range of 0 to 5 V has a quantisation step size of:", "o": ["0.3125 V", "3.125 V", "31.25 V"], "a": 0, "l": "L2", "e": "5 V / 2⁴ = 5/16 = 0.3125 V per step."}]}, {"id": "5.3-3", "name": "Analogue and digital signals", "car": "CAR 66-5.3", "qs": [{"q": "A thyristor is a device which has", "o": ["a positive temperature coefficient", "a negative temperature coefficient", "a temperature coefficient of zero"], "a": 1, "l": "L1", "e": "Like most semiconductors, a thyristor has a negative temperature coefficient of resistance."}, {"q": "A D to A converter is required to produce an output range of 0 to 10V. This can be achieved by", "o": ["a non inverting op amp connected in series with output", "an inverting op amp connected in series with output", "a differentiator with a 100 Kilohm feedback resistor"], "a": 1, "l": "L2", "e": "A basic DAC summing amplifier gives a negative output; an inverting op amp in series makes the range 0 to +10 V."}, {"q": "A D to A converter would use a precision amplifier to", "o": ["compensate for the variation of the feedback resistor with temperature", "ensure that the output voltages remain accurate", "ensure that the input voltage remains accurate"], "a": 1, "l": "L1", "e": "The precision (output) amplifier ensures that the output voltage levels remain accurate."}, {"q": "What does 1 represent in an analogue system?", "o": ["High frequency", "Switches closed, magnetised", "Switches open, unmagnetised"], "a": 1, "l": "L1", "e": "Logic 1 corresponds to a switch closed, or a magnetised state."}, {"q": "Audio sounds recorded digitally", "o": ["are superior quality and graeter bandwidth", "are narrow bandwidth", "are not as accurate due to clipping and input errors"], "a": 0, "l": "L1", "e": "Digital recording gives superior quality and wide bandwidth."}, {"q": "Transistors are used in a current triggered D to A device to", "o": ["switch off the inputs", "switch on the input", "change the state of the inputs"], "a": 2, "l": "L1", "e": "The transistors act as switches that change the state of the inputs to the resistor network."}, {"q": "Analogue logic 1 is", "o": ["closed switch, Logic Q=0", "closed circuit, Logic Q=1", "open circuit"], "a": 1, "l": "L1", "e": "Logic 1 corresponds to a closed circuit (Q = 1)."}, {"q": "An accuracy amp is used to", "o": ["give output at required level", "compensate for temperature variation", "make output between 0 - 5V"], "a": 0, "l": "L1", "e": "The accuracy amplifier gives the output at the required level."}, {"q": "What is 'Throughput Rate' for the A/D converter?", "o": ["Number of complete digital words encoded in a specified unit of time", "None of the above", "Speed of variable resistor which senses the analogue signal"], "a": 0, "l": "L1", "e": "Throughput rate is the number of complete digital words encoded per unit time."}, {"q": "Digital signals can be represented", "o": ["only as a binary value", "by a series of integers", "by real numbers"], "a": 1, "l": "L1", "e": "Digital signals are represented by a series of discrete numbers (integers)."}, {"q": "One advantage of digital signal over analog signal is ;", "o": ["stability", "most of the parameters sensed are digital in nature", "system design for handling analog signals is much simpler than digital signals"], "a": 0, "l": "L1", "e": "Digital signals are more stable and resistant to drift and noise than analogue signals."}, {"q": "The real world is …………… in nature:", "o": ["Digital", "Analog", "Hybrid"], "a": 1, "l": "L1", "e": "Real-world quantities (pressure, temperature, position) are analogue in nature."}, {"q": "To represent an analogue signal using digital codes, the signal must be converted into:", "o": ["a set of discrete voltage levels", "a set of analogue voltages", "a continuously varying current"], "a": 0, "l": "L1", "e": "Digitising means representing the signal by a set of discrete voltage levels."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m5-03";
+const QUIZ_TITLE = "DGCA Questions 5.3: Data Conversion";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m5_03_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m5_03_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

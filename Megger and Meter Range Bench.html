@@ -1,0 +1,422 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head><body>
+<title>Megger and Meter Range Bench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: two tool tabs; each has a scene beside a side card, one instruction line and its table. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f3f5f9; --ink:#15213a; --muted:#5a6683; --line:#d0d7e4;
+  --navy:#1f3864; --on-navy:#ffffff; --wire:#33405c; --amber:#f2a516; --copper:#c8743a;
+  --ok:#1b7a49; --ok-bg:#e3f3ea; --bad:#b3261e; --bad-bg:#fbe7e5;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:16px}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:36px;line-height:1.1} h2{font-size:22px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.lede{color:var(--muted);margin:4px 0 0;max-width:66ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px;min-width:0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tab{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left;display:grid}
+.tab b{font-family:var(--display);font-size:21px}
+.tab span{font-size:13.5px;color:var(--muted)}
+.tab[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.tab[aria-pressed="true"] span{color:var(--on-navy);opacity:.8}
+.instr{font-size:19px;font-weight:600;line-height:1.4;padding:12px 16px;border-radius:10px;background:var(--surface-2);border-left:6px solid var(--navy);margin:0}
+.instr small{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--surface-2);padding:7px 13px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.chip.good{border-color:var(--ok)} .chip.badc{border-color:var(--bad)}
+.lbl{font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media (max-width:840px){.bench{grid-template-columns:minmax(0,1fr)}}
+.scene-wrap{overflow-x:auto}
+.scene{width:100%;min-width:520px;height:auto;display:block;background:var(--surface-2);border-radius:10px;user-select:none;-webkit-user-select:none}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.warn{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.say{margin:0;font-size:16px;font-weight:600;padding:10px 12px;border-radius:8px;background:var(--surface-2);min-height:2.6em}
+.say.ok{background:var(--ok-bg);color:var(--ok)}.say.bad{background:var(--bad-bg);color:var(--bad)}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface-2);display:grid;gap:8px;align-content:start}
+.cap{font-size:13px;color:var(--muted);font-weight:600}
+.big{font-family:var(--mono);font-size:28px;font-weight:600}
+.gauge{height:14px;border-radius:7px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden}
+.gauge i{position:absolute;inset:0 auto 0 0;width:0;background:var(--amber)}
+.gauge .zone{position:absolute;top:0;bottom:0;left:58%;width:16%;background:var(--ok);opacity:.35}
+.think{background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.think b{display:block;font-family:var(--display);font-size:16px}
+.verdict{font-family:var(--display);font-size:24px;font-weight:700;text-align:center;border-radius:8px;padding:4px}
+.verdict.ok{background:var(--ok-bg);color:var(--ok)}.verdict.bad{background:var(--bad-bg);color:var(--bad)}
+.formula{font-family:var(--mono);font-size:15px;background:var(--surface);border-radius:8px;padding:10px;white-space:pre-wrap;line-height:1.7;margin:0;overflow-x:auto}
+.flow{fill:none;stroke:#ffd166;stroke-width:4;stroke-linecap:round;stroke-dasharray:1.5 11;animation:flow linear infinite}
+@keyframes flow{to{stroke-dashoffset:-25}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+.knob-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kb{width:44px;height:44px;border-radius:50%;border:2px solid var(--navy);background:var(--surface);font-size:24px;font-weight:700;cursor:pointer;line-height:1}
+.kv{min-width:110px;text-align:center;font-family:var(--mono);font-size:22px;font-weight:600;padding:6px 12px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line)}
+.dots{display:flex;gap:5px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}.dots i.on{background:var(--navy)}
+.rangebox{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:10px;background:var(--surface-2)}
+.rb-big{font-family:var(--mono);font-size:34px;font-weight:600;line-height:1.1}
+.rb-big.good{color:var(--ok)}.rb-big.bad{color:var(--bad)}.rb-big.meh{color:#9a5a00}
+.rb-goal{font-family:var(--display);font-size:19px;font-weight:700}
+.share{display:grid;gap:6px}
+.sb{display:flex;height:32px;border-radius:8px;overflow:hidden;border:1px solid var(--line);font-size:12.5px;font-weight:700;color:#fff}
+.sb>div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 4px;transition:width .4s}
+.sb-m{background:#2f6fd2}.sb-r{background:#c87a12}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th{background:var(--surface-2);font-size:13.5px;font-weight:600;padding:8px 10px;border:1px solid var(--line);text-align:left}
+td{border:1px solid var(--line);padding:8px 10px;font-variant-numeric:tabular-nums}
+td:first-child{font-weight:600}
+td.m{font-family:var(--mono)}
+.s-ok{color:var(--ok);font-weight:700}.s-bad{color:var(--bad);font-weight:700}
+.empty{color:var(--muted);font-style:italic}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Megger and Meter Range Bench</h1>
+    <p class="lede">Test insulation with a 500 V megger, then turn one small 1 mA meter into a voltmeter, an ammeter and an ohmmeter.</p>
+  </header>
+  <div class="tabs" id="tabs">
+    <button class="tab" data-t="meg" aria-pressed="true"><b>Megger</b><span>Is the insulation good?</span></button>
+    <button class="tab" data-t="ext" aria-pressed="false"><b>Extend a meter</b><span>Voltmeter · ammeter · ohmmeter</span></button>
+  </div>
+
+  <!-- MEGGER -->
+  <section id="p-meg" style="display:grid;gap:16px">
+    <div class="panel">
+      <div class="chips" id="items"></div>
+      <p class="instr" id="m-instr"></p>
+    </div>
+    <div class="panel">
+      <div class="bench">
+        <div style="display:grid;gap:12px;min-width:0">
+          <div class="scene-wrap"><svg class="scene" id="m-scene" viewBox="0 0 720 360" role="img" aria-label="Megger connected to the item under test"></svg></div>
+          <div class="controls"><button class="btn warn" id="iso">1 · Isolate from supply</button><button class="btn" id="crank">2 · Hold to turn the handle</button><button class="btn ghost" id="dis">3 · Discharge</button></div>
+          <p class="say" id="m-say"></p>
+        </div>
+        <div class="card">
+          <span class="cap">Handle speed (rpm)</span><div class="gauge"><div class="zone"></div><i id="spd"></i></div><span class="cap" id="spd-t">0 rpm · rated 160 rpm (green)</span>
+          <span class="cap">Time at rated speed</span><div class="big" id="tm">0 s</div>
+          <div id="m-res"></div>
+          <div class="think"><b>Think of it like…</b>Insulation is the plastic skin on a wire. The megger pushes 500 V against that skin and checks how much current leaks through. Very high MΩ means almost no leak: good skin.</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel"><h2>Insulation resistance (megger 500 V)</h2>
+      <div class="tbl"><table><thead><tr><th>Test</th><th>Reading (MΩ)</th><th>Min. acceptable (MΩ)</th><th>Status</th></tr></thead><tbody id="t1"></tbody></table></div></div>
+  </section>
+
+  <!-- EXTEND -->
+  <section id="p-ext" style="display:none;gap:16px">
+    <div class="panel">
+      <div class="chips" id="kinds"></div>
+      <p class="instr" id="e-instr"></p>
+    </div>
+    <div class="panel">
+      <div class="bench">
+        <div style="display:grid;gap:14px;min-width:0">
+          <div class="scene-wrap"><svg class="scene" id="e-scene" viewBox="0 0 720 300" role="img" aria-label="Meter circuit"></svg></div>
+          <div class="knob-row" id="knob"></div>
+          <div class="rangebox" id="rangebox"></div>
+          <div class="share" id="share"></div>
+          <div class="controls"><button class="btn" id="apply" disabled>Test against the standard</button></div>
+          <p class="say" id="e-say"></p>
+        </div>
+        <div class="card">
+          <span class="cap" id="mtr-t">Moving-coil meter</span>
+          <svg viewBox="0 0 240 140" id="mtr" style="width:100%;height:auto"></svg>
+          <span class="cap" id="mtr-n"></span>
+          <div id="e-res"></div>
+          <pre class="formula" id="formula" hidden></pre>
+          <div class="think" id="e-think"></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel"><h2>Range extension (Ig = 1 mA, Rm = 1 kΩ)</h2>
+      <div class="tbl"><table><thead><tr><th>Instrument</th><th>Range extension</th><th>Resistor used</th><th>Standard value</th><th>Meter reading</th></tr></thead><tbody id="t2"></tbody></table></div></div>
+  </section>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ================= MEGGER ================= */
+const ITEMS=[
+ {id:'mw',n:'Motor winding – Earth',L:'winding',E:'frame',R:150,kind:'motor'},
+ {id:'ce',n:'Cable core – Earth',L:'core',E:'armour',R:800,kind:'cable'},
+ {id:'cc',n:'Cable core – Core',L:'core 1',E:'core 2',R:600,kind:'cable'},
+ {id:'tp',n:'Transformer Primary – Secondary',L:'primary',E:'secondary',R:300,kind:'trafo'},
+ {id:'dm',n:'Practice: damp motor',L:'winding',E:'frame',R:2.4,kind:'motor'}];
+let item=ITEMS[0], isolated=false, cranking=false, rpm=0, tsec=0, charged=false, done=false, needle=1.03, t1={};
+const MIN=5;
+const pos=R=>R===Infinity?1.03:Math.max(0,Math.log10(R/0.1)/Math.log10(100000/0.1));   // 0.1 MΩ … 100 000 MΩ
+function megSVG(){
+  const on=cranking&&rpm>20;
+  const cx=150,cy=190;
+  let s=`<rect x="40" y="70" width="220" height="230" rx="14" fill="#2b313c"/>
+  <text x="${cx}" y="94" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="17" fill="#e6e9ef">MEGGER · 500 V</text>`;
+  // dial
+  s+=`<path d="M70 190 A80 80 0 0 1 230 190" fill="#f6f2e7" stroke="#c9c1ab"/><rect x="70" y="190" width="160" height="12" fill="#f6f2e7"/>`;
+  const tick=(R,lab)=>{const p=pos(R),a=(-80+160*p)*Math.PI/180,x1=cx+70*Math.sin(a),y1=cy-70*Math.cos(a),x2=cx+60*Math.sin(a),y2=cy-60*Math.cos(a),tx=cx+48*Math.sin(a),ty=cy-48*Math.cos(a);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#222" stroke-width="1.3"/><text x="${tx}" y="${ty+3}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#222">${lab}</text>`};
+  // pass/fail band
+  const arcAt=p=>{const a=(-80+160*p)*Math.PI/180;return[cx+74*Math.sin(a),cy-74*Math.cos(a)]};
+  const [fx,fy]=arcAt(0),[px,py]=arcAt(pos(MIN)),[ex,ey]=arcAt(1.03);
+  s+=`<path d="M${fx} ${fy} A74 74 0 0 1 ${px} ${py}" stroke="#e0442f" stroke-width="5" fill="none"/><path d="M${px} ${py} A74 74 0 0 1 ${ex} ${ey}" stroke="#1b7a49" stroke-width="5" fill="none"/>`;
+  [[0.1,'0.1'],[1,'1'],[5,'5'],[50,'50'],[500,'500'],[5000,'5k']].forEach(([r,l])=>s+=tick(r,l));
+  s+=`<text x="${cx+70*Math.sin(1.4)}" y="${cy-70*Math.cos(1.4)+14}" font-size="13" fill="#222">∞</text><text x="${cx}" y="178" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#666">MΩ</text>`;
+  const na=(-80+160*Math.min(1.05,needle));
+  s+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-72}" stroke="#c0261b" stroke-width="2.4" transform="rotate(${na.toFixed(1)} ${cx} ${cy})"/><circle cx="${cx}" cy="${cy}" r="5" fill="#333"/>`;
+  // handle
+  const ang=(performance.now()/1000*rpm/60*360)%360;
+  s+=`<g transform="translate(260 240)"><circle r="30" fill="#3b4250"/><g transform="rotate(${ang.toFixed(0)})"><rect x="-4" y="-4" width="40" height="8" rx="3" fill="#aab3c4"/><circle cx="36" cy="0" r="8" fill="#e0a100"/></g><circle r="6" fill="#222"/></g>`;
+  s+=`<text x="260" y="292" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="var(--muted)">handle</text>`;
+  // terminals
+  s+=`<circle cx="80" cy="270" r="9" fill="#c0261b"/><text x="80" y="293" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e6e9ef">L</text>`;
+  s+=`<circle cx="130" cy="270" r="9" fill="#1d1d1f" stroke="#888"/><text x="130" y="293" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e6e9ef">E</text>`;
+  // item
+  const ix=470,iy=160;
+  if(item.kind==='motor'){s+=`<rect x="${ix}" y="${iy-55}" width="150" height="110" rx="14" fill="#5a6b80"/>${[0,1,2,3,4].map(i=>`<rect x="${ix+12+i*27}" y="${iy-55}" width="10" height="110" fill="#4a596b"/>`).join('')}<rect x="${ix+150}" y="${iy-8}" width="40" height="16" rx="4" fill="#9aa3ae"/><text x="${ix+75}" y="${iy+75}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif">${item.id==='dm'?'damp motor':'motor'}</text>`}
+  if(item.kind==='cable'){s+=`<rect x="${ix-10}" y="${iy-28}" width="200" height="56" rx="28" fill="#2e3440"/><circle cx="${ix+190}" cy="${iy}" r="28" fill="#c9a227"/><circle cx="${ix+182}" cy="${iy-10}" r="8" fill="var(--copper)"/><circle cx="${ix+198}" cy="${iy+8}" r="8" fill="var(--copper)"/><text x="${ix+90}" y="${iy+55}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif">cable</text>`}
+  if(item.kind==='trafo'){s+=`<rect x="${ix}" y="${iy-60}" width="160" height="120" rx="6" fill="none" stroke="#7d8794" stroke-width="14"/>${[0,1,2,3,4,5].map(i=>`<ellipse cx="${ix+7}" cy="${iy-40+i*16}" rx="16" ry="6" fill="none" stroke="var(--copper)" stroke-width="4"/><ellipse cx="${ix+153}" cy="${iy-40+i*16}" rx="16" ry="6" fill="none" stroke="#2f6fd2" stroke-width="4"/>`).join('')}<text x="${ix+80}" y="${iy+82}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif">transformer</text>`}
+  // leads
+  s+=`<path d="M80 261 C 80 330, 400 340, ${ix+20} ${iy+20}" stroke="#c0261b" stroke-width="4" fill="none"/><path d="M130 261 C 130 320, 380 320, ${ix+130} ${iy+40}" stroke="#1d1d1f" stroke-width="4" fill="none"/>`;
+  s+=`<circle cx="${ix+20}" cy="${iy+20}" r="6" fill="#c0261b"/><circle cx="${ix+130}" cy="${iy+40}" r="6" fill="#1d1d1f"/>`;
+  s+=`<text x="${ix+20}" y="${iy+10}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fff" stroke="#000" stroke-width=".3">L: ${item.L}</text><text x="${ix+130}" y="${iy+32}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#fff" stroke="#000" stroke-width=".3">E: ${item.E}</text>`;
+  // supply + isolator
+  s+=`<text x="${ix+40}" y="28" font-family="IBM Plex Sans, sans-serif" font-size="12.5" font-weight="600" fill="var(--ink)">230 V mains</text><path d="M${ix+40} 40 L${ix+40} 60" stroke="var(--wire)" stroke-width="3"/>`;
+  s+=isolated?`<path d="M${ix+40} 60 L${ix+62} 78" stroke="var(--wire)" stroke-width="3"/><circle cx="${ix+40}" cy="60" r="4" fill="var(--wire)"/><circle cx="${ix+40}" cy="86" r="4" fill="var(--wire)"/><text x="${ix+70}" y="76" font-size="12" font-weight="700" fill="var(--ok)" font-family="IBM Plex Sans, sans-serif">isolated</text>`
+    :`<path d="M${ix+40} 60 L${ix+40} 86" stroke="var(--wire)" stroke-width="3"/><circle cx="${ix+40}" cy="60" r="4" fill="var(--wire)"/><circle cx="${ix+40}" cy="86" r="4" fill="var(--wire)"/><text x="${ix+52}" y="76" font-size="12" font-weight="700" fill="var(--bad)" font-family="IBM Plex Sans, sans-serif">still connected!</text>`;
+  s+=`<path d="M${ix+40} 86 L${ix+40} ${iy-58}" stroke="var(--wire)" stroke-width="3"/>`;
+  if(charged)s+=`<text x="${ix+80}" y="${iy-70}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" fill="var(--bad)">⚡ charged · discharge before touching</text>`;
+  if(on)s+=`<text x="300" y="60" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16" fill="var(--bad)">500 V on the leads · hands off!</text>`;
+  $('#m-scene').innerHTML=s;
+}
+function megRes(){
+  const box=$('#m-res');
+  if(!done){box.innerHTML='';return}
+  const pass=item.R>=MIN;
+  box.innerHTML=`<div class="verdict ${pass?'ok':'bad'}">${item.R} MΩ · ${pass?'PASS':'FAIL'}</div><span class="cap">${pass?`Far above the ${MIN} MΩ minimum: the insulation is healthy.`:`Below ${MIN} MΩ: moisture or damage lets current leak. Dry it out or repair before use.`}</span>`;
+}
+function megInstr(){
+  const [h,sm]=!isolated?['Step 1: isolate the item from the mains supply.','Never megger anything that is still connected. Do not megger electronic parts.']
+   :done?(charged?['Step 3: discharge the item.','After a 500 V test the item stores charge like a capacitor. Discharge it before touching or disconnecting.']:['Test complete. Pick the next item above.','Each result is in the table below.'])
+   :['Step 2: press and HOLD the handle button.','Keep the speed in the green zone (about 160 rpm). Read the needle after 1 minute.'];
+  $('#m-instr').innerHTML=`${h}<small>${sm}</small>`;
+}
+function msay(t,c){const m=$('#m-say');m.textContent=t;m.className='say'+(c?' '+c:'')}
+$('#items').innerHTML=`<span class="lbl">Item to test</span>`+ITEMS.map(i=>`<button class="chip" data-id="${i.id}">${i.n}</button>`).join('');
+$('#items').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  if(charged){msay('Discharge the item before you disconnect the leads.','bad');return}
+  if(cranking){return}
+  item=ITEMS.find(i=>i.id===b.dataset.id);isolated=false;done=false;tsec=0;needle=1.03;$('#iso').className='btn warn';$('#iso').textContent='1 · Isolate from supply';
+  document.querySelectorAll('#items .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));megRes();megInstr();msay(`${item.n}: leads connected, L to the ${item.L} and E to the ${item.E}.`)});
+$('#iso').onclick=()=>{if(isolated)return;isolated=true;$('#iso').className='btn on';$('#iso').textContent='1 · Isolated ✓';megInstr();msay('Supply switched off and locked. The item is isolated, so it is safe to test.','ok')};
+const cr=$('#crank');
+const cdown=e=>{e.preventDefault();if(!isolated){msay('Isolate the item first! A megger must never be used on a live circuit.','bad');return}
+  if(done){msay(charged?'Discharge first, then pick the next item.':'This item is done. Pick the next item.');return}cranking=true;cr.classList.add('on')};
+const cup=()=>{if(!cranking)return;cranking=false;cr.classList.remove('on');if(!done&&tsec>0)msay(`You stopped at ${Math.round(tsec)} s. Keep turning for the full minute.`)};
+cr.addEventListener('pointerdown',cdown);cr.addEventListener('pointerup',cup);cr.addEventListener('pointerleave',cup);
+cr.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){if(!e.repeat)cdown(e)}});cr.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')cup()});
+$('#dis').onclick=async()=>{if(!charged){msay(done?'Already discharged.':'Nothing to discharge yet.');return}
+  msay('Discharging: the leads are shorted to earth for a few seconds…');await wait(1200);charged=false;megInstr();msay('Discharged. Safe to touch and disconnect.','ok')};
+let mlast=performance.now();
+function megLoop(t){
+  const dt=Math.min(.05,(t-mlast)/1000);mlast=t;
+  rpm+=((cranking?165:0)-rpm)*Math.min(1,dt*(cranking?1.6:1.2));
+  const inZone=rpm>140&&rpm<185;
+  if(cranking&&inZone&&!done){tsec+=dt*12;charged=true;
+    if(tsec>=60){tsec=60;done=true;cranking=false;cr.classList.remove('on');t1[item.id]=item.R;renderT1();megRes();megInstr();
+      msay(item.R>=MIN?`1 minute done: ${item.R} MΩ. PASS. Now discharge the item.`:`1 minute done: only ${item.R} MΩ. FAIL. Now discharge the item.`,item.R>=MIN?'ok':'bad')}}
+  // needle: free at rest; at speed it creeps up to the final reading (insulation charges up)
+  const tgt=rpm>60?pos(item.R*(0.55+0.45*Math.min(1,tsec/60))*Math.min(1,rpm/160)):needle;
+  if(rpm>60)needle+=(tgt-needle)*Math.min(1,dt*2.5);
+  if(done)needle+=(pos(item.R)-needle)*Math.min(1,dt*3);
+  $('#spd').style.width=Math.min(100,rpm/220*100)+'%';$('#spd-t').textContent=`${Math.round(rpm)} rpm · rated 160 rpm (green)`;
+  $('#tm').textContent=`${Math.round(tsec)} s`;
+  if($('#p-meg').style.display!=='none')megSVG();
+  requestAnimationFrame(megLoop);
+}
+function renderT1(){const ks=ITEMS.filter(i=>t1[i.id]!=null);
+  $('#t1').innerHTML=ks.length?ks.map(i=>`<tr><td>${i.n.replace('Practice: ','')}</td><td class="m">${i.R}</td><td class="m">${MIN}</td><td class="${i.R>=MIN?'s-ok':'s-bad'}">${i.R>=MIN?'Pass':'Fail'}</td></tr>`).join('')
+  :'<tr><td colspan="4" class="empty">Finish a 1-minute test to add a row.</td></tr>'}
+
+/* ================= EXTEND ================= */
+const KINDS=[
+ {id:'v',n:'Voltmeter',goal:10,u:'V',range:'0–1 V to 0–10 V',
+  steps:[{R:0,l:'none'},{R:1000,l:'1 kΩ'},{R:4000,l:'4 kΩ'},{R:9000,l:'9 kΩ'},{R:19000,l:'19 kΩ'},{R:49000,l:'49 kΩ'}],
+  instr:['Goal: make the meter measure up to 10 V.','On its own the meter only handles 1 V (1 mA). Turn the knob to add a series resistor until it can measure 10 V.'],
+  formula:'Rs = V ÷ Ig − Rm\n   = 10 ÷ 0.001 − 1000\n   = 9 000 Ω  (9 kΩ)',
+  think:'<b>Think of it like…</b>A speed breaker on a road. The series resistor takes most of the voltage, so only a safe 1 V (1 mA) reaches the delicate meter.'},
+ {id:'a',n:'Ammeter',goal:100,u:'mA',range:'0–1 mA to 0–100 mA',
+  steps:[{R:Infinity,l:'none'},{R:1000,l:'1 kΩ'},{R:111,l:'111 Ω'},{R:10.1,l:'10.1 Ω'},{R:1.01,l:'1.01 Ω'}],
+  instr:['Goal: make the meter measure up to 100 mA.','On its own the meter only handles 1 mA. Turn the knob to fit a shunt (a bypass) until it can measure 100 mA.'],
+  formula:'Rsh = Ig × Rm ÷ (I − Ig)\n    = 0.001 × 1000 ÷ (0.1 − 0.001)\n    = 10.1 Ω',
+  think:'<b>Think of it like…</b>A bypass road beside a narrow bridge. The shunt is the wide bypass: most of the current goes round it, and only 1 part in 100 crosses the meter.'},
+ {id:'o',n:'Ohmmeter',goal:4700,u:'Ω',range:'×1 to ×10 range',
+  steps:[{k:1,l:'×1'},{k:10,l:'×10'}],
+  instr:['Goal: read a 4.7 kΩ resistor clearly.','An ohm scale is easy to read only near the middle. Switch ranges and see where the needle lands.'],
+  formula:'Middle of scale on ×1  = 470 Ω\nMiddle of scale on ×10 = 4 700 Ω\n4.7 kΩ sits in the middle on ×10',
+  think:'<b>Think of it like…</b>Zooming a camera. On ×1 the 4.7 kΩ mark is squashed at the far end. ×10 zooms out so it sits in the middle, where you can read it.'}];
+let kind=KINDS[0], si=0, tested=false, t2={}, mNeedle=0;
+const step=()=>kind.steps[si];
+function rangeNow(){const s=step();if(kind.id==='v')return 1*(1000+s.R)/1000;if(kind.id==='a')return s.R===Infinity?1:1*(1+1000/s.R);return null}
+const fmtN=x=>x>=100?Math.round(x).toString():(+x.toFixed(1)).toString();
+function ekind(k){kind=k;si=0;tested=false;
+  document.querySelectorAll('#kinds .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===k.id));
+  $('#e-instr').innerHTML=`${k.instr[0]}<small>${k.instr[1]}</small>`;$('#e-think').innerHTML=k.think;$('#formula').hidden=true;$('#formula').textContent=k.formula;
+  eUpdate();esay(k.id==='o'?'Pick a range and watch the needle.':'Turn the knob. Watch “can measure up to” change.');
+}
+$('#kinds').innerHTML=`<span class="lbl">Make a</span>`+KINDS.map(k=>`<button class="chip" data-k="${k.id}">${k.n}</button>`).join('');
+$('#kinds').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)ekind(KINDS.find(k=>k.id===b.dataset.k))});
+function esay(t,c){const m=$('#e-say');m.textContent=t;m.className='say'+(c?' '+c:'')}
+function right(){return kind.id==='o'?step().k===10:Math.abs(rangeNow()-kind.goal)/kind.goal<.02}
+function eUpdate(){
+  const s=step(),ok=right();
+  // knob
+  const lab=kind.id==='v'?'Series resistor Rs':kind.id==='a'?'Shunt Rsh':'Range';
+  $('#knob').innerHTML=`<span class="lbl">${lab}</span><button class="kb" id="kdn" aria-label="Less">−</button><div class="kv">${s.l}</div><button class="kb" id="kup" aria-label="More">+</button>
+    <div class="dots">${kind.steps.map((x,i)=>`<i class="${i===si?'on':''}"></i>`).join('')}</div>`;
+  $('#kdn').onclick=()=>{if(si>0){si--;tested=false;eUpdate()}};$('#kup').onclick=()=>{if(si<kind.steps.length-1){si++;tested=false;eUpdate()}};
+  // range box
+  if(kind.id==='o'){const d=470*s.k/(470*s.k+4700);
+    $('#rangebox').innerHTML=`<div><span class="cap">Needle position for 4.7 kΩ</span><div class="rb-big ${ok?'good':'bad'}">${d<.25?'squashed at the far end':'right in the middle'}</div></div><div class="rb-goal">${ok?'✓ easy to read':'✗ hard to read'}</div>`}
+  else{const r=rangeNow();
+    $('#rangebox').innerHTML=`<div><span class="cap">Your meter can now measure up to</span><div class="rb-big ${ok?'good':r<kind.goal?'bad':'meh'}">${fmtN(r)} ${kind.u}</div></div><div class="rb-goal">Goal: ${kind.goal} ${kind.u} ${ok?'✓':r<kind.goal?'(not enough yet)':'(too far)'}</div>`}
+  // share bar
+  if(kind.id==='v'){const vm=kind.goal*1000/(1000+s.R),vr=kind.goal-vm;
+    $('#share').innerHTML=`<span class="cap">When ${kind.goal} V is applied, who gets it?</span><div class="sb"><div class="sb-m" style="width:${Math.max(3,vm/kind.goal*100)}%">${vm>1.05?'meter '+fmtN(vm)+' V!':'meter '+fmtN(vm)+' V'}</div>${vr>0.01?`<div class="sb-r" style="width:${vr/kind.goal*100}%">resistor ${fmtN(vr)} V</div>`:''}</div>
+      <span class="cap">${vm>1.05?`The meter is getting ${fmtN(vm)} V, but it can only take 1 V. Overload!`:vm<0.95?'The meter gets less than 1 V, so the needle will not reach the end of the scale.':'The meter gets exactly its 1 V. The resistor takes the rest. Just right.'}</span>`}
+  else if(kind.id==='a'){const im=s.R===Infinity?kind.goal:kind.goal*s.R/(1000+s.R),ish=kind.goal-im;
+    $('#share').innerHTML=`<span class="cap">When ${kind.goal} mA flows in, which way does it go?</span><div class="sb"><div class="sb-m" style="width:${Math.max(3,im/kind.goal*100)}%">${im>1.05?'meter '+fmtN(im)+' mA!':'meter '+fmtN(im)}</div>${ish>0.01?`<div class="sb-r" style="width:${ish/kind.goal*100}%">shunt ${fmtN(ish)} mA</div>`:''}</div>
+      <span class="cap">${im>1.05?`${fmtN(im)} mA goes through a meter built for 1 mA. Overload!`:im<0.95?'Too little goes through the meter, so the needle will not reach the end.':'1 mA through the meter, 99 mA round the shunt. Just right.'}</span>`}
+  else $('#share').innerHTML='';
+  $('#apply').disabled=!ok;$('#apply').textContent=kind.id==='v'?'Test against 6.0 V standard':kind.id==='a'?'Test against 60 mA standard':'Test the 4.70 kΩ standard';
+  if(!tested){$('#e-res').innerHTML='';$('#formula').hidden=true}
+  if(ok&&!tested)esay(kind.id==='o'?'×10 puts 4.7 kΩ in the middle. Now test it.':'Just right! Now test it against the standard.','ok');
+  else if(!tested&&kind.id!=='o'&&si>0)esay(rangeNow()<kind.goal?'Not enough yet: keep turning.':'Gone too far: turn back one step.');
+  eDraw();mtrScale();
+}
+function eDraw(){
+  const s=step(),ok=right();let h='';
+  const meter=(x,y)=>`<circle cx="${x}" cy="${y}" r="34" fill="var(--surface)" stroke="var(--wire)" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="17" fill="var(--ink)">1 mA</text><text x="${x}" y="${y+52}" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">meter</text>`;
+  const res=(x1,x2,y,lab)=>{let d=`M${x1} ${y}`;const n=6,st=(x2-x1)/n;for(let i=0;i<n;i++)d+=` L${x1+st*(i+.5)} ${y+(i%2?9:-9)}`;d+=` L${x2} ${y}`;return `<path d="${d}" fill="none" stroke="var(--amber)" stroke-width="3.5"/><text x="${(x1+x2)/2}" y="${y-16}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="var(--ink)">${lab}</text>`};
+  const fl=(d,f)=>`<path class="flow" d="${d}" style="animation-duration:${(0.8/Math.sqrt(Math.max(.05,Math.min(1,f)))).toFixed(2)}s"/>`;
+  if(kind.id==='v'){
+    h+=`<path d="M80 230 L80 80 L200 80 M330 80 L440 80 M520 80 L640 80 L640 230 L80 230" fill="none" stroke="var(--wire)" stroke-width="3"/>`;
+    h+=s.R?res(200,330,80,'Rs '+s.l):`<path d="M200 80 L330 80" stroke="var(--wire)" stroke-width="3"/><text x="265" y="64" text-anchor="middle" font-size="12.5" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">no resistor</text>`;
+    h+=meter(480,80);
+    h+=`<line x1="62" y1="150" x2="98" y2="150" stroke="var(--wire)" stroke-width="3"/><line x1="70" y1="162" x2="90" y2="162" stroke="var(--wire)" stroke-width="5"/><text x="108" y="160" font-size="13" font-weight="600" fill="var(--ink)" font-family="IBM Plex Mono, monospace">${tested?'6.0 V':'10 V'}</text>`;
+    h+=fl('M80 150 L80 80 L640 80 L640 230 L80 230 L80 162',ok?.6:1);
+  }else if(kind.id==='a'){
+    const has=s.R!==Infinity,im=has?kind.goal*s.R/(1000+s.R):kind.goal;
+    h+=`<path d="M60 160 L180 160 L180 80 L320 80 M400 80 L540 80 L540 160 L660 160" fill="none" stroke="var(--wire)" stroke-width="3"/>`;
+    h+=meter(360,80);
+    if(has)h+=`<path d="M180 160 L180 240 L300 240 M420 240 L540 240 L540 160" fill="none" stroke="var(--wire)" stroke-width="3"/>`+res(300,420,240,'shunt '+s.l);
+    else h+=`<text x="360" y="250" text-anchor="middle" font-size="12.5" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">no shunt: everything must go through the meter</text>`;
+    h+=`<text x="60" y="146" font-size="13" font-weight="600" fill="var(--ink)" font-family="IBM Plex Mono, monospace">${tested?60:100} mA in</text>`;
+    h+=fl('M60 160 L180 160',1)+fl('M540 160 L660 160',1)+fl('M180 160 L180 80 L540 80 L540 160',Math.min(1,im/kind.goal*20));
+    if(has)h+=fl('M180 160 L180 240 L540 240 L540 160',1-im/kind.goal);
+  }else{
+    h+=`<rect x="120" y="40" width="300" height="230" rx="16" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5"/><text x="135" y="62" font-size="12.5" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">inside the ohmmeter</text>`;
+    h+=`<path d="M160 170 L160 100 L230 100 M330 100 L380 100 L380 130 M380 190 L380 230 L160 230 L160 186 M380 100 L560 100 L560 140 M560 200 L560 230 L380 230" fill="none" stroke="var(--wire)" stroke-width="3"/>`;
+    h+=`<line x1="144" y1="172" x2="176" y2="172" stroke="var(--wire)" stroke-width="3"/><line x1="151" y1="184" x2="169" y2="184" stroke="var(--wire)" stroke-width="5"/><text x="186" y="184" font-size="12" fill="var(--ink)" font-family="IBM Plex Mono, monospace">cell</text>`;
+    h+=res(230,330,100,'range '+s.l);
+    h+=`<circle cx="380" cy="160" r="30" fill="var(--surface)" stroke="var(--wire)" stroke-width="3"/><text x="380" y="166" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="15" fill="var(--ink)">1 mA</text>`;
+    let d='M560 140';for(let i=0;i<6;i++)d+=` L${560+(i%2?9:-9)} ${140+10*(i+.5)}`;h+=`<path d="${d} L560 200" fill="none" stroke="var(--wire)" stroke-width="3"/><text x="580" y="175" font-size="13" font-weight="600" fill="var(--ink)" font-family="IBM Plex Mono, monospace">4.70 kΩ</text>`;
+    h+=fl('M160 170 L160 100 L560 100 L560 230 L160 230 L160 186',.5);
+  }
+  $('#e-scene').innerHTML=h;
+}
+function needleP(){
+  const s=step();
+  if(kind.id==='v'){const V=tested?6:10;return V/(1000+s.R)*1000*(tested?0.992:1)}
+  if(kind.id==='a'){const I=tested?60:100,im=s.R===Infinity?I:I*s.R/(1000+s.R);return im*(tested?0.993:1)}
+  return 470*s.k/(470*s.k+4700);
+}
+function mtrScale(){
+  const cx=120,cy=125;let h=`<rect x="2" y="2" width="236" height="136" rx="8" fill="#f6f2e7" stroke="#c9c1ab"/>`;
+  const ang=p=>(-50+100*p)*Math.PI/180,pt=(p,r)=>[cx+r*Math.sin(ang(p)),cy-r*Math.cos(ang(p))];
+  const [ax,ay]=pt(0,100),[bx,by]=pt(1,100);h+=`<path d="M${ax} ${ay} A100 100 0 0 1 ${bx} ${by}" stroke="#222" stroke-width="1.4" fill="none"/>`;
+  let ticks;
+  if(kind.id==='v')ticks=[0,2,4,6,8,10].map(v=>[v/10,v]);
+  else if(kind.id==='a')ticks=[0,20,40,60,80,100].map(v=>[v/100,v]);
+  else{const k=step().k;ticks=[[1,'0'],...[0.5,1,2,5,10].map(m=>[1/(1+m),(m*470*k>=1000?(m*470*k/1000)+'k':m*470*k)]),[0,'∞']]}
+  ticks.forEach(([p,l])=>{const [x1,y1]=pt(p,100),[x2,y2]=pt(p,110),[tx,ty]=pt(p,121);h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#222" stroke-width="1.3"/><text x="${tx}" y="${ty+3}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#222">${l}</text>`});
+  h+=`<text x="${cx}" y="${cy-30}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#666">${kind.id==='v'?'V':kind.id==='a'?'mA':'Ω'}</text>`;
+  h+=`<line id="mn" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-104}" stroke="#c0261b" stroke-width="2.4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#333"/>`;
+  $('#mtr').innerHTML=h;
+  const p=needleP();
+  $('#mtr-t').textContent=`Meter · scale printed 0–${kind.id==='v'?'10 V':kind.id==='a'?'100 mA':'∞ Ω'}`;
+  $('#mtr-n').textContent=kind.id==='o'?'':tested?'Testing against the standard.':(p>1.05?'Needle slams past the end: OVERLOAD!':p<0.95?`Checking with ${kind.goal} ${kind.u}: needle stops short of the end.`:`Checking with ${kind.goal} ${kind.u}: needle reaches exactly the end. ✓`);
+}
+let elast=performance.now();
+function eLoop(t){const dt=Math.min(.05,(t-elast)/1000);elast=t;
+  let p=needleP();if(kind.id!=='o')p=Math.min(1.08,p);
+  mNeedle+=(p-mNeedle)*Math.min(1,dt*5);
+  const n=$('#mn');if(n)n.setAttribute('transform',`rotate(${(-50+100*mNeedle+(p>1.05&&kind.id!=='o'?(Math.random()-.5)*2:0)).toFixed(1)} 120 125)`);
+  requestAnimationFrame(eLoop)}
+$('#apply').onclick=()=>{
+  if(!right())return;tested=true;eDraw();mtrScale();$('#formula').hidden=false;
+  let rd;
+  if(kind.id==='v'){rd='5.95 V';t2.v={r:'Rs = 9 kΩ (series)',s:'6.0 V',m:rd}}
+  if(kind.id==='a'){rd='59.6 mA';t2.a={r:'Rsh = 10.1 Ω (shunt)',s:'60 mA',m:rd}}
+  if(kind.id==='o'){rd='4.68 kΩ';t2.o={r:'Range resistor ×10',s:'4.70 kΩ',m:rd}}
+  $('#e-res').innerHTML=`<div class="verdict ok">Reads ${rd}</div>`;
+  esay(`Standard ${t2[kind.id].s}, your meter reads ${rd}. Very close: the extension works! The formula is shown on the right.`,'ok');renderT2();
+};
+function renderT2(){const ks=KINDS.filter(k=>t2[k.id]);
+  $('#t2').innerHTML=ks.length?ks.map(k=>`<tr><td>${k.n}</td><td>${k.range}</td><td>${t2[k.id].r}</td><td class="m">${t2[k.id].s}</td><td class="m">${t2[k.id].m}</td></tr>`).join('')
+  :'<tr><td colspan="5" class="empty">Get each meter right and test it to add a row.</td></tr>'}
+
+/* tabs */
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;
+  if(charged&&b.dataset.t==='ext'){msay('Discharge the item before leaving the megger.','bad');return}
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#p-meg').style.display=b.dataset.t==='meg'?'grid':'none';$('#p-ext').style.display=b.dataset.t==='ext'?'grid':'none'});
+
+document.querySelector('#items .chip').click();megInstr();renderT1();
+ekind(KINDS[0]);renderT2();
+requestAnimationFrame(megLoop);requestAnimationFrame(eLoop);
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 3.11: Inductance / Inductor | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 3.11: Inductance / Inductor</h1>
+  <p>DGCA AME Module 3 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m3-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=3" style="color:#fff">Module 3</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 51 old DGCA questions on Inductance / Inductor, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "3.11-1", "name": "Faraday's & Lenz's laws, induced EMF", "car": "CAR 66-3.11", "qs": [{"q": "Faradays Law States that", "o": ["the magnitude of the EMF is directly proportional to the rate of change of flux", "the magnitude of the EMF is indirectly proportional to the rate of change of flux", "the magnitude of the EMF is directly proportional to the magnetic flux"], "a": 0, "l": "L1", "e": "Faraday's law: the induced EMF is directly proportional to the rate of change of flux linkage (e = -N dΦ/dt)."}, {"q": "In accordance with Faraday’s Laws, the three prime factors affecting generated emf are", "o": ["Length of conductor, flux, velocity of conductor", "Resistivity of conductor, flux density, velocity of conductor", "Length of conductor, flux density, velocity of conductor"], "a": 2, "l": "L1", "e": "The generated EMF e = Blv depends on the flux density (B), the conductor length in the field (l) and its velocity (v)."}, {"q": "The statement that \"the sum of all voltages around any closed path must equal the applied voltage\" is attributed to", "o": ["Lentz", "Faraday", "Kirchhoff"], "a": 2, "l": "L1", "e": "This is Kirchhoff's voltage law: around any closed loop the voltage drops add up to the applied voltage."}, {"q": "Alternating current in an inductance produces maximum induced voltage when at its", "o": ["Maximum value", "Minimum change in magnetic flux", "Maximum change in magnetic flux"], "a": 2, "l": "L1", "e": "Induced voltage depends on the rate of change of flux. A sine-wave current changes fastest as it passes through zero, so that is when the induced voltage is greatest."}, {"q": "An induced current in a coil", "o": ["opposes the EMF producing it", "aids the EMF producing it", "does not affect the EMF producing it"], "a": 0, "l": "L1", "e": "By Lenz's law the induced current flows so as to oppose the change that produced it."}, {"q": "If the current through a coil of inductance 0.25H is increased from 5 amps to 15 amps in 1 second, the average induced emf in the coil is", "o": ["20V", "2.5V", "4V"], "a": 1, "l": "L2", "e": "e = L × ΔI/Δt = 0.25 H × (15 - 5) A ÷ 1 s = 2.5 V."}, {"q": "Self induced emf in a coil supplied with a current varying at a uniform rate can be found by", "o": ["- N dI dt", "- L dØ dt", "- L dI dt"], "a": 2, "l": "L1", "e": "Self-induced EMF e = -L dI/dt: inductance times the rate of change of current, with the minus sign showing it opposes the change."}, {"q": "When two coils are linked by a common flux, a voltage can be induced in one by a changing current in the other. This process is known as", "o": ["mutual induction", "the magnetic effect", "self induction"], "a": 0, "l": "L1", "e": "A changing current in one coil inducing a voltage in another coil linked by the same flux is mutual induction."}, {"q": "Mutual induction is increased by an", "o": ["Aluminium core, because it concentrates magnetic flux", "Iron core, because it concentrates magnetic flux", "Air core, because it decreases permeability"], "a": 1, "l": "L1", "e": "An iron core has high permeability, so it concentrates the flux and links more of it between the coils, increasing mutual induction."}, {"q": "Why are the iron cores of most induction coils laminated?", "o": ["To reduce the effects of eddy currents", "To increase the core permeability", "To reduce the core reluctance"], "a": 0, "l": "L1", "e": "Laminating the core breaks up the paths for eddy currents, greatly reducing eddy-current losses and heating."}, {"q": "Lenz’ Law determines the", "o": ["Amount of induced voltage", "Polarity of induced voltage", "Direction of induced voltage"], "a": 2, "l": "L1", "e": "Lenz's law gives the direction of the induced EMF: it always opposes the change producing it. Faraday's law gives its size."}, {"q": "When the current in circuit increases, Lenz’s law says that the self-induced voltage will", "o": ["In opposition to the increasing current", "Tend to add to and increase the amount of current", "Aid the applied voltage"], "a": 0, "l": "L1", "e": "By Lenz's law the self-induced voltage opposes the increase in current."}, {"q": "If the rate of change of current is halved, mutual inductance will", "o": ["double", "stay the same", "halve"], "a": 1, "l": "L1", "e": "Mutual inductance depends only on the coils and their coupling (turns, core, position), not on the rate of change of current."}, {"q": "In a transformer, if the rate of change of current increases, the mutual inductance will", "o": ["increase", "decrease", "remain the same"], "a": 2, "l": "L1", "e": "Mutual inductance is a property of the coils and core. A faster rate of change increases the induced EMF, not the inductance."}]}, {"id": "3.11-2", "name": "Self & mutual inductance", "car": "CAR 66-3.11", "qs": [{"q": "Two inductive coils are placed in close proximity with each other at 90 degrees. The number of flux linkages is", "o": ["0", "maximum positive", "maximum negative"], "a": 0, "l": "L1", "e": "At 90° the flux of one coil runs parallel to the turns of the other and does not pass through them, so there is (ideally) no flux linkage."}, {"q": "In a circuit which possesses mutual inductance, current is increased to the primary", "o": ["the induced EMF in the secondary produces a current in the secondary circuit which opposes the increase in flux due to the increase of current in the primary", "the induced EMF in the secondary produces a current in the secondary circuit which assists the increase in flux due to the increase of current in the primary", "the induced EMF in the secondary produces a current in the secondary circuit whose flux has no effect on the flux in the primary"], "a": 0, "l": "L1", "e": "By Lenz's law the secondary current sets up flux that opposes the increase of flux caused by the rising primary current."}, {"q": "Two 500 µH coils in series without mutual coupling have a total inductance of", "o": ["250 µH", "750 µH", "1mH"], "a": 2, "l": "L2", "e": "Uncoupled inductors in series add: 500 + 500 = 1,000 µH = 1 mH."}, {"q": "What is the mutual inductance if two coils of 10mH and 500mH have 90% of the flux transferred from one to the other?", "o": ["4.5mH", "459mH", "63mH"], "a": 2, "l": "L2", "e": "M = k√(L1 × L2) = 0.9 × √(10 × 500) = 0.9 × 70.7 ≈ 63 mH."}, {"q": "Switching on or off the current in one coil produces an emf in another coil adjacent to it. The two coils are said to have", "o": ["self inductance", "mutual inductance", "auto inductance"], "a": 1, "l": "L1", "e": "An EMF induced in one coil by a changing current in a neighbouring coil shows mutual inductance."}]}, {"id": "3.11-3", "name": "Inductance values & factors (henry, turns)", "car": "CAR 66-3.11", "qs": [{"q": "Three inductors 10 mH, 5 mH and 20 mH are connected in parallel. What is the total inductance?", "o": ["35 mH", "2.86 mH", "Without knowing the coupling factor the total inductance cannot be found"], "a": 1, "l": "L2", "e": "Uncoupled inductors in parallel: 1/L = 1/10 + 1/5 + 1/20 = 0.35, so L = 2.86 mH."}, {"q": "A circuit has a resistance of 50 ohms and an inductance of 0.2 Henry. If it is connected to a 200 volt 50 Hz supply the reactance will be", "o": ["31.42 ohms", "62.84 ohms", "6.284 ohms"], "a": 1, "l": "L2", "e": "XL = 2πfL = 2 × 3.142 × 50 × 0.2 = 62.84 Ω."}, {"q": "The current through a coil changes by 250mA in half a second. The induced emf is 10 volts. What is the value of the inductance?", "o": ["5 Henry", "20 Henry", "40 Henry"], "a": 1, "l": "L2", "e": "L = e ÷ (ΔI/Δt) = 10 ÷ (0.25 ÷ 0.5) = 10 ÷ 0.5 = 20 H."}, {"q": "An inductor of resistance 5 k ohms and inductance 2mH is connected to a DC circuit. The time constant is", "o": ["400 ns", "10 seconds", "40 ms"], "a": 0, "l": "L2", "e": "τ = L/R = 0.002 H ÷ 5,000 Ω = 0.4 µs = 400 ns."}, {"q": "An open circuit coil has", "o": ["zero resistance and high impedance", "infinite resistance and zero inductance", "zero resistance and zero inductance"], "a": 1, "l": "L1", "e": "An open-circuit coil has a break, so its resistance is infinite and no current can flow to set up a field, so it shows no inductance."}, {"q": "In a Series resistance, inductance and capacitance circuit where VL = 50 volts, VR = 50 volts and VC =20 volts the applied voltage is", "o": ["capacative, with current leading voltage", "inductive, with current lagging voltage", "capacative, with current lagging voltage"], "a": 1, "l": "L1", "e": "VL (50 V) is larger than VC (20 V), so the net reactance is inductive and the current lags the voltage."}, {"q": "In a vector diagram showing the magnitude and direction of the inductance, capacitance and resistance in an AC circuit", "o": ["the inductive reactance would be in opposition to the capacitive reactance and resistance at 90 degrees", "the inductive and capacitance reactance would be additive with the resistance subtractive", "it is impossible to show values of this kind using vectors"], "a": 0, "l": "L1", "e": "On a phasor diagram XL is drawn at +90° and XC at -90° to the resistance, so XL and XC oppose each other and are both at 90° to R."}, {"q": "The inductance in a coil will decrease", "o": ["If the length of the coil is increased with the same number of turns", "When the permeability increases", "If the turns are smaller leading to a reduced flux density"], "a": 0, "l": "L1", "e": "L = μN²A/l. Spreading the same turns over a longer coil increases l, so the inductance falls."}, {"q": "The main effect of inductance in a relay is", "o": ["sparking across the relay contacts", "fast contact closure speed", "sparking across the control switch"], "a": 2, "l": "L1", "e": "When the relay coil is switched off its collapsing field induces a large back EMF, which causes sparking across the control switch contacts."}, {"q": "The voltage waveform in an ideal inductance would be", "o": ["90° leading the current", "In phase with the current", "90° lagging the current"], "a": 0, "l": "L1", "e": "In a pure inductance the current lags the voltage by 90°, so the voltage leads the current by 90°."}, {"q": "What is the relationship between the voltage and the current in an AC circuit containing resistance & inductance?", "o": ["Current leads voltage by up to 90°", "Current lags voltage by up to 90°", "Current lags voltage by 90°"], "a": 1, "l": "L1", "e": "With resistance and inductance together the current lags the voltage by an angle between 0° and 90°."}, {"q": "When more than two inductors of different inductances are connected in parallel in a circuit, the total inductance is", "o": ["equal to the sum of the individual inductances", "less than the inductance of the lowest rated inductor", "equal to the inductance of the highest rated inductor"], "a": 1, "l": "L1", "e": "Like resistors in parallel, uncoupled inductors in parallel give a total smaller than the smallest one."}, {"q": "A coil has an inductance of 8 mH with 125 turns. When the number of turns is doubled within the same length, the inductance will become", "o": ["32 mH", "16 mH", "4 mH"], "a": 0, "l": "L2", "e": "Inductance is proportional to the square of the turns. Doubling the turns gives 2² = 4 times: 4 × 8 = 32 mH."}, {"q": "A coil induces 200 mV when the current changes at the rate of 1 amp per second. The inductance L is", "o": ["100 mH", "200 mH", "400 mH"], "a": 1, "l": "L2", "e": "L = e ÷ (dI/dt) = 0.2 V ÷ 1 A/s = 0.2 H = 200 mH."}, {"q": "An AC inductive circuit has an inductance of 10 mH and a frequency input of 1000Hz. The opposition to current flow is approximately", "o": ["63,000 ohms", "630 ohms", "63 ohms"], "a": 2, "l": "L2", "e": "XL = 2πfL = 2 × 3.142 × 1,000 × 0.01 ≈ 63 Ω."}, {"q": "An inductor has 1,000 turns of wire and a cross sectional area of 0.001m2. If the core has a permeability of 0.000,001 and the coil is 0.1m, what is the value of the inductor?", "o": ["10mH", "100microH", "100mH"], "a": 0, "l": "L2", "e": "L = μN²A/l = 0.000001 × 1,000² × 0.001 ÷ 0.1 = 0.01 H = 10 mH."}, {"q": "The MMF of a coil fed with 2 amps and having 10 turns is", "o": ["5 ampere turns", "20 ampere turns", "20 amperes / turn"], "a": 1, "l": "L2", "e": "MMF = I × N = 2 A × 10 turns = 20 ampere-turns."}]}, {"id": "3.11-4", "name": "L/R time constant & back EMF", "car": "CAR 66-3.11", "qs": [{"q": "When switching off the supply, the back emf in a collapsing field in an inductor", "o": ["never exceeds forward emf", "can be multiple times bigger than forward emf", "is equal to forward emf"], "a": 1, "l": "L1", "e": "Switching off makes the field collapse very quickly. The rate of change is huge, so the back EMF can be many times the supply voltage."}, {"q": "A differentiator has a time constant which is", "o": ["long", "short", "equal to the input pulse"], "a": 1, "l": "L1", "e": "A differentiator uses a short time constant compared with the input pulse, so the output is short spikes at the pulse edges."}, {"q": "The time constant for an inductor is", "o": ["L/R", "R/L", "L x R"], "a": 0, "l": "L1", "e": "The time constant of an R-L circuit is τ = L/R seconds."}, {"q": "The time constant in an inductive circuit is the time required for the current to reach", "o": ["63.2% of maximum value", "63.7% of maximum value", "70.7% of maximum value"], "a": 0, "l": "L1", "e": "In one time constant (L/R) the current rises to 63.2% of its final value."}, {"q": "Time constant of an inductor is", "o": ["LR", "L/R", "L2/R"], "a": 1, "l": "L1", "e": "The time constant of an inductive circuit is τ = L/R."}]}, {"id": "3.11-5", "name": "Inductors & coils (general)", "car": "CAR 66-3.11", "qs": [{"q": "An increase in the frequency of an alternating current applied to an inductor will result in", "o": ["an increase in reactance and rise in current", "a decrease in reactance and rise in current", "an increase in reactance and drop in current"], "a": 2, "l": "L1", "e": "XL = 2πfL rises with frequency, and a larger reactance reduces the current (I = V/XL)."}, {"q": "An inductor of 50mH is connected in series with a resistance of 10kΩ. The time taken for the current to reach 63.2% of the maximum is", "o": ["5 µS", "50 µS", "500 µS"], "a": 0, "l": "L2", "e": "τ = L/R = 0.05 H ÷ 10,000 Ω = 5 µs."}, {"q": "If the current reaches a maximum through an inductor of 2A in 15 secs, what is the current after 3 secs?", "o": ["1.26A", "0.63A", "1A"], "a": 0, "l": "L2", "e": "Maximum current is reached after 5 time constants, so τ = 15 ÷ 5 = 3 s. After one time constant the current is 63.2% of 2 A = 1.26 A."}, {"q": "In a power circuit, the purpose of an inductor is", "o": ["to dampen power surges", "to dampen current surges", "to dampen voltage surges"], "a": 1, "l": "L1", "e": "An inductor opposes changes in current, so in a power circuit it damps (smooths) current surges."}, {"q": "In Capacitor and Inductor (Mark the correct statement)", "o": ["Capacitor opposes change in Voltage", "Capacitor opposes change in Current", "Inductor opposes change in Current", "Both 1 & 3"], "a": 3, "l": "L1", "e": "A capacitor opposes changes in voltage across it, and an inductor opposes changes in current through it, so statements 1 and 3 are both correct."}, {"q": "Saturation takes place in an inductor when", "o": ["Changes in flux density stabilises the field intensity", "The field intensity decreases as the flux density stabilises", "There is little change in flux density when the field intensity increases"], "a": 2, "l": "L1", "e": "At saturation the core cannot take more flux, so increasing the field intensity (H) gives little further increase in flux density (B)."}, {"q": "The reference phase of a two-phase inductor motor", "o": ["provides a constant magnitude value of signal", "is phase conscious in its operation", "is always anti-phase to the control phase"], "a": 0, "l": "L1", "e": "In a two-phase servo motor the reference phase is fed with a constant-amplitude supply, while the control phase varies in size and phase."}, {"q": "When a circuit contains both a resistor and an inductor a phase angle is developed between current and voltage, such that", "o": ["the voltage lags the current by >45 degrees", "the voltage lags the current by <90 degrees", "the voltage leads the current by <90 degrees"], "a": 2, "l": "L1", "e": "In an R–L circuit the current lags the voltage by an angle between 0° and 90°, which means the voltage leads the current by less than 90°."}, {"q": "What happens if inductors are used in low frequency applications?", "o": ["Enhance inductor usage", "No losses occurs", "Degrades inductor performance", "Low power dissipation"], "a": 2, "l": "L1", "e": "At low frequencies an inductor needs a very large inductance (many turns and a big core) to have useful reactance, which increases losses and degrades its performance."}, {"q": "Why inductors are not preferred for audio frequency?", "o": ["Large and heavy", "High power dissipation", "High input impedance", "None of the mentioned"], "a": 0, "l": "L1", "e": "To have useful reactance at audio frequencies an inductor needs a large inductance, which makes it large and heavy. This is why active RC filters are preferred."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m3-11";
+const QUIZ_TITLE = "DGCA Questions 3.11: Inductance / Inductor";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m3_11_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m3_11_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

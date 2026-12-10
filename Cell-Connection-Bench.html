@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cell Connection Bench</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: connection picker, then the pack circuit beside the meters, the "voltage stairs" picture, and the table. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f3f5f9; --ink:#15213a; --muted:#5a6683; --line:#d0d7e4;
+  --navy:#1f3864; --on-navy:#ffffff; --wire:#33405c; --amber:#f2a516;
+  --ok:#1b7a49; --ok-bg:#e3f3ea; --bad:#b3261e; --bad-bg:#fbe7e5;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --wire:#b9c4dc; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:16px}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:36px;line-height:1.1} h2{font-size:22px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.lede{color:var(--muted);margin:4px 0 0;max-width:66ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px;min-width:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--surface-2);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14.5px}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.chip .tk{color:var(--ok);font-weight:700;margin-left:4px}
+.chip[aria-pressed="true"] .tk{color:#9ff0c4}
+.chip.warn{border-color:var(--bad)}
+.lbl{font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.instr{font-size:19px;font-weight:600;line-height:1.4;padding:12px 16px;border-radius:10px;background:var(--surface-2);border-left:6px solid var(--navy);margin:0}
+.instr small{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:3px}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media (max-width:840px){.bench{grid-template-columns:minmax(0,1fr)}}
+.scene-wrap{overflow-x:auto}
+#scene{width:100%;min-width:540px;height:auto;display:block;background:var(--surface-2);border-radius:10px}
+.flow{fill:none;stroke:#ffd166;stroke-width:4;stroke-linecap:round;stroke-dasharray:1.5 11;animation:flow linear infinite}
+@keyframes flow{to{stroke-dashoffset:-25}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:700}
+.btn.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+.say{margin:0;font-size:16px;font-weight:600;padding:10px 12px;border-radius:8px;background:var(--surface-2);min-height:2.6em}
+.say.ok{background:var(--ok-bg);color:var(--ok)}.say.bad{background:var(--bad-bg);color:var(--bad)}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface-2);display:grid;gap:8px;align-content:start}
+.cap{font-size:13px;color:var(--muted);font-weight:600}
+.lcd{background:#b5c39f;border:2px solid #7f8b6e;border-radius:8px;padding:6px 12px;font-family:var(--mono);font-size:30px;color:#1b2316;text-align:right;font-variant-numeric:tabular-nums}
+.lcd small{font-size:13px}
+.lcd.hot{background:#f2b8a8;animation:blink .4s steps(2) infinite}
+@keyframes blink{50%{opacity:.6}}
+.life{height:14px;border-radius:7px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.life i{display:block;height:100%;background:linear-gradient(90deg,#4cd38a,#1b7a49);transition:width .4s}
+.stairs{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:end}
+@media (max-width:640px){.stairs{grid-template-columns:1fr}}
+#stair{width:260px;max-width:100%;height:auto}
+.think{background:var(--surface-2);border-radius:8px;padding:10px 12px;font-size:15px}
+.think b{font-family:var(--display);font-size:18px;display:block}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:15px}
+th{background:var(--surface-2);font-size:13.5px;font-weight:600;padding:8px 10px;border:1px solid var(--line);text-align:left}
+td{border:1px solid var(--line);padding:8px 10px;font-variant-numeric:tabular-nums}
+td:first-child{font-weight:600}
+td.m{font-family:var(--mono)}
+.empty{color:var(--muted);font-style:italic}
+.cg{display:grid;grid-template-columns:180px repeat(3,minmax(0,1fr));gap:10px;align-items:center;font-size:14px}
+.cb{position:relative;height:24px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.cb i{position:absolute;inset:0 auto 0 0;border-radius:6px;opacity:.85;transition:width .4s}
+.cb span{position:relative;padding-left:8px;font-family:var(--mono);font-size:12.5px;font-weight:600;line-height:24px}
+@media (max-width:640px){.cg{grid-template-columns:1fr}.cg>span:first-child{display:none}}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.concl{margin:0;padding:10px 12px;border-radius:8px;background:var(--surface-2)}
+</style>
+
+<!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Cell Connection Bench</h1>
+    <p class="lede">Join 1.5 V cells in different ways and see what changes. Read the voltmeter with the load OFF, then switch the 10 Ω bulb ON and fast-forward time.</p>
+  </header>
+
+  <div class="panel">
+    <div class="chips" id="conns"></div>
+    <p class="instr" id="instr"></p>
+  </div>
+
+  <div class="panel">
+    <div class="bench">
+      <div style="display:grid;gap:12px;min-width:0">
+        <div class="scene-wrap"><svg id="scene" viewBox="0 0 760 340" role="img" aria-label="Cells wired to a load"></svg></div>
+        <div class="controls"><button class="btn" id="load">Switch load ON</button><button class="btn ghost" id="ff">Run for 5 hours</button><button class="btn danger" id="short">What if I short a cell?</button></div>
+        <p class="say" id="say"></p>
+      </div>
+      <div class="card">
+        <span class="cap">Voltmeter across the pack</span><div class="lcd" id="vm">0.00 <small>V</small></div>
+        <span class="cap">Ammeter (load current)</span><div class="lcd" id="am">0 <small>mA</small></div>
+        <span class="cap" id="each">Each cell supplies: –</span>
+        <span class="cap">Bulb brightness</span><div class="life"><i id="bright" style="background:linear-gradient(90deg,#f2c14e,#f2a516)"></i></div><span class="cap" id="bright-t">Bulb off</span>
+        <span class="cap">How long the pack lasts (2000 mAh cells)</span><div class="life"><i id="life"></i></div><span class="cap" id="life-t">–</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Voltage stairs</h2>
+    <div class="stairs">
+      <svg id="stair" viewBox="0 0 260 220" aria-label="Cells drawn as blocks"></svg>
+      <div style="display:grid;gap:10px">
+        <div class="think"><b>Stack them up = SERIES</b>Each cell is a 1.5 V step. Stacking steps makes the stairs taller: 3 cells in series give 4.5 V. More voltage pushes more current through the load.</div>
+        <div class="think"><b>Put them side by side = PARALLEL</b>The height stays 1.5 V, but the cells share the work. Each one gives less current, so the pack lasts much longer.</div>
+        <p class="cap" id="stair-t" style="margin:0"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Cell connections (1.5 V cells, load = 10 Ω)</h2>
+    <div class="tbl"><table><thead><tr><th>Connection</th><th>Cells</th><th>Open-circuit V (V)</th><th>Load current (mA)</th><th>On-load V (V)</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
+  <div class="panel">
+    <h2>Compare your results</h2>
+    <div id="cmp" style="display:grid;gap:8px"></div>
+    <p class="concl"><b>Conclusion:</b> series adds voltage; parallel adds current capacity (each cell works less, so it lasts longer).</p>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const E=1.52, EOLD=1.20, r=0.2, RL=10, CAP=2000, PMAX=1.85;
+const CONNS=[
+ {id:'1',n:'Single cell',s:1,p:1},
+ {id:'s',n:'Series',s:3,p:1},
+ {id:'p',n:'Parallel',s:1,p:3},
+ {id:'sp',n:'Series-parallel (2S × 2P)',s:2,p:2},
+ {id:'rev',n:'Practice: one cell backwards',s:3,p:1,rev:true},
+ {id:'old',n:'Practice: old + new cell',s:1,p:2,old:true}];
+let c=CONNS[0], load=false, shorting=false, rows={}, ch=[], hours=0, ff=false, flat=false;
+function resetCharge(){ch=[];for(let j=0;j<c.p;j++){ch[j]=[];for(let i=0;i<c.s;i++)ch[j][i]=(c.old&&j===1)?0.35:1}hours=0;flat=false}
+
+function pack(){
+  const on=load&&!flat;
+  if(c.old){const g=1/r,G=2*g+(on?1/RL:0),V=(E*g+EOLD*g)/G,I=on?V/RL:0;
+    return{Es:(E+EOLD)/2,I,Vt:V,cellIs:[(E-V)/r,(EOLD-V)/r],rs:r/2}}
+  const Es=c.rev?E*(c.s-2):E*c.s, rs=r*c.s/c.p, I=on?Es/(RL+rs):0;
+  return{Es,rs,I,Vt:Es-I*rs,cellIs:Array(c.p).fill(I/c.p)};
+}
+const W=92,H=36;
+function cell(x,y,o){ // o: {flip,hot,charge,old}
+  const {flip,hot,charge,old}=o, body=old?'#5b4e3a':flip?'#b3261e':'#2a2f38';
+  const nub=flip?`<rect x="${x-6}" y="${y+H/2-7}" width="6" height="14" rx="2" fill="#b9c0cb"/>`:`<rect x="${x+W}" y="${y+H/2-7}" width="6" height="14" rx="2" fill="#b9c0cb"/>`;
+  const fw=W*.5, fx=flip?x+W*.42:x+6, col=charge>.5?'#4cd38a':charge>.2?'#f2c14e':'#e0442f';
+  return `${hot?`<rect x="${x-8}" y="${y-8}" width="${W+16}" height="${H+16}" rx="14" fill="#e0442f" opacity=".35"/>`:''}
+  <rect x="${x}" y="${y}" width="${W}" height="${H}" rx="7" fill="${body}"/>
+  <rect x="${flip?x:x+W*.62}" y="${y}" width="${W*.38}" height="${H}" rx="7" fill="#c9a227"/>${nub}
+  <rect x="${fx}" y="${y+H-9}" width="${fw}" height="5" rx="2" fill="#000" opacity=".35"/><rect x="${fx}" y="${y+H-9}" width="${(fw*Math.max(0,charge)).toFixed(1)}" height="5" rx="2" fill="${col}"/>
+  <text x="${x+W*.3+(flip?W*.4:0)}" y="${y+H/2+2}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#fff">${old?'OLD 1.2V':'1.5V'}</text>
+  <text x="${flip?x+8:x+W-10}" y="${y+H/2+5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#2a1a0c">+</text>
+  <text x="${flip?x+W-10:x+10}" y="${y+H/2-3}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#fff">−</text>`;
+}
+const fl=(d,f)=>f>0.01?`<path class="flow" d="${d}" style="animation-duration:${(0.9/Math.sqrt(Math.min(1,f))).toFixed(2)}s;opacity:${(.4+.6*Math.min(1,f)).toFixed(2)}"/>`:'';
+function draw(){
+  const P=pack(),gap=24,rowH=58;
+  const packW=c.s*W+(c.s-1)*gap+12, packH=c.p*H+(c.p-1)*(rowH-H);
+  const x0=380-packW/2+20, y0=150-packH/2+10, pl=x0-40, pr=x0+packW+20, py=y0+packH/2;
+  let s='',fs='';const fmax=0.45;
+  for(let j=0;j<c.p;j++){const y=y0+j*rowH,rowR=x0+c.s*W+(c.s-1)*gap+6,ci=P.cellIs[j];
+    s+=`<path d="M${pl} ${y+H/2} L${x0} ${y+H/2}" stroke="var(--wire)" stroke-width="3"/><path d="M${rowR} ${y+H/2} L${pr} ${y+H/2}" stroke="var(--wire)" stroke-width="3"/>`;
+    for(let i=0;i<c.s;i++){const x=x0+i*(W+gap);
+      if(i<c.s-1)s+=`<path d="M${x+W+6} ${y+H/2} L${x+W+gap} ${y+H/2}" stroke="var(--wire)" stroke-width="3"/>`;
+      s+=cell(x,y,{flip:c.rev&&i===1,hot:(shorting&&c.s===1&&c.p===1)||(c.old&&Math.abs(ci)>.3),charge:ch[j][i],old:c.old&&j===1});}
+    if(Math.abs(ci)>0.001)fs+=fl(ci>0?`M${pl} ${y+H/2} L${pr} ${y+H/2}`:`M${pr} ${y+H/2} L${pl} ${y+H/2}`,Math.abs(ci)/fmax);
+    if(Math.abs(ci)>0.001)s+=`<text x="${rowR+4}" y="${y-4}" font-family="IBM Plex Mono, monospace" font-size="11" fill="${ci<0?'var(--bad)':'var(--muted)'}">${ci<0?'← ':''}${Math.round(Math.abs(ci)*1000)} mA</text>`;
+  }
+  if(c.p>1)s+=`<path d="M${pl} ${y0+H/2} L${pl} ${y0+(c.p-1)*rowH+H/2}" stroke="var(--wire)" stroke-width="3"/><path d="M${pr} ${y0+H/2} L${pr} ${y0+(c.p-1)*rowH+H/2}" stroke="var(--wire)" stroke-width="3"/>`;
+  s+=`<circle cx="${pr}" cy="${py}" r="7" fill="#c0261b"/><text x="${pr+12}" y="${py-8}" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="var(--ink)">+</text>`;
+  s+=`<circle cx="${pl}" cy="${py}" r="7" fill="#1d1d1f"/><text x="${pl-22}" y="${py-8}" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="var(--ink)">−</text>`;
+  const vy=24,vx=(pl+pr)/2;
+  s+=`<path d="M${pl} ${py} L${pl} ${vy} L${vx-18} ${vy} M${vx+18} ${vy} L${pr} ${vy} L${pr} ${py}" fill="none" stroke="#8a7bd8" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${vx}" cy="${vy}" r="17" fill="var(--surface)" stroke="#8a7bd8" stroke-width="2.5"/><text x="${vx}" y="${vy+6}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="17" fill="var(--ink)">V</text>`;
+  const by=305;
+  s+=`<path d="M${pr} ${py} L700 ${py} L700 ${by} L522 ${by} M478 ${by} L360 ${by} M300 ${by} L230 ${by} M190 ${by} L60 ${by} L60 ${py} L${pl} ${py}" fill="none" stroke="var(--wire)" stroke-width="3"/>`;
+  // bulb
+  const b=Math.min(1,P.I*P.I*RL/PMAX);
+  if(b>0.01)s+=`<circle cx="500" cy="${by-6}" r="${22+38*b}" fill="#ffd34d" opacity="${(.15+.35*b).toFixed(2)}"/><circle cx="500" cy="${by-6}" r="${18+14*b}" fill="#ffe680" opacity="${(.3+.4*b).toFixed(2)}"/>`;
+  s+=`<circle cx="500" cy="${by-6}" r="20" fill="${b>0.01?`rgba(255,${200+Math.round(40*b)},90,${(.5+.5*b).toFixed(2)})`:'var(--surface)'}" stroke="var(--wire)" stroke-width="2.5"/><path d="M490 ${by} q5 -16 10 0 q5 -16 10 0" fill="none" stroke="${b>0.01?'#a8641a':'var(--muted)'}" stroke-width="2"/><rect x="491" y="${by+12}" width="18" height="10" rx="2" fill="#8a94a1"/>`;
+  s+=`<text x="500" y="${by-34-38*b*0}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="var(--ink)" dy="-6">bulb · 10 Ω</text>`;
+  s+=load?`<path d="M300 ${by} L360 ${by}" stroke="var(--wire)" stroke-width="3"/>`:`<path d="M300 ${by} L352 ${by-24}" stroke="var(--wire)" stroke-width="3"/>`;
+  s+=`<circle cx="300" cy="${by}" r="4" fill="var(--wire)"/><circle cx="360" cy="${by}" r="4" fill="var(--wire)"/><text x="330" y="${by+22}" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">switch</text>`;
+  s+=`<circle cx="210" cy="${by}" r="18" fill="var(--surface)" stroke="var(--wire)" stroke-width="2.5"/><text x="210" y="${by+6}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="18" fill="var(--ink)">A</text>`;
+  if(P.I>0)fs+=fl(`M${pr} ${py} L700 ${py} L700 ${by} L60 ${by} L60 ${py} L${pl} ${py}`,P.I/fmax);
+  if(c.rev)s+=`<text x="380" y="${y0-14}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16" fill="var(--bad)">Cell 2 is in backwards!</text>`;
+  if(c.old)s+=`<text x="380" y="${y0+packH+26}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16" fill="var(--bad)">The new cell pushes current BACKWARDS into the old cell</text>`;
+  if(hours>0)s+=`<text x="40" y="60" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="${flat?'var(--bad)':'var(--ink)'}">${flat?'FLAT after ':'after '}${hours.toFixed(1)} h</text>`;
+  if(shorting){s+=`<path d="M${pl} ${py} C ${pl} ${py+60}, ${pr} ${py+60}, ${pr} ${py}" stroke="#e0442f" stroke-width="5" fill="none"/><text x="${vx}" y="${py+80}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="18" fill="var(--bad)">SHORT CIRCUIT: wire straight across the cell!</text>`;
+    fs+=`<path class="flow" d="M${pl} ${py} C ${pl} ${py+60}, ${pr} ${py+60}, ${pr} ${py}" style="animation-duration:.15s"/>`}
+  $('#scene').innerHTML=s+fs;
+}
+function lifeH(P){const m=Math.max(...P.cellIs.map(Math.abs));return m>0?CAP/(m*1000):Infinity}
+function meters(){
+  const P=pack();
+  if(shorting){$('#vm').innerHTML='0.05 <small>V</small>';$('#am').innerHTML='7.6 <small>A</small>';$('#am').classList.add('hot');$('#each').textContent='Each cell supplies: 7600 mA! Far too much.';return}
+  $('#am').classList.remove('hot');
+  $('#vm').innerHTML=`${P.Vt.toFixed(2)} <small>V</small>`;$('#am').innerHTML=`${Math.round(P.I*1000)} <small>mA</small>`;
+  $('#each').textContent=c.old?`New cell gives ${Math.round(P.cellIs[0]*1000)} mA; old cell takes in ${Math.round(-P.cellIs[1]*1000)} mA`:load&&!flat?`Each cell supplies: ${Math.round(P.cellIs[0]*1000)} mA`:'Each cell supplies: 0 mA (load is off)';
+  const b=Math.min(1,P.I*P.I*RL/PMAX);$('#bright').style.width=(b*100)+'%';$('#bright-t').textContent=P.I>0?`${(P.I*P.I*RL).toFixed(2)} W in the bulb`:'Bulb off';
+  if(load&&!flat){const h=lifeH(P);$('#life').style.width=Math.min(100,h/45*100)+'%';$('#life-t').textContent=`About ${h.toFixed(1)} hours before the first cell is flat`}
+  else{$('#life').style.width='0%';$('#life-t').textContent=flat?'Flat!':'Switch the load on to see.'}
+  $('#ff').disabled=!load||flat||ff;
+}
+function stairs(){
+  const bw=56,bh=48,gx=16,base=200;let s=`<line x1="0" y1="${base}" x2="260" y2="${base}" stroke="var(--line)" stroke-width="2"/>`;
+  for(let j=0;j<c.p;j++)for(let i=0;i<c.s;i++){const x=20+j*(bw+gx),flip=c.rev&&i===1,old=c.old&&j===1,h=old?bh*EOLD/E:bh,y=base-i*bh-h;
+    s+=`<rect x="${x}" y="${y+2}" width="${bw}" height="${h-4}" rx="6" fill="${flip||old?'#b3261e':'#2f6fd2'}" opacity=".85"/><text x="${x+bw/2}" y="${y+h/2+5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#fff">${flip?'−1.5':old?'1.2 V':'1.5 V'}</text>`}
+  const tot=c.old?pack().Vt:c.rev?E*(c.s-2):E*c.s,top=base-c.s*bh;
+  s+=`<line x1="${20+c.p*(bw+gx)}" y1="${base}" x2="${20+c.p*(bw+gx)}" y2="${top}" stroke="var(--ink)" stroke-width="2"/><text x="${28+c.p*(bw+gx)}" y="${(base+top)/2}" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="var(--ink)">${tot.toFixed(2)} V</text>`;
+  $('#stair').innerHTML=s;
+  $('#stair-t').textContent=c.rev?'A backwards cell is a step DOWN. It cancels one good cell, so 3 cells give only 1.5 V. Always check + and −.'
+    :c.old?'Two columns of different heights: like two water tanks joined at the bottom, water flows from the tall one into the short one. The new cell drains itself into the old one. Never mix old and new cells.'
+    :`${c.s} high × ${c.p} wide: height ${(E*c.s).toFixed(2)} V, and ${c.p} column${c.p>1?'s':''} share${c.p>1?'':'s'} the work.`;
+}
+function instr(){
+  const done=CONNS.filter(x=>!x.rev&&!x.old&&rows[x.id]&&rows[x.id].I!=null).length;
+  const [h,sm]=!load?[`${c.n.replace('Practice: ','')}: read the voltmeter. This is the open-circuit voltage.`,'No load is connected. Now press “Switch load ON”.']
+    :flat?['The cells are flat.','Pick the connection again to put in fresh cells.']
+    :[`Load ON: read the current, the on-load voltage and watch the bulb.`,`Then press “Run for 5 hours” to see how long the cells last. ${done}/4 card connections done.`];
+  $('#instr').innerHTML=`${h}<small>${sm}</small>`;
+}
+function say(t,k){const m=$('#say');m.textContent=t;m.className='say'+(k?' '+k:'')}
+function record(){const P=pack();rows[c.id]=rows[c.id]||{};
+  if(!load)rows[c.id].oc=P.Vt;else{rows[c.id].I=P.I;rows[c.id].v=P.Vt;rows[c.id].life=lifeH(P);rows[c.id].w=P.I*P.I*RL}render()}
+function render(){
+  const ks=CONNS.filter(x=>rows[x.id]);
+  $('#rows').innerHTML=ks.length?ks.map(x=>{const r=rows[x.id];return `<tr><td>${x.n.replace('Practice: ','')}</td><td class="m">${x.s*x.p}</td><td class="m">${r.oc!=null?r.oc.toFixed(2):'–'}</td><td class="m">${r.I!=null?Math.round(r.I*1000):'–'}</td><td class="m">${r.v!=null?r.v.toFixed(2):'–'}</td></tr>`}).join('')
+    :'<tr><td colspan="5" class="empty">Pick a connection to start.</td></tr>';
+  CONNS.forEach(x=>{const t=$('#tk-'+x.id);if(t)t.textContent=rows[x.id]&&rows[x.id].I!=null?'✓':''});
+  const done=CONNS.filter(x=>rows[x.id]&&rows[x.id].I!=null);
+  if(!done.length){$('#cmp').innerHTML='<p class="empty" style="margin:0">Switch the load on for each connection to build this chart.</p>';return}
+  const mxV=Math.max(...done.map(x=>rows[x.id].oc||0)),mxW=Math.max(...done.map(x=>rows[x.id].w)),mxL=Math.max(...done.map(x=>rows[x.id].life));
+  const bar=(v,m,col,lab)=>`<div class="cb"><i style="width:${Math.max(2,v/m*100)}%;background:${col}"></i><span>${lab}</span></div>`;
+  $('#cmp').innerHTML=`<div class="cg"><span></span><span class="cap">Voltage</span><span class="cap">Bulb brightness</span><span class="cap">Battery life</span></div>`+done.map(x=>{const r=rows[x.id];
+    return `<div class="cg"><b>${x.n.replace('Practice: ','')}</b>${bar(r.oc||0,mxV,'#2f6fd2',(r.oc||0).toFixed(2)+' V')}${bar(r.w,mxW,'#f2a516',r.w.toFixed(2)+' W')}${bar(r.life,mxL,'#1b7a49',r.life.toFixed(1)+' h')}</div>`}).join('');
+}
+function update(){draw();meters();stairs();instr()}
+$('#conns').innerHTML=`<span class="lbl">Connection</span>`+CONNS.map(x=>`<button class="chip${x.rev||x.old?' warn':''}" data-id="${x.id}">${x.n}<span class="tk" id="tk-${x.id}"></span></button>`).join('');
+$('#conns').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||shorting||ff)return;
+  c=CONNS.find(x=>x.id===b.dataset.id);load=false;resetCharge();document.querySelectorAll('#conns .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#load').textContent='Switch load ON';$('#load').className='btn';update();record();
+  const P=pack();
+  say(c.rev?`Open-circuit voltage is only ${P.Vt.toFixed(2)} V, not 4.56 V! The backwards cell cancels one good cell.`
+     :c.old?`Even with the load OFF, ${Math.round(P.cellIs[0]*1000)} mA flows from the new cell into the old one. That wastes the new cell and heats both. Never mix old and new cells.`
+     :`Load OFF. Open-circuit voltage = ${P.Vt.toFixed(2)} V.${c.s>1?` That is ${c.s} × 1.52 V: series adds voltage.`:c.p>1?' Same as one cell: parallel does not add voltage.':''}`,c.rev||c.old?'bad':'ok')});
+$('#load').onclick=()=>{if(shorting||ff)return;load=!load;$('#load').textContent=load?'Switch load OFF':'Switch load ON';$('#load').className='btn'+(load?' on':'');update();
+  if(load&&!flat){record();const P=pack();
+    say(`${Math.round(P.I*1000)} mA flows through the bulb at ${P.Vt.toFixed(2)} V.${c.p>1&&!c.old?` Each cell gives only ${Math.round(P.cellIs[0]*1000)} mA, so the pack lasts ${c.p}× longer.`:c.s>1&&!c.rev?' More voltage pushes more current: a much brighter bulb!':''}`,c.rev||c.old?'bad':'ok')}
+  else if(!load)say('Load off: current stops and the voltage goes back up to the open-circuit value.')};
+$('#ff').onclick=()=>{if(!load||flat||ff)return;ff=true;meters();const t0=performance.now(),H=5,h0=hours;
+  say('Fast-forwarding time…');
+  (function step(t){const prevH=hours;hours=Math.min(h0+H,h0+(t-t0)/3000*H);const dh=hours-prevH,P=pack();
+    for(let j=0;j<c.p;j++)for(let i=0;i<c.s;i++){ch[j][i]=Math.min(1,ch[j][i]-P.cellIs[j]*1000*dh/CAP)}
+    if(ch.some(row=>row.some(v=>v<=0))){flat=true;ch=ch.map(row=>row.map(v=>Math.max(0,v)))}
+    draw();meters();
+    if(!flat&&hours<h0+H)requestAnimationFrame(step);
+    else{ff=false;meters();instr();const lo=Math.min(...ch.flat());
+      say(flat?`The cells went flat after ${hours.toFixed(1)} hours. The bulb is out.`:`After ${hours.toFixed(1)} hours the cells still have ${Math.round(lo*100)}% left. Sharing the work makes them last.`,flat?'bad':'ok')}
+  })(t0)};
+$('#short').onclick=async()=>{if(shorting||ff)return;
+  const prev=c,prevCh=ch;c=CONNS[0];resetCharge();load=false;shorting=true;$('#load').textContent='Switch load ON';$('#load').className='btn';update();
+  say('A wire straight across one cell: about 7.6 A rushes through! The cell gets hot and can leak or even burst. NEVER short-circuit a cell.','bad');
+  await new Promise(r=>setTimeout(r,3500));shorting=false;c=prev;ch=prevCh;hours=0;flat=false;update();say('Short removed. Phew! Always keep a load (like the bulb) in the circuit.')};
+
+document.querySelector('#conns .chip').click();render();
+})();
+</script>
+
+</body>
+</html>

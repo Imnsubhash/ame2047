@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 5.4: Data Buses | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 5.4: Data Buses</h1>
+  <p>DGCA AME Module 5 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m5-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=5" style="color:#fff">Module 5</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 127 old DGCA questions on Data Buses, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "5.4-1", "name": "ARINC 429", "car": "CAR 66-5.4", "qs": [{"q": "An ARINC 429 word label format is", "o": ["hexadecimal", "octal", "binary"], "a": 1, "l": "L1", "e": "The ARINC 429 label (bits 1–8) is coded in octal."}, {"q": "One of the ARINC 429 formats is", "o": ["BCD", "octal", "hexadecimal"], "a": 0, "l": "L1", "e": "ARINC 429 data words may be BCD, BNR (binary), discrete or alphanumeric."}, {"q": "In aircraft use, fibre optic cables should comply with", "o": ["ARINC 629 standard", "ARIND 429 standard", "ARIND 636 standard"], "a": 2, "l": "L1", "e": "ARINC 636 covers fibre optic (FDDI-based) networks on aircraft."}, {"q": "An ARINC 429 bus uses", "o": ["a twisted shielded pair of wires", "two bi-directional twin sheathed and earthed wires", "a single twin wire cable for each transmitter"], "a": 0, "l": "L1", "e": "ARINC 429 uses a shielded twisted pair of wires."}, {"q": "The ARINC 429 data bus word systems use", "o": ["binary coded decimal", "decimal numbering", "hexadecimal numbering"], "a": 0, "l": "L1", "e": "ARINC 429 data is coded as BCD or binary (BNR) words."}, {"q": "In an ARINC 429 wordstring, bits 1 to 8 represent the", "o": ["destination LRU address", "monitored parameter", "message"], "a": 1, "l": "L1", "e": "Bits 1–8 are the label, which identifies the parameter being sent."}, {"q": "ARINC 429 SDI word format is at bits", "o": ["32", "1-8", "9-10"], "a": 2, "l": "L1", "e": "The SDI (source/destination identifier) occupies bits 9 and 10."}, {"q": "What is the parity bit for on an ARINC 429 bus?", "o": ["To act as a terminal gap in an emergency", "To delay the signal", "To check for corruption during transmission of a word"], "a": 2, "l": "L1", "e": "The parity bit (bit 32) allows the receiver to detect corruption during transmission."}, {"q": "How many LRUs can be connected to an ARINC 429 data bus?", "o": ["120", "60", "20"], "a": 2, "l": "L1", "e": "One ARINC 429 transmitter can feed up to 20 receivers."}, {"q": "An ARINC 429 Binary Coded Decimal word occupies word bits", "o": ["1-8", "11-29", "11-28"], "a": 1, "l": "L1", "e": "A BCD word's data field occupies bits 11–29."}, {"q": "The BCD data field of ARINC 429 is contained within bits", "o": ["11-29", "11-28", "1-8"], "a": 0, "l": "L1", "e": "A BCD word's data field occupies bits 11–29 (BNR uses 11–28)."}, {"q": "An ARINC 429 system uses a", "o": ["20 bit word over a bi-directional bus", "32 bit word over a twisted pair of wires", "16 bit word over a twisted pair of wires"], "a": 1, "l": "L1", "e": "ARINC 429 sends 32-bit words over a twisted pair of wires."}, {"q": "What limits the number of ARINC 429 receivers on a bus?", "o": ["The speed and size", "The weight", "The parallel input impedance"], "a": 2, "l": "L2", "e": "Each receiver loads the bus; their parallel input impedance limits the number to 20."}, {"q": "What system uses base 8?", "o": ["ARINC 429, in dataword labels only", "ARINC 573", "ARINC 629"], "a": 0, "l": "L1", "e": "Only the ARINC 429 label is coded in octal (base 8)."}, {"q": "The ARINC 429 low rate of transmission is", "o": ["100 kbits/second with high of 12- 14 Mbits/second", "12-14 Kbits/second with high of 100 kBits/second", "12-14 Mbits/second with high of 100 Mbits/secon"], "a": 1, "l": "L1", "e": "ARINC 429 low speed is 12–14 kbit/s and high speed is 100 kbit/s."}, {"q": "An aircraft databus system", "o": ["can use both ARINC 629 and ARINC 429 as they are compatible", "can use both systems, ARINC 629 and ARINC 429 via system card files and signal gateways", "cannot use both ARINC 629 and ARINC 429 data buses"], "a": 1, "l": "L2", "e": "ARINC 629 and 429 are not directly compatible; systems interface them through card files/gateways."}, {"q": "ARINC 629 is used for", "o": ["emergency only", "a backup to ARINC 429", "normal flight"], "a": 2, "l": "L1", "e": "ARINC 629 is the main data bus for normal flight (e.g. on the B777)."}, {"q": "How is the word label 206 written in ARINC 429?", "o": ["Decimal 206", "Octal 01100001", "Binary 11000110"], "a": 1, "l": "L2", "e": "206 octal = 10 000 110; the label is sent with its LSB first (reversed), giving 01100001."}, {"q": "An in-series ARINC 429 system transmits using", "o": ["encoder", "time division multiplexing", "wave division multiplexing"], "a": 1, "l": "L1", "e": "ARINC 429 sends words one after another in time sequence (time division multiplexing)."}, {"q": "The number of LRUs which transmit/receive on ARINC-429 is dependent upon", "o": ["speed of transmission & size of aircraft systems", "parallel input impedance", "size of S.D.I"], "a": 1, "l": "L1", "e": "The number of receivers is limited by their combined parallel input impedance."}, {"q": "The ARINC 429 system uses which of the following system to transfer data?", "o": ["Non return to zero", "Harvard bi phase", "Bi-directional return to zero"], "a": 2, "l": "L1", "e": "ARINC 429 uses bipolar return-to-zero signalling (the option is a garbled form of that name)."}, {"q": "Which of the following ARINCs is bidirectional?", "o": ["629", "429", "573"], "a": 0, "l": "L1", "e": "ARINC 629 is bidirectional; 429 and 573 are unidirectional."}, {"q": "In ARINC 429 data field is bits 11 to 28. If the bits 11 to 18 had pad bits, the L.S.B. Of the data would be", "o": ["bit 11", "bit 28", "bit 19"], "a": 2, "l": "L2", "e": "With bits 11–18 used as pad bits, the least significant data bit is bit 19."}, {"q": "To create a bi- directional communications link within an ARINC 429 system", "o": ["four databuses are required", "only one databus is required", "two databuses are required"], "a": 2, "l": "L1", "e": "ARINC 429 is unidirectional, so two-way communication needs two buses."}, {"q": "An ARINC 429 BCD word occupies bits 11-29, if 11-15 are filled with padders then the LSB of the word will be", "o": ["11", "16", "29"], "a": 1, "l": "L2", "e": "With bits 11–15 used as padding, the least significant data bit is bit 16."}, {"q": "In an Arinc 429 Word label-representing heading is 320, this is represented in bits 1- 8 as", "o": ["01011001", "00001011", "01101000"], "a": 1, "l": "L2", "e": "320 octal = 11 010 000; transmitted LSB first in bits 1–8 this reads 00001011."}, {"q": "How is ARINC 429 bi-directional data transfer achieved?", "o": ["Via a current mode coupler", "Using two data buses", "Via a twisted pair of shielded cables"], "a": 1, "l": "L1", "e": "ARINC 429 is unidirectional, so two-way transfer needs two buses."}, {"q": "The output voltage of ARINC 429 signal is", "o": ["+5v", "+10v to -10v. H73", "-5v"], "a": 1, "l": "L1", "e": "The differential voltage between the two lines is +10 V (HI), 0 V (NULL) or −10 V (LO)."}, {"q": "What is the purpose of the parity bit on an ARINC 429 bus?", "o": ["To indicate if the data is analogue", "To indicate that the data is digital", "To indicate to the receiver that the data is valid"], "a": 2, "l": "L1", "e": "Bit 32 (parity) lets the receiver detect whether the data is valid."}, {"q": "ARINC 429 is", "o": ["Single Source Multiple Sink System", "Multiple Source Multiple Sink system", "Single Source Single Sink system"], "a": 0, "l": "L1", "e": "One transmitter (source) feeds many receivers (sinks)."}, {"q": "What is the purpose of intermediate production breaks in ARINC 429 or 629 Data cables?", "o": ["Cables are only manufactured 40 feet long", "To allow maintenance personnel to divide the right and left system buses into two parts for easy removal and installation", "To allow connection of new cables to the existing ones in case of a modification"], "a": 1, "l": "L1", "e": "Production breaks divide the bus cable into sections for easier removal and installation."}, {"q": "In the ARINC 429 digital information transfer system, data may travel in:", "o": ["both directions on the same bus simultaneously", "one direction only", "both directions on the same bus sequentially by time multiplexing"], "a": 1, "l": "L1", "e": "ARINC 429 data travels in one direction only."}, {"q": "In an ARINC 429 digital word bit number 32 is used for", "o": ["terminating the data field", "checking parity", "identifying word type"], "a": 1, "l": "L1", "e": "Bit 32 is the parity bit."}, {"q": "An ARINC 429 binary coded decimal data word occupies bits", "o": ["11 to 28", "11 to 29", "1 to 8"], "a": 1, "l": "L1", "e": "A BCD word's data field occupies bits 11–29."}, {"q": "ARINC 429 transmission is", "o": ["Open loop", "Close loop", "Duplex"], "a": 0, "l": "L1", "e": "ARINC 429 is an open-loop system: the receiver does not acknowledge receipt."}, {"q": "The Length an ARINC 429 WORD IS?", "o": ["16 bits", "20 bits", "32 bits"], "a": 2, "l": "L1", "e": "An ARINC 429 word is 32 bits."}, {"q": "What do bits 1 to 8 represent in ARINC 429?", "o": ["Source of the word", "measured parameter", "Destination"], "a": 1, "l": "L1", "e": "Bits 1–8 are the label, identifying the measured parameter."}, {"q": "The specification for transfer of digital data between avionics components, Exist in:", "o": ["ARINC 561", "ARINC 573", "ARINC 429"], "a": 2, "l": "L1", "e": "ARINC 429 is the standard for transferring digital data between avionics components on commercial aircraft."}, {"q": "The validity of an ARINC 429 data word is checked by using:", "o": ["a parity bit", "a checksum", "multiple redundancy"], "a": 0, "l": "L1", "e": "A parity bit checks validity."}, {"q": "The label field in an ARINC 429 data word consists of:", "o": ["five bits", "three bits", "eight bits"], "a": 2, "l": "L1", "e": "The label is 8 bits (1–8)."}, {"q": "The voltages present on an ARINC 429 d a t a bus cable are:", "o": ["±5 V", "±15 V", "+5 V and +10V"], "a": 0, "l": "L1", "e": "Each line swings ±5 V with respect to ground (±10 V differential)."}, {"q": "The maximum bit rate supported by ARINC 429 is:", "o": ["12.5 kbps", "100 kbps", "1 Mbps"], "a": 1, "l": "L1", "e": "ARINC 429 runs at up to 100 kbit/s (high speed)."}, {"q": "An ARINC 429 NULL state is represented by:", "o": ["a voltage of −5 V", "a voltage of 0 V", "a voltage of +5 V"], "a": 1, "l": "L1", "e": "NULL is 0 V."}, {"q": "The modulation (encoding) used by ARINC 429 is:", "o": ["bipolar return-to-zero (BRTZ)", "Manchester coding", "time division multiplexing"], "a": 0, "l": "L1", "e": "ARINC 429 uses bipolar return-to-zero encoding."}, {"q": "How many receivers can be connected to a single ARINC 429 bus?", "o": ["20", "120", "180"], "a": 0, "l": "L1", "e": "Up to 20 receivers per ARINC 429 transmitter."}, {"q": "A 32-bit ARINC 429 data word is divided into:", "o": ["five primary fields", "four fields", "two fields"], "a": 0, "l": "L1", "e": "Parity, SSM, data, SDI and label make five fields."}, {"q": "What is the purpose of the parity bit in an ARINC 429 word?", "o": ["To check for corruption during transmission of a word", "To act as a terminal gap in an emergency", "To delay the signal"], "a": 0, "l": "L1", "e": "Parity detects corruption."}, {"q": "ARINC 429 is:", "o": ["bidirectional", "unidirectional"], "a": 1, "l": "L1", "e": "ARINC 429 is unidirectional."}, {"q": "A basic ARINC 429 data word has a length of:", "o": ["8 bits", "16 bits", "32 bits"], "a": 2, "l": "L1", "e": "32 bits."}, {"q": "An ARINC 429 word uses which parity?", "o": ["Odd", "Even", "Both"], "a": 0, "l": "L1", "e": "ARINC 429 uses odd parity."}, {"q": "The ARINC 429 word uses:", "o": ["four primary fields", "three primary fields", "five primary fields"], "a": 2, "l": "L1", "e": "Five primary fields: label, SDI, data, SSM and parity."}, {"q": "Advantages of ARINC 629 over ARINC 429 are that it is:", "o": ["bidirectional", "faster", "both bidirectional and faster"], "a": 2, "l": "L1", "e": "ARINC 629 is bidirectional and much faster (2 Mbit/s)."}, {"q": "The voltage level present on each line of an ARINC 429 bus with respect to ground is:", "o": ["±5 V", "±10 V", "±15 V"], "a": 0, "l": "L1", "e": "Each line is ±5 V relative to ground."}, {"q": "The voltages present on an ARINC 429 data bus cable (each line with respect to ground) are:", "o": ["±5 V", "±15 V", "+5 V and +10 V"], "a": 0, "l": "L1", "e": "Each line is ±5 V relative to ground."}]}, {"id": "5.4-2", "name": "MIL-STD-1553", "car": "CAR 66-5.4", "qs": [{"q": "MIL-STD-1533 is a data bus for", "o": ["Inertial Reference System", "Flight Data Recorders", "Digital Information Transfer System"], "a": 2, "l": "L1", "e": "MIL-STD-1553 is a military digital information transfer (data bus) standard."}, {"q": "How does MIL- STD-1533 put data onto the databus?", "o": ["Through the bus controller", "R1 (remote terminal)", "SSIFU (sub-system interface unit)"], "a": 0, "l": "L1", "e": "In MIL-STD-1553 all transfers are commanded by the bus controller."}, {"q": "Data is transferred on the MIL-STD-1553B by", "o": ["non return to zero", "Manchester bi-phase", "bi-polar return to zero"], "a": 1, "l": "L1", "e": "MIL-STD-1553B uses Manchester II bi-phase encoding."}, {"q": "A simplex system has", "o": ["1 transmitter and multiple receivers", "1 bus controller and 1 remote terminal", "1 bus controller and multiple receivers"], "a": 0, "l": "L1", "e": "A simplex bus has one transmitter and multiple receivers."}, {"q": "A simplex system has", "o": ["one transmitter, many receivers", "a bus controller and separate controller", "one transmitter, one receiver"], "a": 0, "l": "L1", "e": "Simplex: one transmitter and many receivers."}, {"q": "What is the MIL-STD-1553B:", "o": ["A military standard, which adapted as a NATO standard. It is a multiple source data transmission system", "The transmission can take place from more than one source", "All above answer are correct"], "a": 2, "l": "L1", "e": "MIL-STD-1553B is a military (also NATO) multiplex standard allowing transmission from more than one source."}, {"q": "The physical bus medium specified in MIL-STD-1773B is:", "o": ["fibre optic", "coaxial cable", "shielded twisted pair"], "a": 0, "l": "L1", "e": "MIL-STD-1773 is the fibre optic version of 1553."}, {"q": "The maximum data rate supported by MIL-STD-1553 is:", "o": ["12.5 kbps", "100 kbps", "1 Mbps"], "a": 2, "l": "L1", "e": "MIL-STD-1553 runs at 1 Mbit/s."}]}, {"id": "5.4-3", "name": "ARINC 629 and other buses", "car": "CAR 66-5.4", "qs": [{"q": "The T/R of ARINC 629 is", "o": ["Encoder / decoder", "Multiplex / demultiplex", "switching"], "a": 1, "l": "L2", "e": "The ARINC 629 transmitter/receiver (serial interface) multiplexes data onto, and demultiplexes it from, the single bus."}, {"q": "In arinc 629, LRUs are programmed to transmit", "o": ["one at a time", "one transmits and one recieves", "all at the same time"], "a": 0, "l": "L1", "e": "ARINC 629 terminals take turns: only one LRU transmits at a time."}, {"q": "ARINC 629 databus is", "o": ["one cable, bi-directional", "two cables, uni-directional", "two cables, bi directional"], "a": 0, "l": "L1", "e": "ARINC 629 uses a single bidirectional bus cable shared by all terminals."}, {"q": "An ARINC 573 data bus is used", "o": ["to input into a Digital Flight Data Recorder", "to supply digital inputs from a Symbol Generator to the EADI and EHSI", "to input into a FDR Digital Acquisition Unit"], "a": 0, "l": "L1", "e": "ARINC 573 is the data format sent to the digital flight data recorder."}, {"q": "ARINC 573 is related to what system?", "o": ["Weather Radar", "FDR", "INS"], "a": 1, "l": "L1", "e": "ARINC 573 is the flight data recorder data standard."}, {"q": "ARINC 573 is designed for use with:", "o": ["INS", "FDR", "weather radar"], "a": 1, "l": "L1", "e": "ARINC 573 is the flight data recorder data standard."}, {"q": "ARINC 629 current mode couplers are", "o": ["capacitive", "resistive", "inductive"], "a": 2, "l": "L1", "e": "ARINC 629 current-mode couplers couple inductively to the bus cable."}, {"q": "ARINC 629 terminal transmit interval is", "o": ["common to each terminal", "unique to each terminal", "when all terminals are quiet"], "a": 0, "l": "L1", "e": "The transmit interval (TI) is common to all terminals on an ARINC 629 bus."}, {"q": "ARINC 629 periodic mode is used for", "o": ["transferring data only on events important to aircraft operation", "database loads", "normal operation"], "a": 2, "l": "L1", "e": "Periodic mode is the normal mode of ARINC 629 operation."}, {"q": "How is data coupled to an ARINC 629 data bus?", "o": ["By a resistive pickup", "By an inductive pickup", "By a capacitive pickup"], "a": 1, "l": "L1", "e": "Data is coupled to the ARINC 629 bus by inductive (current-mode) couplers."}, {"q": "An ARINC 629 characteristic is", "o": ["all LRUs can transmit and receive at the same time", "data can transmit in both directions down the data bus", "all LRUs can transmit at the same time"], "a": 1, "l": "L1", "e": "An ARINC 629 bus carries data in both directions on one cable."}, {"q": "How are engine indications sent to the FDR?", "o": ["Source isolated", "Via ARINC 629", "Via ARINC 573"], "a": 2, "l": "L1", "e": "Engine data reaches the DFDR in ARINC 573 format via the flight data acquisition unit."}, {"q": "On an ARINC 629 data bus, the maximum amount of current-mode couplers per data bus is", "o": ["46", "120", "64"], "a": 1, "l": "L1", "e": "ARINC 629 allows up to 120 current-mode couplers (terminals) per bus."}, {"q": "An ARINC 629 bus cable is a twisted pair of wires with", "o": ["a 130 ohm resistor at one end", "a 130 ohm resistor at both ends", "a 230 ohm resistor at one end"], "a": 1, "l": "L1", "e": "The ARINC 629 bus cable is terminated with a 130 Ω resistor at each end."}, {"q": "An ARINC 629 stub cable", "o": ["connects single directional data between the LRU and current mode coupler", "connects bi-directional data between the LRU and current mode coupler", "connects bi-directional data between two LRUs"], "a": 1, "l": "L1", "e": "The stub cable carries bidirectional data between the LRU and its current-mode coupler."}, {"q": "Care must be taken when installing ARINC 629 cables into bus panels, damage to cables can cause", "o": ["corrosion of the conductor", "arcing of high voltage signals", "standing waves"], "a": 2, "l": "L2", "e": "Damage alters the cable's impedance, causing reflections and standing waves."}, {"q": "Once an ARINC 629 LRU has transmitted a message it will wait how long before transmitting again?", "o": ["Until the end of the synchronization gap", "Until the start of the terminal gap", "Until the end of the transmit interval"], "a": 2, "l": "L1", "e": "After transmitting, the LRU waits until the end of the transmit interval before it can transmit again."}, {"q": "What is ARINC 561 used for?", "o": ["Fly by Wire systems", "Flight Data Recorder systems", "Inertial Navigation Systems"], "a": 2, "l": "L1", "e": "ARINC 561 is an INS data standard."}, {"q": "An ARINC data word is bits 11-29, if bits 11-18 are patched which of the following would be the LSB bit?", "o": ["19", "29", "21"], "a": 0, "l": "L2", "e": "With bits 11–18 used as pad bits, the least significant data bit is bit 19."}, {"q": "ARINC 629 is", "o": ["half duplex", "full duplex", "simplex"], "a": 0, "l": "L1", "e": "Only one terminal transmits at a time on the single ARINC 629 bus: half duplex."}, {"q": "A signal in an ARINC 629 system uses", "o": ["a pair of wires per transmitter unit", "a single wire", "a twisted pair of wires or fibre optics"], "a": 2, "l": "L1", "e": "ARINC 629 uses a twisted pair of wires (or fibre optics)."}, {"q": "The general arrangement of ARINC 629 includes", "o": ["databus cable, current mode coupler, stub cable", "current mode coupler, databus cable only", "databus cable, stub cable, voltage mode coupler"], "a": 0, "l": "L1", "e": "ARINC 629 comprises the bus cable, current-mode couplers and stub cables."}, {"q": "ARINC 629 Databus cables are terminated using", "o": ["100 ohms resistor", "130 ohms resistor", "25 ohms resistor"], "a": 1, "l": "L1", "e": "ARINC 629 bus cables are terminated in 130 Ω resistors."}, {"q": "ARINC 629 is transmitted using", "o": ["single wire for each transmitter", "fibre optics or twisted pair of wires", "SWG 28 wire"], "a": 1, "l": "L1", "e": "ARINC 629 uses a twisted pair of wires or fibre optics."}, {"q": "Why does an ARINC databus system send data to LRUs in series?", "o": ["Saves weight", "More information can be sent", "Takes less time"], "a": 0, "l": "L1", "e": "Serial transmission needs fewer wires, saving weight."}, {"q": "Can an LRU transmit and receive on more than one 629 bus?", "o": ["Yes", "Only if paralleled", "No"], "a": 0, "l": "L1", "e": "An LRU can transmit and receive on more than one ARINC 629 bus."}, {"q": "ARINC 629 LRUs transmit", "o": ["when addressed", "when signal gap is sensed", "when terminal gap is sensed"], "a": 2, "l": "L1", "e": "An ARINC 629 terminal transmits when it senses its own terminal gap of bus silence."}, {"q": "In ARINC 629 aperiodic mode, LRUs transmit in order of", "o": ["longest terminal gap to shortest terminal gap", "power up", "shortest terminal gap to longest terminal gap"], "a": 2, "l": "L1", "e": "In aperiodic mode terminals transmit in order of their terminal gaps, shortest first."}, {"q": "ARINC 629, aperiodic mode is used", "o": ["for landing and approach operation", "for normal operation", "for database loads"], "a": 2, "l": "L1", "e": "Aperiodic mode handles non-routine transfers such as database loads; periodic mode is for normal operation."}, {"q": "An ARINC 629 label word is", "o": ["10 bits", "12 bits", "8 bits"], "a": 1, "l": "L1", "e": "The ARINC 629 label field is 12 bits."}, {"q": "Terminal gap in ARINC 629 is", "o": ["always the same period", "flexible", "can be changed by adjusting the rx/tx software"], "a": 2, "l": "L1", "e": "Each terminal's gap is unique and is set by its configuration (software/strapping)."}, {"q": "How does ARINC 629 bus transmit and receive information?", "o": ["Sockets and pins", "Inductive coupling", "Optical coupling"], "a": 1, "l": "L1", "e": "ARINC 629 terminals couple to the bus inductively through current-mode couplers."}, {"q": "An ARINC 629 data word", "o": ["includes an 8 bit label and a 16 bit data field", "has only 20 bits", "comprises up to 256 data bits"], "a": 1, "l": "L1", "e": "An ARINC 629 word has 20 bits (3-bit sync, 16 data bits and a parity bit)."}, {"q": "What connects an LRU to the Bus Coupler in an ARINC 629 Data Bus?", "o": ["Patch Cord", "Stub Cable", "Interconnect Cable"], "a": 1, "l": "L1", "e": "A stub cable connects the LRU to its current-mode coupler."}, {"q": "ARINC 629 system :", "o": ["Is a one to one communication system for various aircraft equipment", "Allows any equipment to be in communication with only one equipment at a time", "Needs Termination Plugs in addition to current mode couplers and Stubs cables"], "a": 2, "l": "L2", "e": "The ARINC 629 bus must be terminated at both ends in addition to having current-mode couplers."}, {"q": "The ARINC, stands for:", "o": ["Aircraft radio incorporation", "Aeronautical radio incorporated", "Aeronautical range indication"], "a": 1, "l": "L1", "e": "ARINC = Aeronautical Radio Incorporated."}, {"q": "The ARINC activity is:", "o": ["To produce specifications and reports", "To supply electronics parts", "To train in avionics field"], "a": 0, "l": "L1", "e": "ARINC produces specifications and reports (standards) for avionics."}, {"q": "The data format in an ARINC 629 stub cable consists of:", "o": ["serial analogue doublets", "parallel data from the local bus", "Manchester encoded serial data"], "a": 2, "l": "L1", "e": "ARINC 629 stub cables carry Manchester encoded serial data."}, {"q": "The maximum data rate supported by the FDDI bus is:", "o": ["1 Mbps", "10 Mbps", "100 Mbps"], "a": 2, "l": "L1", "e": "FDDI supports data rates up to 100 Mbit/s."}, {"q": "ARINC 629 utilizes", "o": ["full duplex", "half duplex", "simplex"], "a": 1, "l": "L1", "e": "ARINC 629 is half duplex: one transmitter at a time on a bidirectional bus."}, {"q": "ARINC 573 is used in the FDR and transmits:", "o": ["a frequency-modulated stream of 12-bit data", "a continuous stream of 12-bit data words"], "a": 1, "l": "L1", "e": "ARINC 573 FDR data is a continuous stream of 12-bit words."}, {"q": "An ARINC 629 bus can connect up to how many terminals?", "o": ["120", "20", "180"], "a": 0, "l": "L1", "e": "Up to 120 terminals per ARINC 629 bus."}, {"q": "Which ARINC specification is used to send data from the airborne weather radar receiver to the radar display?", "o": ["ARINC 708", "ARINC 629", "ARINC 575"], "a": 0, "l": "L1", "e": "ARINC 708 defines the weather radar data sent from the receiver to the display."}]}, {"id": "5.4-4", "name": "Data bus principles", "car": "CAR 66-5.4", "qs": [{"q": "The parity bit in digital information is used", "o": ["to check the validity of data information", "for BITE programs", "to check the status of the system"], "a": 0, "l": "L1", "e": "The parity bit checks the validity of the data word."}, {"q": "To connect an LRU to the data bus", "o": ["a terminal controller and interface module only is required", "current mode coupler, terminal controller and a production break is required", "a current mode coupler, serial interface module and terminal controller is required"], "a": 2, "l": "L1", "e": "An LRU needs a current-mode coupler, a serial interface module and a terminal controller."}, {"q": "Fibreoptic databus links are", "o": ["simplex", "bi-directional", "one way data buses"], "a": 1, "l": "L1", "e": "Fibre optic data bus links can be bidirectional."}, {"q": "A terminal controller", "o": ["is repetitive transmitting", "will transmit only once during each transmit interval", "transmits only when addressed"], "a": 1, "l": "L1", "e": "Each terminal controller transmits only once in each transmit interval."}, {"q": "A group of bits transmitted at the same time is", "o": ["parallel data", "a clock signal", "serial data"], "a": 0, "l": "L1", "e": "Bits sent simultaneously on separate lines are parallel data."}, {"q": "The data format use to transmit signal to flight data recorder", "o": ["Harvard bi-phase 12 bit", "Bi-Polar RZ 12 bit", "Manchester 2 bi-phase 12 bit"], "a": 0, "l": "L1", "e": "Data to the FDR uses 12-bit words in Harvard bi-phase code."}, {"q": "Where is the parity bit installed in a data word?", "o": ["Front", "End MSB", "Middle"], "a": 1, "l": "L1", "e": "The parity bit is the last bit (bit 32, the MSB position)."}, {"q": "RZ bi-polar modulation consists of bits which are one of __________ states?", "o": ["Eight", "Two", "Three"], "a": 2, "l": "L1", "e": "Bipolar RZ has three states: HI, NULL and LO."}, {"q": "A current-mode coupler contains an E-Core assembly. The purpose of the E-Core is to", "o": ["couple the signal to the data bus", "provide effective screening of the signal through the current-mode coupler", "enable easy access for monitoring of the signal"], "a": 0, "l": "L1", "e": "The E-core couples the signal inductively between the stub and the bus cable."}, {"q": "A heading reference of 320° in a word label format would appear as:", "o": ["000010011", "011010000", "001000111"], "a": 1, "l": "L2", "e": "320 octal = 011 010 000 in binary."}, {"q": "The data bus is:", "o": ["A single wire", "A pair of twisted wires with shielding", "A coaxial cable"], "a": 1, "l": "L1", "e": "A typical data bus is a shielded twisted pair of wires."}, {"q": "A bus that supports the transfer of data in both directions is referred to as:", "o": ["universal", "bidirectional", "asynchronous"], "a": 1, "l": "L1", "e": "A bidirectional bus transfers data both ways."}, {"q": "A bus that is self-clocking is referred to as:", "o": ["universal", "bidirectional", "asynchronous"], "a": 2, "l": "L1", "e": "A self-clocking bus carries its own timing in the data signal (e.g. Manchester or RZ coding), so no separate clock line is needed; this is asynchronous transmission."}, {"q": "The main advantage of using a serial bus in an aircraft is:", "o": ["there is no need for data conversion", "it supports the highest possible data rates", "reduction in the size and weight of cabling"], "a": 2, "l": "L1", "e": "Serial buses greatly reduce the amount, size and weight of cabling."}, {"q": "Which of the following is used to minimise reflections present in a bus cable?", "o": ["coupler panels", "bus terminators", "shielded twisted pair cables"], "a": 1, "l": "L1", "e": "Bus terminators matched to the cable impedance prevent reflections."}, {"q": "In order to represent negative data values, BNR data uses:", "o": ["two's complement binary", "BCD data and a binary sign bit", "an extra parity bit to indicate the sign"], "a": 0, "l": "L1", "e": "BNR (binary number representation) words such as ARINC 429 BNR represent negative values in two's complement form."}, {"q": "The parallel-to-serial and serial-to-parallel data conversion in a bus interface using self-clocking data is:", "o": ["synchronous", "asynchronous", "data conversion"], "a": 1, "l": "L1", "e": "A self-clocking bus interface that converts parallel to serial and back carries the timing in the data stream, which is asynchronous transfer."}, {"q": "To minimise reflections caused by mismatch in a data bus cable, the cable should be:", "o": ["kept as short as possible", "terminated at each end in its characteristic impedance", "made of shielded twisted pair"], "a": 1, "l": "L1", "e": "Termination in the characteristic impedance eliminates reflections."}, {"q": "To optimise the speed of data transfer and minimise problems of reflection and mismatch, the bus cable must be terminated at each end using a matched:", "o": ["bus terminator", "coupler panel", "stub cable"], "a": 0, "l": "L1", "e": "Matched bus terminators."}, {"q": "To minimise the effects of reflection caused by a mismatch, a bus cable should be:", "o": ["terminated at each end", "kept as short as possible", "fitted with repeaters at regular intervals"], "a": 0, "l": "L1", "e": "Terminating both ends prevents reflections."}, {"q": "An advantage of a differential data bus is that it:", "o": ["reduces power", "improves noise immunity", "increases the number of receivers"], "a": 1, "l": "L1", "e": "Differential signalling rejects common-mode noise."}, {"q": "A serial bus differs from a parallel bus in that:", "o": ["one bit of information is transmitted or received at a time", "more bits are transmitted at a time", "more bits are received at a time"], "a": 0, "l": "L1", "e": "A serial bus sends one bit at a time."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m5-04";
+const QUIZ_TITLE = "DGCA Questions 5.4: Data Buses";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m5_04_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m5_04_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

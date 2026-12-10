@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 14.1: Turbine Engines | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 14.1: Turbine Engines</h1>
+  <p>DGCA AME Module 14 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m14-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=14" style="color:#fff">Module 14</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 177 old DGCA questions on Turbine Engines, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "14.1-1", "name": "FADEC, EEC and fuel metering", "car": "CAR 66-14.1", "qs": [{"q": "Advantage of flow type over pressure type is", "o": ["It has lower pressure so greater reliability", "It can take into account RPM, pressure (ambient) and e.g.t", "Has no need for fly weights and governors"], "a": 1, "l": "L1", "e": "A flow-type fuel control schedules fuel using several inputs (rpm, ambient pressure, EGT) instead of a single pressure signal."}, {"q": "A FADEC has", "o": ["One channel", "Only two channels", "Three channels"], "a": 1, "l": "L2", "e": "A FADEC EEC has two channels, A and B."}, {"q": "A FADEC system consists of", "o": ["HMU, sensors and an EEC", "HMU, ADC and sensors", "EEC, ADC and sensors"], "a": 0, "l": "L1", "e": "A FADEC system is made up of the EEC, the hydromechanical unit (HMU) and the engine sensors."}, {"q": "Channels of EEC", "o": ["1", "2", "3"], "a": 1, "l": "L2", "e": "An EEC has two channels, A and B."}, {"q": "EEC", "o": ["Channels can only be manually selected", "Contains only channel A and B", "Contains 3 or more channels"], "a": 1, "l": "L2", "e": "The EEC has only two channels, A and B, selected automatically."}, {"q": "EEC has how many connectors", "o": ["5", "6", "7"], "a": 2, "l": "L2", "e": "In the recall paper the EEC has 7 electrical connectors."}, {"q": "EEC power is coming from", "o": ["Alternator", "A/C AC bus and DC bus"], "a": 0, "l": "L2", "e": "With the engine running the EEC is powered by its own alternator (PMA)."}, {"q": "Engine maintenance is helped by", "o": ["Engine monitoring", "Fault isolation", "Both", "None"], "a": 2, "l": "L2", "e": "FADEC helps maintenance through both engine condition monitoring and fault isolation."}, {"q": "FADEC", "o": ["Has 2-3 channels", "Channel manually selected", "EEC has 2 channels A and B", "Both b and c"], "a": 2, "l": "L2", "e": "The EEC has two channels, A and B."}, {"q": "FADEC channel A and B", "o": ["Work alternatively", "Crosstalk and decide best channel for the supply", "As in a and change channel when one channel fails"], "a": 1, "l": "L2", "e": "The two channels cross-talk and the EEC decides which channel is in control."}, {"q": "FADEC gets power from", "o": ["Aircraft electrical system", "As in (a) and PMA", "CSD/IDG"], "a": 1, "l": "L1", "e": "The EEC is powered by aircraft electrical system for start and by its own PMA once the engine is running."}, {"q": "FADEC has", "o": ["No backup of hydromechanical system", "Hydromechanical backup", "Supervisory control only"], "a": 0, "l": "L2", "e": "A full-authority FADEC has no hydromechanical backup."}, {"q": "FADEC output is taken in form of", "o": ["Electric", "Mechanical", "Electronic"], "a": 0, "l": "L2", "e": "FADEC outputs are electrical signals to torque motors and solenoids."}, {"q": "FADEC power when engine is running comes from", "o": ["PMA", "A/C electrical system"], "a": 0, "l": "L2", "e": "Once the engine runs, the FADEC is powered by its dedicated PMA."}, {"q": "Fadecs operate by", "o": ["2 controlling 1 operating", "1 controlling 1 operating", "2 units each capable of independent control"], "a": 2, "l": "L1", "e": "The FADEC has two channels, each capable of independent control."}, {"q": "Fuel control system is mounted on", "o": ["Fuel booster pump", "AGB", "As in b, connected to coordinating lever"], "a": 2, "l": "L2", "e": "The fuel control unit is mounted on the accessory gearbox and linked to the coordinating (power) lever."}, {"q": "Fuel used by FMU / EEC is", "o": ["Measured", "Compared", "Computed"], "a": 2, "l": "L2", "e": "The EEC computes the fuel flow required and the FMU meters it."}, {"q": "HMU is installed on the", "o": ["AGB", "Booster pump", "Fuel tank"], "a": 0, "l": "L2", "e": "The HMU is mounted on the accessory gearbox."}, {"q": "If a FADEC loses its ADC input, in the short term it will", "o": ["Go into soft redundancy", "Go into hard redundancy", "Go to limit protection mode"], "a": 0, "l": "L1", "e": "Losing ADC input, the FADEC uses its own sensors (soft redundancy) in the short term."}, {"q": "If an engines FADEC system loses air data permanently the pilot will", "o": ["Select alternate pitot static", "Switch to alt on the relevant EEC", "Turn that EEC off"], "a": 0, "l": "L1", "e": "Per the source bank, the pilot selects alternate pitot static if the FADEC loses air data permanently."}, {"q": "If EEC is reset then what occurs", "o": ["Standby goes to active", "Channel A is preferred over channel B", "Random channel is selected"], "a": 1, "l": "L2", "e": "After reset, the EEC normally gives preference to channel A."}, {"q": "In a FADEC what is the result of Channel A failing to receive information from a sensor", "o": ["Channel B will assume control", "Channel A will take the information from channel B", "Channel A will take the information from the backup sensor"], "a": 1, "l": "L1", "e": "Channels share sensor data over the cross-channel link, so channel A uses channel B's information."}, {"q": "In engine running condition EEC is operated by", "o": ["Electrical power bus", "PMA", "Battery", "None"], "a": 1, "l": "L2", "e": "With the engine running the EEC is powered by the PMA."}, {"q": "Jet fuel control senses", "o": ["RPM", "Surging", "Rich blowout lean flameout", "All"], "a": 3, "l": "L2", "e": "A jet fuel control senses rpm and guards against surge, rich blowout and lean flameout."}, {"q": "No of channels in EEC", "o": ["Two", "Three", "Four"], "a": 0, "l": "L1", "e": "An EEC has two channels."}, {"q": "On a FADEC engine the EEC", "o": ["Has electronic control of the hydro-mechanical fuel control unit in all modes", "Has electronic control of the hydro-mechanical fuel control in some modes", "Has mechanical control of the hydro-mechanical fuel control system"], "a": 0, "l": "L1", "e": "On a FADEC engine the EEC electronically controls the hydromechanical unit in all modes."}, {"q": "Operational reliability can be increased by", "o": ["Redundancy in input and output", "Fault monitoring", "Both"], "a": 2, "l": "L2", "e": "FADEC operational reliability comes from redundant inputs/outputs and continuous fault monitoring."}, {"q": "Primary power for electronic engine control", "o": ["115V AC essential bus", "On side 115V AC bus bar supply", "Permanent Magnet Alternator"], "a": 2, "l": "L1", "e": "The EEC's primary power is its permanent magnet alternator."}, {"q": "Related to EEC channels", "o": ["Work separately and in fail condition the other can control the engine", "Both channels control the engine together all the time", "Channel is selected manually by the crew"], "a": 0, "l": "L2", "e": "EEC channels work independently; if one fails the other controls the engine."}, {"q": "The air data input to the FADEC fails. The result will be", "o": ["A lack of flight data", "Uncorrected data from hard wired analogue sensors is utilized", "The FADEC reverts to the failsafe mode"], "a": 2, "l": "L1", "e": "Per the source bank, loss of air data makes the FADEC revert to its failsafe mode."}, {"q": "The EEC is powered and able to operate via", "o": ["Only a dedicated alternator", "The aircraft electrical system", "The EEC is capable of being powered by both independently depending on conditions"], "a": 2, "l": "L1", "e": "The EEC can be powered by its dedicated alternator or by the aircraft electrical system."}, {"q": "The EEC uses", "o": ["ARINC 429 formatted data", "ARINC 629 formatted data", "Uses neither ARINC 429 or 629 formatted data"], "a": 0, "l": "L1", "e": "The EEC exchanges data on ARINC 429 buses."}, {"q": "The primary purpose of an EEC is", "o": ["To change analogue inputs into digital format to provide glass cockpit information and reduce flight crew workload", "To change analogue inputs into digital format to reduce flight crew workload and provide maintenance information", "To save fuel, reduce crew workload and reduce maintenance costs"], "a": 2, "l": "L1", "e": "An EEC saves fuel, reduces crew workload and reduces maintenance cost."}, {"q": "When FADEC unit is changed on an Aircraft, what else may be required to change", "o": ["EEC plug should remain with engine", "EEC plug should change", "None"], "a": 0, "l": "L1", "e": "The EEC rating/programming plug stays with the engine when the FADEC is changed."}, {"q": "When ice crystals are formed on fuel filter then", "o": ["Fuel heater is on", "Bypass line light illuminates in cockpit"], "a": 1, "l": "L2", "e": "Ice crystals clogging the fuel filter cause the bypass (filter) light to come on."}, {"q": "When the full authority fuel control unit is changed, the rating plug", "o": ["Stays with the engine", "Stays with the FAFC", "Is replaced every time"], "a": 0, "l": "L1", "e": "The rating plug stays with the engine."}, {"q": "With the EEC in control the throttle levers are always", "o": ["In the fully forward position", "In the fully aft position", "Anywhere between the fully fwd and fully aft positions"], "a": 2, "l": "L1", "e": "With EEC in control the thrust levers can be anywhere between fully forward and fully aft."}, {"q": "ADC provides what to FADEC", "o": ["Pressure altitude", "Total pressure", "Total air temp", "All"], "a": 3, "l": "L2", "e": "The ADC supplies pressure altitude, total pressure and total air temperature to the FADEC."}, {"q": "ADC sends signal to EEC of", "o": ["Air inlet temp", "Air inlet pressure", "Pressure altitude", "All the above"], "a": 3, "l": "L2", "e": "The ADC sends air inlet temperature, pressure and pressure altitude to the EEC."}, {"q": "A FADEC takes measurements of engine speed,", "o": ["Temperature and pressure", "Temperature", "Pressure"], "a": 0, "l": "L1", "e": "A FADEC measures engine speeds, temperatures and pressures."}, {"q": "Air data computer gives which data to FADEC", "o": ["Inlet temp", "Inlet pressure", "Pressure altitude", "All"], "a": 3, "l": "L2", "e": "The ADC gives inlet temperature, inlet pressure and pressure altitude to the FADEC."}, {"q": "EEC gathers the fuel flow and transmits it through the", "o": ["FMV (fuel metering valve)", "HP fuel pump", "Fuel nozzles"], "a": 0, "l": "L2", "e": "The EEC controls fuel flow through the fuel metering valve."}, {"q": "FADEC input from ADC", "o": ["Inlet pressure", "Inlet temp", "Pressure altitude", "All of the above"], "a": 3, "l": "L2", "e": "The ADC gives inlet pressure, inlet temperature and pressure altitude to the FADEC."}, {"q": "FADEC output includes", "o": ["EPR", "N1 and N2 low and high turbine speeds", "Total air temp", "Both a and b"], "a": 3, "l": "L2", "e": "FADEC outputs include EPR and N1/N2 for indication."}, {"q": "Fuel flows from ____ output of FMU via shut-off valve to atomizer", "o": ["Differential pressure valve", "Metering valve"], "a": 1, "l": "L2", "e": "Fuel leaves the FMU metering valve output via the shut-off valve to the nozzles."}, {"q": "Function of fuel heater", "o": ["Prevent ice crystals in fuel and optimise fuel/air mixture for combustion", "Increase fuel pressure", "Reduce fuel flow"], "a": 0, "l": "L2", "e": "The fuel heater prevents ice crystals forming in the fuel."}, {"q": "How is fuel flow varied in a variable displacement pressure type pump", "o": ["Alter the camplate angle", "Remote servo pressure", "Direct cable to camplate"], "a": 0, "l": "L1", "e": "In a variable displacement pump fuel flow is varied by changing the swash (cam) plate angle."}, {"q": "If fuel metering unit is replaced, what would be carried out", "o": ["Engine trim", "Leak check after carrying out high power run", "Nozzle calibration"], "a": 0, "l": "L2", "e": "After replacing the FMU an engine trim is carried out."}, {"q": "In a FADEC engine with a hydromechanical fuel system, how is fuel flow controlled", "o": ["By fuel pressure", "By electro-hydraulic servo valves (EHSVs)", "By oil hydraulics"], "a": 1, "l": "L1", "e": "The EEC controls fuel flow through electro-hydraulic servo valves in the HMU."}, {"q": "In a flow type fuel system, fuel shutoff is done by", "o": ["Mechanical ball valve", "FCU torque motor", "L.p fuel cock"], "a": 0, "l": "L1", "e": "In a flow type fuel system shut-off is by a mechanical ball valve."}, {"q": "In constant pressure condition across the metering valve, the metered flow is", "o": ["Proportional to the metering valve area, excess fuel bypassed", "Inversely proportional to the metering valve area", "Independent of the metering valve area"], "a": 0, "l": "L2", "e": "With constant differential pressure, metered flow is proportional to metering valve area."}, {"q": "In EEC to control the position of the metering valve, Fuel Metering Valve is ____ operated by", "o": ["Servo", "Solenoid driver", "Torque motor driver"], "a": 2, "l": "L2", "e": "The EEC positions the fuel metering valve through a torque motor."}, {"q": "Mark the true statement", "o": ["If FADEC is replaced, EEC plug is also replaced", "If FADEC is replaced, EEC plug is not replaced", "If FADEC is replaced and EEC plug also, then it will take output from N1", "Both b and c"], "a": 1, "l": "L2", "e": "The rating (EEC) plug stays with the engine when the FADEC is replaced."}, {"q": "Output from FADEC", "o": ["EPR", "N1 and N2", "Both"], "a": 2, "l": "L2", "e": "FADEC outputs include EPR and N1/N2."}, {"q": "Supervisory EEC sends its output to the", "o": ["Fuel valve", "HMU/FFG", "EGT thermocouple circuit"], "a": 1, "l": "L1", "e": "A supervisory EEC trims the HMU/fuel flow governor."}, {"q": "The EEC changes power settings by", "o": ["Changing the throttle lever angle", "Changing the fuel flow input", "Changing the airflow input"], "a": 1, "l": "L1", "e": "The EEC changes power by changing fuel flow."}, {"q": "The EEC controls thrust by", "o": ["Moving the throttles", "Increasing fuel flow", "Controlling the bleed valves"], "a": 1, "l": "L2", "e": "The EEC controls thrust by varying fuel flow."}, {"q": "The fuel metering unit has direct inputs via", "o": ["Only the EEC", "The EEC and the fire control handle", "The EEC, fire control handle and the engine master switch"], "a": 2, "l": "L1", "e": "FMU inputs come from the EEC, fire handle and engine master switch."}, {"q": "The fuel metering valve in the hydro mechanical unit of a FADEC system is operated by", "o": ["Hydraulic servo pressure", "Fuel servo pressure", "Electrical servo"], "a": 1, "l": "L1", "e": "The FMV in the HMU is moved by fuel servo pressure."}, {"q": "The HMU of a FADEC engine increases fuel flow by increasing", "o": ["Air flow through the compressor", "Hydraulic servo pressure", "Servo fuel pressure"], "a": 2, "l": "L2", "e": "The HMU increases fuel flow via servo fuel pressure."}, {"q": "The power lever resolver of FADEC is", "o": ["An electromechanical device to measure angular movement", "A hydromechanical fuel metering device", "A pressure transducer"], "a": 0, "l": "L2", "e": "The power lever resolver is an electromechanical sensor of lever angle."}, {"q": "The purpose of the LP fuel pump is to", "o": ["Ensure the fuel flow governor gets enough fuel", "Pump fuel from the aircraft fuel tanks to the engine", "Ensure the HP fuel pump does not cavitate"], "a": 2, "l": "L1", "e": "The LP pump keeps the HP pump from cavitating."}, {"q": "During replacement of FADEC", "o": ["Programming plug stays with engine", "Programming plug goes with FADEC (removed)", "As in b, if programming plug not connected and FADEC started on ground, it shifts to N2"], "a": 0, "l": "L2", "e": "The programming (rating) plug stays with the engine."}, {"q": "In a FADEC system, active control switchover occurs", "o": ["On shutdown", "When channels A and B are healthy", "On engine startup only"], "a": 0, "l": "L1", "e": "Per the bank, active channel switchover occurs on shutdown (alternate channel next start)."}]}, {"id": "14.1-2", "name": "Compressors, combustion, turbines and exhaust", "car": "CAR 66-14.1", "qs": [{"q": "A compressor shaft rotates on", "o": ["Sintered bearings", "Ball and roller bearings", "Plain bearings"], "a": 1, "l": "L1", "e": "Compressor and turbine shafts run in ball bearings (thrust) and roller bearings (radial load)."}, {"q": "A gas turbine engine comprises which three main sections", "o": ["Compressor, diffuser and stator", "Turbine, combustion and stator", "Compressor, combustion and turbine"], "a": 2, "l": "L2", "e": "The three main sections are compressor, combustion section and turbine."}, {"q": "An advantage of the centrifugal-flow compressor is its high", "o": ["Pressure rise per stage", "Ram efficiency", "Peak efficiency"], "a": 0, "l": "L2", "e": "A centrifugal compressor gives a high pressure rise per stage (about 4:1 or more)."}, {"q": "An annular combustion chamber consists of", "o": ["An air tube and a flame tube", "An outer skin and an inner and outer flame skin", "A series of flame tube in an air annulus"], "a": 1, "l": "L1", "e": "An annular chamber is a single annular flame tube (inner and outer flame skins) inside an outer casing."}, {"q": "An axial flow compressor is built of many stages because", "o": ["The velocity increases and pressure rises in the rotors and stators", "The velocity increases in stator", "Work done by each stage is less", "For design consideration the blades are made smaller"], "a": 2, "l": "L2", "e": "Each axial stage can only give a small pressure rise, so many stages are needed for a high overall ratio."}, {"q": "An impulse-reaction turbine blade is", "o": ["Impulse at the root and reaction at the tip", "Reaction at the root and impulse at the tip", "Impulse and reaction all the way along the blade"], "a": 0, "l": "L2", "e": "Impulse-reaction blades are impulse at the root and reaction at the tip to give even work along the blade."}, {"q": "At what point in an axial-flow turbojet engine will the highest gas pressure occur", "o": ["At the turbine entrance", "Within the burner section", "At the compressor outlet"], "a": 2, "l": "L2", "e": "Highest pressure in the engine is at the compressor outlet (diffuser), just before the combustor."}, {"q": "A twin spool engine has", "o": ["One turbine on one shaft", "Two turbines on one shaft", "Two turbines on two shafts"], "a": 2, "l": "L1", "e": "A twin-spool engine has two turbines on two concentric shafts, each driving its own compressor."}, {"q": "Axial flow compressor fan module material", "o": ["Forged Al alloy", "Stainless steel", "Cast iron"], "a": 0, "l": "L2", "e": "The recall answer is forged aluminium alloy for the fan/LP compressor module (cool section)."}, {"q": "Axial flow compressor has", "o": ["Low compression ratio, low efficiency", "High compression ratio, low efficiency", "Low compression ratio, high efficiency", "High compression ratio, high efficiency"], "a": 3, "l": "L2", "e": "Axial compressors achieve high overall pressure ratio with high efficiency."}, {"q": "Bypass engine has how many exhaust streams", "o": ["3", "4", "2", "1"], "a": 2, "l": "L2", "e": "A bypass engine has two exhaust streams: the hot core stream and the cold bypass stream."}, {"q": "Centrifugal compressor position", "o": ["B/w inlet and combustion chamber", "B/w AGB and combustion chamber", "B/w combustion chamber and turbine"], "a": 0, "l": "L2", "e": "The centrifugal compressor sits between the air inlet and the combustion chamber."}, {"q": "Centrifugal flow compressor", "o": ["Conversion of static pressure energy to kinetic energy", "Total compression is shared between rotor and diffuser", "Diffuser works on air", "All"], "a": 1, "l": "L2", "e": "In a centrifugal compressor the pressure rise is shared roughly equally between impeller and diffuser."}, {"q": "Centrifugal flow compressor consists of", "o": ["Impeller", "Diffuser", "Both a and b", "None of the above"], "a": 2, "l": "L2", "e": "A centrifugal compressor consists of an impeller and a diffuser (plus manifold)."}, {"q": "Compression ratio of compressor of gas turbine Engine is", "o": ["Outlet pressure to Inlet pressure", "Measured across all rotor stages of compressor", "Mass of airflow to combustion"], "a": 0, "l": "L1", "e": "Compression ratio = compressor outlet pressure / inlet pressure."}, {"q": "Designing of combustor is also known as", "o": ["White art", "Black art", "Burning art", "Flame art"], "a": 1, "l": "L2", "e": "Combustor design is so empirical it is often called a \"black art\"."}, {"q": "Engine efficiency can be increased by", "o": ["Antisurge bleed valve", "Variable stator vane", "Both"], "a": 2, "l": "L2", "e": "Anti-surge bleed valves and variable stator vanes both keep the compressor operating efficiently and away from surge."}, {"q": "Engines having two independent moving systems are", "o": ["Compound engines", "Twin spool engines", "Complex engines"], "a": 1, "l": "L1", "e": "An engine with two independent rotating assemblies is a twin-spool engine."}, {"q": "Function performed by turbine blade is to", "o": ["Convert pressure energy to kinetic energy to rotate compressor, AGB and other accessories", "Convert kinetic energy to pressure energy", "Increase the pressure of gas"], "a": 0, "l": "L2", "e": "Turbine blades extract energy from the gas to drive the compressor and accessories."}, {"q": "How are the combustion chambers cooled", "o": ["By l.p compressor air", "By h.p compressor air", "By fan pressure air"], "a": 1, "l": "L1", "e": "Combustion chambers are cooled by HP compressor delivery air."}, {"q": "How much % of air is used for combustion", "o": ["10%", "20%", "40%"], "a": 2, "l": "L2", "e": "In the recall, about 40 percent of the air (primary plus secondary) takes part in combustion; the rest is for cooling and dilution."}, {"q": "Ideal air intake", "o": ["Should provide minimum loss of energy", "Should not create drag on aircraft on which it is fitted", "There is little loss of pressure at intake", "All of the above"], "a": 3, "l": "L2", "e": "An ideal intake gives minimum energy and pressure loss and adds little drag."}, {"q": "In a divergent duct", "o": ["Pressure increases and velocity decreases", "Velocity increases and pressure decreases", "Pressure and velocity no change"], "a": 0, "l": "L2", "e": "In a subsonic divergent duct velocity drops and pressure rises."}, {"q": "In a ducted fan engine, the fan is driven by the", "o": ["Accessory gearbox", "Turbine", "Air passing over the compressor"], "a": 1, "l": "L1", "e": "The fan is driven by the (LP) turbine."}, {"q": "In a single spool gas turbine engine the compressor rev/min is", "o": ["More than the turbine speed", "Less than the turbine speed", "Equal to the turbine speed"], "a": 2, "l": "L1", "e": "On a single spool the compressor and turbine are on one shaft, so they turn at the same speed."}, {"q": "In a twin spool engine", "o": ["The HP turbine drives both LP and HP compressors", "The LP turbine drives the LP compressor and the HP turbine drives the HP compressor", "The HP turbine drives the LP compressor and the LP turbine drives the HP compressor"], "a": 1, "l": "L1", "e": "In a twin spool, LP turbine drives LP compressor and HP turbine drives HP compressor."}, {"q": "In de-icing and anti-icing system the warm air is taken from", "o": ["Combustion chamber", "Compressor", "Exhaust"], "a": 1, "l": "L2", "e": "Anti-icing hot air is bled from the compressor."}, {"q": "Inlet shape of a subsonic engine is", "o": ["Convergent", "Divergent"], "a": 1, "l": "L2", "e": "A subsonic intake is divergent, slowing the air and raising pressure before the compressor."}, {"q": "In what section of a turbojet engine is the jet nozzle located", "o": ["Combustion", "Turbine", "Exhaust"], "a": 2, "l": "L2", "e": "The jet nozzle is part of the exhaust section."}, {"q": "Mark the true statement", "o": ["Centrifugal compressor has high pressure rise per stage", "Axial flow compressor is heavier than centrifugal of same compression ratio", "Axial flow compressor is lighter than centrifugal of same compression ratio", "Both a and b"], "a": 3, "l": "L1", "e": "Centrifugal compressors give a high pressure rise per stage; axial compressors are heavier for the same ratio."}, {"q": "Mark the true statement", "o": ["Axial flow compressor is heavier than centrifugal", "Low tolerance to off design condition", "Both"], "a": 2, "l": "L2", "e": "Axial compressors are heavier than centrifugal and have low tolerance to off-design conditions."}, {"q": "Mark the true statement about combustion chamber", "o": ["Proper mixing of air and fuel", "Complete burning of mixture", "Cooling of components", "All"], "a": 3, "l": "L2", "e": "A combustion chamber must mix air and fuel, burn it completely and cool its components."}, {"q": "On a twin spool engine, the HP compressor is driven by", "o": ["Ram air over the compressor", "Early stages of the turbine", "Later stages of the turbine"], "a": 1, "l": "L1", "e": "The HP compressor is driven by the HP turbine, the first (early) turbine stages behind the combustor."}, {"q": "One stage of a turbine is", "o": ["N.g.v then turbine blade", "Turbine blade then n.g.v", "I.g.v then turbine blade"], "a": 0, "l": "L1", "e": "A turbine stage is a row of nozzle guide vanes followed by a row of turbine blades."}, {"q": "Principal advantages of centrifugal compressor are", "o": ["High flow rate than the positive displacement compressor", "Generate high pressure ratio per stage", "Lighter than axial flow", "All"], "a": 3, "l": "L2", "e": "Centrifugal compressors give high flow, high pressure ratio per stage and are light and simple."}, {"q": "Propelling nozzle provide", "o": ["Pressure thrust", "Velocity thrust", "Pressure and velocity thrust"], "a": 2, "l": "L1", "e": "A choked propelling nozzle gives both pressure thrust and velocity (momentum) thrust."}, {"q": "Reverse thrust can only be selected when the throttle is", "o": ["75% power position", "Open", "At the idle stop"], "a": 2, "l": "L1", "e": "Reverse thrust can only be selected with the throttle at the idle stop."}, {"q": "The basic gas turbine engine cycle is", "o": ["Induction, compression, combustion, expansion, exhaust", "Induction, compression, expansion, combustion, exhaust", "Compression, combustion, induction, expansion, exhaust"], "a": 0, "l": "L1", "e": "Induction, compression, combustion, expansion and exhaust."}, {"q": "The compressor stators in a gas turbine act as diffusers to", "o": ["Decrease the velocity of the gas flow", "Increase the velocity of the gas flow", "Increase the velocity and decrease the pressure of the gas"], "a": 0, "l": "L2", "e": "Stator vanes act as diffusers, slowing the flow and raising pressure."}, {"q": "The fan on a turbofan engine is turned by", "o": ["Induction of the air across the fan into the compressor", "The turbine section", "The combustion chamber gases"], "a": 1, "l": "L1", "e": "The fan is driven by the turbine section (LP turbine)."}, {"q": "The function of an air inlet guide vane is", "o": ["To straighten incoming air", "Direct the incoming air at proper angle to first stage of rotating blades", "Increase the density of incoming air", "As in a or b both are correct"], "a": 3, "l": "L2", "e": "Inlet guide vanes straighten the air and direct it at the correct angle onto the first rotor stage."}, {"q": "The high bypass duct", "o": ["Drives a cabin air compressor", "Provides engine cooling", "Improves propulsive efficiency"], "a": 2, "l": "L1", "e": "The high bypass duct improves propulsive efficiency by moving a large air mass slowly."}, {"q": "The HP compressor is powered by", "o": ["The first set of turbines", "The last set of turbines", "The intermediate compressor"], "a": 0, "l": "L1", "e": "The HP compressor is driven by the first set of turbine stages (HP turbine)."}, {"q": "The inlet of a turbo fan is", "o": ["Divergent", "Convergent", "Convergent-divergent"], "a": 0, "l": "L1", "e": "A subsonic turbofan inlet is divergent."}, {"q": "The majority of power in a free turbine engine is used to", "o": ["Drive the gas generator", "Drive the free turbine", "Expel gases through the exhaust"], "a": 1, "l": "L1", "e": "Per the source bank, most of the energy in a free turbine engine is absorbed by the free (power) turbine."}, {"q": "The primary purpose of a turbine engine inlet is", "o": ["Minimize turbulence in air", "Maximum recovery of ram pressure", "As in a and b and to maintain subsonic air flow velocity at inlet of compressor", "To increase velocity of air to supersonic condition"], "a": 2, "l": "L2", "e": "The inlet recovers ram pressure with little turbulence and delivers subsonic air to the compressor."}, {"q": "The purpose of a high bypass ducted fan engine is to", "o": ["Improve efficiency", "Improve thrust", "Reduce size"], "a": 0, "l": "L1", "e": "High bypass ratio improves propulsive efficiency."}, {"q": "The velocity of subsonic air as it flows through a convergent nozzle", "o": ["Increases", "Decreases", "Remains constant"], "a": 0, "l": "L2", "e": "Subsonic flow speeds up in a convergent duct."}, {"q": "Thrust reverser produces how much % of thrust", "o": ["20%", "30%", "35-50%", "50%"], "a": 2, "l": "L2", "e": "Thrust reversers typically give 35 to 50 percent of full forward thrust in reverse."}, {"q": "Turbojet", "o": ["Small intake air into high emerging exhaust, high TSFC", "High intake into high exhaust than intake air", "Both", "None"], "a": 0, "l": "L2", "e": "A turbojet takes a small air mass and gives it a high exhaust velocity, so its TSFC is high."}, {"q": "What is an engine stage", "o": ["One rotor plus one stator", "One IGV and one rotor", "One compressor rotor and one nozzle guide vane"], "a": 0, "l": "L1", "e": "A compressor stage is one rotor followed by one stator."}, {"q": "What is the function of the inlet guide vane assembly on an axial-flow compressor", "o": ["Directs the air into the first stage rotor blades at the proper angle", "Converts velocity energy into pressure energy", "Converts pressure energy into velocity energy"], "a": 0, "l": "L2", "e": "Inlet guide vanes direct the air into the first-stage rotor at the right angle."}, {"q": "What is the pressure increase over one stage of a centrifugal compressor", "o": ["5:1", "1.2:1", "8:1"], "a": 0, "l": "L1", "e": "A single centrifugal stage gives about 4:1 to 5:1 pressure ratio."}, {"q": "What is the primary advantage of an axial-flow compressor over a centrifugal compressor", "o": ["High frontal area", "Less expensive", "Greater pressure ratio"], "a": 2, "l": "L2", "e": "Axial compressors give a much greater overall pressure ratio."}, {"q": "What is the profile of turbine engine turbine blades", "o": ["The leading edge of the blade", "A cutout that reduces blade tip thickness", "The curvature of the blade root"], "a": 1, "l": "L2", "e": "Turbine blade \"profile\" is a cut-out reducing blade tip thickness."}, {"q": "What is used in turbine engines to aid in stabilization of compressor airflow during low thrust engine operation", "o": ["Stator vanes and rotor vanes", "Variable guide vanes and/or compressor bleed valves", "Pressurization and dump valves"], "a": 1, "l": "L2", "e": "Variable guide vanes and bleed valves stabilize compressor airflow at low thrust."}, {"q": "What percentage of air passing through the combustion section is burned", "o": ["40%", "50%", "75%"], "a": 0, "l": "L1", "e": "Per the source bank, about 40 percent of the air through the combustor takes part in burning."}, {"q": "Which Type of compressors used in Jet Engines", "o": ["Centrifugal Type Turbines and Axial Flow Compressors", "Axial flow compressors and centrifugal flow turbines", "Centrifugal and Axial flow Compressors"], "a": 2, "l": "L1", "e": "Jet engines use centrifugal and axial flow compressors."}, {"q": "A purpose of the shrouds on the turbine blades of an axial-flow engine is to", "o": ["Reduce vibration and increase efficiency", "Increase tip speed", "Reduce air entrance", "Permit lighter stage weights, and a and b are correct"], "a": 3, "l": "L2", "e": "Turbine blade shrouds reduce vibration, improve efficiency and allow lighter blades."}, {"q": "At constant RPM, the pressure ratio of the compressor and the temp rise across the compressor", "o": ["Increase with height", "Remain constant irrespective of height", "Decrease with height"], "a": 1, "l": "L2", "e": "At constant rpm compressor pressure ratio and temperature rise stay constant with height."}, {"q": "Bleed flow is taken from", "o": ["Fan air discharge", "Compressor discharge", "EGT"], "a": 1, "l": "L2", "e": "Bleed air is taken from the compressor."}, {"q": "If shock wave develops at inlet of engine", "o": ["Inlet air flow will have instability and high duct loss, this pressure and vibration condition is called buzz", "Gives stall condition", "Gives EGT high", "All of the above are correct"], "a": 3, "l": "L2", "e": "Inlet shock waves cause buzz, compressor stall and high EGT."}, {"q": "In a gas turbine if air is tapped from the H.P bleed", "o": ["EPR decreases and EGT increases", "EPR stays constant and EGT decreases", "EPR increases and EGT decreases"], "a": 0, "l": "L1", "e": "Bleeding HP air lowers EPR and raises EGT."}, {"q": "In a turbojet engine the combustion occurs at", "o": ["Constant velocity", "Constant volume", "Constant pressure", "Constant temperature"], "a": 2, "l": "L2", "e": "Combustion in a gas turbine takes place at constant pressure."}, {"q": "In the dual axial flow or twin spool compressor system, the first stage turbine drives the", "o": ["N1 and N2 compressor", "N2 compressor", "N1 compressor"], "a": 1, "l": "L2", "e": "The first (HP) turbine stage drives the HP (N2) compressor."}, {"q": "N1 is the shaft that drives the", "o": ["HP compressor", "LP compressor", "AGB"], "a": 1, "l": "L2", "e": "N1 is the LP spool shaft, driving the LP compressor (fan)."}, {"q": "Power is adjusted in a gas turbine engine by", "o": ["Increasing airflow to the combustion chamber", "Increasing air and fuel flow", "Increasing fuel flow"], "a": 2, "l": "L1", "e": "Gas turbine power is changed by changing fuel flow."}, {"q": "Scaling corrosion is caused by", "o": ["Sodium in air", "Sulphur in fuel", "Occurs at high temp when any one above present", "Occurs at low temp when any one above present"], "a": 2, "l": "L2", "e": "Hot (sulphidation) corrosion occurs at high temperature when sodium or sulphur is present."}, {"q": "The abbreviation Pt7 used in turbine engine terminology means", "o": ["The inlet pressure", "Pressure and temp at station 7", "Total pressure at station No 7"], "a": 2, "l": "L2", "e": "Pt7 is total pressure at station 7."}, {"q": "The amount of fuel to the burners is finally controlled by the", "o": ["FCU pump", "FMV (fuel metering valve)", "Fuel nozzle"], "a": 1, "l": "L2", "e": "The FMV finally controls burner fuel."}, {"q": "In a gas turbine", "o": ["Four continuous events take place", "Intake, compression, ignition, power and exhaust events take place continuously", "Intake, compression, ignition, power and exhaust events take place intermittently", "As in a, intake, compression, expansion and exhaust events take place continuously"], "a": 3, "l": "L2", "e": "In a gas turbine induction, compression, combustion/expansion and exhaust happen continuously."}, {"q": "Which turbine engine compressor offers the greatest advantages for both starting flexibility and improved high-altitude performance", "o": ["Dual-stage, centrifugal-flow", "Split-spool, axial-flow", "Single-spool, axial-flow"], "a": 1, "l": "L2", "e": "Split-spool axial compressors give easier starting and better high-altitude performance."}]}, {"id": "14.1-3", "name": "Principles and engine types", "car": "CAR 66-14.1", "qs": [{"q": "Advantage of turbofan engine", "o": ["Falls b/w turbojet and turboprop", "Ground clearance less than turboprop", "Superior to turbojet in hot day performance", "All"], "a": 3, "l": "L2", "e": "A turbofan's weight falls between turbojet and turboprop, it needs less ground clearance than a propeller and performs better than a turbojet on hot days."}, {"q": "A free turbine aircraft engine is most likely to be used on a", "o": ["High bypass engine", "A direct coupled engine", "A helicopter engine"], "a": 2, "l": "L1", "e": "Free (power) turbines are typical of helicopter turboshaft engines, where rotor speed must stay constant."}, {"q": "A Gas Turbine's propulsion force is produced by", "o": ["Reaction of the rearward moving gasses", "Impingement of the gasses on the surrounding air", "Induced airflow into the engine"], "a": 0, "l": "L1", "e": "Thrust is the reaction to the mass of gas accelerated rearward (Newton's third law)."}, {"q": "A modular constructed gas turbine engine means that", "o": ["Its major assemblies can be removed and replaced", "All engines have a specific component layout", "The engine is constructed by the vertical assembly technique"], "a": 0, "l": "L1", "e": "Modular construction lets major assemblies (modules) be removed and replaced separately."}, {"q": "An aircraft flying at 800mph would typically use", "o": ["Turbojet", "Turbofan", "Turboprop"], "a": 0, "l": "L1", "e": "At about 800 mph a turbojet is the most efficient choice; fans and props suit lower speeds."}, {"q": "At low speed turbojet efficiency is", "o": ["More than piston engine", "More than propeller", "Low than turboprop", "More than turbofan"], "a": 2, "l": "L2", "e": "At low speeds a turbojet is less efficient than a turboprop, whose propeller moves a large air mass slowly."}, {"q": "Augmentation or after fire system is used in", "o": ["Turbojet", "Turboprop", "Reciprocating engine"], "a": 0, "l": "L2", "e": "Afterburning (reheat) is used on turbojets (mainly military) to augment thrust."}, {"q": "Fan of turbofan engine is driven from", "o": ["HP", "LP", "AGB"], "a": 1, "l": "L2", "e": "The fan is the first LP compressor stage, driven by the LP turbine."}, {"q": "Following are the specific characteristics of turboprop engine compared to other gas turbine engines", "o": ["High propulsive efficiency", "As in a and high thrust at low speed", "As in a and b and lowest TSFC", "As in c and limited to 500 MPH"], "a": 3, "l": "L2", "e": "Turboprops have high propulsive efficiency, high thrust at low speed and lowest TSFC but are limited to about 500 mph."}, {"q": "Gas turbines work on the", "o": ["Otto cycle", "Brayton cycle", "Diesel cycle"], "a": 1, "l": "L1", "e": "Gas turbines work on the Brayton (constant pressure) cycle."}, {"q": "In a turbine engine used to drive a propeller, the power from the engine is", "o": ["Majority for jet reaction and the residual to drive the prop", "The majority of power is used to drive the prop, with the residual giving a jet reaction", "The power is divided equally"], "a": 1, "l": "L2", "e": "In a turboprop most power drives the propeller, with only a small residual jet thrust."}, {"q": "In turboprop aircraft, low (fine) pitch is required at", "o": ["Cruise", "Take off condition", "Feathering"], "a": 1, "l": "L2", "e": "Fine (low) pitch is used for take-off to allow full rpm and power."}, {"q": "Low pitch, high RPM of turboprop is used during", "o": ["Take off", "Approach and landing", "Cruise"], "a": 1, "l": "L2", "e": "Low pitch with high rpm is used during approach and landing so power is available quickly."}, {"q": "Mark the correct statement for Turboprop engine", "o": ["Turboprop engines are efficient at low speeds", "Turboprop engines are efficient at max speeds"], "a": 0, "l": "L2", "e": "Turboprops are most efficient at low speed and low altitude."}, {"q": "Mark the true statement", "o": ["Turboprop engine efficiency increases with speed", "Turboprop engine efficiency decreases with speed"], "a": 1, "l": "L2", "e": "Propeller efficiency falls off as airspeed increases, so turboprop efficiency decreases with speed."}, {"q": "On a gas turbine engine, what is the fan driven by", "o": ["HP turbine", "LP turbine", "IP turbine"], "a": 1, "l": "L1", "e": "The fan is driven by the LP turbine."}, {"q": "Small air mass, high acceleration", "o": ["Turboprop", "Turbojet", "Turboshaft"], "a": 1, "l": "L2", "e": "A turbojet accelerates a small mass of air to a very high velocity."}, {"q": "The cycle of a gas turbine engine is", "o": ["Completed in one revolution of engine", "Completed in two revolution of the engine", "Continuous"], "a": 2, "l": "L1", "e": "In a gas turbine the cycle is continuous."}, {"q": "The field of a propulsive engine to produce force depends on", "o": ["Type of engine", "Type of fuel", "Type of aircraft"], "a": 0, "l": "L2", "e": "How a propulsive engine produces force depends on the type of engine."}, {"q": "The flat rating of gas turbine engine performance is guaranteed by the manufacturer under what specific conditions", "o": ["Take off", "Maximum continuous climb", "Cruise power setting", "As in a, b and c all are correct"], "a": 3, "l": "L2", "e": "Flat rating guarantees take-off, maximum continuous and cruise thrust up to a stated ambient temperature."}, {"q": "The fluid used for propulsive force of a propeller and the energy generated by the engine are", "o": ["Same", "Different", "Depends on the engine In turbojet,ramjet,pulsejet use the same working fluid for propulsive force that is used with in engine"], "a": 1, "l": "L2", "e": "In a propeller engine the propulsive fluid (outside air) differs from the working fluid in the engine."}, {"q": "The optimum turbine speed is defined as", "o": ["The most efficient speed of the turbine", "100% RPM of the engine", "95 % RPM of the engine"], "a": 0, "l": "L1", "e": "Optimum turbine speed is the speed of best turbine efficiency."}, {"q": "The statement \"To every action there is an equal and opposite reaction\" is", "o": ["Newton's first law of motion", "Newton's second law of motion", "Newton's third law of motion"], "a": 2, "l": "L2", "e": "Action and reaction is Newton's third law."}, {"q": "The term \"Mass Flow\" as used in a jet engine refers to", "o": ["Total mass of air divided by time", "Total volume multiplied by velocity of airflow", "Total volume of air multiplied by relative density"], "a": 0, "l": "L2", "e": "Mass flow is the mass of air passing per unit time."}, {"q": "The total power in a turboprop engine is the", "o": ["SHP", "ESHP", "BHP"], "a": 1, "l": "L1", "e": "Total turboprop power is equivalent shaft horsepower (SHP plus jet thrust allowance)."}, {"q": "Thrust is generated in a turboprop system by", "o": ["Moving a small mass of air quickly", "Moving a large mass of air quickly", "Moving a large mass of air slowly"], "a": 2, "l": "L1", "e": "A turboprop moves a large mass of air relatively slowly."}, {"q": "Thrust is provided by", "o": ["Newton's first law", "Newton's second law", "Newton's third law"], "a": 2, "l": "L2", "e": "Jet thrust is explained by Newton's third law."}, {"q": "Turbojet engine has", "o": ["High thrust at low speed", "Low thrust at low speed", "Short take-off roll"], "a": 1, "l": "L2", "e": "A turbojet gives relatively low thrust at low speed."}, {"q": "Turbojet is used for", "o": ["High speed", "High altitude", "Long distance", "All"], "a": 3, "l": "L2", "e": "Turbojets suit high speed, high altitude, long range flight."}, {"q": "Turbojet, ramjet, pulse jet", "o": ["Small air mass, change of large velocity", "Small air mass, change of small velocity", "Large air mass, change of small velocity"], "a": 0, "l": "L2", "e": "Pure jets give a small mass of air a large change in velocity."}, {"q": "Turboprop efficiency", "o": ["Efficiency increases with increase in speed", "Efficiency decreases with increase in speed", "A + low TSFC"], "a": 1, "l": "L2", "e": "Turboprop (propeller) efficiency drops as airspeed increases."}, {"q": "Turboprop, mark the true statement", "o": ["High propulsive efficiency, shorter take-off rolls", "More complicated design and heavier weight than turbojet", "Lifting heavy loads off short and medium length runways", "All"], "a": 3, "l": "L2", "e": "Turboprops have high propulsive efficiency, short take-off, heavier complex design and lift heavy loads from short runways."}, {"q": "Types of turbine construction", "o": ["Impulse", "Impulse-reaction", "Reaction", "All"], "a": 3, "l": "L2", "e": "Turbines are impulse, reaction or impulse-reaction."}, {"q": "When the stem of an inflated balloon is released, the balloon will", "o": ["Move in the direction of the stem", "Move in the opposite direction of the stem", "Remain stationary"], "a": 1, "l": "L2", "e": "Escaping air drives the balloon the opposite way (reaction)."}, {"q": "Which engine is used on helicopters", "o": ["Turbojet", "Turbofan", "Turboshaft"], "a": 2, "l": "L2", "e": "Helicopters use turboshaft engines."}, {"q": "Brayton cycle", "o": ["Open cycle", "Close cycle", "Constant temperature cycle"], "a": 0, "l": "L2", "e": "The gas turbine Brayton cycle is an open cycle."}, {"q": "Charles Law", "o": ["Volume and temperature are directly proportional", "Pressure and temperature are directly proportional", "Both (a) and (b)", "Pressure is inversely proportional to volume"], "a": 0, "l": "L1", "e": "Charles's law: at constant pressure volume is directly proportional to absolute temperature."}, {"q": "Charles law states that at constant pressure", "o": ["The change in volume will vary with the change in temperature", "Pressure varies inversely with volume", "Pressure varies directly with temperature"], "a": 0, "l": "L2", "e": "At constant pressure volume varies directly with temperature (Charles's law)."}, {"q": "Feathering of propeller is done by", "o": ["Engine oil pressure only", "Feather motor (pump)", "Centrifugal twisting moment"], "a": 1, "l": "L2", "e": "Feathering uses an electric feathering pump (motor)."}, {"q": "Power is adjusted in a variable pitch turboprop aircraft by", "o": ["Increasing RPM", "Increasing fuel flow", "Increasing pitch"], "a": 1, "l": "L1", "e": "Turboprop power is set by fuel flow while the propeller governor holds rpm."}, {"q": "Torque producing engine is", "o": ["Turbojet", "Turboprop", "Turbofan"], "a": 1, "l": "L2", "e": "A turboprop produces torque to drive the propeller."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m14-01";
+const QUIZ_TITLE = "DGCA Questions 14.1: Turbine Engines";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m14_01_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m14_01_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

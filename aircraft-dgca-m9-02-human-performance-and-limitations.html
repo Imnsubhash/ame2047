@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 9.2: Human Performance and Limitations | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 9.2: Human Performance and Limitations</h1>
+  <p>DGCA AME Module 9 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m9-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=9" style="color:#fff">Module 9</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 125 old DGCA questions on Human Performance and Limitations, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "9.2-1", "name": "Memory", "car": "CAR 66-9.2", "qs": [{"q": "Capacity of long term memory appears to be", "o": ["Limited", "Unlimited", "Fixed at 7 items"], "a": 1, "l": "L2", "e": "The capacity of long term memory appears to be unlimited."}, {"q": "How long is the short term memory good for remembering 7 items?", "o": ["Up to 30 seconds", "30 to 60 seconds", "Above 60 seconds"], "a": 0, "l": "L1", "e": "Short term memory holds about 7 items for only about 10 to 20 seconds unless rehearsed."}, {"q": "How many things can be stored in the short term memory?", "o": ["2 - 3", "5 - 9", "No limit"], "a": 1, "l": "L2", "e": "Short term memory holds about 7 plus or minus 2 items, i.e. 5 to 9."}, {"q": "Iconic memory", "o": ["Stores visual information and lasts up to 1/2 second", "Stores sounds and lasts up to 2 seconds", "Stores visual information and lasts up to 2 seconds"], "a": 0, "l": "L1", "e": "Iconic memory holds visual information for about half a second."}, {"q": "If a task is performed often enough it may become automatic, with the required skills and actions stored in long-term memory. This is called", "o": ["Semantic memory", "Episodic memory", "Motor programme", "None of these"], "a": 2, "l": "L2", "e": "A well-practised task becomes automatic; the stored skill pattern is called a motor programme."}, {"q": "Information, if not rehearsed is lost in", "o": ["10 - 20 seconds", "1 minute", "30 - 40 seconds"], "a": 0, "l": "L1", "e": "Unrehearsed information in short-term memory fades in about 10 to 20 seconds."}, {"q": "Learning of a routine by repeated practice is known as", "o": ["Episodic memory", "Motor programming", "Cognitive learning"], "a": 1, "l": "L1", "e": "A routine learned by repeated practice becomes a motor programme."}, {"q": "Long term memory capacity is usually", "o": ["4 - 8 years", "12 months", "Unlimited"], "a": 2, "l": "L1", "e": "Long-term memory capacity is effectively unlimited."}, {"q": "Memory depends on", "o": ["Registration the input of information into memory", "Storage the retention of information", "Retrieval the recovery of stored information", "All are correct"], "a": 3, "l": "L2", "e": "Memory depends on registration (input), storage (retention) and retrieval (recovery)."}, {"q": "Memory depends on how many processes?", "o": ["One", "Two", "Three"], "a": 2, "l": "L2", "e": "Memory depends on three processes: registration, storage and retrieval."}, {"q": "Memory which can be influenced by a persons expections of what should have happened is", "o": ["Episodic", "Semantic", "Echoic"], "a": 0, "l": "L2", "e": "Episodic memory (memory of events) can be distorted by what a person expected to happen."}, {"q": "Motor programmes come under which class of memory?", "o": ["Long-term memory", "Short-term memory", "Ultra short-term memory"], "a": 0, "l": "L2", "e": "Motor programmes are stored in long-term memory."}, {"q": "Motor programme refers to", "o": ["A task that has been carried out so many times that it becomes automatic", "Motivational computer software", "A task that becomes programmed into short term memory"], "a": 0, "l": "L2", "e": "A motor programme is a task done so often that it becomes automatic."}, {"q": "Sensory storage comes under which form of memory?", "o": ["Long-term memory", "Ultra short-term memory", "Short-term memory"], "a": 1, "l": "L2", "e": "Sensory stores are ultra short-term memory."}, {"q": "Short-term memory capacity is", "o": ["7 plus or minus 2 items", "7 plus or minus 3 items", "None of the above"], "a": 0, "l": "L2", "e": "Short-term memory holds about 7 ± 2 items."}, {"q": "Short term memory is also known as", "o": ["Sensory stores", "Working memory", "Rehearsal", "None"], "a": 1, "l": "L2", "e": "Short-term memory is also called working memory."}, {"q": "The average capacity of the working memory is about", "o": ["4 chunks of information", "12 chunks of information", "7 chunks of information"], "a": 2, "l": "L1", "e": "Working (short-term) memory holds about 7 ± 2 chunks."}, {"q": "The capacity of short-term memory can be enhanced by splitting information into", "o": ["Rehearsal", "Encoding", "Chunks", "All are correct"], "a": 2, "l": "L2", "e": "Splitting information into chunks increases short-term memory capacity."}, {"q": "The duration of short term memory can be extended through", "o": ["Rehearsal", "Encoding the information in some meaningful manner", "Both 1 & 2 are correct", "None of these"], "a": 2, "l": "L2", "e": "Short-term memory can be extended by rehearsal and by encoding information meaningfully."}, {"q": "The first stage in information processing is", "o": ["Perception", "Memorizing", "Decision"], "a": 0, "l": "L1", "e": "Information processing starts with sensing and perceiving the stimulus."}, {"q": "The long term memory can be classified as two types, 'Semantic' and 'Episodic'. How do these compare?", "o": ["'Semantic' is less accurate and longer lasting than 'Episodic'", "'Semantic' is more accurate and longer lasting than 'Episodic'", "'Episodic' is more accurate and longer lasting than 'Semantic'"], "a": 1, "l": "L2", "e": "Semantic memory (facts) is more accurate and longer lasting than episodic memory (events)."}, {"q": "The memory can be aided by", "o": ["Memory checking", "Mind logging", "A checklist"], "a": 2, "l": "L1", "e": "Checklists and other written aids support memory."}, {"q": "The type of memory which is most easily influenced by a person's expectations of what should have happened is the", "o": ["Semantic memory", "Episodic memory", "Long term memory"], "a": 1, "l": "L1", "e": "Episodic memory is the one most easily coloured by expectations."}, {"q": "The \"working memory\" is", "o": ["Ultra short term memory", "Short term memory", "Long term memory"], "a": 1, "l": "L1", "e": "Working memory is another name for short-term memory."}, {"q": "Three forms of memory", "o": ["Ultra short term memory", "Short term memory", "Long term memory", "All are correct"], "a": 3, "l": "L2", "e": "The three forms of memory are ultra short-term (sensory), short-term and long-term."}, {"q": "Ultra-short term memory has a duration of about", "o": ["2 seconds", "10 to 20 seconds", "80 - 100 milliseconds"], "a": 0, "l": "L1", "e": "Ultra short-term (sensory) memory lasts up to about 2 seconds."}, {"q": "Ultra short ultra short term memory has a duration of up to", "o": ["2 second", "3 second", "4 second", "5 second"], "a": 0, "l": "L2", "e": "Ultra short-term (sensory) memory lasts up to about 2 seconds."}, {"q": "Which memory is often referred to as working memory?", "o": ["Long-term memory", "Ultra short-term memory", "Short-term memory"], "a": 2, "l": "L2", "e": "Short-term memory is called working memory."}, {"q": "Which type of memory is most susceptible to interference from external influences ?", "o": ["Ultra short term", "Short term", "Long term"], "a": 1, "l": "L1", "e": "Short-term memory is most easily disrupted by interference and distraction."}]}, {"id": "9.2-2", "name": "Vision and the eye", "car": "CAR 66-9.2", "qs": [{"q": "A build-up of fluid pressure within the eye which can damage the optic nerve and even cause blindness is known as", "o": ["Migraine", "Astigmatism", "Glaucoma"], "a": 2, "l": "L2", "e": "Glaucoma is a build-up of fluid pressure inside the eye that can damage the optic nerve and lead to blindness."}, {"q": "Aircraft maintenance engineers who wear glasses or contact lenses should", "o": ["Have their duties restricted accordingly", "Not require their duties to be restricted providing they have frequent checks to ensure the adequacy of their glasses/contact lenses", "Not require their duties to be restricted providing they wear their glasses/contact lenses at all times"], "a": 1, "l": "L1", "e": "Wearing glasses or contact lenses does not restrict duties, provided their adequacy is checked regularly."}, {"q": "A person suffering from presbyopia would normally", "o": ["Have defective colour vision and not be allowed to carry out maintenance work on cable looms", "Wear spectacles when reading or carrying out close detail work", "Be short sighted and need to wear spectacles to see objects more than 30 cm away"], "a": 1, "l": "L2", "e": "Presbyopia is age-related loss of near focusing, so glasses are needed for reading and close detail work."}, {"q": "A person with 20/40 vision has", "o": ["Better eyesight than a person with 20/20 vision", "Worse eyesight than a person with 20/20 vision", "The same eyesight as a person with 20/20 vision"], "a": 1, "l": "L1", "e": "20/40 means seeing at 20 ft what a normal eye sees at 40 ft, so it is worse than 20/20."}, {"q": "A saccade is a type of", "o": ["Visual inspection", "Eye movement", "Type 2 error"], "a": 1, "l": "L2", "e": "A saccade is a quick jump of the eye between fixation points."}, {"q": "At lower light levels, the visual sensing is performed mainly by the", "o": ["Cones", "Rods", "Fovea"], "a": 1, "l": "L1", "e": "Rods work in low light (night vision); cones need good light and give colour and detail."}, {"q": "Color defective vision affects", "o": ["Almost 1 in 10 of men", "Almost 1 in 10 of women", "More women than men"], "a": 0, "l": "L1", "e": "About 8% (almost 1 in 10) of men have colour defective vision, far more than women."}, {"q": "Daltonism (colour defective vision) affects", "o": ["More men", "More women", "Men and women equally"], "a": 0, "l": "L2", "e": "Colour defective vision (Daltonism) is inherited and affects far more men than women."}, {"q": "Detail is best sensed by the ______ and movement best sensed by the ______", "o": ["The periphery and the periphery", "The periphery and the fovea", "The fovea and the periphery"], "a": 2, "l": "L2", "e": "Detail is seen best by the fovea (central vision); movement is sensed best by peripheral vision."}, {"q": "Factors by which flight operations safety is directly affected", "o": ["Visual illusions", "Orientation", "Disorientation", "Both (a) and (c)"], "a": 3, "l": "L2", "e": "Visual illusions and disorientation directly affect flight safety."}, {"q": "Hypermetropia is the medical name for", "o": ["Long sightedness", "Short sightedness", "Deafness"], "a": 0, "l": "L1", "e": "Hypermetropia is long sightedness (image focused behind the retina)."}, {"q": "Hypoxia can", "o": ["Impair the sensitivity of the rods and hence have a detrimental effect on eyesight", "Improve the night vision of the cones of the eyes", "Cause a person to slip into a coma if they are not quickly warmed up again"], "a": 0, "l": "L2", "e": "Hypoxia reduces the sensitivity of the rods, so night vision suffers early."}, {"q": "If an image formed on the retina of the eye is inverted relative to the viewers normal perception of the image, the viewer will", "o": ["Become disoriented and dizzy", "Behave and feel normal", "Consciously revert the image to make sense of his surroundings"], "a": 1, "l": "L1", "e": "The image on the retina is inverted, but the brain automatically corrects it, so the person feels normal."}, {"q": "If a person is colour blind, which colours would be most difficult to see?", "o": ["Yellow and red", "Red and green", "Blue and red"], "a": 1, "l": "L2", "e": "The most common colour deficiency is red-green."}, {"q": "In the eye, the cones are used mainly in", "o": ["Bright light levels and they give poor colour vision", "Low light levels and they give poor colour vision", "Bright light to give fine detail"], "a": 2, "l": "L2", "e": "Cones work in bright light and give colour vision and fine detail."}, {"q": "In the human eye most of the refraction required to bring an image into focus on the retina is accomplished by the", "o": ["Cornea", "Iris", "Lens"], "a": 0, "l": "L1", "e": "Most refraction is done by the cornea; the lens fine-tunes focus."}, {"q": "Light enters the eye through the", "o": ["Cornea", "Retina", "Visual cortex"], "a": 0, "l": "L1", "e": "Light enters the eye through the cornea."}, {"q": "Mark the correct statement", "o": ["Cones cannot detect colour", "Rods function in good light", "Rods cannot detect colour", "With cones we see in black and white"], "a": 2, "l": "L2", "e": "Rods work in dim light and cannot detect colour; cones give colour vision in good light."}, {"q": "Myopia is ______ and a ______ lens is needed to correct it", "o": ["Short sightedness and convex", "Long sightedness and concave", "Short sightedness and concave"], "a": 2, "l": "L2", "e": "Myopia is short-sightedness and is corrected with a concave (diverging) lens."}, {"q": "Near-sightedness can be corrected by the use of a", "o": ["Concave lens", "Convex lens", "Bifocal lens"], "a": 0, "l": "L2", "e": "Near-sightedness (myopia) is corrected with a concave lens."}, {"q": "Which factors can affect and limit the visual acuity of the eye?", "o": ["Physical factors", "The influence of ingested foreign substances", "Environmental factors", "All the above"], "a": 3, "l": "L2", "e": "Visual acuity can be limited by physical factors, ingested substances (alcohol, drugs) and environmental factors."}, {"q": "70 - 80% of the total focusing ability of the eye is carried out by the", "o": ["Iris", "Lens", "Cornea"], "a": 2, "l": "L1", "e": "The cornea does 70-80% of the eye's focusing; the lens fine-tunes."}, {"q": "Sharpness of vision is known as", "o": ["Accommodation", "The lens", "Visual acuity"], "a": 2, "l": "L2", "e": "Sharpness of vision is called visual acuity."}, {"q": "People with color defective vision usually have difficulty differentiating between", "o": ["Blue and yellow", "Red and green", "Blue and green"], "a": 1, "l": "L1", "e": "Most colour-defective vision is difficulty telling red from green."}, {"q": "Peripheral vision is detected by the", "o": ["Cones", "Rods", "Fovea"], "a": 1, "l": "L1", "e": "Peripheral vision depends mainly on rods."}, {"q": "Presbyopia", "o": ["Is a natural part of the ageing process", "Is due to hardening of the lens of the eye (lens becomes less flexible)", "Both (a) and (b) are correct"], "a": 2, "l": "L2", "e": "Presbyopia is the natural age-related hardening of the lens, which loses flexibility."}, {"q": "Presbyopia often effects the eyes of people after the age of", "o": ["40", "55", "70"], "a": 0, "l": "L1", "e": "Presbyopia usually starts to affect people from about age 40."}, {"q": "Which part of the eye acts as a fixed focusing device?", "o": ["Lens", "Optic nerve", "Cornea"], "a": 2, "l": "L2", "e": "The cornea acts as a fixed focusing device; the lens provides the adjustable focus."}, {"q": "Severe headaches that can cause visual disturbance are known as", "o": ["Cataracts", "Astigmatism", "Migraine"], "a": 2, "l": "L2", "e": "Migraine is a severe headache that can cause visual disturbance."}, {"q": "The shape of the lens, which makes the final focusing adjustment to place a sharp image on the retina, is changed by the", "o": ["Ciliary muscle", "Optic nerve", "Eustachian tube", "None"], "a": 0, "l": "L2", "e": "The ciliary muscle changes the lens shape for final focusing on the retina."}, {"q": "Short sight is known as", "o": ["Presbyopia", "Myopia", "Hypermetropia", "None of the above"], "a": 1, "l": "L2", "e": "Short sight is myopia; long sight is hypermetropia."}, {"q": "Clouding of the lens, usually associated with ageing, is known as", "o": ["Glaucoma", "Cataracts", "Astigmatism"], "a": 1, "l": "L2", "e": "Clouding of the lens with age is a cataract."}, {"q": "The amount of light which is allowed to enter the eye can vary by a factor of", "o": ["5:1", "50:1", "500:1"], "a": 0, "l": "L1", "e": "The pupil can vary the light entering the eye by a factor of about 5:1."}, {"q": "The blind spot is more evident in", "o": ["Binocular vision", "Monocular vision", "Saccades"], "a": 1, "l": "L2", "e": "The blind spot shows up in monocular vision; with both eyes, each covers the other's gap."}, {"q": "The central area of the retina is known as the", "o": ["Cones", "Fovea", "Rods", "None"], "a": 1, "l": "L2", "e": "The central area of the retina is the fovea, packed with cones."}, {"q": "The eyesight of an engineer is the responsibility of", "o": ["The optician", "The engineer", "The Quality Manager"], "a": 1, "l": "L1", "e": "Engineers are responsible for their own eyesight and for wearing corrective lenses."}, {"q": "The inability for the eyes to accommodate sufficiently is known as", "o": ["Myopia", "Hypermetropia", "Presbyopia"], "a": 2, "l": "L1", "e": "Presbyopia is the age-related loss of the eye's ability to accommodate."}, {"q": "The most common cause of myopia is", "o": ["A shortened eyeball", "An elongated eyeball", "Weak accommodation"], "a": 1, "l": "L2", "e": "Myopia is usually caused by an elongated eyeball, so the image focuses in front of the retina."}, {"q": "The point at which the optic nerve joins the back of the eye is known as", "o": ["Blind spot", "Yellow spot", "Eustachian tube", "None"], "a": 0, "l": "L2", "e": "Where the optic nerve joins the eye there are no rods or cones, so it is the blind spot."}, {"q": "The process by which the eye lens adjust itself to focus the image of the near object or distant object on retina Is known as", "o": ["Accommodation", "Visual acuity", "Peripheral vision", "None"], "a": 0, "l": "L2", "e": "Accommodation is the lens changing shape to focus near or distant objects on the retina."}, {"q": "The pupil of the eye grows smaller", "o": ["To focus the fovea", "In condition of increased light", "In condition of reduced light"], "a": 1, "l": "L2", "e": "The pupil constricts (grows smaller) in bright light."}, {"q": "The relative stimulation and responses of the brain to stimuli from the senses varies. Which of the following are true?", "o": ["Visual stimuli attract attention faster then auditory, but result in a more accurate response", "Visual stimuli attract attention faster than auditory, but results in less accurate response", "Visual stimuli attract attention slower than auditory, but results in a more accurate response"], "a": 2, "l": "L2", "e": "Sound attracts attention faster than sight, but visual information gives a more accurate response."}, {"q": "The retina is situated", "o": ["In front of the cornea", "Behind the cornea with the lens", "At the back of the eye with the optic nerve"], "a": 2, "l": "L1", "e": "The retina lines the back of the eye and connects to the optic nerve."}, {"q": "Tiredness causes visual acuity to", "o": ["Increase", "Decrease", "Visual acuity is not affected by tiredness"], "a": 1, "l": "L1", "e": "Tiredness reduces visual acuity."}, {"q": "To focus on a near object, the lens of the eye must", "o": ["Be flattened", "Be thickened", "Be widened"], "a": 1, "l": "L1", "e": "To focus on a near object the lens thickens (becomes more convex)."}, {"q": "As a person grows older the lens becomes less flexible and cannot accommodate sufficiently. This is known as", "o": ["Myopia", "Presbyopia", "Hypoxia"], "a": 1, "l": "L2", "e": "Loss of lens flexibility with age, so the eye cannot accommodate, is presbyopia."}, {"q": "Two types of light-sensitive cells found in the retina are", "o": ["Rods and blind spot", "Rods and cones", "Optic nerve and ciliary muscle", "None"], "a": 1, "l": "L2", "e": "The retina has two kinds of light-sensitive cells: rods and cones."}, {"q": "Visual Acuity is the ability", "o": ["To differentiate between different colours", "To detect objects in the peripheral vision", "Of the eye to discriminate sharp detail at varying distances"], "a": 2, "l": "L1", "e": "Visual acuity is the eye's ability to discriminate sharp detail at varying distances."}, {"q": "Visual acuity of 20/40 is", "o": ["Better than 6/12 vision", "As good as 3/6 vision", "As good as 6/12 vision"], "a": 2, "l": "L2", "e": "20/40 in feet equals 6/12 in metres."}, {"q": "Visual problem includes", "o": ["Cataracts", "Astigmatism", "Glaucoma", "All of these"], "a": 3, "l": "L2", "e": "Cataracts, astigmatism and glaucoma are all vision problems."}, {"q": "What is the focal length of a lens having a power of +3.25 dioptres?", "o": ["3.25 metres", "0.308 metre", "3.25 cm"], "a": 1, "l": "L2", "e": "Focal length = 1 / power = 1 / 3.25 ≈ 0.308 m."}, {"q": "What is the most common cause of long or short sightedness?", "o": ["Stiffening of the lens with age", "Stiffening of the cornea with age", "Shape of the eye ball"], "a": 2, "l": "L2", "e": "Long and short sight are usually caused by the shape (length) of the eyeball."}, {"q": "What part of the eye controls the amount of light that is allowed to enter the eye?", "o": ["The cornea", "The iris", "The pupil"], "a": 1, "l": "L1", "e": "The iris controls how much light enters the eye by changing the pupil size."}, {"q": "What part of the eye is color sensitive?", "o": ["The cones", "The rods", "The iris"], "a": 0, "l": "L1", "e": "Cones are colour sensitive."}, {"q": "What type of lens is used to correct long sightedness?", "o": ["Convex", "Concave", "Bi-focal"], "a": 0, "l": "L1", "e": "Long sight (hypermetropia) is corrected with a convex lens."}, {"q": "What type of lens is used to overcome short sightedness?", "o": ["Convex", "Concave", "Bi-focal"], "a": 1, "l": "L1", "e": "Short sight (myopia) is corrected with a concave lens."}, {"q": "When a person moves from a well lit area to a poorly lit area, what is the minimum time they should allow for the eyes to adapt?", "o": ["7 minutes", "7 seconds", "30 seconds"], "a": 0, "l": "L1", "e": "Dark adaptation takes time; allow at least about 7 minutes (full adaptation takes about 30)."}, {"q": "Viewing things with one eye is known as", "o": ["Binocular vision", "Monocular vision", "Peripheral vision", "None"], "a": 1, "l": "L2", "e": "Viewing with one eye is monocular vision."}, {"q": "Where is the image formed in the eye?", "o": ["Lens", "Pupil", "Retina", "None"], "a": 2, "l": "L2", "e": "The image is formed on the retina."}, {"q": "Which one is a fixed focusing device?", "o": ["Cornea", "Lens", "Fovea"], "a": 0, "l": "L2", "e": "The cornea is a fixed focusing device."}, {"q": "Which part of the eye is responsible for about 80% of its focusing?", "o": ["Pupil", "Iris", "Cornea"], "a": 2, "l": "L2", "e": "The cornea does about 70-80% of the eye's focusing."}]}, {"id": "9.2-3", "name": "Hearing and the ear", "car": "CAR 66-9.2", "qs": [{"q": "At what distance should a person without hearing difficulties be able to hear an average conversational voice in a quiet room", "o": ["1 metre (3 feet)", "2 metres (6 feet)", "3 metres (9 feet)"], "a": 1, "l": "L1", "e": "A person with normal hearing should hear a conversational voice in a quiet room at 2 metres (6 feet) (AWN 47)."}, {"q": "At what maximum frequency does the human ear hear?", "o": ["8 kHz", "20 kHz", "16 kHz"], "a": 1, "l": "L2", "e": "The audible range of a young healthy ear is about 20 Hz to 20 kHz."}, {"q": "Consequences of one sound component reducing the ear's sensitivity to another component is known as", "o": ["Redundancy", "Masking", "Speech loss", "Noise distortion"], "a": 1, "l": "L2", "e": "Masking is when one sound component reduces the ear's sensitivity to another."}, {"q": "Eustachian tube blockage will cause", "o": ["Ear fullness and pain", "Temporary hearing loss", "Presbycusis", "Both (a) and (b) are correct"], "a": 3, "l": "L2", "e": "A blocked Eustachian tube cannot equalise pressure, causing fullness, pain and temporary hearing loss."}, {"q": "From what age does hearing ability normally begin to decline?", "o": ["30", "40", "50"], "a": 0, "l": "L1", "e": "Hearing ability normally begins to decline from about age 30 (presbycusis)."}, {"q": "General back ground noise can be ‘filtered out’ by the brain through", "o": ["Divided attention", "Selective attention", "Focused attention"], "a": 1, "l": "L2", "e": "Selective attention lets the brain filter out background noise and focus on one input."}, {"q": "Hearing deterioration due to old age", "o": ["Is called presbycusis", "Affects the ability to hear high-pitched sounds first", "Occurs from about the age of 30", "All are correct"], "a": 3, "l": "L2", "e": "Presbycusis is age-related hearing loss; it starts from about 30 and affects high frequencies first."}, {"q": "How long can the aural reflex protect the ear from loud noise?", "o": ["15 seconds", "15 minutes", "5 seconds"], "a": 1, "l": "L1", "e": "The aural (acoustic) reflex protects the ear for only about 15 minutes of loud noise."}, {"q": "In AWN 47 what is the recommended hearing test?", "o": ["The ability to hear an average conversation voice at a distance of 10 feet", "The ability to hear a certain noise at 8 feet", "The ability to hear an average conversation voice at a distance of 6 feet"], "a": 2, "l": "L1", "e": "AWN 47: the standard is hearing an average conversational voice in a quiet room at 2 m (6 ft) with the back turned."}, {"q": "In AWN 47, what is the standard hearing test?", "o": ["The ability to hear a conversation in a quiet room at 2 metres", "The ability to hear a conversation in a quiet room at 10 metres", "The ability to hear a conversation in a noisy room at 2 metres"], "a": 0, "l": "L1", "e": "AWN 47: the standard is hearing a conversation in a quiet room at 2 m (6 ft)."}, {"q": "In what frequency range does the human ear hear?", "o": ["20 Hz - 20 kHz", "20 kHz", "16 kHz"], "a": 0, "l": "L2", "e": "The young healthy ear hears from about 20 Hz to 20 kHz."}, {"q": "Noise signals are carried to the brain by the", "o": ["Eustachian nerve", "Sensory nerve", "Auditory nerve"], "a": 2, "l": "L2", "e": "Sound signals go from the cochlea to the brain through the auditory nerve."}, {"q": "Poking sharp objects into the ear should be avoided as it is likely to result in", "o": ["Conductive hearing loss", "Tinnitus ringing", "Tympanic membrane perforation"], "a": 2, "l": "L2", "e": "Poking sharp objects into the ear can perforate the eardrum (tympanic membrane)."}, {"q": "Sensing and perception errors are most likely to result from", "o": ["Poor lighting or noise", "Lack of adequate training", "Distraction of other engineers"], "a": 0, "l": "L2", "e": "Sensing and perception errors are most often caused by poor lighting or noise."}, {"q": "The auditory cortex is a part of the", "o": ["Inner ear", "Brain", "Middle ear"], "a": 1, "l": "L2", "e": "The auditory cortex is the part of the brain that interprets sound."}, {"q": "The aural reflex occurs in the", "o": ["Middle ear", "Inner ear", "Tympanic membrane"], "a": 0, "l": "L2", "e": "The aural reflex is a muscle reflex in the middle ear that protects against loud noise."}, {"q": "The cochlea is a coiled tube inside the", "o": ["Inner ear", "Middle ear", "Inner ear, and it changes sound vibrations to nerve impulses"], "a": 2, "l": "L2", "e": "The cochlea is a coiled tube in the inner ear that turns sound vibrations into nerve impulses."}, {"q": "The ear is used to detect", "o": ["Acceleration", "Speed", "Neither acceleration or speed"], "a": 0, "l": "L1", "e": "The inner ear's vestibular system detects acceleration, not constant speed."}, {"q": "The Otoliths detect", "o": ["Both angular and linear acceleration", "Angular acceleration", "Linear acceleration"], "a": 2, "l": "L2", "e": "The otoliths detect linear acceleration; the semicircular canals detect angular acceleration."}, {"q": "What range of sound is usually impaired first with the onset of presbycusis", "o": ["High pitch sound", "Mid range sound", "Low pitch sound"], "a": 0, "l": "L1", "e": "Presbycusis affects high-pitched sounds first."}]}, {"id": "9.2-4", "name": "Attention, perception and information processing", "car": "CAR 66-9.2", "qs": [{"q": "Claustrophobia can be defined as abnormal fear of being in an ;", "o": ["Enclosed space", "Open space", "Both are correct"], "a": 0, "l": "L2", "e": "Claustrophobia is an abnormal fear of being in an enclosed space."}, {"q": "Concentration of mental effort on sensory or mental events is", "o": ["Perception", "Attention", "Decision making", "Action"], "a": 1, "l": "L2", "e": "Attention is the concentration of mental effort on sensory or mental events."}, {"q": "Doing more than one task at a time needs", "o": ["Focused attention", "Sustained attention", "Divided attention and time sharing"], "a": 2, "l": "L2", "e": "Doing two tasks at once needs divided attention (time sharing)."}, {"q": "Dynamic display is", "o": ["Altimeter", "Sign chart", "Placards"], "a": 0, "l": "L2", "e": "A dynamic display shows changing information, like an altimeter; signs, placards and charts are static."}, {"q": "Extreme discomfort experienced by a maintenance engineer due to working in a confined space is known as", "o": ["Claustrophobia", "Agoraphobia", "Acrophobia"], "a": 0, "l": "L1", "e": "Claustrophobia is fear or extreme discomfort in confined spaces."}, {"q": "______ factors determine what individuals bring with them to work situations as a result of their acquired knowledge and experience and their mental capabilities", "o": ["Physiological", "Psychological", "Behavioural"], "a": 1, "l": "L2", "e": "Psychological factors are what people bring to work from their knowledge, experience and mental capabilities."}, {"q": "Fascination occurs", "o": ["Under conditions of high workload", "When workload is low and tedium prevails", "Both (a) and (b) are correct"], "a": 2, "l": "L2", "e": "Fascination (fixation) can occur under high workload and also when workload is low and tedium prevails."}, {"q": "Our model of the world is based upon,", "o": ["Sensual perception only", "Past experience only", "Sensual perception and past experience"], "a": 2, "l": "L2", "e": "Our mental model of the world combines what we sense with past experience."}, {"q": "Perception is influenced by", "o": ["Previous experience", "Current expectations", "Existing knowledge", "All of the above"], "a": 3, "l": "L2", "e": "Perception is shaped by previous experience, current expectations and existing knowledge."}, {"q": "Mentally, humans can make errors, have limited perceptual powers and show poor judgement due to lack of", "o": ["Skill", "Knowledge", "Wisdom", "Both (a) and (b) are correct"], "a": 3, "l": "L2", "e": "Humans can make errors, have limited perception and show poor judgement through lack of skill or knowledge."}, {"q": "The \"cocktail party effect\" is descriptive of", "o": ["Selective attention", "Divided attention", "Focused attention"], "a": 0, "l": "L1", "e": "The cocktail party effect is selective attention: picking out one voice among many."}, {"q": "The nose", "o": ["Warms the air into the lungs", "Filters, warms and moistens the air into the lungs", "Filters the air into the lungs"], "a": 1, "l": "L2", "e": "The nose filters, warms and moistens air going to the lungs."}, {"q": "The skill of focusing one's attention on a single source and avoiding distraction is known as", "o": ["Sustained attention", "Focused attention", "Divided attention"], "a": 1, "l": "L2", "e": "Focused attention is concentrating on one source and ignoring distractions."}, {"q": "The transfer of information in which previous learning interferes with new learning is", "o": ["Positive transfer", "Negative transfer", "Skill development", "Learning"], "a": 1, "l": "L2", "e": "Negative transfer is when previous learning interferes with new learning."}, {"q": "When people are required to do more than one thing at the same time, this is", "o": ["Selective attention", "Divided attention", "Focused attention"], "a": 1, "l": "L2", "e": "Doing more than one thing at once uses divided attention."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m9-02";
+const QUIZ_TITLE = "DGCA Questions 9.2: Human Performance and Limitations";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m9_02_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m9_02_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- fl-dark-theme:start -->
+<style id="fl-dark-theme">
+  html.fl-dark { color-scheme: dark; filter: invert(0.9) hue-rotate(180deg); background:#fff; }
+  html.fl-dark img, html.fl-dark picture, html.fl-dark video, html.fl-dark iframe, html.fl-dark canvas, html.fl-dark svg image { filter: invert(1) hue-rotate(180deg); }
+</style>
+<script id="fl-dark-theme-js">
+(function(){
+function parts(c){return (c||'').match(/[\d.]+/g)||[];}
+function alpha(c){var p=parts(c);return p.length>3?parseFloat(p[3]):1;}
+function lum(c){var p=parts(c);if(p.length<3||alpha(c)===0)return 1;return (0.299*p[0]+0.587*p[1]+0.114*p[2])/255;}
+function apply(){
+  var bg=getComputedStyle(document.body).backgroundColor;
+  if(alpha(bg)===0)bg=getComputedStyle(document.documentElement).backgroundColor;
+  if(lum(bg)>0.5)document.documentElement.classList.add('fl-dark');
+}
+document.addEventListener('DOMContentLoaded',apply);
+})();
+</script>
+<!-- fl-dark-theme:end -->
+</head><body>
+<title>Capacitor Code Bench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: capacitor tray, then a bench with the part on the left and the three steps on the right, then the code chart and table. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f3f5f9; --ink:#15213a; --muted:#5a6683; --line:#d0d7e4;
+  --navy:#1f3864; --on-navy:#ffffff; --amber:#f2a516;
+  --ok:#1b7a49; --ok-bg:#e3f3ea; --bad:#b3261e; --bad-bg:#fbe7e5;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1424; --surface:#141d31; --surface-2:#1a2540; --ink:#e5eaf5; --muted:#95a1bc; --line:#2a3654;
+  --navy:#2b4a82; --on-navy:#f0f4fb; --ok:#55c98f; --ok-bg:#12301f; --bad:#ff7a70; --bad-bg:#3a1714; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:grid;gap:16px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:36px;line-height:1.1} h2{font-size:22px} h3{font-size:19px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.lede{color:var(--muted);margin:4px 0 0;max-width:62ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px;min-width:0}
+.label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.part{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:8px 6px;cursor:pointer;display:grid;justify-items:center;gap:2px;position:relative}
+.part svg{width:64px;height:64px}
+.part b{font-family:var(--display);font-size:17px}
+.part span{font-size:12px;color:var(--muted)}
+.part[aria-pressed="true"]{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.part .done{position:absolute;top:6px;right:8px;font-size:13px;font-weight:700;color:var(--ok)}
+
+.bench{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.bench{grid-template-columns:minmax(0,1fr)}}
+.big{background:var(--surface-2);border-radius:10px;padding:10px;display:grid;gap:6px;justify-items:center}
+.big svg{width:100%;max-width:280px;height:auto}
+.big .type{font-family:var(--display);font-size:22px}
+.big .tip{font-size:13.5px;color:var(--muted);text-align:center}
+
+.steps{display:grid;gap:12px;min-width:0}
+.step{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:10px}
+.step.locked{opacity:.45;pointer-events:none}
+.step-h{display:flex;gap:10px;align-items:center}
+.num{width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--on-navy);display:grid;place-items:center;font-family:var(--display);font-size:17px;font-weight:700;flex:none}
+.step.done .num{background:var(--ok)}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1px solid var(--line);background:var(--surface-2);padding:8px 16px;border-radius:8px;cursor:pointer;font-family:var(--mono);font-weight:600}
+.opt.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.decode{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:15px}
+.dg{display:grid;justify-items:center;gap:2px}
+.dg b{font-size:26px;padding:2px 12px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);animation:pop .35s both}
+.dg small{font-family:var(--body);font-size:11.5px;color:var(--muted)}
+.decode .eq{animation:pop .35s both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.dg b,.decode .eq{animation:none}}
+.btn{border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);padding:8px 16px;border-radius:7px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{margin:0;font-size:15px;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.charge{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px}
+.cbar{height:14px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.cbar i{display:block;height:100%;background:linear-gradient(90deg,#f2a516,#e0442f);transition:width 1.2s ease}
+
+.meter{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+@media (max-width:480px){.meter{grid-template-columns:1fr}}
+.lcr{background:#2a2f38;border-radius:10px;padding:10px;width:220px;max-width:100%;display:grid;gap:6px}
+.lcr .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:#aab3c4}
+.lcd{background:#b5c39f;border:2px solid #7f8b6e;border-radius:6px;padding:6px 10px;display:grid;gap:0;color:#1b2316}
+.lcd .v{font-family:var(--mono);font-size:30px;font-weight:500;text-align:right;line-height:1.2;font-variant-numeric:tabular-nums}
+.lcd .s{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px}
+.jacks{display:flex;justify-content:space-around}
+.jacks i{width:16px;height:16px;border-radius:50%;display:block}
+
+.chart{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;font-size:14px}
+.chart div{background:var(--surface-2);border-radius:8px;padding:12px}
+.chart b{display:block;font-family:var(--display);font-size:18px;margin-bottom:4px}
+.chart code{font-family:var(--mono);font-size:13.5px}
+
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+th{background:var(--surface-2);font-size:13.5px;font-weight:600;padding:8px 10px;border:1px solid var(--line);text-align:left}
+td{border:1px solid var(--line);padding:8px 10px;font-variant-numeric:tabular-nums}
+td:first-child{font-weight:600}
+td.m{font-family:var(--mono)}
+.st{font-weight:700}.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}
+.empty{color:var(--muted);font-style:italic}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Capacitor Code Bench</h1>
+    <p class="lede">Read the marking on a capacitor, work out its value, then check it on the LCR meter.</p>
+  </header>
+
+  <div class="panel">
+    <div class="label">Pick a capacitor</div>
+    <div class="tray" id="tray"></div>
+  </div>
+
+  <div class="panel bench">
+    <div class="big">
+      <svg id="bigsvg" viewBox="0 0 300 300" aria-label="Selected capacitor"></svg>
+      <div class="type" id="b-type"></div>
+      <div class="tip" id="b-tip"></div>
+    </div>
+    <div class="steps">
+      <div class="step" id="s1">
+        <div class="step-h"><span class="num">1</span><h3>What value does the marking show?</h3></div>
+        <div class="opts" id="opts"></div>
+        <div class="decode" id="decode" hidden></div>
+        <p class="msg" id="m1"></p>
+      </div>
+      <div class="step locked" id="s2">
+        <div class="step-h"><span class="num">2</span><h3>Discharge it before testing</h3></div>
+        <div class="charge"><span>Stored charge</span><div class="cbar"><i id="cbar" style="width:70%"></i></div><span id="cpct">70 %</span></div>
+        <div class="row"><button class="btn" id="dis">Discharge</button><span class="msg" id="m2"></span></div>
+      </div>
+      <div class="step locked" id="s3">
+        <div class="step-h"><span class="num">3</span><h3>Test on the LCR meter at 1 kHz</h3></div>
+        <div class="row" id="pol" hidden><span>Electrolytic: which leg goes to the red (+) clip?</span>
+          <button class="opt" data-p="long">Long leg (+)</button><button class="opt" data-p="short">Short leg (−)</button></div>
+        <div class="meter">
+          <div class="lcr"><div class="top"><span>LCR-Q METER</span><span>1 kHz</span></div>
+            <div class="lcd"><div class="s"><span>Cs</span><span id="lcd-q"></span></div><div class="v" id="lcd">----</div></div>
+            <div class="jacks"><i style="background:#c0261b"></i><i style="background:#111"></i></div></div>
+          <div style="display:grid;gap:8px"><button class="btn" id="meas">Connect and measure</button><p class="msg" id="m3"></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Code chart</h2>
+    <div class="chart">
+      <div><b>3-digit code</b>First two digits = number. Third digit = how many zeros. Answer is in <b style="display:inline;font-size:inherit;font-family:inherit">pF</b>.<br><code>104 = 10 + 0000 = 100 000 pF</code></div>
+      <div><b>Changing units</b><code>1000 pF = 1 nF</code><br><code>1000 nF = 1 µF</code><br><code>100 000 pF = 100 nF = 0.1 µF</code></div>
+      <div><b>Tolerance letter</b><code>J = ±5 %</code><br><code>K = ±10 %</code><br><code>M = ±20 %</code><br>Electrolytics show µF and voltage directly.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Marked vs measured</h2>
+    <div class="tbl"><table><thead><tr><th>Capacitor</th><th>Type</th><th>Marking</th><th>Marked value</th><th>LCR meter</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* pf = value in pF; meas = LCR reading in pF; tol in % */
+const CAPS=[
+ {id:'C1',type:'Ceramic disc',kind:'disc',mark:'104',pf:1e5,tol:10,meas:98600},
+ {id:'C2',type:'Ceramic disc',kind:'disc',mark:'103',pf:1e4,tol:10,meas:10400},
+ {id:'C3',type:'Ceramic disc',kind:'disc',mark:'221',pf:220,tol:10,meas:214},
+ {id:'C4',type:'Polyester',kind:'box',mark:'473J',pf:47000,tol:5,meas:46200},
+ {id:'C5',type:'Electrolytic',kind:'elec',mark:'100µF 25V',pf:1e8,tol:20,meas:9.4e7,v:25},
+ {id:'C6',type:'Ceramic disc',kind:'disc',mark:'472',pf:4700,tol:10,meas:4810},
+ {id:'C7',type:'Polyester',kind:'box',mark:'224K',pf:220000,tol:10,meas:213000},
+ {id:'C8',type:'Electrolytic',kind:'elec',mark:'10µF 16V',pf:1e7,tol:20,meas:6.1e6,v:16}];
+const S={};CAPS.forEach(c=>S[c.id]={dec:false,dis:false,meas:false});
+let cur=CAPS[0];
+
+function fmt(pf){
+  if(pf>=1e6){const u=pf/1e6;return +u.toPrecision(3)+' µF'}
+  if(pf>=1000){const n=pf/1000;return +n.toPrecision(3)+' nF'}
+  return +pf.toPrecision(3)+' pF'}
+function fmtAll(pf){const out=[];out.push(pf.toLocaleString('en-IN')+' pF');if(pf>=1000)out.push(+(pf/1000).toPrecision(4)+' nF');if(pf>=1e5)out.push(+(pf/1e6).toPrecision(4)+' µF');return out}
+
+/* drawings */
+function draw(c,size){
+  const t=c.mark;
+  if(c.kind==='disc')return `<line x1="130" y1="200" x2="125" y2="290" stroke="#9aa0a6" stroke-width="5"/><line x1="170" y1="200" x2="175" y2="290" stroke="#9aa0a6" stroke-width="5"/>
+    <ellipse cx="150" cy="130" rx="92" ry="88" fill="#d8762b"/><ellipse cx="140" cy="118" rx="70" ry="60" fill="#e48a3f" opacity=".6"/>
+    <text x="150" y="146" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="${size?40:46}" fill="#2a1a0c">${t}</text>`;
+  if(c.kind==='box')return `<line x1="120" y1="220" x2="120" y2="290" stroke="#9aa0a6" stroke-width="5"/><line x1="180" y1="220" x2="180" y2="290" stroke="#9aa0a6" stroke-width="5"/>
+    <rect x="50" y="50" width="200" height="175" rx="18" fill="#2f7d55"/><rect x="62" y="60" width="176" height="40" rx="10" fill="#3a9466" opacity=".6"/>
+    <text x="150" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="46" fill="#eaf6ee">${t}</text>
+    <text x="150" y="190" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="20" fill="#cfe9da">100V</text>`;
+  const [v1,v2]=t.split(' ');
+  return `<line x1="125" y1="250" x2="125" y2="296" stroke="#9aa0a6" stroke-width="5"/><line x1="175" y1="250" x2="175" y2="280" stroke="#9aa0a6" stroke-width="5"/>
+    <text x="108" y="292" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="var(--muted)">− short</text><text x="190" y="276" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="var(--muted)">long +</text>
+    <rect x="80" y="20" width="140" height="232" rx="16" fill="#2a4fa0"/><rect x="80" y="20" width="140" height="18" rx="9" fill="#9aa6bd"/>
+    <rect x="80" y="40" width="34" height="212" fill="#c9d1e0"/>
+    ${[70,110,150,190,230].map(y=>`<text x="97" y="${y}" text-anchor="middle" font-size="22" font-weight="700" fill="#2a4fa0">−</text>`).join('')}
+    <text x="167" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="26" fill="#fff">${v1}</text>
+    <text x="167" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" fill="#dfe6f5">${v2}</text>`;
+}
+$('#tray').innerHTML=CAPS.map(c=>`<button class="part" data-id="${c.id}"><span class="done" id="ok-${c.id}"></span><svg viewBox="0 0 300 300">${draw(c,1)}</svg><b>${c.id}</b><span>${c.type}</span></button>`).join('');
+$('#tray').addEventListener('click',e=>{const b=e.target.closest('.part');if(b){cur=CAPS.find(c=>c.id===b.dataset.id);show()}});
+
+/* step 1: decode */
+function options(c){
+  if(c.kind==='elec')return[fmt(c.pf),fmt(c.pf/10),c.v+' µF'];
+  return[fmt(c.pf),fmt(c.pf*10),fmt(c.pf/10)];
+}
+function decodeHTML(c){
+  if(c.kind==='elec'){const [a,b]=c.mark.split(' ');
+    return `<div class="dg"><b>${a}</b><small>value, printed</small></div><div class="dg"><b>${b}</b><small>max voltage</small></div>
+    <span class="eq">The stripe with − marks the negative leg.</span>`}
+  const d=c.mark.slice(0,2),z=+c.mark[2],L=c.mark[3];
+  let h=`<div class="dg"><b>${d}</b><small>number</small></div><div class="dg" style="animation-delay:.15s"><b>${z}</b><small>add ${z} zero${z===1?'':'s'}</small></div>`;
+  if(L)h+=`<div class="dg"><b>${L}</b><small>±${c.tol} %</small></div>`;
+  h+=`<span class="eq" style="animation-delay:.3s">= ${d}${'0'.repeat(z)} pF = <b>${fmtAll(c.pf).slice(1).concat(c.pf<1000?[c.pf+' pF']:[]).join(' = ')||fmt(c.pf)}</b></span>`;
+  return h;
+}
+$('#opts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||S[cur.id].dec)return;
+  if(b.dataset.v===fmt(cur.pf)){b.classList.add('right');S[cur.id].dec=true;msg('#m1','Correct!','ok');show()}
+  else{b.classList.add('wrong');msg('#m1',cur.kind==='elec'?'Look again: electrolytics print the value directly in µF. The V number is the voltage rating.':'Not quite. Count the zeros: the third digit tells you how many to add, and the answer is in pF.','bad')}
+});
+
+/* step 2: discharge */
+$('#dis').onclick=()=>{
+  if(S[cur.id].dis)return;
+  $('#cbar').style.width='0%';let p=70;const t=setInterval(()=>{p=Math.max(0,p-6);$('#cpct').textContent=p+' %';if(!p)clearInterval(t)},100);
+  setTimeout(()=>{S[cur.id].dis=true;msg('#m2','Discharged. Safe to touch and test.','ok');show()},1250);
+};
+
+/* step 3: polarity + measure */
+let polOk=false;
+$('#pol').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+  document.querySelectorAll('#pol .opt').forEach(x=>x.classList.remove('right','wrong'));
+  if(b.dataset.p==='long'){b.classList.add('right');polOk=true;msg('#m3','Correct. Long leg (+) to red, short leg (−) to black.','ok')}
+  else{b.classList.add('wrong');polOk=false;msg('#m3','Wrong way round! Reversed electrolytics can heat up and burst. The long leg is +.','bad')}});
+$('#meas').onclick=()=>{
+  if(cur.kind==='elec'&&!polOk){msg('#m3','Choose the correct polarity first.','bad');return}
+  const target=cur.meas,t0=performance.now();
+  const unit=cur.pf>=1e6?['µF',1e6]:cur.pf>=1000?['nF',1000]:['pF',1];
+  $('#lcd-q').textContent='';
+  (function run(t){const k=Math.min(1,(t-t0)/800),v=target*k/unit[1];
+    $('#lcd').textContent=(v<10?v.toFixed(2):v<100?v.toFixed(1):v.toFixed(0))+' '+unit[0];
+    if(k<1)requestAnimationFrame(run);else done()})(t0);
+  function done(){S[cur.id].meas=true;const dev=(cur.meas-cur.pf)/cur.pf*100,ok=Math.abs(dev)<=cur.tol;
+    $('#lcd-q').textContent='Q '+(cur.kind==='elec'?'8':'>100');
+    msg('#m3',ok?`${dev>=0?'+':''}${dev.toFixed(1)} % from marked value, inside ±${cur.tol} %. OK.`:`${dev.toFixed(1)} % from marked value, outside ±${cur.tol} %. This capacitor is faulty: replace it.`,ok?'ok':'bad');
+    S[cur.id].ok=ok;render();}
+};
+
+function msg(sel,t,c){const m=$(sel);m.textContent=t;m.className='msg'+(c?' '+c:'')}
+function show(){
+  const st=S[cur.id];
+  document.querySelectorAll('.part').forEach(p=>p.setAttribute('aria-pressed',p.dataset.id===cur.id));
+  $('#bigsvg').innerHTML=draw(cur);$('#b-type').textContent=`${cur.id} · ${cur.type}`;
+  $('#b-tip').textContent=cur.kind==='disc'?'Small values. Usually no polarity.':cur.kind==='box'?'Film capacitor. The letter after the code is the tolerance.':'Large values. Has polarity: stripe marks the − leg.';
+  // step 1
+  if(!st.dec){$('#opts').innerHTML=options(cur).sort(()=>Math.random()-.5).map(o=>`<button class="opt" data-v="${o}">${o}</button>`).join('');$('#decode').hidden=true;msg('#m1','')}
+  else{$('#opts').innerHTML=`<button class="opt right">${fmt(cur.pf)}</button>`;$('#decode').hidden=false;$('#decode').innerHTML=decodeHTML(cur)}
+  $('#s1').classList.toggle('done',st.dec);
+  // step 2
+  $('#s2').classList.toggle('locked',!st.dec);$('#s2').classList.toggle('done',st.dis);
+  $('#cbar').style.transition='none';$('#cbar').style.width=st.dis?'0%':'70%';$('#cpct').textContent=st.dis?'0 %':'70 %';void $('#cbar').offsetWidth;$('#cbar').style.transition='';
+  if(!st.dis)msg('#m2',st.dec?'A charged capacitor can give a shock and damage the meter.':'');else msg('#m2','Discharged. Safe to touch and test.','ok');
+  // step 3
+  $('#s3').classList.toggle('locked',!st.dis);$('#s3').classList.toggle('done',st.meas);
+  $('#pol').hidden=cur.kind!=='elec';polOk=st.meas&&cur.kind==='elec';
+  document.querySelectorAll('#pol .opt').forEach(x=>x.classList.remove('right','wrong'));
+  if(st.meas){const u=cur.pf>=1e6?1e6:cur.pf>=1000?1000:1;$('#lcd').textContent=fmt(cur.meas).replace(/(\d+(\.\d+)?)/,m=>m);}else{$('#lcd').textContent='----';$('#lcd-q').textContent='';msg('#m3','')}
+  render();
+}
+function render(){
+  const done=CAPS.filter(c=>S[c.id].meas);
+  CAPS.forEach(c=>{$('#ok-'+c.id).textContent=S[c.id].meas?(S[c.id].ok?'✓':'✗'):'';$('#ok-'+c.id).style.color=S[c.id].ok===false?'var(--bad)':''});
+  $('#rows').innerHTML=done.length?done.map(c=>`<tr><td>${c.id}</td><td>${c.type}</td><td class="m">${c.mark.replace(/([JKM])$/,' $1')}</td><td class="m">${fmt(c.pf)}${c.mark.match(/[JKM]$/)?' ±'+c.tol+' %':''}</td><td class="m">${fmt(c.meas)}</td><td class="st ${S[c.id].ok?'ok':'bad'}">${S[c.id].ok?'OK':'Faulty'}</td></tr>`).join('')
+    :'<tr><td colspan="6" class="empty">Finish all three steps for a capacitor and it appears here.</td></tr>';
+}
+show();
+})();
+</script>
+
+</body></html>

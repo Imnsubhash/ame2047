@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGCA Questions 5.10: Fibre Optics | AME2047</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5f6b7a; --line:#dde3ea;
+    --brand:#0b3d6b; --brand2:#1565c0;
+    --ok:#1b7f3b; --okbg:#e7f6ec; --bad:#c62828; --badbg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.25rem;font-weight:600}
+  header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .chap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+  .chap:hover,.chap:focus-visible{border-color:var(--brand2);box-shadow:0 2px 10px rgba(21,101,192,.15);outline:none}
+  .chap .num{font-size:.8rem;color:var(--brand2);font-weight:600}
+  .chap h3{margin:4px 0 8px;font-size:1.05rem}
+  .chap .meta{font-size:.85rem;color:var(--muted)}
+  .chap .best{margin-top:8px;font-size:.85rem;font-weight:600;color:var(--ok)}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.93rem;color:var(--muted)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bar h2{margin:0;font-size:1.1rem}
+  .score{font-weight:600;color:var(--brand)}
+  .progress{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress div{height:100%;background:var(--brand2);width:0;transition:width .25s}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+  .tag{padding:1px 8px;border-radius:10px;background:#e8eef6;color:var(--brand);font-weight:600;font-size:.78rem}
+  .tag.basic{background:#fff4dc;color:#8a5a00}
+  .tag.extra{background:#ece6f7;color:#5b3c99}
+  .qtext{font-size:1.08rem;font-weight:600;margin:0 0 16px}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand2);background:#f5f9ff}
+  .opt:disabled{cursor:default}
+  .opt .let{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eef6;color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .opt.correct{border-color:var(--ok);background:var(--okbg)}
+  .opt.correct .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  .opt.wrong .let{background:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:6px;padding:12px 14px;border-radius:8px;font-size:.93rem}
+  .feedback.ok{display:block;background:var(--okbg);color:var(--ok)}
+  .feedback.bad{display:block;background:var(--badbg);color:var(--bad)}
+  .feedback .ref{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);color:var(--ink);font-size:.92rem;line-height:1.55}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  .btn{font:inherit;font-weight:600;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;background:var(--brand2);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:var(--brand2);border:2px solid var(--brand2)}
+  .result{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+  .result .big{font-size:2.6rem;font-weight:700;color:var(--brand);margin:6px 0}
+  .result .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .review{text-align:left;margin-top:20px}
+  .review .item{border-top:1px solid var(--line);padding:12px 0;font-size:.93rem}
+  .review .item b{display:block;margin-bottom:4px}
+  .review .yours{color:var(--bad)} .review .right{color:var(--ok)}
+  .jump{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .jumprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .jumprow input{flex:1;min-width:160px;accent-color:var(--brand2);height:28px;cursor:grab}
+  .jumprow input:active{cursor:grabbing}
+  .jumpnum{min-width:44px;text-align:center;font-weight:700;color:#fff;background:var(--brand2);border-radius:6px;padding:2px 8px}
+  .palette{display:flex;flex-wrap:wrap;gap:6px}
+  .palette button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .palette button:hover{border-color:var(--brand2)}
+  .palette button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+  .palette button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+  .palette button.cur{outline:2px solid var(--brand2);outline-offset:1px;font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.78rem;color:var(--muted)}
+  .lg{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:#fff;vertical-align:-2px;margin-right:4px}
+  .lg.ok{background:var(--okbg);border-color:var(--ok)} .lg.bad{background:var(--badbg);border-color:var(--bad)} .lg.cur{outline:2px solid var(--brand2)}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef4fb;border:1px solid #cfdff1;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:.9rem;color:var(--brand)}
+  .acct a{color:var(--brand2);font-weight:600}
+  .acct .btn{padding:6px 14px;font-size:.88rem}
+  .chap .tries{font-weight:400;color:var(--muted)}
+  .save-note{margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .save-note a{color:var(--brand2);font-weight:600}
+  .save-note button{font:inherit;font-weight:600;background:none;border:0;color:var(--brand2);cursor:pointer;padding:0;text-decoration:underline}
+  .hidden{display:none}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DGCA Questions 5.10: Fibre Optics</h1>
+  <p>DGCA AME Module 5 · old exam questions, topic-wise, with answers and explanations · <a href="aircraft-dgca-m5-questions.html" style="color:#fff">All sub-modules</a> · <a href="aircraft-maintenance-module.html?m=5" style="color:#fff">Module 5</a></p>
+</header>
+
+<main>
+  <!-- Chapter list -->
+  <section id="home">
+    <div class="intro">Choose a topic to begin. 88 old DGCA questions on Fibre Optics, with repeated questions shown once. Once you choose an option, the correct answer is shown at once with its explanation.</div>
+    <div class="acct hidden" id="acct"></div>
+    <div class="grid" id="chapters"></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <button class="btn ghost" id="backBtn">← Topics</button>
+      <span class="score" id="scoreBox"></span>
+    </div>
+    <div class="bar"><h2 id="chapTitle"></h2></div>
+    <div class="progress"><div id="progBar"></div></div>
+    <div class="jump">
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ok"></i>Correct</span><span><i class="lg bad"></i>Wrong</span><span><i class="lg"></i>Not answered</span></div>
+    </div>
+    <div class="qcard">
+      <div class="qhead"><span id="qCount"></span><span class="tag" id="qTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <div class="result">
+      <h2 id="resTitle"></h2>
+      <div class="big" id="resScore"></div>
+      <div id="resText"></div>
+      <div class="save-note" id="saveNote"></div>
+      <div class="actions">
+        <button class="btn" id="retryBtn">Retry topic</button>
+        <button class="btn ghost" id="homeBtn">Choose another topic</button>
+      </div>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Keyboard: press 1 / 2 / 3 to answer, → or Enter for next question.</footer>
+
+<script>
+const DATA = [{"id": "5.10-1", "name": "Light sources and detectors", "car": "CAR 66-5.10", "qs": [{"q": "What kind of light is used in a fibre optic systems?", "o": ["Infrared", "Visible", "Ultraviolet"], "a": 0, "l": "L1", "e": "Fibre optic systems normally use infrared light (e.g. 850 nm or 1300 nm), where fibre losses are lowest."}, {"q": "Continuity of a fibreoptic cable is checked by", "o": ["a calibrated light source", "a calibrated light source and an opto-power meter", "a light source and an opto-power meter"], "a": 1, "l": "L1", "e": "Continuity and loss are checked by injecting light from a calibrated light source and measuring the output with an optical power meter."}, {"q": "Which of the following is an optoelectronic device?", "o": ["Triac", "Laser Diode", "Thyristor"], "a": 1, "l": "L1", "e": "A laser diode converts electrical energy into light, so it is an optoelectronic device; triacs and thyristors are not."}, {"q": "A fibreoptic light source is normally", "o": ["a strobe light", "a filament lamp", "a laser or LED"], "a": 2, "l": "L1", "e": "The light source in a fibre optic system is an LED or a laser diode."}, {"q": "In a single mode fibreoptic cable", "o": ["several waves travel down the cable", "the diameter of the cable is dependent on the wavelength of the light used", "the distortion of the signal is dependent on the length of cable"], "a": 1, "l": "L2", "e": "A single mode fibre core is very small (about 8 to 10 um), chosen to suit the wavelength of light so only one mode travels."}, {"q": "A semiconductor which emits photons and releases electrons when stimulated by photons is called", "o": ["a photodiode", "a laser diode", "an LED"], "a": 1, "l": "L1", "e": "A laser diode emits photons by stimulated emission: incoming photons stimulate electrons to release more photons."}, {"q": "A fibreoptic lens type coupling with lens and integral LED compared to an end-fire coupling is", "o": ["more efficient", "less efficient", "equally efficient"], "a": 0, "l": "L1", "e": "A lens coupling with an integral LED focuses more light into the fibre, so it is more efficient than end-fire coupling."}, {"q": "The 'light' emitted from a LED used within a fibre-optic system will have a wavelength", "o": ["slightly shorter then that of visible light", "equal to that of visible light", "slightly longer then that of visible light"], "a": 2, "l": "L1", "e": "Fibre optic LEDs emit infrared light (about 850 nm), slightly longer in wavelength than visible light (about 400 to 700 nm)."}, {"q": "In fibreoptics the wavelength of the light is", "o": ["more than visible light", "equal to that of visible light", "less than visible light"], "a": 0, "l": "L1", "e": "Fibre optic systems use infrared light, which has a longer wavelength than visible light."}, {"q": "In an optical fibre, the angle of acceptance is", "o": ["1/2 the signal wavelength", "equal to the cone of acceptance", "1/2 the cone of acceptance"], "a": 2, "l": "L1", "e": "The acceptance angle is measured from the fibre axis, so it is half of the full cone of acceptance."}, {"q": "Among various devices used for fibre optics systems,", "o": ["Data receivers are LEDs or Laser Diodes", "Data transmitters as well as receivers are photodiodes / or phototransistors", "Data transmitter are LEDs, receivers are photodiodes / phototransistors"], "a": 2, "l": "L1", "e": "Transmitters are LEDs or laser diodes; receivers are photodiodes or phototransistors."}, {"q": "To transmit signals from many sources on the optical cables ,", "o": ["each transmitter must employ an independent cable", "a single fibre optic cable with appropriate Wavelength Deviation Multiplexer can be used", "a single cable may be used only if all transmitter on same wavelength"], "a": 1, "l": "L1", "e": "Wavelength division multiplexing lets many transmitters, each on its own wavelength, share one fibre."}, {"q": "Transmissions of signals through fibre optic cable:", "o": ["Is always distortion free", "May suffer different types of distortions depending on what type of source and cable material used", "Undergoes severe distortion if a single frequency is used 3"], "a": 1, "l": "L1", "e": "Fibre signals can suffer modal, chromatic and other distortion (dispersion), depending on the source and fibre type."}, {"q": "A suitable optical transmitter for use with an optical fibre is:", "o": ["a photodiode", "a phototransistor", "a low-power laser diode"], "a": 2, "l": "L1", "e": "A low-power laser diode (or LED) is a suitable optical transmitter; photodiodes and phototransistors are receivers."}, {"q": "The typical cladding diameter for a monomode fibre is:", "o": ["5 μm", "50 μm", "125 μm"], "a": 2, "l": "L1", "e": "Standard single mode (monomode) fibre has a core of about 8 to 10 um and a cladding diameter of 125 um."}, {"q": "The typical wavelength of light in a fibre is:", "o": ["1.3 μm", "13 μm", "130 μm"], "a": 0, "l": "L1", "e": "Typical fibre wavelengths are 0.85, 1.3 and 1.55 um, so 1.3 um is typical."}, {"q": "The peak wavelength of light emitted from a red LED is typically:", "o": ["475 nm", "525 nm", "635 nm"], "a": 2, "l": "L1", "e": "Red LEDs emit at about 620 to 660 nm, typically 635 nm."}, {"q": "The essential elements of any fibre optic communication system are:", "o": ["light source, fibre and receiver", "light source and cable only", "fibre and receiver only", "fibre only"], "a": 0, "l": "L1", "e": "Every fibre optic link needs a light source (transmitter), the fibre and a receiver."}, {"q": "The wavelength of visible light is about:", "o": ["4 µm to 7 µm", "0.4 µm to 0.7 µm", "4 mm to 7 mm"], "a": 1, "l": "L1", "e": "Visible light spans roughly 400 to 700 nm, i.e. 0.4 um to 0.7 um."}, {"q": "The typical wavelength of light used in an optical fibre is:", "o": ["575 nm", "635 nm", "1300 nm"], "a": 2, "l": "L1", "e": "Fibres commonly use infrared light at 850, 1300 or 1550 nm, so 1300 nm is typical."}, {"q": "A beam of light is directed towards a boundary between two optical media having different refractive indices. If the beam is incident at the critical angle the ray emerging from the boundary will travel:", "o": ["away from the boundary", "along the boundary", "back towards the light source"], "a": 1, "l": "L1", "e": "At the critical angle the refracted ray travels along the boundary (refraction angle 90 degrees); above it the light is totally reflected."}, {"q": "The unit normally used for the wavelength of light in fibre optics is the:", "o": ["angstrom", "nanometre", "millimetre"], "a": 1, "l": "L1", "e": "Fibre optic wavelengths are normally given in nanometres (e.g. 850 nm, 1300 nm)."}, {"q": "A pulse of infrared light travelling down a multimode optical fibre becomes stretched. This is due to:", "o": ["reflection", "refraction", "dispersion"], "a": 2, "l": "L1", "e": "Pulse stretching in a multimode fibre is caused by dispersion, mainly modal dispersion."}, {"q": "In optical fibres, wavelengths at which almost no attenuation occurs are called:", "o": ["macro bands", "micro bands", "windows"], "a": 2, "l": "L1", "e": "Wavelength regions of very low attenuation (around 850, 1300 and 1550 nm) are called windows."}, {"q": "The terms single-mode and multimode are best described as the:", "o": ["number of modes (light paths) supported by a fibre", "number of voice channels each fibre can support", "number of wavelengths each fibre can support"], "a": 0, "l": "L1", "e": "Single-mode and multimode describe the number of modes (light paths) a fibre supports."}, {"q": "Light waves in fibre-optic cables are:", "o": ["in the infrared spectrum", "in the ultraviolet spectrum", "in the visible spectrum only"], "a": 0, "l": "L1", "e": "Fibre optic systems use light in the infrared spectrum."}, {"q": "If the numerical aperture of a fibre has a value of 1, this indicates that:", "o": ["all of the light from the source is captured by the fibre", "none of the light from the source is captured by the fibre", "50 per cent of the light from the source is captured by the fibre"], "a": 0, "l": "L2", "e": "A numerical aperture of 1 means the acceptance angle is 90 degrees, so all the light from the source is captured."}]}, {"id": "5.10-2", "name": "Connectors, couplings and maintenance", "car": "CAR 66-5.10", "qs": [{"q": "Two connected fibre optic cable ends are parallel but not quite touching. This is called", "o": ["end to end coupling", "lens connector", "end fire coupling"], "a": 0, "l": "L1", "e": "Bringing two aligned, parallel fibre ends close together without touching is end-to-end (butt) coupling."}, {"q": "A disadvantage of a fibre optic cable is", "o": ["couplings susceptible to ingress of fluid", "end terminals are susceptible to environmental contamination", "shallow bend radius allowed"], "a": 1, "l": "L1", "e": "Connector end faces are easily contaminated by dirt and moisture, which causes high light loss; this is a key disadvantage."}, {"q": "HIRF is prevented from entering a fibre optic cable by", "o": ["using an opto-isolator coupling", "grounding the fibre at both ends", "enclosing it in a metal braid"], "a": 0, "l": "L1", "e": "The fibre itself does not pick up HIRF; opto-isolated coupling at the terminals keeps electrical interference out of the optical link."}, {"q": "What is the main disadvantage of a fibre optic data bus?", "o": ["Less strong and durable when compared to twisted pair and coaxial cable", "Expensive to install", "Bend radius and moisture ingress at connections"], "a": 2, "l": "L1", "e": "The main problems are the minimum bend radius and moisture or dirt ingress at connectors."}, {"q": "A typical fibre optic connector is", "o": ["F-type connector", "coupling type, with lens fitted", "push-pull connector"], "a": 1, "l": "L1", "e": "Typical fibre optic connectors are coupling types fitted with lenses to collect and focus the light between fibres."}, {"q": "What is the advantage of a single mode fibreoptic over ordinary wire?", "o": ["Not prone to damage", "Large bandwidth", "Small bend radius"], "a": 1, "l": "L1", "e": "Single mode fibre has a very large bandwidth (data rate) compared with copper wire."}, {"q": "The fibreoptic cable can be identified on aircraft by its jacket colour which is", "o": ["purple", "yellow", "red"], "a": 0, "l": "L1", "e": "On aircraft, fibre optic cables are identified by a purple jacket."}, {"q": "For a fibre optic cable connector that is not regularly disconnected you would use the", "o": ["butt type", "ball lens type", "ceramic lens type"], "a": 0, "l": "L1", "e": "A butt-type connector is used where the connection is not regularly disconnected; lens types suit frequent disconnection."}, {"q": "What maintenance problems are associated with fibreoptics?", "o": ["Corrosion", "Kinking and contamination of connectors", "Earthing faults"], "a": 1, "l": "L1", "e": "Fibre optic maintenance problems are kinking (exceeding the bend radius) and contamination of the connectors."}, {"q": "A fiberoptic cable to LRU connector should be connected", "o": ["very carefully to ensure alignment and reduce light loss", "using torque-loaded pliers", "hand tight only"], "a": 0, "l": "L1", "e": "Fibre connectors must be connected carefully so the fibre ends are aligned, which keeps light loss low."}, {"q": "Most fibreoptic connectors are designed so", "o": ["the receptacle has to be torqued to a designated value to ensure correct alignment", "the connectors can not be over tightened", "the connector can not be replaced on the aircraft"], "a": 1, "l": "L1", "e": "Most fibre optic connectors are designed so they cannot be over-tightened, which protects the fibre end faces."}, {"q": "The name given to the joining of two fibreoptic cables by aligning them carefully and bringing them into close proximity of each other is", "o": ["Fusion", "Lens Coupling", "End to end"], "a": 2, "l": "L1", "e": "Aligning two fibres carefully and bringing them close together is called end-to-end coupling."}, {"q": "When using a TDR (time delay reflectometer) the loss value of the cable is", "o": ["shown by the curve on the screen", "set on the TDR", "allowed for in the calculation"], "a": 0, "l": "L1", "e": "An optical time domain reflectometer displays a trace whose slope and steps show the cable loss and the position of faults."}, {"q": "What is the main cause of attenuation in fibreoptics?", "o": ["Poor termination", "Refractive index", "Bends in the cable"], "a": 0, "l": "L1", "e": "In aircraft installations most attenuation comes from poor terminations and connectors rather than the fibre itself."}, {"q": "A fibre optic cable is connected to a unit that will not be frequently disconnected. The preferred type of connector to be used is a", "o": ["Ball lens type", "Butt type", "Quick disconnect type"], "a": 1, "l": "L1", "e": "A butt-type connector is preferred where the cable is not frequently disconnected."}, {"q": "A significant advantage of fibre optic networks in large passenger aircraft is:", "o": ["lower installation costs", "reduced weight", "ease of maintenance"], "a": 1, "l": "L1", "e": "Fibre optic cable is much lighter than equivalent copper wiring, giving a significant weight saving on large aircraft."}, {"q": "Fibre optic connectors are aligned by:", "o": ["alignment keys on the plug and matching grooves on the receptacle", "guide pins and cavities", "either of the above, depending on the connector"], "a": 2, "l": "L1", "e": "Depending on the connector design, alignment is by keys and grooves or by guide pins and cavities."}, {"q": "Disadvantages of fibre optics include:", "o": ["industry resistance to new technology", "the need for a high degree of precision when fitting cables and connectors", "concerns about mechanical strength and the need for large bend radii", "all of the above"], "a": 3, "l": "L1", "e": "All are listed disadvantages: resistance to new technology, the precision needed to fit connectors, and concerns about strength and bend radius."}, {"q": "Which statement about fibre optics describes a disadvantage?", "o": ["Optical fibres are light and of small physical size", "They have high reliability and long operational life", "They need a high degree of precision when fitting cables and connectors", "They give electrical isolation and freedom from ground loops"], "a": 2, "l": "L1", "e": "Needing a high degree of precision when fitting cables and connectors is a disadvantage; the others are advantages."}, {"q": "The bandwidth of an optical fibre is limited by:", "o": ["attenuation and cross-talk in the cable", "modal dispersion occurring in the cable", "the number and severity of bends in the cable"], "a": 1, "l": "L1", "e": "Modal dispersion spreads pulses in time, which limits how fast pulses can be sent, so it limits bandwidth."}]}, {"id": "5.10-3", "name": "Fibre types, losses and dispersion", "car": "CAR 66-5.10", "qs": [{"q": "Some of the advantages of fibre optic cable over copper cables are", "o": ["non conductive, easy to manufacture and assemble, more robust, cheap", "smaller in size and weight, non conductive, higher security and higher bandwidth", "non conductive, smaller in size and weight, easy to manufacture and assemble and higher security"], "a": 1, "l": "L1", "e": "Fibre optic cable is smaller and lighter, non-conductive, more secure (hard to tap) and has a much higher bandwidth than copper."}, {"q": "A fibre optic cable consists of", "o": ["a silica glass core with a cladding having a lower refractive index", "a silica glass core with a cladding having a higher refractive index", "a plastic core with a cladding having a higher refractive index"], "a": 0, "l": "L1", "e": "A fibre has a silica glass core surrounded by cladding of lower refractive index, which gives total internal reflection."}, {"q": "Light travels along a fibre optic by", "o": ["refraction", "reflection", "dispersion"], "a": 1, "l": "L1", "e": "Light is guided along the fibre by total internal reflection at the core/cladding boundary."}, {"q": "What does a fibreoptic star connection do?", "o": ["Provides a continuous loop of fibre interconnecting all nodes", "Provides direct point-to-point services to units on dedicated lines emanating from the central hub", "Shares a common bandwidth of a common cable"], "a": 1, "l": "L1", "e": "A star coupler links each unit to the central star point on its own fibre, giving point-to-point connections."}, {"q": "For high bandwidth high-speed fibreoptic transmission what sort of cable would you use?", "o": ["Step index", "Single mode", "Graded index"], "a": 1, "l": "L1", "e": "Single mode fibre has no modal dispersion, so it gives the highest bandwidth and speed."}, {"q": "Speed of light in a fibreoptic fibre", "o": ["increases if it passes through material of higher refractive index", "is always the same no matter what material it is", "is never greater then the speed of light in free space"], "a": 2, "l": "L1", "e": "Light in a fibre travels at c/n, so it is always slower than (never greater than) the speed of light in free space."}, {"q": "The angle of incidence of a beam of light in a fibreoptic cable will be", "o": ["twice that of the cone of acceptance", "approximately half that of the cone of acceptance", "parallel with the end of the cable"], "a": 1, "l": "L1", "e": "The maximum angle of incidence (the acceptance angle) is half of the cone of acceptance, measured from the fibre axis."}, {"q": "Fiber optic cable over copper cable has the following advantages", "o": ["non-conductive, easier to manufacture and assemble, greater bandwidth", "non-conductive, greater bandwidth, greater signal security", "greater bandwidth, greater signal security, more robust"], "a": 1, "l": "L1", "e": "Fibre is non-conductive, has much greater bandwidth and gives greater signal security than copper cable."}, {"q": "An optical fibre is constructed from", "o": ["a plastic core with a high refractive index cladding", "a silica glass core with a high refractive index cladding", "a silica glass core with a low refractive index cladding"], "a": 2, "l": "L1", "e": "An optical fibre has a silica glass core with cladding of lower refractive index."}, {"q": "In an optical fibre, the refractive index of the core is:", "o": ["the same as the cladding", "larger than the cladding", "smaller than the cladding"], "a": 1, "l": "L1", "e": "The core refractive index is larger than the cladding index, which is needed for total internal reflection."}, {"q": "In order to support a high data rate, a fibre optic cable should have:", "o": ["zero bandwidth", "limited bandwidth", "wide bandwidth"], "a": 2, "l": "L1", "e": "A high data rate needs a wide bandwidth."}, {"q": "An advantage of single-mode fibre is:", "o": ["low cost", "high speed", "low speed"], "a": 1, "l": "L1", "e": "Single-mode fibre has no modal dispersion, so it supports very high data speeds."}, {"q": "A characteristic of multimode fibre is:", "o": ["variation (spreading) of the transmitted pulse due to modal dispersion", "it does not allow light waves to pass", "only 5% of the light wave passes"], "a": 0, "l": "L1", "e": "In multimode fibre the different light paths have different lengths, so pulses spread out (modal dispersion)."}, {"q": "The main advantage of monomode fibres is:", "o": ["lower cost", "smaller data cables", "faster data rates"], "a": 2, "l": "L1", "e": "Monomode fibre has no modal dispersion, so it supports faster data rates."}, {"q": "The loss within an optical fibre arises from:", "o": ["absorption, scattering and radiation", "absorption and radiation only", "scattering only"], "a": 0, "l": "L1", "e": "Fibre losses come from absorption, scattering and radiation (bending) losses."}, {"q": "If a launcher has an acceptance angle of 45° the corresponding numerical aperture will be:", "o": ["0.5", "0.707", "1"], "a": 1, "l": "L2", "e": "Numerical aperture = sin(acceptance angle) = sin 45 degrees = 0.707."}, {"q": "Light propagates in a fibre optic by means of:", "o": ["modal dispersion", "continuous refraction", "total internal reflection"], "a": 2, "l": "L1", "e": "Light propagates along the fibre by total internal reflection."}, {"q": "The attenuation of an optical fibre is typically:", "o": ["less than 2 dB per km", "between 2 dB and 20 dB per km", "more than 20 dB per km"], "a": 0, "l": "L1", "e": "Modern fibre attenuation is typically well under 2 dB per km."}, {"q": "Attenuation in an optical fibre is due to:", "o": ["absorption, dispersion and radiation", "absorption, scattering and radiation", "absorption, cross-talk and noise"], "a": 1, "l": "L1", "e": "Fibre attenuation is due to absorption, scattering and radiation (bending) losses."}]}, {"id": "5.10-4", "name": "Principles and advantages", "car": "CAR 66-5.10", "qs": [{"q": "Fibre optic cables", "o": ["are immune to EMI", "attenuate EMI", "are susceptible to EMI"], "a": 0, "l": "L1", "e": "Light in glass fibre is not affected by electromagnetic fields, so fibre optic cables are immune to EMI."}, {"q": "A fibreoptic data bus used on an aircraft", "o": ["can send only one message at a time", "can transmit on several channels at the same time", "connects non-essential systems only"], "a": 1, "l": "L1", "e": "By using different wavelengths (WDM), one fibre optic bus can carry several channels at the same time."}, {"q": "A fibreoptic data bus", "o": ["can transmit several messages simultaneously", "is only used for non essential messages", "can only transmit 1 message at a time"], "a": 0, "l": "L1", "e": "Using wavelength division multiplexing, one fibre optic data bus can transmit several messages at the same time."}, {"q": "Fibreoptic cables use", "o": ["refractive outer shell", "reflective inner shell", "reflective outer shell"], "a": 0, "l": "L1", "e": "The cladding is glass of lower refractive index than the core, so it is a refractive outer shell that causes total internal reflection."}, {"q": "Light transmission in a fibreoptic cable is due to", "o": ["repeated internal reflection", "defraction of the light", "refraction of the light"], "a": 0, "l": "L1", "e": "Light travels along the fibre by repeated total internal reflection."}, {"q": "In a fibreoptic cable", "o": ["multiple data signals can be sent down it at one time", "data can only be sent in one direction", "only one data signal can be sent down it at any one time"], "a": 0, "l": "L1", "e": "Using wavelength division multiplexing, several data signals can be sent down one fibre at the same time."}, {"q": "Fibreoptics relies on", "o": ["fibre absorbing light", "light escaping cladding", "light reflecting off cladding"], "a": 2, "l": "L1", "e": "Fibre optics relies on light reflecting off the core/cladding boundary (total internal reflection)."}, {"q": "Sensors in a fibreoptic flight control system", "o": ["require processing to give output", "does not require power", "require power for processors"], "a": 1, "l": "L1", "e": "Passive optical sensors in a fly-by-light system need no electrical power at the sensor; the light signal itself carries the information."}, {"q": "Fibreoptic systems can transmit data in", "o": ["in two directions", "both directions at the same time", "one direction only"], "a": 1, "l": "L1", "e": "With wavelength multiplexing, a fibre can carry data in both directions at the same time."}, {"q": "Fibre optic cables consists of a silica glass core and", "o": ["refractive outer cladding", "reflective outer cladding", "reflective inner cladding"], "a": 0, "l": "L1", "e": "The cladding is glass of lower refractive index than the core, so it is a refractive outer cladding."}, {"q": "What are the advantages of Fibre optics Data Transmission over conventional system?", "o": ["No cross talk, no electromagnetic interference (EMI)", "Saving to cost and weight, wide band width", "All above"], "a": 2, "l": "L1", "e": "Fibre optics give no crosstalk and no EMI, and also save weight and give wide bandwidth."}, {"q": "The fibre optic network that has \"Master\" and \"Slave\" is", "o": ["Ring system", "Bus system", "Star system"], "a": 1, "l": "L2", "e": "A bus network is controlled by a master (bus controller) that commands the slave terminals."}, {"q": "System information has to be transmitted to the peripherals, in the form of ……………. Or ……… ………….. signal and are known as …………. :", "o": ["Mechanical - Electrical - CPU", "Electrical - Mechanical - ALU", "Electrical - Fiber optic - Data Buses"], "a": 2, "l": "L1", "e": "System information is sent to peripherals as electrical or fibre optic signals over data buses."}, {"q": "In a multi-core fiber optic cable:", "o": ["the core are color coded", "the cladding i color coded", "the buffer are color coded"], "a": 2, "l": "L1", "e": "In multi-core fibre cables the buffer coatings are colour coded to identify each fibre."}, {"q": "What aircraft standard applies to fibre optic networks?", "o": ["ARINC 429", "ARINC 573", "ARINC 636"], "a": 2, "l": "L1", "e": "ARINC 636 adapts the FDDI fibre optic local area network standard for aircraft use."}, {"q": "An advantage of fibre optics is that the cable is:", "o": ["light in weight and small in size", "light in weight and bigger in size", "heavy in weight and small in size"], "a": 0, "l": "L1", "e": "Fibre optic cable is light in weight and small in size."}, {"q": "An optical fibre consists of:", "o": ["a cylindrical silica glass core surrounded by further glass cladding", "a cylindrical plastic core surrounded by a metal sheath", "a hollow glass tube filled with gas"], "a": 0, "l": "L1", "e": "An optical fibre is a cylindrical silica glass core surrounded by glass cladding of lower refractive index."}, {"q": "An advantage of optical fibre is:", "o": ["lower cost and heavier weight", "a single fibre can handle as many voice channels as a 100-pair cable", "both higher weight and corrosion"], "a": 1, "l": "L1", "e": "One fibre has enough bandwidth to carry as many voice channels as a large multi-pair copper cable."}, {"q": "Fibre-optic cables use:", "o": ["a reflective cladding", "a refractive cladding", "an opaque cladding"], "a": 1, "l": "L1", "e": "The cladding is refractive glass of lower refractive index than the core."}, {"q": "A beam of light passing from air into water undergoes:", "o": ["reflection", "refraction", "neither"], "a": 1, "l": "L1", "e": "Light changes direction when it enters water: refraction."}, {"q": "Fibre optics are governed by the fundamental laws of:", "o": ["refraction only", "reflection only", "both reflection and refraction"], "a": 2, "l": "L1", "e": "Fibre optics depends on refraction (light entering the fibre) and total internal reflection (guiding it)."}, {"q": "When light passes from air into glass, the effect is:", "o": ["reflection", "refraction", "absorption", "scattering"], "a": 1, "l": "L1", "e": "Light bends entering glass: refraction."}]}];
+const L = "ABCD";
+let ch = null, idx = 0, answers = [], startedAt = 0;
+
+/* ---- Saving progress for signed-in users (see /my-activity) ---- */
+const QUIZ = "dgca-m5-10";
+const QUIZ_TITLE = "DGCA Questions 5.10: Fibre Optics";
+let me = null, serverBest = {};
+function chapKey(i){ return String(DATA[i].id || i); }
+function loadServerBest(){
+  return fetch("/api/activity/quiz?quiz=" + QUIZ, { credentials: "same-origin" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ me = d.user || null; serverBest = d.chapters || {}; } })
+    .catch(() => {});
+}
+function renderAcct(){
+  const box = document.getElementById("acct");
+  if (!box) return;
+  box.classList.remove("hidden");
+  if (me){
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+  } else if (window.p2047 && window.p2047.ready){
+    box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
+    const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
+    b.onclick = () => window.p2047.login(); box.appendChild(b);
+  } else box.classList.add("hidden");
+}
+function saveAttempt(i, s, total, ans){
+  const note = document.getElementById("saveNote");
+  note.textContent = "";
+  if (!ans) return;
+  const body = { quiz: QUIZ, quizTitle: QUIZ_TITLE, path: location.pathname, chapter: chapKey(i), chapterName: DATA[i].name,
+                 score: s, total: total, answered: ans, durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) };
+  fetch("/api/activity/quiz", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => {
+      if (r.ok){
+        const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
+        serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
+        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+      } else if (r.status === 401){
+        note.textContent = "Sign in to save this score to your activity history. ";
+        if (window.p2047 && window.p2047.ready){
+          const b = document.createElement("button"); b.textContent = "Sign in and save";
+          b.onclick = () => window.p2047.login(() => { loadServerBest().then(() => saveAttempt(i, s, total, ans)); });
+          note.appendChild(b);
+        }
+      }
+    }).catch(() => {});
+}
+// p2047.js (the site's sign-in script) tells us who is signed in once the page has loaded.
+// Saved scores are fetched only for signed-in people.
+window.addEventListener("p2047:user", e => {
+  const after = () => { renderAcct(); if (!$("home").classList.contains("hidden")) renderHome(); };
+  if (e.detail) loadServerBest().then(after);
+  else { me = null; serverBest = {}; after(); }
+});
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function getLocalBest(i){ try { return localStorage.getItem("dgca_m5_10_best_" + i); } catch(e){ return null; } }
+function getBest(i){
+  const l = getLocalBest(i), sv = serverBest[chapKey(i)];
+  if (!sv) return l;
+  return l === null ? sv.best : Math.max(+l, sv.best);
+}
+function setBest(i, v){ try { const b = getLocalBest(i); if (b === null || v > +b) localStorage.setItem("dgca_m5_10_best_" + i, v); } catch(e){} }
+
+function renderHome(){
+  $("chapters").innerHTML = "";
+  DATA.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "chap";
+    const best = getBest(i);
+    b.innerHTML = `<h3>${c.name}</h3>
+      <div class="meta">${c.qs.length} questions</div>
+      ${best !== null ? `<div class="best">Best score: ${best}%${serverBest[chapKey(i)] ? ` <span class="tries">· ${serverBest[chapKey(i)].tries} tr${serverBest[chapKey(i)].tries === 1 ? "y" : "ies"}</span>` : ""}</div>` : ""}`;
+    b.onclick = () => start(i);
+    $("chapters").appendChild(b);
+  });
+  show("home");
+}
+
+function start(i){
+  ch = i; idx = 0; answers = new Array(DATA[i].qs.length).fill(null); startedAt = Date.now();
+  $("chapTitle").textContent = `Topic ${i+1}: ${DATA[i].name}`;
+  renderQ(); show("quiz");
+}
+
+function scoreNow(){ return answers.reduce((s, a, k) => s + (a !== null && a === DATA[ch].qs[k].a ? 1 : 0), 0); }
+function answered(){ return answers.filter(a => a !== null).length; }
+
+function renderQ(){
+  const qs = DATA[ch].qs, q = qs[idx];
+  $("qCount").textContent = `Question ${idx+1} of ${qs.length}`;
+  const tag = $("qTag");
+  tag.textContent = q.l === "Basic" ? "Level 1" : q.l === "Extra" ? "Level 2" : "Level " + q.l.replace("L","");
+  tag.className = "tag" + (q.l === "Basic" ? " basic" : q.l === "Extra" ? " extra" : "");
+  $("qText").textContent = q.q;
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="let">${L[k]}</span><span></span>`;
+    b.lastChild.textContent = o;
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  paint();
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === qs.length - 1 ? "Finish ✓" : "Next →";
+  $("progBar").style.width = (answered() / qs.length * 100) + "%";
+  $("scoreBox").textContent = `Score: ${scoreNow()} / ${answered()}`;
+  const pal = $("palette");
+  if (pal.children.length !== qs.length || pal.dataset.ch != ch){
+    pal.innerHTML = ""; pal.dataset.ch = ch;
+    qs.forEach((_, k) => { const b = document.createElement("button"); b.textContent = k + 1; b.title = "Go to question " + (k+1); b.onclick = () => goTo(k); pal.appendChild(b); });
+  }
+  [...pal.children].forEach((b, k) => {
+    const a = answers[k];
+    b.className = (a === null ? "" : (a === qs[k].a ? "ok" : "bad")) + (k === idx ? " cur" : "");
+  });
+}
+
+function goTo(k){ if (k >= 0 && k < DATA[ch].qs.length && k !== idx){ idx = k; renderQ(); } }
+
+function paint(){
+  const q = DATA[ch].qs[idx], a = answers[idx], fb = $("feedback");
+  const btns = $("opts").children;
+  fb.className = "feedback"; fb.innerHTML = "";
+  if (a === null) return;
+  [...btns].forEach((b, k) => {
+    b.disabled = true;
+    if (k === q.a) b.classList.add("correct");
+    else if (k === a) b.classList.add("wrong");
+  });
+  const ok = a === q.a;
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  fb.innerHTML = (ok ? "✔ Correct!" : `✘ Wrong. Correct answer: <b>${L[q.a]}) </b>`) ;
+  if (!ok) fb.querySelector("b").append(q.o[q.a]);
+  const r = document.createElement("span"); r.className = "ref"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); fb.appendChild(r);
+}
+
+function choose(k){
+  if (answers[idx] !== null) return;
+  answers[idx] = k; renderQ();
+}
+
+function next(){
+  if (idx < DATA[ch].qs.length - 1){ idx++; renderQ(); window.scrollTo(0,0); }
+  else finish();
+}
+
+function finish(){
+  const qs = DATA[ch].qs, s = scoreNow(), pct = Math.round(s / qs.length * 100);
+  setBest(ch, pct);
+  saveAttempt(ch, s, qs.length, answered());
+  $("resTitle").textContent = `Topic ${ch+1}: ${DATA[ch].name}`;
+  $("resScore").textContent = `${s} / ${qs.length}  (${pct}%)`;
+  const skipped = qs.length - answered();
+  $("resText").textContent = (pct >= 75 ? "Pass – well done! " : "Below the 75% pass mark – review and try again. ") +
+    (skipped ? `${skipped} question(s) not answered.` : "");
+  const rv = $("review"); rv.innerHTML = "";
+  const wrong = qs.map((q, k) => ({q, k, a: answers[k]})).filter(x => x.a !== x.q.a);
+  if (wrong.length){
+    const h = document.createElement("h3"); h.textContent = "Review – questions to revise"; rv.appendChild(h);
+    wrong.forEach(({q, k, a}) => {
+      const d = document.createElement("div"); d.className = "item";
+      const b = document.createElement("b"); b.textContent = `Q${k+1}. ${q.q}`; d.appendChild(b);
+      const y = document.createElement("div"); y.className = "yours";
+      y.textContent = a === null ? "Your answer: not answered" : `Your answer: ${L[a]}) ${q.o[a]}`; d.appendChild(y);
+      const c = document.createElement("div"); c.className = "right"; c.textContent = `Correct: ${L[q.a]}) ${q.o[q.a]}`; d.appendChild(c);
+      const r = document.createElement("div"); r.style.color = "var(--ink)"; r.style.fontSize = ".88rem"; r.style.marginTop = "4px"; r.innerHTML = "<b>Explanation:</b> "; r.append(q.e); d.appendChild(r);
+      rv.appendChild(d);
+    });
+  }
+  show("result");
+}
+
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("backBtn").onclick = () => { if (answered() === 0 || confirm("Leave this chapter? Your progress will be lost.")) renderHome(); };
+$("retryBtn").onclick = () => start(ch);
+$("homeBtn").onclick = renderHome;
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= DATA[ch].qs[idx].o.length) choose(n - 1);
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) next();
+  else if (e.key === "ArrowLeft" && idx > 0){ idx--; renderQ(); }
+});
+
+renderHome();
+</script>
+</body>
+</html>

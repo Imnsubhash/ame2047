@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practical Simulators | AME2047</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#071b29; --navy-mid:#0b2a3e; --navy-light:#102f52;
+    --accent:#4da6ff; --accent-gold:#f0b429; --accent-saffron:#ff9933; --accent-green:#138808;
+    --white:#ffffff; --text:#e8eef5; --text-muted:#8ba8c4; --panel:rgba(255,255,255,.035);
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Rajdhani',sans-serif; background:var(--navy); color:var(--text); overflow-x:hidden; padding-top:46px; padding-bottom:54px; }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--accent-gold); outline-offset:3px; border-radius:4px; }
+
+  .topbar { position:fixed; top:0; left:0; right:0; z-index:9999; background:linear-gradient(90deg,#0c2f45,#071428); border-bottom:1px solid #1c3d5a; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:'Cinzel',serif; font-weight:900; font-size:19px; letter-spacing:2px; background:linear-gradient(90deg,var(--accent-saffron),var(--white),var(--accent-green)); -webkit-background-clip:text; background-clip:text; color:transparent; text-decoration:none; }
+  .topbar-icons { display:flex; align-items:center; gap:14px; color:#1c3d5a; }
+
+  .crumbs { max-width:980px; margin:0 auto; padding:22px 24px 0; font-size:13px; letter-spacing:.5px; color:var(--text-muted); }
+  .crumbs a { color:var(--text-muted); text-decoration:none; }
+  .crumbs a:hover { color:var(--accent); }
+  .crumbs .sep { margin:0 8px; opacity:.5; }
+  .crumbs .here { color:var(--accent-gold); font-weight:600; }
+
+  .hero { max-width:980px; margin:0 auto; padding:34px 24px 0; text-align:center; }
+  .num { font-family:'Cinzel',serif; font-size:13px; letter-spacing:3px; color:var(--accent); margin-bottom:8px; }
+  .eyebrow { font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); }
+  .hero h1 { font-family:'Cinzel',serif; font-weight:900; color:var(--white); font-size:clamp(26px,4.6vw,42px); line-height:1.15; letter-spacing:1px; margin-top:6px; text-wrap:balance; }
+  .tricolour { width:120px; height:3px; margin:20px auto 0; border-radius:2px; background:linear-gradient(90deg,var(--accent-saffron) 33%,var(--white) 33% 66%,var(--accent-green) 66%); }
+
+  .wrap { max-width:980px; margin:36px auto 0; padding:0 24px; }
+  .card { background:var(--panel); border:1px solid rgba(77,166,255,.18); border-radius:18px; padding:28px 28px 24px; position:relative; overflow:hidden; }
+  .card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg,var(--accent-saffron),var(--white),var(--accent-green)); }
+  .card-head { margin-bottom:18px; }
+  .card-head h2 { font-family:'Cinzel',serif; font-size:14px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); font-weight:700; }
+
+  .sim-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; list-style:none; }
+  .sim-link { display:flex; flex-direction:column; gap:4px; height:100%; text-decoration:none; padding:16px 18px; border-radius:14px; background:rgba(77,166,255,.08); border:1px solid rgba(77,166,255,.24); transition:transform .2s ease, border-color .2s ease; }
+  .sim-link:hover { transform:translateY(-2px); border-color:var(--accent-gold); }
+  .sim-link .sim-no { font-family:'Cinzel',serif; font-size:11px; letter-spacing:2px; color:var(--accent); }
+  .sim-link .sim-name { font-size:18px; font-weight:700; color:var(--text); }
+  .sim-link .sim-file { font-size:12px; color:var(--text-muted); word-break:break-all; }
+
+  .passion-footer { position:fixed; bottom:0; left:0; right:0; background:var(--navy-light); padding:12px 16px; text-align:center; font-size:12.5px; color:#d3deea; border-top:1px solid rgba(255,255,255,.08); z-index:9998; }
+  .passion-footer a { color:#6dc5ff; text-decoration:none; }
+  .passion-footer .sep { color:rgba(255,255,255,.25); }
+
+  @media (max-width:600px) { .topbar { padding:10px 14px; } .card { padding:20px 18px; } }
+</style>
+</head>
+<body>
+
+<script src="shared-header.js" data-variant="minimal"></script>
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="index.html">Home</a><span class="sep">›</span>
+  <a href="index.html">Civil Aviation</a><span class="sep">›</span>
+  <a href="aircraft-maintenance-engineering.html">Aircraft Maintenance Engineering</a><span class="sep">›</span>
+  <a href="aircraft-maintenance-module.html?m=3">Module 3</a><span class="sep">›</span>
+  <span class="here">Practical Simulators</span>
+</nav>
+
+<section class="hero">
+  <div class="num">Module 3 · Electrical Fundamentals</div>
+  <div class="eyebrow">Aircraft Maintenance Engineering</div>
+  <h1>🛠️ Practical Simulators</h1>
+  <div class="tricolour"></div>
+</section>
+
+<main class="wrap">
+  <article class="card">
+    <div class="card-head"><h2>Choose a simulator</h2></div>
+    <ol class="sim-list">
+      <li><a class="sim-link" href="Room-Wiring-Quiz.html">
+        <span class="sim-no">01</span>
+        <span class="sim-name">Room Wiring with Switch, Fuse, Socket and Bulb</span>
+        <span class="sim-file">Room-Wiring-Quiz.html</span></a></li>
+      <li><a class="sim-link" href="Ohm-KVL-KCL-Bench.html">
+        <span class="sim-no">02</span>
+        <span class="sim-name">Ohm's Law and Kirchhoff's Laws</span>
+        <span class="sim-file">Ohm-KVL-KCL-Bench.html</span></a></li>
+      <li><a class="sim-link" href="Resistor%20Colour%20Code%20Simulator%20%E2%80%93%20Task%20Card%20P3.html">
+        <span class="sim-no">03</span>
+        <span class="sim-name">Resistor Colour Code</span>
+        <span class="sim-file">Resistor Colour Code Simulator – Task Card P3.html</span></a></li>
+      <li><a class="sim-link" href="Resistor%20Network%20Bench.html">
+        <span class="sim-no">04</span>
+        <span class="sim-name">Resistors in Series and Parallel</span>
+        <span class="sim-file">Resistor Network Bench.html</span></a></li>
+      <li><a class="sim-link" href="Potentiometer%20and%20Rheostat%20Bench.html">
+        <span class="sim-no">05</span>
+        <span class="sim-name">Potentiometer and Rheostat</span>
+        <span class="sim-file">Potentiometer and Rheostat Bench.html</span></a></li>
+      <li><a class="sim-link" href="Wheatstone%20Bridge%20Bench.html">
+        <span class="sim-no">06</span>
+        <span class="sim-name">Wheatstone Bridge</span>
+        <span class="sim-file">Wheatstone Bridge Bench.html</span></a></li>
+      <li><a class="sim-link" href="Capacitor%20Code%20Bench.html">
+        <span class="sim-no">07</span>
+        <span class="sim-name">Capacitor Codes</span>
+        <span class="sim-file">Capacitor Code Bench.html</span></a></li>
+      <li><a class="sim-link" href="Capacitor%20Combination%20Bench.html">
+        <span class="sim-no">08</span>
+        <span class="sim-name">Capacitors in Series and Parallel</span>
+        <span class="sim-file">Capacitor Combination Bench.html</span></a></li>
+      <li><a class="sim-link" href="Magnetizing%20Bench.html">
+        <span class="sim-no">09</span>
+        <span class="sim-name">Making and Removing a Magnet</span>
+        <span class="sim-file">Magnetizing Bench.html</span></a></li>
+      <li><a class="sim-link" href="Electromagnetic%20Induction%20Bench.html">
+        <span class="sim-no">10</span>
+        <span class="sim-name">Faraday's Law</span>
+        <span class="sim-file">Electromagnetic Induction Bench.html</span></a></li>
+      <li><a class="sim-link" href="Armature%20Growler%20Bench.html">
+        <span class="sim-no">11</span>
+        <span class="sim-name">Testing a Motor Armature</span>
+        <span class="sim-file">Armature Growler Bench.html</span></a></li>
+      <li><a class="sim-link" href="Megger%20and%20Meter%20Range%20Bench.html">
+        <span class="sim-no">12</span>
+        <span class="sim-name">Megger and Meter Range</span>
+        <span class="sim-file">Megger and Meter Range Bench.html</span></a></li>
+      <li><a class="sim-link" href="Relay%20and%20Solenoid%20Bench.html">
+        <span class="sim-no">13</span>
+        <span class="sim-name">Relays and Solenoids</span>
+        <span class="sim-file">Relay and Solenoid Bench.html</span></a></li>
+      <li><a class="sim-link" href="Cell-Connection-Bench.html">
+        <span class="sim-no">14</span>
+        <span class="sim-name">Battery Cells in Series and Parallel</span>
+        <span class="sim-file">Cell-Connection-Bench.html</span></a></li>
+      <li><a class="sim-link" href="DMM%20Lab%20TC-01.html">
+        <span class="sim-no">15</span>
+        <span class="sim-name">Digital Multimeter (DMM) Lab</span>
+        <span class="sim-file">DMM Lab TC-01.html</span></a></li>
+      <li><a class="sim-link" href="CRO%20Lab%20TC-02.html">
+        <span class="sim-no">16</span>
+        <span class="sim-name">Cathode Ray Oscilloscope (CRO) Lab</span>
+        <span class="sim-file">CRO Lab TC-02.html</span></a></li>
+      <li><a class="sim-link" href="Filter%20Lab%20TC-03.html">
+        <span class="sim-no">17</span>
+        <span class="sim-name">Filters</span>
+        <span class="sim-file">Filter Lab TC-03.html</span></a></li>
+      <li><a class="sim-link" href="DC%20Generator%20Workshop%20TC-04.html">
+        <span class="sim-no">18</span>
+        <span class="sim-name">DC Generator</span>
+        <span class="sim-file">DC Generator Workshop TC-04.html</span></a></li>
+      <li><a class="sim-link" href="DC%20Motor%20Workshop%20TC-05.html">
+        <span class="sim-no">19</span>
+        <span class="sim-name">DC Motor</span>
+        <span class="sim-file">DC Motor Workshop TC-05.html</span></a></li>
+      <li><a class="sim-link" href="Reversing%20DC%20Motor%20Bench%20TC-06.html">
+        <span class="sim-no">20</span>
+        <span class="sim-name">Reversing a DC Motor</span>
+        <span class="sim-file">Reversing DC Motor Bench TC-06.html</span></a></li>
+      <li><a class="sim-link" href="Static%20Inverter%20Test%20Bench%20TC-07.html">
+        <span class="sim-no">21</span>
+        <span class="sim-name">Static Inverter Testing</span>
+        <span class="sim-file">Static Inverter Test Bench TC-07.html</span></a></li>
+      <li><a class="sim-link" href="Transformer%20Workshop%20TC-08.html">
+        <span class="sim-no">22</span>
+        <span class="sim-name">Transformer</span>
+        <span class="sim-file">Transformer Workshop TC-08.html</span></a></li>
+      <li><a class="sim-link" href="Transformer%20Test%20Lab%20TC-09.html">
+        <span class="sim-no">23</span>
+        <span class="sim-name">Transformer Testing</span>
+        <span class="sim-file">Transformer Test Lab TC-09.html</span></a></li>
+      <li><a class="sim-link" href="TRU%20Test%20Bench%20TC-10.html">
+        <span class="sim-no">24</span>
+        <span class="sim-name">Transformer Rectifier Unit (TRU) Testing</span>
+        <span class="sim-file">TRU Test Bench TC-10.html</span></a></li>
+      <li><a class="sim-link" href="AC%20Generator%20Workshop%20TC-11.html">
+        <span class="sim-no">25</span>
+        <span class="sim-name">AC Generator</span>
+        <span class="sim-file">AC Generator Workshop TC-11.html</span></a></li>
+      <li><a class="sim-link" href="Generator%20Test%20Rig%20TC-12.html">
+        <span class="sim-no">26</span>
+        <span class="sim-name">Generator Test Rig</span>
+        <span class="sim-file">Generator Test Rig TC-12.html</span></a></li>
+      <li><a class="sim-link" href="AC%20Motor%20Workshop%20TC-13.html">
+        <span class="sim-no">27</span>
+        <span class="sim-name">AC Motor</span>
+        <span class="sim-file">AC Motor Workshop TC-13.html</span></a></li>
+      <li><a class="sim-link" href="DC%20Motor%20Speed%20Control%20Bench%20TC-14.html">
+        <span class="sim-no">28</span>
+        <span class="sim-name">DC Motor Speed Control</span>
+        <span class="sim-file">DC Motor Speed Control Bench TC-14.html</span></a></li>
+      <li><a class="sim-link" href="Rotary%20Inverter%20Bench%20TC-15.html">
+        <span class="sim-no">29</span>
+        <span class="sim-name">Rotary Inverter</span>
+        <span class="sim-file">Rotary Inverter Bench TC-15.html</span></a></li>
+      <li><a class="sim-link" href="Motor%20and%20Generator%20Masterclass.html">
+        <span class="sim-no">30</span>
+        <span class="sim-name">Motor and Generator Masterclass</span>
+        <span class="sim-file">Motor and Generator Masterclass.html</span></a></li>
+    </ol>
+  </article>
+</main>
+
+<footer class="passion-footer">
+  <span>© 2026 <a href="index.html">AME2047</a></span>
+  <span class="sep">|</span>
+  <a href="aircraft-maintenance-module.html?m=3">Back to Module 3</a>
+  <span class="sep">|</span>
+  <a href="index.html">Site Map</a>
+</footer>
+
+</body>
+</html>

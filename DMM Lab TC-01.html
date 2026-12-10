@@ -1,0 +1,662 @@
+<!doctype html><html><head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head><body>
+<title>DMM Lab TC-01</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: an instrument bench. Breadboard activities on the left, the multimeter beside them; observation table, procedure and quiz below. */
+:root{
+  --bg:#e8ecf0; --panel:#ffffff; --panel-2:#f3f6f9; --ink:#15202b; --muted:#56626f; --line:#ccd4dc;
+  --accent:#1d4f91; --accent-soft:#dfe8f5; --on-accent:#ffffff; --hl:#e0a100;
+  --ok:#1d7f46; --ok-soft:#dff2e6; --mid:#a8670f; --mid-soft:#fbefd9; --bad:#b8322a; --bad-soft:#fbe6e3;
+  --board:#f4f1e8; --hole:#d8d2c2; --wire:#3a4652; --rbody:#d9c3a0; --cbody:#3b6fb0; --lbody:#5b6672; --copper:#c46a2b;
+  --probe-r:#d62828; --probe-b:#1b1d21;
+  --dmm-body:#f0c419; --dmm-face:#2c3036; --dmm-lcd:#b8c4a2; --dmm-seg:#1c2318; --dmm-txt:#eef0f2;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --board:#1f2630; --hole:#2e3844; --wire:#c4ccd4; --rbody:#b89c73; --cbody:#5d8fd0; --lbody:#8794a0;
+  --probe-b:#e8eaee;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1217; --panel:#151d25; --panel-2:#1b252f; --ink:#e2e8ee; --muted:#93a1ae; --line:#2b3743;
+  --accent:#7fb0ec; --accent-soft:#1d2c3e; --on-accent:#0d1217; --hl:#ffc93c;
+  --ok:#5fd08f; --ok-soft:#163223; --mid:#f0b45a; --mid-soft:#3a2b14; --bad:#ff8a7e; --bad-soft:#3b1d1a;
+  --board:#1f2630; --hole:#2e3844; --wire:#c4ccd4; --rbody:#b89c73; --cbody:#5d8fd0; --lbody:#8794a0;
+  --probe-b:#e8eaee;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1260px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700}
+h2{font-size:1.45rem;font-weight:600;letter-spacing:.02em}
+h3{font-size:1.1rem;font-weight:600;letter-spacing:.02em}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:68ch;color:var(--muted);margin:6px 0 0}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:.72rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--muted);background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.gridBench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:20px;align-items:start}
+@media (max-width:980px){.grid2,.gridBench{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:var(--muted)}
+.note{font-size:.78rem;color:var(--muted);font-style:italic;margin:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{font-family:var(--f-mono);font-size:.76rem;padding:6px 10px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--f-body);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn.warn{background:var(--bad);border-color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+select,input[type=text],input[inputmode]{font-family:var(--f-mono);font-size:.86rem;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.n{background:var(--panel-2);color:var(--muted)}
+
+/* activity tabs */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.tabs button{font-family:var(--f-display);font-size:1rem;font-weight:600;padding:9px 6px;border:0;border-right:1px solid var(--line);background:var(--panel-2);color:var(--muted);cursor:pointer;line-height:1.15}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.tabs small{display:block;font-family:var(--f-body);font-weight:500;font-size:.68rem;opacity:.85}
+@media (max-width:560px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button:nth-child(2){border-right:0}.tabs button:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.probebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.probebar .seg button[data-p="red"][aria-pressed="true"]{background:var(--probe-r);color:#fff}
+.probebar .seg button[data-p="black"][aria-pressed="true"]{background:#1b1d21;color:#fff}
+.pstat{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.board{background:var(--board);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+.board svg{display:block;width:100%;min-width:460px;height:auto}
+.board .w{stroke:var(--wire);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.board text{font-family:var(--f-mono);font-size:12px;fill:var(--muted)}
+.board text.lb{font-family:var(--f-display);font-size:17px;font-weight:700;fill:var(--accent)}
+.board .pad{cursor:pointer}
+.board .pad circle.p{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+.board .pad:hover circle.p{stroke:var(--accent);stroke-width:3}
+.board .pad text{font-family:var(--f-mono);font-weight:600;font-size:12px;fill:var(--ink);text-anchor:middle}
+.board .band{cursor:pointer}
+.board .band:hover{stroke:var(--accent);stroke-width:2}
+.board .flow{stroke:var(--hl);stroke-width:4;stroke-dasharray:2 14;fill:none;stroke-linecap:round;animation:flow var(--dur,1s) linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.ctrls{display:grid;gap:10px}
+.crow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.crow>label,.crow>span.l{font-family:var(--f-display);font-weight:600;font-size:1rem}
+.sl{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.sl label{font-family:var(--f-display);font-weight:600}
+.sl output{font-family:var(--f-mono);font-size:.86rem;text-align:right}
+.calc{background:var(--accent-soft);border-radius:6px;padding:10px 12px;font-family:var(--f-mono);font-size:.82rem;display:grid;gap:3px;overflow-x:auto}
+.calc b{font-family:var(--f-body)}
+.legend{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;font-family:var(--f-mono);font-size:.7rem}
+.legend span{display:flex;align-items:center;gap:5px;padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+.legend i{width:12px;height:12px;border-radius:2px;border:1px solid rgba(0,0,0,.3);flex:none}
+@media (max-width:560px){.legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bandinfo{font-size:.9rem;min-height:1.4em}
+.res-pick{display:flex;gap:6px;flex-wrap:wrap}
+.res-pick button{font:inherit;font-size:.86rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer}
+.res-pick button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.decode{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.decode input{width:110px}
+#phasor{max-width:340px}
+
+/* DMM */
+.dmmwrap{display:grid;gap:12px;justify-items:center}
+#dmm{width:100%;max-width:330px;height:auto;display:block}
+#dmm .sel{cursor:pointer}
+#dmm .sel:hover text{fill:#ffd84d}
+#dmm .jack{cursor:pointer}
+#dmm .jack:hover circle.ring{stroke:#ffd84d}
+#ptr{transform-box:view-box;transform-origin:150px 262px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.rangebar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.stp button{width:32px;height:32px;border:0;background:var(--panel);color:var(--ink);font-size:1rem;cursor:pointer}
+.stp button:hover{background:var(--accent-soft)}
+.stp output{min-width:96px;text-align:center;font-family:var(--f-mono);font-size:.84rem;font-weight:600;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:5px 4px}
+.msgs{width:100%;display:grid;gap:6px}
+.msg{font-size:.88rem;border-radius:6px;padding:9px 12px;background:var(--accent-soft)}
+.msg.warn{background:var(--mid-soft);color:var(--mid)}
+.msg.bad{background:var(--bad-soft);color:var(--bad);font-weight:500}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}
+.lcr{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);padding:10px 12px;display:grid;gap:6px}
+.lcr .lcd{font-family:var(--f-mono);font-size:1.05rem;font-weight:600;background:#1e2a24;color:#b8f5c8;border-radius:5px;padding:8px 12px;text-align:right;font-variant-numeric:tabular-nums;min-height:2.4em;white-space:nowrap;overflow-x:auto}
+
+/* tables */
+.tablewrap{overflow:auto;max-height:380px;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.84rem;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-family:var(--f-mono);font-weight:600;font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px 10px;border-bottom:1px solid var(--line)}
+td.num{font-family:var(--f-mono);white-space:nowrap}
+td.ok{color:var(--ok)} td.mid{color:var(--mid)} td.bad{color:var(--bad)}
+.empty{padding:18px;text-align:center;color:var(--muted)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
+ol.steps li{counter-increment:s}
+ol.steps button{width:100%;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:9px 10px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer}
+ol.steps button::before{content:counter(s);font-family:var(--f-mono);font-weight:600;font-size:.8rem;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--muted)}
+ol.steps button:hover{background:var(--panel-2)}
+ol.steps button[aria-current="step"]{background:var(--accent-soft);border-color:var(--accent)}
+ol.steps button[aria-current="step"]::before{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+ol.steps em{display:block;font-style:normal;font-size:.76rem;color:var(--accent);font-family:var(--f-mono);margin-top:2px}
+.q{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0;padding-bottom:0}
+.q p{margin:0;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{font:inherit;font-size:.86rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);cursor:pointer}
+.opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.fb{font-size:.84rem;color:var(--muted);margin:0}
+.score{font-family:var(--f-mono);font-size:.85rem;color:var(--muted)}
+.safety{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 6px 6px 0;padding:12px 16px}
+.safety h3{color:var(--bad);margin-bottom:6px}
+.safety ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.92rem}
+.fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fx div{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.fx code{font-family:var(--f-mono);font-size:.88rem;font-weight:600;display:block}
+.fx span{font-size:.78rem;color:var(--muted)}
+@media (max-width:480px){.fx{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion: reduce){.board .flow{animation:none;stroke-dasharray:none;opacity:.25}#ptr{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Task Card TC-01 · 4.2.3.1P Electrical Fundamental-II</div>
+    <h1>DMM Lab</h1>
+    <p class="lede">A 3½-digit multimeter on a virtual breadboard. Turn the selector, choose the range and the lead socket, then place the red and black probes on the test points. The meter behaves like a real one: an overload shows “1”, a live circuit spoils a resistance reading, and a wrongly connected ammeter blows its fuse.</p>
+    <div class="badge-row"><span class="tag">Max display 1999</span><span class="tag">Series RT = R1 + R2</span><span class="tag">Parallel CT = C1 + C2</span><span class="tag">% error = (meas − nom) / nom × 100</span></div>
+  </header>
+
+  <section class="gridBench">
+    <div class="panel">
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" data-a="colour" aria-selected="true">Resistors<small>Colour code</small></button>
+        <button role="tab" data-a="combo" aria-selected="false">R, C, L<small>Series / parallel</small></button>
+        <button role="tab" data-a="dc" aria-selected="false">DC circuit<small>V, I, Ohm's law</small></button>
+        <button role="tab" data-a="ac" aria-selected="false">AC RC circuit<small>12 V AC 50 Hz</small></button>
+      </div>
+      <div class="probebar">
+        <div class="tools"><span class="hint">Click a test point to place:</span><div class="seg" id="pSeg"><button data-p="red" aria-pressed="true">Red probe +</button><button data-p="black" aria-pressed="false">Black probe −</button></div></div>
+        <div class="tools"><span class="pstat" id="pstat">No probes placed</span><button class="btn ghost sm" id="pClr">Remove probes</button></div>
+      </div>
+      <div class="board" id="board"></div>
+      <div class="ctrls" id="ctrls"></div>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>Digital multimeter</h2><span class="hint">Click the dial and sockets</span></div>
+      <div class="dmmwrap">
+        <svg id="dmm" viewBox="0 0 300 470" role="img" aria-label="Digital multimeter"></svg>
+        <div class="rangebar"><span class="hint">Range</span><div class="stp" id="rng"><button aria-label="Higher range">▲</button><output>–</output><button aria-label="Lower range">▼</button></div><button class="btn warn sm" id="fuseBtn" hidden>Replace mA fuse</button></div>
+        <div class="msgs" id="msgs"></div>
+        <div class="tools" style="justify-content:center"><button class="btn" id="recBtn">Record reading</button></div>
+        <div class="lcr" id="lcrBox">
+          <div class="phead"><h3>LCR meter (1 kHz)</h3><span class="hint">Clips on the same test points</span></div>
+          <div class="lcd" id="lcr">–</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="phead"><h2>8. Observations</h2><div class="tools"><span class="hint">Nominal / calculated value comes from the colour code or from theory.</span><button class="btn ghost sm" id="obsClr">Clear</button></div></div>
+    <div class="tablewrap"><table><thead><tr><th>S.No</th><th>Component / Circuit</th><th>Nominal / Calculated</th><th>Measured</th><th>% Error</th></tr></thead><tbody id="obs"></tbody></table></div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <div class="phead"><h2>Procedure</h2><span class="hint">Click a step to set up the bench and meter for it</span></div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Quick check</h2><span class="score" id="score">0 / 7</span></div>
+      <div id="quiz" style="display:grid;gap:12px"></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <div class="safety"><h3>Safety precautions</h3><ul>
+        <li>Check DMM calibration label validity and condition of test leads before use.</li>
+        <li>Never measure resistance or capacitance in a live circuit. Isolate the supply first.</li>
+        <li>Discharge capacitors through a suitable resistor before measuring.</li>
+        <li>Observe correct polarity of electrolytic capacitors.</li>
+        <li>Select the highest range first when the value is unknown; move leads to the 10 A / mA socket only for current measurement.</li>
+        <li>Remove rings, watches and metallic jewellery.</li></ul></div>
+    </div>
+    <div class="panel">
+      <h2>Key formulas</h2>
+      <div class="fx">
+        <div><code>RT = R1 + R2</code><span>Resistors (and inductors) in series</span></div>
+        <div><code>1/RT = 1/R1 + 1/R2</code><span>Resistors (and inductors) in parallel</span></div>
+        <div><code>CT = C1 + C2</code><span>Capacitors in parallel</span></div>
+        <div><code>1/CT = 1/C1 + 1/C2</code><span>Capacitors in series</span></div>
+        <div><code>V = I × R</code><span>Ohm's law</span></div>
+        <div><code>VS = V1 + V2</code><span>KVL, series DC circuit</span></div>
+        <div><code>VS = √(VR² + VC²)</code><span>Series RC on AC: VR and VC are 90° apart</span></div>
+        <div><code>% error = (M − N)/N × 100</code><span>M measured, N nominal</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const TAU=2*Math.PI;
+const sig=(v,n=3)=>String(parseFloat((+v).toPrecision(n)));
+function eng(v,u){const a=Math.abs(v);if(a===0)return'0 '+u;const P=[[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n']];for(const[k,p]of P)if(a>=k*0.9995)return sig(v/k)+' '+p+u;return sig(v/1e-9)+' n'+u}
+
+/* ---------- components ---------- */
+const RES=[{nom:100,act:98.6,bands:['brown','black','brown','gold']},{nom:470,act:474.1,bands:['yellow','violet','brown','gold']},{nom:1000,act:991.5,bands:['brown','black','red','gold']},{nom:4700,act:4652,bands:['yellow','violet','red','gold']}];
+const CAPS=[{nom:1e-6,act:1.06e-6,el:false,lab:'1 µF non-polar'},{nom:10e-6,act:9.38e-6,el:true,lab:'10 µF electrolytic'},{nom:100e-6,act:104.5e-6,el:true,lab:'100 µF electrolytic'}];
+const INDS=[{nom:10e-3,act:10.3e-3,dcr:4.2,dcrN:4,lab:'10 mH choke'},{nom:100e-3,act:97.2e-3,dcr:38.5,dcrN:40,lab:'100 mH choke'}];
+const ACC=[{nom:1e-6,act:1.06e-6,lab:'1 µF non-polar'},{nom:10e-6,act:10.4e-6,lab:'10 µF non-polar'}];
+const COL={black:['#1b1b1b',0,1],brown:['#7b4a26',1,10],red:['#c62828',2,100],orange:['#ef7d16',3,1e3],yellow:['#f2cf1d',4,1e4],green:['#2e8b3c',5,1e5],blue:['#1f5fbf',6,1e6],violet:['#7d3cb5',7,1e7],grey:['#8a8a8a',8,null],white:['#f5f5f5',9,null],gold:['#c9a227',null,0.1],silver:['#bfc5cc',null,0.01]};
+
+/* ---------- state ---------- */
+const S={act:'colour',probes:{red:null,black:null},placing:'red',
+  colour:{i:1},combo:{type:'R',conn:'series',x1:1,x2:2},charged:{1:6.8,2:8.9},
+  dc:{V:12,on:true,r1:2,r2:3,bx:false,by:false},ac:{V:12,on:true,c:0,bx:false,by:false},
+  dmm:{sel:'OFF',rng:0,jack:'VO'},fuse:true,obs:[]};
+
+/* ---------- complex + MNA solver ---------- */
+const cadd=(a,b)=>[a[0]+b[0],a[1]+b[1]],csub=(a,b)=>[a[0]-b[0],a[1]-b[1]],cmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const cdiv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},cabs=a=>Math.hypot(a[0],a[1]);
+function gauss(A,b){const N=b.length;
+  for(let c=0;c<N;c++){let p=c,best=cabs(A[c][c]);for(let r=c+1;r<N;r++){const v=cabs(A[r][c]);if(v>best){best=v;p=r}}
+    if(best<1e-300)continue;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];
+    for(let r=c+1;r<N;r++){const f=cdiv(A[r][c],A[c][c]);if(!f[0]&&!f[1])continue;for(let k=c;k<N;k++)A[r][k]=csub(A[r][k],cmul(f,A[c][k]));b[r]=csub(b[r],cmul(f,b[c]))}}
+  const x=Array(N);for(let r=N-1;r>=0;r--){let s=b[r];for(let k=r+1;k<N;k++)s=csub(s,cmul(A[r][k],x[k]));x[r]=cabs(A[r][r])<1e-300?[0,0]:cdiv(s,A[r][r])}return x}
+function solve(net,f,opt={}){
+  const map=new Map(),id=n=>n===net.gnd?-1:(map.has(n)?map.get(n):(map.set(n,map.size),map.size-1));
+  const Z=[],V=[],w=TAU*f;let k=0,sup=-1;
+  for(const e of net.els){
+    if(e.k==='R')Z.push([e.a,e.b,[e.v,0]]);
+    else if(e.k==='W')Z.push([e.a,e.b,[1e-4,0]]);
+    else if(e.k==='L')Z.push([e.a,e.b,[e.dcr,w*e.v]]);
+    else if(e.k==='C'){if(f===0){if(e.vch){const m='_c'+(k++);V.push([e.a,m,[e.vch,0]]);Z.push([m,e.b,[1,0]])}else Z.push([e.a,e.b,[1e12,0]])}else Z.push([e.a,e.b,[0.05,-1/(w*e.v)]])}
+    else if(e.k==='V'){const m='_v'+(k++);const on=(f>0)===!!e.ac;sup=V.length;V.push([m,e.b,[on?e.v:0,0]]);Z.push([e.a,m,[e.rin,0]])}
+  }
+  if(opt.shunt)Z.push([opt.shunt.a,opt.shunt.b,[opt.shunt.R,0]]);
+  Z.forEach(z=>{id(z[0]);id(z[1])});V.forEach(v=>{id(v[0]);id(v[1])});if(opt.inj){id(opt.inj.a);id(opt.inj.b)}
+  const n=map.size,m=V.length,N=n+m;
+  const A=Array.from({length:N},()=>Array.from({length:N},()=>[0,0])),b=Array.from({length:N},()=>[0,0]);
+  const add=(i,j,c)=>{if(i<0||j<0)return;A[i][j][0]+=c[0];A[i][j][1]+=c[1]};
+  for(let i=0;i<n;i++)add(i,i,[1e-9,0]);
+  for(const[p,q,z]of Z){const y=cdiv([1,0],z),i=id(p),j=id(q);add(i,i,y);add(j,j,y);add(i,j,[-y[0],-y[1]]);add(j,i,[-y[0],-y[1]])}
+  V.forEach(([p,q,v],kk)=>{const i=id(p),j=id(q),r=n+kk;add(i,r,[1,0]);add(r,i,[1,0]);add(j,r,[-1,0]);add(r,j,[-1,0]);b[r]=[v[0],v[1]]});
+  if(opt.inj){const i=id(opt.inj.a),j=id(opt.inj.b);if(i>=0)b[i][0]+=opt.inj.I;if(j>=0)b[j][0]-=opt.inj.I}
+  const x=gauss(A,b);
+  let scale=1,cc=false;
+  if(sup>=0){const Is=cabs(x[n+sup]);if(Is>2){scale=2/Is;cc=true}}
+  const v=nm=>{if(nm===net.gnd||!map.has(nm))return[0,0];const r=x[map.get(nm)];return[r[0]*scale,r[1]*scale]};
+  return{v,cc};
+}
+
+/* ---------- networks ---------- */
+function comp(type,i,a,b,nom){
+  if(type==='R'){const c=RES[i];return{k:'R',a,b,v:nom?c.nom:c.act}}
+  if(type==='C'){const c=CAPS[i];return{k:'C',a,b,v:nom?c.nom:c.act,vch:nom?0:(S.charged[i]||0)}}
+  const c=INDS[i];return{k:'L',a,b,v:nom?c.nom:c.act,dcr:nom?c.dcrN:c.dcr}}
+function buildNet(nom){
+  if(S.act==='colour'){const c=RES[S.colour.i];return{gnd:'B',f:0,live:false,els:[{k:'R',a:'A',b:'B',v:nom?c.nom:c.act}]}}
+  if(S.act==='combo'){const C=S.combo,els=[];
+    if(C.conn==='single')els.push(comp(C.type,C.x1,'A','B',nom));
+    else if(C.conn==='series'){els.push(comp(C.type,C.x1,'A','M',nom));els.push(comp(C.type,C.x2,'M','B',nom))}
+    else{els.push(comp(C.type,C.x1,'A','B',nom));els.push(comp(C.type,C.x2,'A','B',nom))}
+    return{gnd:'B',f:0,live:false,els}}
+  const D=S.act==='dc'?S.dc:S.ac,els=[];
+  if(D.on&&D.V>0)els.push({k:'V',a:'P',b:'G',v:D.V,rin:0.05,ac:S.act==='ac'});
+  if(!D.bx)els.push({k:'W',a:'P',b:'A'});
+  if(S.act==='dc'){const r1=RES[D.r1],r2=RES[D.r2];els.push({k:'R',a:'A',b:'B1',v:nom?r1.nom:r1.act});if(!D.by)els.push({k:'W',a:'B1',b:'B2'});els.push({k:'R',a:'B2',b:'G',v:nom?r2.nom:r2.act})}
+  else{const r=RES[2],c=ACC[D.c];els.push({k:'R',a:'A',b:'B1',v:nom?r.nom:r.act});if(!D.by)els.push({k:'W',a:'B1',b:'B2'});els.push({k:'C',a:'B2',b:'G',v:nom?c.nom:c.act})}
+  return{gnd:'G',f:S.act==='ac'?50:0,live:D.on&&D.V>0,els}
+}
+const anyCharged=()=>S.act==='combo'&&S.combo.type==='C'&&[S.combo.x1,...(S.combo.conn==='single'?[]:[S.combo.x2])].some(i=>S.charged[i]>0);
+
+/* ---------- meter definition ---------- */
+const POS=[{k:'OFF',lab:'OFF'},{k:'VDC',lab:'V⎓'},{k:'VAC',lab:'V~'},{k:'OHM',lab:'Ω'},{k:'CONT',lab:'•)))'},{k:'CAP',lab:'F'},{k:'ADC',lab:'mA⎓'},{k:'AAC',lab:'mA~'},{k:'A10',lab:'10A⎓'}];
+const RANGES={
+  VDC:[[0.2,'mV',1e-3,1],[2,'V',1,3],[20,'V',1,2],[200,'V',1,1],[600,'V',1,0]],
+  VAC:[[2,'V',1,3],[20,'V',1,2],[200,'V',1,1],[600,'V',1,0]],
+  OHM:[[200,'Ω',1,1],[2e3,'kΩ',1e3,3],[2e4,'kΩ',1e3,2],[2e5,'kΩ',1e3,1],[2e6,'MΩ',1e6,3]],
+  CONT:[[200,'Ω',1,1]],
+  CAP:[[2e-9,'nF',1e-9,3],[2e-8,'nF',1e-9,2],[2e-7,'nF',1e-9,1],[2e-6,'µF',1e-6,3],[2e-5,'µF',1e-6,2],[2e-4,'µF',1e-6,1]],
+  ADC:[[2e-3,'mA',1e-3,3],[2e-2,'mA',1e-3,2],[0.2,'mA',1e-3,1]],
+  AAC:[[2e-3,'mA',1e-3,3],[2e-2,'mA',1e-3,2],[0.2,'mA',1e-3,1]],
+  A10:[[10,'A',1,2]]};
+const needJack=s=>s==='ADC'||s==='AAC'?'mA':s==='A10'?'10A':'VO';
+const LEAD=0.2;
+
+/* ---------- measurement ---------- */
+function measure(nom){
+  const sel=S.dmm.sel,out={val:null,err:null,msgs:[],beep:false,cc:false};
+  if(sel==='OFF')return out;
+  const{red,black}=S.probes,placed=red&&black&&red!==black,same=red&&black&&red===black;
+  const net=buildNet(nom),f=net.f,jack=nom?needJack(sel):S.dmm.jack,isCur=['ADC','AAC','A10'].includes(sel);
+  if(jack!=='VO'){
+    let I=[0,0];
+    if(placed){const Rsh=jack==='mA'?1:0.01,r=solve(net,f,{shunt:{a:red,b:black,R:Rsh}});I=cdiv(csub(r.v(red),r.v(black)),[Rsh,0]);out.cc=r.cc;
+      if(!nom&&jack==='mA'&&S.fuse&&cabs(I)>0.4){S.fuse=false;out.msgs.push(['bad',`The mA fuse has blown. ${cabs(I).toFixed(1)} A flowed through the meter because the ammeter was placed across a voltage instead of in series.`])}}
+    if(!nom&&jack==='mA'&&!S.fuse)I=[0,0];
+    const mag=f===0?I[0]:0,acm=f>0?cabs(I):0;
+    if((sel==='ADC'||sel==='AAC')&&jack==='mA'||sel==='A10'&&jack==='10A'){out.val=sel==='AAC'?acm:mag;
+      if(!nom&&sel==='ADC'&&f>0)out.msgs.push(['warn','This is an AC circuit. A DC current range averages to zero: select mA~.']);
+      if(!nom&&sel==='AAC'&&f===0&&placed)out.msgs.push(['warn','This is a DC circuit. Select mA⎓ for DC current.'])}
+    else if(isCur){out.val=0;if(!nom)out.msgs.push(['warn',`Wrong socket: for ${sel==='A10'?'10 A':'mA'} the red lead goes in the ${sel==='A10'?'10A':'mA'} socket.`])}
+    else{out.val=sel==='VDC'?(f===0?I[0]*(jack==='mA'?1:0.01):0):0;if(!nom&&placed)out.msgs.push(['bad','The red lead is in a current socket, so the meter is now a near short circuit between the probes. Move it back to VΩ for this function.'])}
+    if(out.cc&&!nom)out.msgs.push(['warn','The bench supply has gone into current limit (2 A): there is a short circuit across it.']);
+    return out}
+  if(isCur){out.val=0;if(!nom)out.msgs.push(['warn',`Current needs the red lead in the ${sel==='A10'?'10A':'mA'} socket, and the meter connected in series (break the circuit first).`]);return out}
+  if(sel==='VDC'||sel==='VAC'){
+    if(!placed){out.val=0;return out}
+    const r=solve(net,f),V=csub(r.v(red),r.v(black));
+    out.val=sel==='VDC'?(f===0?V[0]:0):(f>0?cabs(V):0);
+    if(!nom&&sel==='VDC'&&f>0&&cabs(V)>0.5)out.msgs.push(['warn','AC circuit: a DC voltage range reads about zero. Select V~.']);
+    if(!nom&&sel==='VAC'&&f===0&&Math.abs(V[0])>0.5)out.msgs.push(['warn','DC voltage present: the V~ range ignores DC. Select V⎓.']);
+    if(!nom&&anyCharged()&&sel==='VDC'&&Math.abs(V[0])>0.5)out.msgs.push(['warn',`The capacitor is still charged to about ${Math.abs(V[0]).toFixed(1)} V. Discharge it before measuring capacitance.`]);
+    return out}
+  if(net.live){out.err='LIVE';if(!nom)out.msgs.push(['bad','The circuit is live. Never measure resistance, continuity or capacitance with the supply on: the reading is wrong and the meter can be damaged. Switch the supply off first.']);return out}
+  if(!nom&&anyCharged()){out.err='CHG';out.msgs.push(['bad','A charged capacitor is connected. The reading is unstable and the meter input can be damaged. Discharge the capacitor through a resistor first.']);return out}
+  if(sel==='OHM'||sel==='CONT'){
+    if(same){out.val=nom?0:LEAD;if(!nom)out.msgs.push(['ok',`Leads shorted: ${LEAD} Ω is the resistance of the test leads. Subtract it from low readings.`]);return out}
+    if(!placed){out.val=Infinity;return out}
+    const r=solve(net,0,{inj:{a:red,b:black,I:1e-3}}),R=csub(r.v(red),r.v(black))[0]/1e-3;
+    out.val=R>1e9?Infinity:R+(nom?0:LEAD);if(sel==='CONT'&&out.val<30)out.beep=true;return out}
+  if(sel==='CAP'){
+    if(!placed){out.val=0;return out}
+    const r=solve(net,1000,{inj:{a:red,b:black,I:1e-3}}),Z=cdiv(csub(r.v(red),r.v(black)),[1e-3,0]);
+    out.val=Z[1]< -1e-6&&cabs(Z)<1e9?-1/(TAU*1000*Z[1]):0;
+    if(!nom&&S.act==='combo'&&S.combo.type==='C'&&red==='B'&&black==='A'&&(CAPS[S.combo.x1].el))out.msgs.push(['warn','Observe polarity: put the red probe on the + lead of an electrolytic capacitor.']);
+    return out}
+  return out;
+}
+function lcrRead(){
+  const{red,black}=S.probes;if(!(red&&black&&red!==black))return'Clip the leads on two test points';
+  const net=buildNet(false);if(net.live)return'Switch the supply off';if(anyCharged())return'Discharge the capacitor first';
+  const r=solve(net,1000,{inj:{a:red,b:black,I:1e-3}}),Z=cdiv(csub(r.v(red),r.v(black)),[1e-3,0]);
+  if(cabs(Z)>1e8)return'OL (open)';
+  if(Z[1]>0.5)return`L ${eng(Z[1]/(TAU*1000),'H')}   R ${eng(Z[0],'Ω')}   Q ${(Z[1]/Math.max(Z[0],1e-3)).toFixed(1)}`;
+  if(Z[1]< -0.5)return`C ${eng(-1/(TAU*1000*Z[1]),'F')}`;
+  return`R ${eng(Z[0],'Ω')}`;
+}
+
+/* ---------- display ---------- */
+let RD=null,jit=0;
+function fmtDisp(m){
+  const sel=S.dmm.sel;if(sel==='OFF')return{txt:'',unit:'',ann:''};
+  const[rng,unit,sc,dec]=RANGES[sel][S.dmm.rng],ann=sel==='VAC'||sel==='AAC'?'AC':sel==='CONT'?'•)))':['VDC','ADC','A10'].includes(sel)?'DC':'';
+  if(m.err==='LIVE')return{txt:'Err',unit,ann};
+  if(m.err==='CHG')return{txt:(Math.random()*1.9).toFixed(dec),unit,ann};
+  const v=m.val;if(v===null)return{txt:'',unit,ann};
+  if(!isFinite(v)||Math.abs(v)>rng*(rng===600?1:0.99975))return{txt:'1',unit,ann,ol:true};
+  let n=v/sc;if(['VDC','VAC','ADC','AAC','A10'].includes(sel)&&Math.abs(n)>0.5*10**-dec)n+=jit*10**-dec;
+  let t=Math.abs(n).toFixed(dec);if(t.replace('.','').length>4)t=t.slice(0,5);
+  return{txt:(n<0?'-':'')+t,unit,ann,num:n*sc};
+}
+function displayedValue(){const d=fmtDisp(RD);return d.ol||d.txt===''||d.txt==='Err'||RD.err?null:parseFloat(d.txt)*RANGES[S.dmm.sel][S.dmm.rng][2]}
+
+/* ---------- DMM SVG ---------- */
+const cx=150,cy=262,ang=i=>(-90+i*36)*Math.PI/180;
+function buildDMM(){
+  let s=`<rect x="8" y="8" width="284" height="454" rx="26" fill="var(--dmm-body)"/><rect x="22" y="22" width="256" height="426" rx="16" fill="var(--dmm-face)"/>
+  <rect x="40" y="38" width="220" height="88" rx="6" fill="var(--dmm-lcd)"/>
+  <text id="lcdAnn" x="50" y="56" font-family="var(--f-mono)" font-size="11" font-weight="600" fill="var(--dmm-seg)"></text>
+  <text id="lcdOL" x="226" y="56" font-family="var(--f-mono)" font-size="10" font-weight="600" fill="var(--dmm-seg)" text-anchor="end"></text>
+  <text id="lcd" x="218" y="108" font-family="var(--f-mono)" font-size="46" font-weight="600" fill="var(--dmm-seg)" text-anchor="end"></text>
+  <text id="lcdU" x="240" y="108" font-family="var(--f-mono)" font-size="15" font-weight="600" fill="var(--dmm-seg)" text-anchor="middle"></text>
+  <text x="54" y="146" font-family="var(--f-display)" font-size="14" font-weight="700" fill="var(--dmm-txt)" letter-spacing="1">DMM 3½</text>
+  <g><rect x="186" y="134" width="74" height="18" rx="2" fill="#ffffff"/><text x="223" y="147" text-anchor="middle" font-family="var(--f-mono)" font-size="8.5" font-weight="600" fill="#1d4f91">CAL DUE 03/2027</text></g>
+  <circle cx="${cx}" cy="${cy}" r="62" fill="#23272c" stroke="#3a4048"/>`;
+  POS.forEach((p,i)=>{const a=ang(i),x=cx+Math.cos(a)*86,y=cy+Math.sin(a)*86;
+    s+=`<line x1="${cx+Math.cos(a)*64}" y1="${cy+Math.sin(a)*64}" x2="${cx+Math.cos(a)*70}" y2="${cy+Math.sin(a)*70}" stroke="#cfd4da" stroke-width="2"/>
+    <g class="sel" data-k="${p.k}" role="button" aria-label="Selector ${p.lab}"><circle cx="${x}" cy="${y}" r="17" fill="transparent"/><text x="${x}" y="${y+4}" text-anchor="middle" font-family="var(--f-mono)" font-size="${p.lab.length>3?10:12}" font-weight="600" fill="${p.k==='A10'||p.k.startsWith('A')?'#ff9a8a':'var(--dmm-txt)'}">${p.lab}</text></g>`});
+  s+=`<g id="ptr"><circle cx="${cx}" cy="${cy}" r="46" fill="#15181c" stroke="#555c66" stroke-width="2"/><rect x="${cx-8}" y="${cy-44}" width="16" height="88" rx="6" fill="#30353c"/><line x1="${cx}" y1="${cy-6}" x2="${cx}" y2="${cy-42}" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></g>`;
+  const J=[['10A',66,'10A','FUSED'],['mA',122,'mA','400mA'],['COM',178,'COM',''],['VO',234,'VΩ','']];
+  J.forEach(([k,x,l,sub])=>{s+=`<g class="jack" data-j="${k}" ${k==='COM'?'':'role="button"'}><text x="${x}" y="386" text-anchor="middle" font-family="var(--f-mono)" font-size="10" font-weight="600" fill="var(--dmm-txt)">${l}</text>
+    <text x="${x}" y="436" text-anchor="middle" font-family="var(--f-mono)" font-size="7.5" fill="#9aa3ad">${sub}</text>
+    <circle class="ring" cx="${x}" cy="410" r="14" fill="#0e1012" stroke="${k==='COM'?'#666':'#d62828'}" stroke-width="3"/><circle cx="${x}" cy="410" r="6" fill="#000"/></g>`});
+  s+=`<path id="leadB" d="" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/><path id="leadR" d="" stroke="#d62828" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  $('#dmm').innerHTML=s;
+  $$('#dmm .sel').forEach(g=>g.addEventListener('click',()=>{setSel(g.dataset.k)}));
+  $$('#dmm .jack').forEach(g=>g.addEventListener('click',()=>{if(g.dataset.j==='COM')return;S.dmm.jack=g.dataset.j;update()}));
+}
+function setSel(k){S.dmm.sel=k;S.dmm.rng=k==='OFF'?0:RANGES[k].length-1;update()}
+function drawDMM(){
+  const i=POS.findIndex(p=>p.k===S.dmm.sel);$('#ptr').style.transform=`rotate(${i*36}deg)`;
+  const jx={'10A':66,mA:122,VO:234}[S.dmm.jack];
+  $('#leadR').setAttribute('d',`M${jx} 410 C${jx} 450 ${jx+20} 455 ${jx+30} 470`);$('#leadB').setAttribute('d','M178 410 C178 450 168 455 160 470');
+  const d=fmtDisp(RD);$('#lcd').textContent=d.txt;$('#lcdU').textContent=S.dmm.sel==='OFF'?'':d.unit;$('#lcdAnn').textContent=d.ann||'';
+  $('#lcdOL').textContent=d.ol?'OVERLOAD':!S.fuse&&S.dmm.jack==='mA'?'FUSE':'';
+  const r=$('#rng output');r.textContent=S.dmm.sel==='OFF'?'–':S.dmm.sel==='CONT'?'beep < 30 Ω':(()=>{const[rg,u,sc]=RANGES[S.dmm.sel][S.dmm.rng];return sig(rg/sc)+' '+u})();
+  $('#fuseBtn').hidden=S.fuse;
+}
+$('#rng').querySelectorAll('button')[0].onclick=()=>{if(S.dmm.sel==='OFF')return;S.dmm.rng=Math.min(RANGES[S.dmm.sel].length-1,S.dmm.rng+1);update()};
+$('#rng').querySelectorAll('button')[1].onclick=()=>{if(S.dmm.sel==='OFF')return;S.dmm.rng=Math.max(0,S.dmm.rng-1);update()};
+$('#fuseBtn').onclick=()=>{S.fuse=true;update()};
+
+/* ---------- beep ---------- */
+let actx=null,beeping=false;
+function beep(on){if(on===beeping)return;beeping=on;try{if(on){actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=2700;g.gain.value=0.04;o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+0.35)}}catch(e){}}
+
+/* ---------- bench drawing ---------- */
+const zH=(x,y,w,col='var(--accent)')=>{let p=`M${x} ${y}`;const n=6,s=w/n;for(let i=0;i<n;i++)p+=` L${x+s*i+s/2} ${y+(i%2?9:-9)}`;return`<path d="${p} L${x+w} ${y}" stroke="${col}" stroke-width="2.6" fill="none" stroke-linejoin="round"/>`};
+const zV=(x,y,h)=>{let p=`M${x} ${y}`;const n=6,s=h/n;for(let i=0;i<n;i++)p+=` L${x+(i%2?9:-9)} ${y+s*i+s/2}`;return`<path d="${p} L${x} ${y+h}" stroke="var(--accent)" stroke-width="2.6" fill="none" stroke-linejoin="round"/>`};
+const ln=(a,b,c,d)=>`<line class="w" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+function pad(n,x,y,lab){return`<g class="pad" data-n="${n}" role="button" aria-label="Test point ${lab||n}"><circle class="p" cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y+4}">${lab||n}</text></g>`}
+function probeMarks(P){let s='';const{red,black}=S.probes;
+  if(red&&P[red]){const[x,y]=P[red];s+=`<g pointer-events="none"><line x1="${x}" y1="${y-12}" x2="${x-14}" y2="${y-40}" stroke="var(--probe-r)" stroke-width="5" stroke-linecap="round"/><circle cx="${x-16}" cy="${y-44}" r="10" fill="var(--probe-r)"/><text x="${x-16}" y="${y-40}" text-anchor="middle" style="fill:#fff;font-weight:700">+</text></g>`}
+  if(black&&P[black]){const[x,y]=P[black],o=red===black?18:0;s+=`<g pointer-events="none"><line x1="${x}" y1="${y-12}" x2="${x+14+o}" y2="${y-40}" stroke="var(--probe-b)" stroke-width="5" stroke-linecap="round"/><circle cx="${x+16+o}" cy="${y-44}" r="10" fill="var(--probe-b)"/><text x="${x+16+o}" y="${y-40}" text-anchor="middle" style="fill:var(--panel);font-weight:700">−</text></g>`}
+  return s}
+const holes=`<defs><pattern id="holes" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="var(--board)"/><rect x="6" y="6" width="4" height="4" rx="1" fill="var(--hole)"/></pattern></defs><rect width="100%" height="100%" fill="url(#holes)"/>`;
+function cSym(x,y,el,vert){if(!vert)return`<line x1="${x-5}" y1="${y-15}" x2="${x-5}" y2="${y+15}" stroke="var(--cbody)" stroke-width="3"/>${el?`<path d="M${x+5} ${y-15} q-5 15 0 30" stroke="var(--cbody)" stroke-width="3" fill="none"/><text x="${x-18}" y="${y-14}" style="font-weight:700;fill:var(--ink)">+</text>`:`<line x1="${x+5}" y1="${y-15}" x2="${x+5}" y2="${y+15}" stroke="var(--cbody)" stroke-width="3"/>`}`;
+  return`<line x1="${x-15}" y1="${y-5}" x2="${x+15}" y2="${y-5}" stroke="var(--cbody)" stroke-width="3"/><line x1="${x-15}" y1="${y+5}" x2="${x+15}" y2="${y+5}" stroke="var(--cbody)" stroke-width="3"/>`}
+function lSym(x,y,w){const r=w/8;let p=`M${x} ${y}`;for(let i=0;i<4;i++)p+=` a${r} ${r} 0 0 1 ${2*r} 0`;return`<path d="${p}" stroke="var(--lbody)" stroke-width="3" fill="none"/><line x1="${x}" y1="${y-r-5}" x2="${x+w}" y2="${y-r-5}" stroke="var(--lbody)" stroke-width="2"/>`}
+function compH(type,i,x1,x2,y){ // horizontal component between x1..x2
+  const mid=(x1+x2)/2;let s='';
+  if(type==='R'){s+=ln(x1,y,mid-40,y)+ln(mid+40,y,x2,y)+zH(mid-40,y,80)+`<text x="${mid}" y="${y+28}" text-anchor="middle">${eng(RES[i].nom,'Ω')}</text>`}
+  if(type==='C'){s+=ln(x1,y,mid-5,y)+ln(mid+5,y,x2,y)+cSym(mid,y,CAPS[i].el)+`<text x="${mid}" y="${y+32}" text-anchor="middle">${CAPS[i].lab}</text>`}
+  if(type==='L'){s+=ln(x1,y,mid-36,y)+ln(mid+36,y,x2,y)+lSym(mid-36,y,72)+`<text x="${mid}" y="${y+28}" text-anchor="middle">${INDS[i].lab}</text>`}
+  return s}
+
+const ACT={};
+ACT.colour={pads:{A:[70,110],B:[450,110]},
+  draw(){const c=RES[S.colour.i];let s=holes+ln(81,110,190,110)+ln(330,110,439,110)+`<rect x="186" y="86" width="148" height="48" rx="22" fill="var(--rbody)" stroke="var(--ink)" stroke-width="1"/>`;
+    const bx=[212,236,260,306];c.bands.forEach((b,k)=>{s+=`<rect class="band" data-b="${k}" x="${bx[k]}" y="87" width="12" height="46" fill="${COL[b][0]}"/>`});
+    s+=`<text x="260" y="168" text-anchor="middle">Click a band to read it · bands read from the end farthest from gold</text>`;
+    return s+pad('A',70,110)+pad('B',450,110)+probeMarks(this.pads)},
+  ctrls(){const c=RES[S.colour.i];return`
+    <div class="crow"><span class="l">Pick a resistor</span><div class="res-pick" id="resPick">${RES.map((r,i)=>`<button data-i="${i}" aria-pressed="${i===S.colour.i}">Resistor ${i+1}</button>`).join('')}</div></div>
+    <div class="bandinfo" id="bandInfo">Click a colour band on the resistor.</div>
+    <div class="legend">${Object.entries(COL).map(([n,[h,d,m]])=>`<span><i style="background:${h}"></i>${n} ${d!==null?d:''}${n==='gold'?' ±5%':n==='silver'?' ±10%':''}</span>`).join('')}</div>
+    <div class="decode"><label for="dNom">Nominal value</label><input id="dNom" inputmode="decimal" placeholder="Ω"><label for="dTol">Tolerance ±</label><input id="dTol" inputmode="decimal" placeholder="%" style="width:70px"><button class="btn sm" id="dChk">Check decode</button><span id="dRes" class="hint"></span></div>
+    <p class="note">Measure with Ω, start on the highest range and step down until you get the most digits without “1” (overload).</p>`},
+  bind(){$$('#resPick button').forEach(b=>b.onclick=()=>{S.colour.i=+b.dataset.i;render()});
+    $('#dChk').onclick=()=>{const c=RES[S.colour.i],n=parseFloat($('#dNom').value),t=parseFloat($('#dTol').value);
+      const ok=Math.abs(n-c.nom)<0.5&&t===5;$('#dRes').innerHTML=ok?'<span class="chip ok">Correct</span>':`<span class="chip bad">Not quite</span> ${c.bands.join(' – ')} = ${eng(c.nom,'Ω')} ±5%`}},
+  bandClick(k){const c=RES[S.colour.i],b=c.bands[k],[_,d,m]=COL[b];
+    $('#bandInfo').innerHTML=k<2?`<b>Band ${k+1}: ${b}</b> = ${d} (${k===0?'first':'second'} digit)`:k===2?`<b>Band 3: ${b}</b> = multiplier × ${m} (add ${Math.log10(m)} zero${m===10?'':'s'})`:`<b>Band 4: ${b}</b> = tolerance ±5 %. Actual value can be ${eng(c.nom*0.95,'Ω')} to ${eng(c.nom*1.05,'Ω')}.`},
+  desc(){return`Resistor ${S.colour.i+1} (${RES[S.colour.i].bands.slice(0,3).join('-')})`}
+};
+ACT.combo={pads:{},
+  draw(){const C=S.combo;let s=holes;const y=120;
+    if(C.conn==='single'){this.pads={A:[60,y],B:[460,y]};s+=compH(C.type,C.x1,71,449,y)}
+    else if(C.conn==='series'){this.pads={A:[50,y],M:[260,y],B:[470,y]};s+=compH(C.type,C.x1,61,249,y)+compH(C.type,C.x2,271,459,y)}
+    else{this.pads={A:[50,y],B:[470,y]};s+=ln(61,y,110,y)+ln(110,70,110,170)+ln(410,70,410,170)+ln(410,y,459,y)+compH(C.type,C.x1,110,410,70)+compH(C.type,C.x2,110,410,170)}
+    const tn={R:'Resistors',C:'Capacitors',L:'Inductors'}[C.type];
+    s+=`<text x="16" y="22" class="lb">${tn}: ${C.conn}</text>`;
+    if(C.type==='C'&&anyCharged())s+=`<text x="504" y="22" text-anchor="end" style="fill:var(--bad);font-weight:600">⚡ capacitor charged</text>`;
+    if(this.discharging)s+=`<g><rect x="150" y="${C.conn==='parallel'?100:150}" width="220" height="26" rx="13" fill="var(--hl)" opacity=".9"/><text x="260" y="${C.conn==='parallel'?117:167}" text-anchor="middle" style="fill:#1b1b1b;font-weight:600">discharging through 1 kΩ…</text></g>`;
+    return s+Object.entries(this.pads).map(([n,[x,yy]])=>pad(n,x,yy)).join('')+probeMarks(this.pads)},
+  ctrls(){const C=S.combo,list=C.type==='R'?RES.map(r=>eng(r.nom,'Ω')):C.type==='C'?CAPS.map(c=>c.lab):INDS.map(l=>l.lab);
+    const opt=(id,v)=>`<select id="${id}">${list.map((l,i)=>`<option value="${i}" ${i===v?'selected':''}>${l}</option>`).join('')}</select>`;
+    return`<div class="crow"><span class="l">Component</span><div class="seg" id="tSeg">${['R','C','L'].map(t=>`<button data-t="${t}" aria-pressed="${t===C.type}">${{R:'Resistor',C:'Capacitor',L:'Inductor'}[t]}</button>`).join('')}</div>
+      <span class="l">Connection</span><div class="seg" id="cSeg">${['single','series','parallel'].map(t=>`<button data-c="${t}" aria-pressed="${t===C.conn}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div></div>
+      <div class="crow"><label for="x1">X1</label>${opt('x1',C.x1)}${C.conn!=='single'?`<label for="x2">X2</label>${opt('x2',C.x2)}`:''}
+      ${C.type==='C'?`<button class="btn sm ${anyCharged()?'warn':'ghost'}" id="disBtn">${anyCharged()?'Discharge capacitors':'Discharged ✓'}</button><button class="btn ghost sm" id="chgBtn">Recharge (demo)</button>`:''}</div>
+      <div class="calc" id="calc">${this.calc()}</div>
+      <p class="note">${C.type==='L'?'A DMM can only measure the DC resistance of a coil. Use the LCR meter for inductance.':C.type==='C'?'Use the F range. Electrolytics: red probe on +. Tolerance of electrolytics is often ±20 %.':'Measure across A–B for the total, or across a single component (A–M, M–B) in series.'}</p>`},
+  calc(){const C=S.combo,v=i=>C.type==='R'?RES[i].nom:C.type==='C'?CAPS[i].nom:INDS[i].nom,u=C.type==='R'?'Ω':C.type==='C'?'F':'H',sym=C.type==='R'?'R':C.type;
+    const a=v(C.x1),b=v(C.x2);if(C.conn==='single')return`<b>Nominal:</b> ${sym}1 = ${eng(a,u)}`;
+    const addLike=(C.type!=='C')===(C.conn==='series');const t=addLike?a+b:a*b/(a+b);
+    return addLike?`<div><b>${C.conn==='series'?'Series':'Parallel'}:</b> ${sym}T = ${sym}1 + ${sym}2</div><div>${sym}T = ${eng(a,u)} + ${eng(b,u)} = ${eng(t,u)}</div>`:`<div><b>${C.conn==='series'?'Series':'Parallel'}:</b> 1/${sym}T = 1/${sym}1 + 1/${sym}2</div><div>${sym}T = (${eng(a,u)} × ${eng(b,u)}) / (${eng(a,u)} + ${eng(b,u)}) = ${eng(t,u)}</div>`},
+  bind(){$$('#tSeg button').forEach(b=>b.onclick=()=>{S.combo.type=b.dataset.t;const n=b.dataset.t==='R'?4:b.dataset.t==='C'?3:2;S.combo.x1=Math.min(S.combo.x1,n-1);S.combo.x2=Math.min(S.combo.x2,n-1);render()});
+    $$('#cSeg button').forEach(b=>b.onclick=()=>{S.combo.conn=b.dataset.c;S.probes={red:null,black:null};render()});
+    $('#x1').onchange=e=>{S.combo.x1=+e.target.value;render()};if($('#x2'))$('#x2').onchange=e=>{S.combo.x2=+e.target.value;render()};
+    if($('#disBtn'))$('#disBtn').onclick=async()=>{if(!anyCharged())return;this.discharging=true;render();await new Promise(r=>setTimeout(r,1100));this.discharging=false;S.charged={};render()};
+    if($('#chgBtn'))$('#chgBtn').onclick=()=>{S.charged={1:6.8,2:8.9};render()}},
+  desc(){const C=S.combo,{red,black}=S.probes,k=[red,black].sort().join(''),nm=i=>C.type==='R'?eng(RES[i].nom,'Ω'):C.type==='C'?CAPS[i].lab:INDS[i].lab;
+    if(C.conn==='single'||k==='AB')return C.conn==='single'?nm(C.x1):`${nm(C.x1)} ${C.conn==='series'?'+':'∥'} ${nm(C.x2)} (${C.conn})`;
+    return k==='AM'?nm(C.x1)+' (in series string)':k==='BM'?nm(C.x2)+' (in series string)':'between '+red+' and '+black}
+};
+function loopDraw(D,isAC){
+  const on=D.on&&D.V>0,closed=!D.bx&&!D.by;let s=holes;
+  s+=ln(60,50,99,50)+(D.bx?`<text x="140" y="38" text-anchor="middle" style="fill:var(--bad);font-weight:600">open X</text>`:ln(121,50,159,50)+`<text x="140" y="38" text-anchor="middle">X</text>`)+ln(181,50,200,50);
+  s+=isAC?zH(200,50,90)+`<text x="245" y="28" class="lb" text-anchor="middle">R</text><text x="245" y="80" text-anchor="middle">1 kΩ</text>`:zH(200,50,90)+`<text x="245" y="28" class="lb" text-anchor="middle">R1</text><text x="245" y="80" text-anchor="middle">${eng(RES[D.r1].nom,'Ω')}</text>`;
+  s+=ln(290,50,319,50)+(D.by?`<text x="360" y="38" text-anchor="middle" style="fill:var(--bad);font-weight:600">open Y</text>`:ln(341,50,379,50)+`<text x="360" y="38" text-anchor="middle">Y</text>`)+ln(401,50,450,50)+ln(450,50,450,95);
+  s+=isAC?ln(450,95,450,125)+cSym(450,130,false,true)+ln(450,135,450,170)+`<text x="472" y="128" class="lb">C</text><text x="472" y="146">${ACC[D.c].lab.split(' ').slice(0,2).join(' ')}</text>`:zV(450,95,75)+`<text x="472" y="128" class="lb">R2</text><text x="472" y="146">${eng(RES[D.r2].nom,'Ω')}</text>`;
+  s+=ln(450,170,450,210)+ln(450,210,261,210)+ln(239,210,60,210)+ln(60,210,60,160)+ln(60,100,60,50);
+  if(isAC)s+=`<circle cx="60" cy="130" r="26" fill="var(--panel)" stroke="var(--wire)" stroke-width="2.5"/><path d="M44 130 q8 -14 16 0 t16 0" stroke="var(--wire)" stroke-width="2.5" fill="none"/>`;
+  else s+=`<line x1="40" y1="112" x2="80" y2="112" stroke="var(--wire)" stroke-width="3"/><line x1="48" y1="124" x2="72" y2="124" stroke="var(--wire)" stroke-width="5"/><line x1="40" y1="136" x2="80" y2="136" stroke="var(--wire)" stroke-width="3"/><line x1="48" y1="148" x2="72" y2="148" stroke="var(--wire)" stroke-width="5"/><text x="86" y="110" style="font-weight:700;fill:var(--ink)">+</text>`;
+  s+=`<text x="10" y="245">${isAC?'Variac':'Bench supply'} ${D.V.toFixed(0)} V ${isAC?'AC 50 Hz':'DC'} · ${on?'<tspan style="fill:var(--ok);font-weight:600">ON</tspan>':'<tspan style="fill:var(--bad);font-weight:600">OFF</tspan>'}</text>`;
+  if(on&&closed){const net=buildNet(true),r=solve(net,net.f),I=cabs(cdiv(csub(r.v('A'),r.v('B1')),[1000,0]));if(!isAC){}
+    const I2=isAC?I:cabs(r.v('A'))/(RES[D.r1].nom+RES[D.r2].nom);const dur=Math.max(0.3,2.2-Math.log10(Math.max(I2,1e-5)*1e3+1)*0.8);
+    s+=`<path class="flow" style="--dur:${dur}s" d="M60 100 L60 50 L450 50 L450 210 L60 210 L60 160"/>`}
+  const P={P:[110,50],A:[170,50],B1:[330,50],B2:[390,50],G:[250,210]};
+  return{s:s+Object.entries(P).map(([n,[x,y]])=>pad(n,x,y)).join('')+probeMarks(P),P}}
+function loopCtrls(D,isAC){return`
+  <div class="sl"><label for="vS">${isAC?'Variac':'Supply'}</label><input type="range" id="vS" min="0" max="${isAC?24:30}" step="0.5" value="${D.V}"><output>${D.V.toFixed(1)} V</output></div>
+  <div class="crow"><span class="l">Power</span><div class="seg" id="onSeg"><button data-o="1" aria-pressed="${D.on}">ON</button><button data-o="0" aria-pressed="${!D.on}">OFF</button></div>
+    ${isAC?`<label for="cSel">C</label><select id="cSel">${ACC.map((c,i)=>`<option value="${i}" ${i===D.c?'selected':''}>${c.lab}</option>`).join('')}</select>`:
+    `<label for="r1Sel">R1</label><select id="r1Sel">${RES.map((r,i)=>`<option value="${i}" ${i===D.r1?'selected':''}>${eng(r.nom,'Ω')}</option>`).join('')}</select><label for="r2Sel">R2</label><select id="r2Sel">${RES.map((r,i)=>`<option value="${i}" ${i===D.r2?'selected':''}>${eng(r.nom,'Ω')}</option>`).join('')}</select>`}</div>
+  <div class="crow"><span class="l">Break the circuit for current</span><div class="seg" id="bxSeg"><button aria-pressed="${D.bx}">Link X ${D.bx?'open':'closed'}</button></div><div class="seg" id="bySeg"><button aria-pressed="${D.by}">Link Y ${D.by?'open':'closed'}</button></div></div>
+  <div class="calc">${isAC?acCalc(D):dcCalc(D)}</div>
+  ${isAC?'<svg id="phasor" viewBox="0 0 340 170" role="img" aria-label="Phasor diagram of VR, VC and VS"></svg>':''}
+  <p class="note">Voltage: probes in parallel across the part. Current: open a link and put the meter in series across the gap (X: P–A, Y: B1–B2).</p>`}
+function dcCalc(D){const r1=RES[D.r1].nom,r2=RES[D.r2].nom,I=D.V/(r1+r2);return`<div><b>Theory (nominal values):</b> I = V / (R1 + R2) = ${D.V} / ${eng(r1+r2,'Ω')} = ${eng(I,'A')}</div><div>V1 = I × R1 = ${eng(I*r1,'V')} · V2 = I × R2 = ${eng(I*r2,'V')}</div><div>KVL: V1 + V2 = ${eng(I*(r1+r2),'V')} = VS</div>`}
+function acCalc(D){const xc=1/(TAU*50*ACC[D.c].nom),z=Math.hypot(1000,xc),I=D.V/z;return`<div><b>Theory:</b> Xc = 1 / (2π × 50 × ${ACC[D.c].lab.split(' ')[0]} µF) = ${eng(xc,'Ω')}</div><div>Z = √(R² + Xc²) = ${eng(z,'Ω')} · I = V / Z = ${eng(I,'A')}</div><div>VR = ${sig(I*1000)} V · VC = ${sig(I*xc)} V · VR + VC = ${sig(I*1000+I*xc)} V ≠ ${D.V} V, but √(VR² + VC²) = ${sig(D.V)} V</div>`}
+function phasor(D){const xc=1/(TAU*50*ACC[D.c].nom),z=Math.hypot(1000,xc),I=D.V/z,vr=I*1000,vc=I*xc,k=130/Math.max(D.V,1);
+  const x0=30,y0=30,xr=x0+vr*k,yc=y0+vc*k;
+  return`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs>
+   <line x1="${x0}" y1="${y0}" x2="${xr}" y2="${y0}" stroke="var(--accent)" stroke-width="3" marker-end="url(#ah)"/><text x="${(x0+xr)/2}" y="${y0-8}" text-anchor="middle" font-family="var(--f-mono)" font-size="11" fill="var(--accent)">VR ${vr.toFixed(1)} V (in phase with I)</text>
+   <line x1="${xr}" y1="${y0}" x2="${xr}" y2="${yc}" stroke="var(--cbody)" stroke-width="3" marker-end="url(#ah)"/><text x="${xr+6}" y="${(y0+yc)/2}" font-family="var(--f-mono)" font-size="11" fill="var(--cbody)">VC ${vc.toFixed(1)} V</text>
+   <line x1="${x0}" y1="${y0}" x2="${xr}" y2="${yc}" stroke="var(--bad)" stroke-width="3" marker-end="url(#ah)"/><text x="${x0+4}" y="${Math.min(165,(y0+yc)/2+24)}" font-family="var(--f-mono)" font-size="11" fill="var(--bad)">VS ${D.V.toFixed(1)} V, φ = −${(Math.atan(xc/1000)*180/Math.PI).toFixed(0)}°</text>`}
+function loopBind(D,isAC){
+  $('#vS').oninput=e=>{D.V=+e.target.value;e.target.nextElementSibling.textContent=D.V.toFixed(1)+' V';drawBoard();update(true);$('.calc').innerHTML=isAC?acCalc(D):dcCalc(D);if(isAC)$('#phasor').innerHTML=phasor(D)};
+  $$('#onSeg button').forEach(b=>b.onclick=()=>{D.on=b.dataset.o==='1';render()});
+  $('#bxSeg button').onclick=()=>{D.bx=!D.bx;render()};$('#bySeg button').onclick=()=>{D.by=!D.by;render()};
+  if(isAC){$('#cSel').onchange=e=>{D.c=+e.target.value;render()};$('#phasor').innerHTML=phasor(D)}
+  else{$('#r1Sel').onchange=e=>{D.r1=+e.target.value;render()};$('#r2Sel').onchange=e=>{D.r2=+e.target.value;render()}}}
+function loopDesc(D,isAC){const{red,black}=S.probes,can=n=>n==='A'&&!D.bx?'P':n==='B2'&&!D.by?'B1':n,k=[can(red),can(black)].sort().join('-');
+  const sel=S.dmm.sel,cur=['ADC','AAC','A10'].includes(sel);
+  if(cur&&(k==='A-P'))return'Current in series at link X';if(cur&&k==='B1-B2')return'Current in series at link Y';
+  const m={'G-P':`Supply voltage`,'A-B1':`V across ${isAC?'R':'R1'}`,'B1-P':`V across ${isAC?'R':'R1'}`,'B2-G':`V across ${isAC?'C':'R2'}`,'B1-G':`V across ${isAC?'C':'R2'}`};
+  return(m[k]||`between ${red} and ${black}`)+(isAC?` (${D.V} V AC)`:` (${D.V} V DC)`)}
+ACT.dc={draw(){const r=loopDraw(S.dc,false);this.pads=r.P;return r.s},ctrls(){return loopCtrls(S.dc,false)},bind(){loopBind(S.dc,false)},desc(){return loopDesc(S.dc,false)}};
+ACT.ac={draw(){const r=loopDraw(S.ac,true);this.pads=r.P;return r.s},ctrls(){return loopCtrls(S.ac,true)},bind(){loopBind(S.ac,true)},desc(){return loopDesc(S.ac,true)}};
+
+function drawBoard(){
+  const A=ACT[S.act],s=A.draw();
+  $('#board').innerHTML=`<svg viewBox="0 0 520 ${S.act==='dc'||S.act==='ac'?255:230}" role="img" aria-label="Breadboard">${s}</svg>`;
+  $$('#board .pad').forEach(p=>p.onclick=()=>placeProbe(p.dataset.n));
+  $$('#board .band').forEach(b=>b.onclick=()=>ACT.colour.bandClick(+b.dataset.b));
+}
+function placeProbe(n){S.probes[S.placing]=n;if(S.placing==='red'&&!S.probes.black){S.placing='black'}update(true);drawBoard();syncProbeSeg()}
+function syncProbeSeg(){$$('#pSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.placing))}
+$$('#pSeg button').forEach(b=>b.onclick=()=>{S.placing=b.dataset.p;syncProbeSeg()});
+$('#pClr').onclick=()=>{S.probes={red:null,black:null};S.placing='red';syncProbeSeg();drawBoard();update(true)};
+
+function render(){
+  $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.a===S.act));
+  drawBoard();$('#ctrls').innerHTML=ACT[S.act].ctrls();ACT[S.act].bind();update(true);
+}
+$$('#tabs button').forEach(b=>b.onclick=()=>{if(S.act===b.dataset.a)return;S.act=b.dataset.a;S.probes={red:null,black:null};S.placing='red';syncProbeSeg();render()});
+
+/* ---------- update ---------- */
+function update(skipBoard){
+  RD=measure(false);
+  const{red,black}=S.probes;$('#pstat').textContent=red||black?`Red on ${red||'–'} · Black on ${black||'–'}`:'No probes placed';
+  drawDMM();beep(RD.beep);
+  const m=[...RD.msgs];const sel=S.dmm.sel;
+  if(sel==='OFF')m.push(['info','The meter is OFF. Turn the selector to the function you need.']);
+  else{
+    if(!S.fuse&&S.dmm.jack==='mA')m.push(['bad','The mA fuse is blown, so the meter reads zero current. Replace the fuse with the correct rating.']);
+    const d=fmtDisp(RD);
+    if(d.ol&&!RD.err)m.push(['warn',sel==='OHM'||sel==='CONT'?(red&&black?'“1” means overload or open circuit: the value is above this range. Step the range up.':'Probes not connected: an open circuit reads “1”.'):'“1” means overload: the value is bigger than this range. Step the range up.']);
+    else if(!RD.err&&RD.val!==null&&isFinite(RD.val)&&S.dmm.rng>0&&sel!=='CONT'){const[rg]=RANGES[sel][S.dmm.rng],[lo]=RANGES[sel][S.dmm.rng-1];if(Math.abs(RD.val)<lo*0.95&&Math.abs(RD.val)>0)m.push(['info','Good, no overload. Step the range down for more digits (better resolution).'])}
+    if(!red||!black)m.push(['info',`Place ${!red?'the red':'the black'} probe on a test point.`]);
+    if(RD.beep)m.push(['ok','Beep: continuity (below 30 Ω).']);
+    if((S.act==='dc'||S.act==='ac')&&['ADC','AAC','A10'].includes(sel)&&S.dmm.jack===needJack(sel)&&red&&black&&red!==black&&!ACT[S.act].desc().startsWith('Current'))
+      m.unshift(['bad','The ammeter is connected in parallel, not in series. Its very low resistance short-circuits that part, so the reading is wrong. Open link X or Y and connect across the gap.']);
+  }
+  if(!m.length&&displayedValue()!==null)m.push(['ok',`Reading steady. Press Record reading to add it to the observation table.`]);
+  $('#msgs').innerHTML=m.slice(0,3).map(([k,t])=>`<div class="msg ${k==='info'?'':k}">${t}</div>`).join('');
+  $('#lcr').textContent=lcrRead();
+  $('#recBtn').disabled=displayedValue()===null||!(red&&black);
+}
+setInterval(()=>{jit=Math.random()<0.5?0:(Math.random()<0.5?-1:1);if(['VDC','VAC','ADC','AAC','A10'].includes(S.dmm.sel)){RD=measure(false);drawDMM()}},800);
+
+/* ---------- observations ---------- */
+const UNIT={VDC:'V',VAC:'V',OHM:'Ω',CONT:'Ω',CAP:'F',ADC:'A',AAC:'A',A10:'A'};
+$('#recBtn').onclick=()=>{
+  const meas=displayedValue();if(meas===null)return;
+  const exp=measure(true).val,sel=S.dmm.sel,u=UNIT[sel];
+  let item=ACT[S.act].desc();const fn={VDC:'DC volts',VAC:'AC volts',OHM:'resistance',CONT:'continuity',CAP:'capacitance',ADC:'DC current',AAC:'AC current',A10:'DC current'}[sel];
+  S.obs.push({item:`${item} · ${fn}`,exp,meas,u});obs()};
+$('#obsClr').onclick=()=>{S.obs=[];obs()};
+function obs(){const tb=$('#obs');if(!S.obs.length){tb.innerHTML='<tr><td colspan="5" class="empty">No readings yet. Take a measurement and press Record reading.</td></tr>';return}
+  tb.innerHTML=S.obs.map((r,i)=>{const e=r.exp&&isFinite(r.exp)&&Math.abs(r.exp)>1e-12?(r.meas-r.exp)/r.exp*100:null,c=e===null?'':Math.abs(e)<=5?'ok':Math.abs(e)<=10?'mid':'bad';
+    return`<tr><td class="num">${i+1}</td><td>${r.item}</td><td class="num">${r.exp!==null&&isFinite(r.exp)?eng(r.exp,r.u):'–'}</td><td class="num">${eng(r.meas,r.u)}</td><td class="num ${c}">${e===null?'–':(e>0?'+':'')+e.toFixed(2)+' %'}</td></tr>`}).join('')}
+
+/* ---------- procedure ---------- */
+const go=(act,extra)=>{S.act=act;S.probes={red:null,black:null};S.placing='red';Object.assign(S.dmm,{jack:'VO'});extra&&extra();syncProbeSeg();render()};
+const STEPS=[
+ ['Inspect the DMM, test leads and trainer kit; record DMM make, model and calibration due date.','Look at the CAL DUE sticker on the meter.',()=>go('colour',()=>{S.dmm.sel='OFF';S.dmm.rng=0})],
+ ['Read the colour code of each resistor and record the nominal value and tolerance.','Click the bands, then check your decode.',()=>go('colour',()=>{S.colour.i=1;S.dmm.sel='OFF'})],
+ ['With no supply connected, set DMM to Ω, short the leads to check zero, then measure each resistor individually.','Both probes on A: the lead-resistance zero check.',()=>go('colour',()=>{S.dmm.sel='OHM';S.dmm.rng=0;S.probes={red:'A',black:'A'}})],
+ ['Connect resistors in series and then in parallel on the breadboard; measure total resistance and compare with calculated value.','R series, Ω on the highest range.',()=>go('combo',()=>{Object.assign(S.combo,{type:'R',conn:'series',x1:1,x2:2});S.dmm.sel='OHM';S.dmm.rng=4})],
+ ['Discharge each capacitor, set DMM to capacitance range and measure individual values; repeat for series and parallel combinations.','The capacitors start charged. Discharge them first.',()=>go('combo',()=>{Object.assign(S.combo,{type:'C',conn:'parallel',x1:1,x2:2});S.charged={1:6.8,2:8.9};S.dmm.sel='CAP';S.dmm.rng=5})],
+ ['Measure DC resistance of each inductor with the DMM; measure inductance with the LCR meter; repeat for series combination.','Compare the DMM Ω reading with the LCR meter.',()=>go('combo',()=>{Object.assign(S.combo,{type:'L',conn:'series',x1:0,x2:1});S.dmm.sel='OHM';S.dmm.rng=1})],
+ ['Build a series resistive circuit across a 12 V DC supply. Measure supply voltage and voltage drop across each resistor (DMM in parallel).','V⎓ on 20 V, probes across R1.',()=>go('dc',()=>{Object.assign(S.dc,{V:12,on:true,bx:false,by:false,r1:2,r2:3});S.dmm.sel='VDC';S.dmm.rng=2;S.probes={red:'A',black:'B1'}})],
+ ['Break the circuit and insert the DMM in series (mA range) to measure circuit current; verify Ohm’s law and KVL.','Link X is open. The red lead is still in VΩ: move it to mA.',()=>go('dc',()=>{Object.assign(S.dc,{V:12,on:true,bx:true,by:false});S.dmm.sel='ADC';S.dmm.rng=2;S.probes={red:'P',black:'A'}})],
+ ['Apply 12 V AC to an RC series circuit; measure VR, VC and current using the AC ranges.','V~ on 20 V. Compare VR + VC with VS.',()=>go('ac',()=>{Object.assign(S.ac,{V:12,on:true,bx:false,by:false,c:0});S.dmm.sel='VAC';S.dmm.rng=1;S.probes={red:'A',black:'B1'}})],
+ ['Switch off supply, remove connections, return DMM to OFF / highest AC volts and stow equipment.','Supply off, meter OFF, red lead back in VΩ.',()=>go('dc',()=>{S.dc.on=false;S.dmm.sel='OFF';S.dmm.jack='VO'})]
+];
+$('#steps').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><span>${s[0]}<em>${s[1]}</em></span></button></li>`).join('');
+$$('#steps button').forEach(b=>b.onclick=()=>{$$('#steps button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','step');STEPS[+b.dataset.i][2]();
+  if(window.innerWidth<980)$('#board').scrollIntoView({behavior:'smooth',block:'center'})});
+
+/* ---------- quiz ---------- */
+const QZ=[
+ ['What is the total of 1 kΩ and 4.7 kΩ in parallel?',['5.7 kΩ','825 Ω','2.35 kΩ','3.7 kΩ'],1,'RT = (1 × 4.7)/(1 + 4.7) kΩ = 0.825 kΩ.'],
+ ['10 µF and 100 µF capacitors in series give:',['110 µF','9.09 µF','90 µF','55 µF'],1,'1/CT = 1/10 + 1/100, so CT = 9.09 µF. Capacitors in series combine like resistors in parallel.'],
+ ['Bands yellow–violet–red–gold mean:',['47 Ω ±5 %','470 Ω ±10 %','4.7 kΩ ±5 %','47 kΩ ±5 %'],2,'4, 7, × 100 = 4700 Ω, gold = ±5 %.'],
+ ['Why must resistance never be measured in a live circuit?',['The display goes blank','The meter uses its own internal source; outside voltage gives a false reading and can damage the meter','Resistance changes with voltage','The fuse protects it anyway'],1,'The ohmmeter injects a small known current. Any external voltage corrupts the reading and can damage the meter.'],
+ ['How is an ammeter connected, and why?',['In parallel, because it has high resistance','In series, because it has very low resistance','Across the supply','In parallel, to share current'],1,'Placed in parallel it is a near short circuit, which blows the fuse.'],
+ ['A 470 Ω resistor measures 474.1 Ω. What is the % error?',['+0.87 %','−0.87 %','+4.1 %','+8.7 %'],0,'(474.1 − 470)/470 × 100 = +0.87 %. That is well within the ±5 % tolerance.'],
+ ['In a series RC circuit on AC, VR = 7.2 V and VC = 9.6 V. What is the supply voltage?',['16.8 V','12 V','2.4 V','9.6 V'],1,'They are 90° apart: VS = √(7.2² + 9.6²) = 12 V.']
+];
+let score=0,ans=0;
+$('#quiz').innerHTML=QZ.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><p class="fb" hidden></p></div>`).join('');
+$$('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.dataset.done)return;q.dataset.done=1;ans++;const d=QZ[+q.dataset.i],ok=+b.dataset.j===d[2];if(ok)score++;
+  b.classList.add(ok?'right':'wrong');q.querySelectorAll('button')[d[2]].classList.add('right');const fb=q.querySelector('.fb');fb.hidden=false;fb.textContent=(ok?'Correct. ':'Not quite. ')+d[3];
+  $('#score').textContent=`${score} / ${QZ.length}`+(ans===QZ.length?(score===QZ.length?' · Excellent':' · Review and retry'):'')}));
+
+/* ---------- boot ---------- */
+buildDMM();S.dmm.sel='OHM';S.dmm.rng=4;S.probes={red:'A',black:'B'};S.placing='red';render();obs();
+})();
+</script>
+
+</body></html>
