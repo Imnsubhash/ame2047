@@ -159,7 +159,7 @@ function renderAcct(){
   if (!box) return;
   box.classList.remove("hidden");
   if (me){
-    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="index.html">My activity →</a>';
+    box.innerHTML = '<span>Signed in. Your chapter scores are saved.</span><a href="/my-activity">My activity →</a>';
   } else if (window.p2047 && window.p2047.ready){
     box.innerHTML = '<span>Sign in to save your scores and see your progress on any device.</span>';
     const b = document.createElement("button"); b.className = "btn"; b.textContent = "Sign in";
@@ -177,7 +177,7 @@ function saveAttempt(i, s, total, ans){
       if (r.ok){
         const k = chapKey(i), pct = Math.round(s / total * 100), cur = serverBest[k] || { best: 0, tries: 0 };
         serverBest[k] = { best: Math.max(cur.best, pct), tries: cur.tries + 1 };
-        note.innerHTML = 'Saved to <a href="index.html">My activity</a>.';
+        note.innerHTML = 'Saved to <a href="/my-activity">My activity</a>.';
       } else if (r.status === 401){
         note.textContent = "Sign in to save this score to your activity history. ";
         if (window.p2047 && window.p2047.ready){
@@ -334,5 +334,6 @@ document.addEventListener("keydown", e => {
 
 renderHome();
 </script>
+<script src="/p2047.js" defer></script>
 </body>
 </html>
