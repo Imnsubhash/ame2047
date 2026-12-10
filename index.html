@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aircraft Maintenance Engineering Modules | AME2047</title>
-<meta name="description" content="Browse Aircraft Maintenance Engineering modules.">
+<title>AME2047 | Aircraft Maintenance Engineering</title>
+<meta name="description" content="DGCA questions, RTR, type training and practical simulators for AME students.">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -127,41 +127,76 @@
     .topbar { padding:10px 14px; }
     .passion-footer { gap:3px 7px; padding:10px 12px; }
   }
+
+  .lead { margin:-14px 0 30px; color:var(--muted); text-align:center; font-size:1.05rem; }
+  .hub { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:18px; padding:0; margin:0; list-style:none; }
+  .hub-card { position:relative; display:flex; flex-direction:column; gap:10px; height:100%; min-height:170px; padding:24px 24px 22px;
+    border:1px solid rgba(77,166,255,.25); border-radius:16px; background:linear-gradient(160deg,#0e3350,#0a2436);
+    color:var(--text); text-decoration:none; transition:border-color .2s ease, transform .2s ease; }
+  a.hub-card:hover { transform:translateY(-3px); border-color:var(--gold); }
+  a.hub-card:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+  .hub-icon { font-size:2.2rem; line-height:1; }
+  .hub-title { margin:0; color:#fff; font-family:'Rajdhani',Arial,sans-serif; font-size:1.55rem; font-weight:700; letter-spacing:.3px; }
+  .hub-text { margin:0; color:var(--muted); font-size:.98rem; line-height:1.5; }
+  .hub-meta { margin-top:auto; color:var(--accent); font-size:.9rem; font-weight:700; }
+  .hub-card.soon { opacity:.6; cursor:default; border-style:dashed; }
+  .badge { position:absolute; top:16px; right:16px; padding:3px 10px; border-radius:999px; background:rgba(240,180,41,.15);
+    color:var(--gold); font-size:.75rem; font-weight:700; letter-spacing:.5px; text-transform:uppercase; }
+  .more { margin:30px 0 0; text-align:center; color:var(--muted); font-size:.95rem; }
+  .more a { color:var(--accent); font-weight:600; text-decoration:none; }
+  .more a:hover { text-decoration:underline; }
+  .crumb { margin:0 0 10px; font-size:.92rem; }
+  .crumb a { color:var(--accent); text-decoration:none; }
+  .crumb a:hover { text-decoration:underline; }
+  .mod-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:14px; padding:0; margin:0; list-style:none; }
+  .mod-card { display:flex; flex-direction:column; gap:6px; height:100%; padding:18px 20px; border:1px solid rgba(77,166,255,.25);
+    border-radius:12px; background:var(--panel); color:var(--text); text-decoration:none; transition:border-color .2s ease, transform .2s ease; }
+  .mod-card:hover { transform:translateY(-2px); border-color:var(--gold); }
+  .mod-card:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+  .mod-name { color:#fff; font-size:1.05rem; font-weight:700; line-height:1.35; }
+  .mod-meta { color:var(--muted); font-size:.88rem; }
+  .mod-card.mock { border-color:rgba(240,180,41,.45); }
+  h2.section { margin:34px 0 14px; color:#fff; font-family:'Rajdhani',Arial,sans-serif; font-size:1.35rem; }
 </style>
 </head>
 <body>
 <script src="shared-header.js" data-variant="minimal"></script>
 <main>
   <h1>Aircraft Maintenance Engineering</h1>
-  <nav aria-label="Aircraft Maintenance Engineering modules">
-    <ol class="module-list" id="module-list"></ol>
-  </nav>
+  <p class="lead">DGCA exam practice, practical simulators and training material for AME students.</p>
+  <ul class="hub">
+    <li><a class="hub-card" href="dgca-questions.html">
+      <span class="hub-icon" aria-hidden="true">📚</span>
+      <h2 class="hub-title">DGCA Questions</h2>
+      <p class="hub-text">Old DGCA exam questions sorted module-wise and topic-wise, with answers and explanations, plus mock tests.</p>
+      <span class="hub-meta">9 modules · 81 topics →</span>
+    </a></li>
+    <li><div class="hub-card soon" aria-disabled="true">
+      <span class="badge">Coming soon</span>
+      <span class="hub-icon" aria-hidden="true">🎙️</span>
+      <h2 class="hub-title">RTR</h2>
+      <p class="hub-text">Radio Telephony (Restricted) exam preparation: phraseology, regulations and practice questions.</p>
+    </div></li>
+    <li><div class="hub-card soon" aria-disabled="true">
+      <span class="badge">Coming soon</span>
+      <span class="hub-icon" aria-hidden="true">✈️</span>
+      <h2 class="hub-title">Type Training</h2>
+      <p class="hub-text">Aircraft type training notes and practice material.</p>
+    </div></li>
+    <li><a class="hub-card" href="practical-simulators.html">
+      <span class="hub-icon" aria-hidden="true">🛠️</span>
+      <h2 class="hub-title">Simulators</h2>
+      <p class="hub-text">Interactive practical benches and task cards: DMM, CRO, generators, motors, transformers, inverters and more.</p>
+      <span class="hub-meta">30 simulators →</span>
+    </a></li>
+  </ul>
+  <p class="more">Looking for notes by module? <a href="aircraft-maintenance-engineering.html">Browse all 17 modules</a></p>
 </main>
 <footer class="passion-footer">
   <span>© 2026 <a href="index.html">AME2047</a></span>
   <span class="sep">|</span>
   <a href="index.html">Home</a>
 </footer>
-<script src="aircraft-maintenance-data.js"></script>
-<script>
-  (function () {
-    var list = document.getElementById('module-list');
-    Object.keys(window.AME.modules).forEach(function (number) {
-      var item = document.createElement('li');
-      var link = document.createElement('a');
-      var label = document.createElement('span');
-
-      link.className = 'module-link';
-      link.href = 'aircraft-maintenance-module.html?m=' + number;
-      label.className = 'module-number';
-      label.textContent = 'Module ' + number;
-      link.appendChild(label);
-      link.appendChild(document.createTextNode(window.AME.modules[number]));
-      item.appendChild(link);
-      list.appendChild(item);
-    });
-  })();
-</script>
 <script src="/p2047.js" defer></script>
 </body>
 </html>
