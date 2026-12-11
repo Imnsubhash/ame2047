@@ -48,7 +48,10 @@ def override_for(q, overrides):
 
 
 def classify(questions, groups, overrides):
-    buckets = {gid: [] for gid, _, _ in groups}
+    # A group may have a 4th item "qa": its regex is then tested on
+    # "question => answer" from the first pass (for keywords like time limits).
+    groups = [(g[0], g[1], g[2], g[3] if len(g) > 3 else "") for g in groups]
+    buckets = {gid: [] for gid, _, _, _ in groups}
     for q in questions:
         gid = override_for(q, overrides)
         if not gid:
@@ -58,8 +61,13 @@ def classify(questions, groups, overrides):
                 q["q"] + " " + answer,
                 q["q"] + " " + " ".join(q["o"]) + " " + q.get("e", ""),
             ]
-            for text in tries:
-                gid = next((g for g, _, rx in groups[:-1] if re.search(rx, text, re.I)), None)
+            qa = q["q"] + " => " + answer
+            for n, text in enumerate(tries):
+                gid = next(
+                    (g for g, _, rx, scope in groups[:-1]
+                     if re.search(rx, qa if (scope == "qa" and n == 0) else text, re.I)),
+                    None,
+                )
                 if gid:
                     break
             gid = gid or groups[-1][0]
@@ -103,8 +111,8 @@ def build(module_no, check=False):
     overrides = getattr(cfg, "OVERRIDES", {})
     questions = load_questions(mod["sources"])
     buckets = classify(questions, groups, overrides)
-    titles = {gid: title for gid, title, _ in groups}
-    order = getattr(cfg, "DISPLAY_ORDER", [gid for gid, _, _ in groups])
+    titles = {g[0]: g[1] for g in groups}
+    order = list(getattr(cfg, "DISPLAY_ORDER", [g[0] for g in groups]))
     order += [gid for gid in titles if gid not in order]
     live = [(gid, titles[gid]) for gid in order if buckets[gid]]
 
@@ -141,6 +149,7 @@ def build(module_no, check=False):
         "{{CHIPS}}": chips,
         "{{SECTIONS}}": "\n".join(sections),
         "{{QPAGE}}": mod["questions_page"],
+        "{{HINT}}": e(mod.get("search_hint", "")),
     }.items():
         page = page.replace(key, value)
     (ROOT / mod["out"]).write_text(page, encoding="utf-8")
@@ -264,7 +273,7 @@ TEMPLATE = """<!DOCTYPE html>
 <main class="wrap">
   <div class="card tools" id="kw-tools">
     <div class="tool-row">
-      <input class="search" id="kw-search" type="search" placeholder="Search a word, e.g. PMA, thermocouple, Level A" aria-label="Search questions and answers">
+      <input class="search" id="kw-search" type="search" placeholder="Search a word, e.g. {{HINT}}" aria-label="Search questions and answers">
       <label class="toggle"><input type="checkbox" id="kw-why"> Show explanations</label>
     </div>
     <details class="chips-wrap" open>

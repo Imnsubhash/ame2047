@@ -12,6 +12,7 @@ MODULE = {
         "aircraft-dgca-m14-03-starting-and-ignition-systems.html",
     ],
     "out": "aircraft-dgca-m14-keywords.html",
+    "search_hint": "PMA, thermocouple, Level A",
     "questions_page": "aircraft-dgca-m14-questions.html",
 }
 
