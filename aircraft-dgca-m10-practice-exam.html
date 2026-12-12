@@ -82,6 +82,30 @@ aside h2{font:700 17px/1.2 "Red Hat Display",sans-serif;margin:0 0 10px}
 .secs .b{height:10px;background:var(--line);border-radius:5px;overflow:hidden;grid-column:1/-1}
 .secs .b div{height:100%;background:var(--pri)}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
+.plan{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.plan summary{cursor:pointer;font:800 22px/1.2 "Red Hat Display",sans-serif;list-style-position:outside}
+.plan .top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:12px 0}
+.plan .kpi b{font:800 26px/1 "Red Hat Display",sans-serif;display:block}
+.plan .kpi span{font-size:13px;color:var(--mute)}
+.plan .big{height:14px;border-radius:7px;background:var(--line);overflow:hidden;display:flex;margin:6px 0 4px}
+.plan .big div{height:100%}
+.plan .acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.plan input[type=date]{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;padding:0 10px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:6px}
+.day{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:14px}
+.day b{display:block;font-size:15px}
+.day.now{border:2px solid var(--pri)}
+.day.past{opacity:.6}
+.pill{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600}
+.pill.w{background:var(--bad-bg);color:var(--bad)}.pill.s{background:var(--rev-bg);color:var(--rev)}.pill.g{background:var(--ok-bg);color:var(--ok)}.pill.n{background:var(--line);color:var(--mute)}
+.wr.t{grid-template-columns:minmax(0,1fr) 70px 60px 170px}
+.wr .bb{display:flex;gap:6px}.wr .bb button{flex:1;padding:0 6px;font-size:14px}
+.weak h3{font:700 18px/1.2 "Red Hat Display",sans-serif;margin:22px 0 6px}
+.miss{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.miss b{color:var(--ok)}
+.miss small{color:var(--mute)}
+.advice{background:var(--bg);border:1px solid var(--line);border-left:6px solid var(--pri);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:15px}
+@media(max-width:600px){.wr.t{grid-template-columns:minmax(0,1fr) 56px 44px}.wr.t .bb{grid-column:1/-1}}
 @media(prefers-reduced-motion:no-preference){.opt,.pal button{transition:background .15s,border-color .15s}}
 </style>
 </head>
@@ -114,6 +138,7 @@ aside h2{font:700 17px/1.2 "Red Hat Display",sans-serif;margin:0 0 10px}
   <a class="btn" href="numbers.html" style="display:inline-flex;align-items:center;text-decoration:none">Last-night numbers</a>
 </div></div>
 <main>
+  <details class="plan" id="plan" open><summary>My progress: all 1,202 questions</summary><div id="planT"></div></details>
   <section id="qbox" aria-live="polite">
     <div class="qhead"><span id="qNum"></span><span id="qSec"></span></div>
     <div class="qtext" id="qText"></div>
@@ -135,7 +160,7 @@ aside h2{font:700 17px/1.2 "Red Hat Display",sans-serif;margin:0 0 10px}
     <div class="legend"><span><i style="background:var(--ok)"></i>Correct</span><span><i style="background:var(--bad)"></i>Wrong</span><span><i></i>Not answered</span><span><i style="background:var(--rev);border-radius:50%"></i>Marked</span></div>
   </aside>
   <section class="result" id="result"></section>
-  <section class="weak" id="weak"><h2>Weak areas</h2><p class="note" style="margin-top:0">Your accuracy per topic across every attempt on this device, weakest first. Drill re-asks only the questions you last got wrong in that topic.</p><div id="weakT"></div><button class="btn" id="resetH">Clear my history</button></section>
+  <section class="weak" id="weak"><h2>Weak areas analysis</h2><p class="note" style="margin-top:0">Built from every answer you give on this device, weakest first. <b>Fix wrong</b> re-asks the questions you last got wrong in that area; <b>Learn new</b> gives the ones you have not seen yet.</p><div id="weakT"></div><button class="btn" id="resetH">Clear my history</button></section>
 </main>
 <script>
 {
@@ -151,6 +176,23 @@ const saveH=()=>{try{localStorage.setItem(HK,JSON.stringify(H))}catch(e){}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const data=set=>set==='bank'?BANK:TOP;
 const hk=(set,i)=>set+':'+i;
+const CK='m10-count-v1',PK='m10-plan-v1';
+let C={},P={};try{C=JSON.parse(localStorage.getItem(CK))||{}}catch(e){}try{P=JSON.parse(localStorage.getItem(PK))||{}}catch(e){}
+const saveC=()=>{try{localStorage.setItem(CK,JSON.stringify(C))}catch(e){}};
+const saveP=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dstr(new Date());
+const addDays=(ds,n)=>{const d=new Date(ds+'T12:00:00');d.setDate(d.getDate()+n);return dstr(d)};
+const dayDiff=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+const fmtD=ds=>new Date(ds+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+P.log=P.log||{};
+const TYPES=[
+ ['CA forms',q=>/\bform\b/i.test(q.q+' '+q.o.join(' '))],
+ ['Rule, Section, Annex and Schedule numbers',q=>/\b(rule|section|annex|schedule|article)\s*\d/i.test(q.q+' '+q.o.join(' '))],
+ ['Time limits, periods and numbers',q=>q.o.filter(o=>/\d/.test(o)&&/(day|hour|month|year|week|minute|kg|%|ft|feet|hrs|km|nm|lakh|crore)/i.test(o)).length>=2],
+ ['Who is responsible, who issues or approves',q=>/(responsib|who |by whom|issued by|approved by|accountable|shall be signed|is signed|certif(y|ied) by)/i.test(q.q)],
+ ['CAR series, parts and documents',q=>/\b(series|part\s+[ivx]+|CAR[- ]\w+|AAC|AIC|MOE|CAME|MEL|AMP)\b/i.test(q.q+' '+q.o.join(' '))]
+];
 let Q=TOP;
 
 async function ensureBank(){}
@@ -216,7 +258,10 @@ function render(){
 }
 function answer(i){
   const qi=st.ids[st.cur];if(st.ans[qi]!==undefined||st.done||i>=Q[qi].o.length)return;
-  st.ans[qi]=i;H[hk(st.set,qi)]=i===Q[qi].a?1:0;save();saveH();render();weak();
+  const kk=hk(st.set,qi),ok=i===Q[qi].a;
+  if(st.set==='bank'){const lg=P.log[today()]||(P.log[today()]={n:0,nw:0,ok:0});lg.n++;if(H[kk]===undefined)lg.nw++;if(ok)lg.ok++;saveP()}
+  const c=C[kk]||(C[kk]=[0,0]);c[0]++;if(!ok)c[1]++;saveC();
+  st.ans[qi]=i;H[kk]=ok?1:0;save();saveH();render();weak();
 }
 function go(k){if(k<0||k>=st.ids.length)return;st.cur=k;save();render();$('qbox').scrollIntoView({block:'nearest'})}
 function finish(){st.done=true;clearInterval(tick);save();render();$('result').scrollIntoView({block:'start'})}
@@ -230,27 +275,77 @@ function showResult(){
   $('result').innerHTML=`<h2>${pct>=75?'Pass':'Below pass mark'}: ${s.ok} of ${s.tot} correct (${pct}%)</h2>
   <p>The CAR-66 pass mark is 75%. ${s.tot-s.n} not answered. Unanswered questions now show their answers in the palette.</p>
   <div class="secs">${by}</div>
-  <button class="btn pri" id="again">Retry my wrong and unanswered questions</button>`;
+  ${advice(st.ids.filter(i=>st.ans[i]!==undefined),st.ans)}
+  <button class="btn pri" id="again">Retry my wrong and unanswered questions</button>
+  ${(()=>{const w=st.ids.filter(i=>st.ans[i]!==undefined&&st.ans[i]!==Q[i].a);return w.length?'<h3 style="margin:20px 0 4px">Learn these: your mistakes in this test</h3>'+w.map(i=>missRow(Q[i])).join(''):''})()}`;
   $('again').onclick=()=>{const ids=st.ids.filter(i=>st.ans[i]!==Q[i].a);build(st.set,'retry','',$('shuf').checked,ids)};
 }
+function missRow(q,extra){return `<div class="miss">${esc(q.q)}<br>Answer: <b>${esc(q.o[q.a])}</b>${extra?` <small>${extra}</small>`:''}<br><small>${esc(q.e)}</small></div>`}
+function status(p,n){return !n?'<span class="pill n">Not started</span>':p<60?'<span class="pill w">Weak</span>':p<75?'<span class="pill s">Shaky</span>':'<span class="pill g">Strong</span>'}
+function topicStats(set){const D=data(set),m={};if(!D)return[];
+  D.forEach((q,i)=>{const r=m[q.s]||(m[q.s]={s:q.s,set,n:0,ok:0,tot:0,wr:0,un:0});r.tot++;const h=H[hk(set,i)];if(h===undefined){r.un++;return}r.n++;r.ok+=h;if(h===0)r.wr++});
+  return Object.values(m)}
+function typeStats(){const out=[];TYPES.forEach(([name,fn])=>{let n=0,ok=0,wr=0,tot=0;BANK.forEach((q,i)=>{if(!fn(q))return;tot++;const h=H[hk('bank',i)];if(h===undefined)return;n++;ok+=h;if(h===0)wr++});out.push({name,n,ok,wr,tot})});return out}
+function advice(ids,ans){
+  if(!ids.length)return'';
+  const by={};ids.forEach(i=>{const r=by[Q[i].s]||(by[Q[i].s]={n:0,ok:0});r.n++;if(ans[i]===Q[i].a)r.ok++});
+  const weakT=Object.entries(by).filter(([s,r])=>r.n>=3&&r.ok/r.n<0.75).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n).slice(0,3);
+  const tw=TYPES.map(([name,fn])=>{const xs=ids.filter(i=>fn(Q[i]));const ok=xs.filter(i=>ans[i]===Q[i].a).length;return{name,n:xs.length,ok}}).filter(r=>r.n>=3&&r.ok/r.n<0.75).sort((a,b)=>a.ok/a.n-b.ok/b.n).slice(0,2);
+  if(!weakT.length&&!tw.length)return'<div class="advice"><b>No weak area in this test.</b> Keep going with new questions from My progress above.</div>';
+  return '<div class="advice"><b>Focus next on:</b> '+[...weakT.map(([s,r])=>`${esc(s)} (${Math.round(r.ok/r.n*100)}%)`),...tw.map(r=>`${esc(r.name.toLowerCase())} (${Math.round(r.ok/r.n*100)}%)`)].join('; ')+'. Use <b>Fix wrong</b> for these in the weak areas list below.</div>'}
 function weak(){
-  const rows=[];
-  for(const set of ['top','bank']){const D=data(set);if(!D)continue;
-    const m={};D.forEach((q,i)=>{const h=H[hk(set,i)];if(h===undefined)return;
-      const r=m[q.s]||(m[q.s]={n:0,ok:0,tot:0,set});r.n++;r.ok+=h;});
-    D.forEach(q=>{if(m[q.s])m[q.s].tot++});
-    for(const [s,r] of Object.entries(m))rows.push({s,...r});
-  }
-  if(!rows.length){$('weakT').innerHTML='<p>Answer a few questions and your weakest topics will show here.</p>';return}
-  rows.sort((a,b)=>a.ok/a.n-b.ok/b.n);
-  $('weakT').innerHTML='<div class="wr h"><span>Topic</span><span>Accuracy</span><span>Wrong</span><span></span></div>'+rows.map(r=>{const p=Math.round(r.ok/r.n*100),w=r.n-r.ok;
-    return `<div class="wr"><span>${esc(r.s)}<br><small style="color:var(--mute)">${r.set==='bank'?'Full bank':'High-probability set'}, ${r.n} of ${r.tot} answered</small></span><span>${p}%</span><span>${w}</span><button data-s="${esc(r.s)}" data-set="${r.set}" ${w?'':'disabled'}>Drill</button><div class="bar"><div style="width:${p}%;background:${p>=75?'var(--ok)':'var(--bad)'}"></div></div></div>`}).join('');
+  planRender();
+  const rows=topicStats('bank'),tops=topicStats('top').filter(r=>r.n);
+  const rate=r=>r.n?r.ok/r.n:2;
+  rows.sort((a,b)=>rate(a)-rate(b)||b.tot-a.tot);
+  const row=r=>{const p=r.n?Math.round(r.ok/r.n*100):0;
+    return `<div class="wr t"><span>${esc(r.s)} ${status(p,r.n)}<br><small style="color:var(--mute)">${r.n} of ${r.tot} done, ${r.un} not seen yet</small></span><span>${r.n?p+'%':'–'}</span><span>${r.wr}</span><span class="bb"><button data-k="wrong" data-s="${esc(r.s)}" data-set="${r.set}" ${r.wr?'':'disabled'}>Fix wrong</button><button data-k="new" data-s="${esc(r.s)}" data-set="${r.set}" ${r.un?'':'disabled'}>Learn new</button></span><div class="bar"><div style="width:${p}%;background:${p>=75?'var(--ok)':p>=60?'var(--rev)':'var(--bad)'}"></div></div></div>`};
+  let h='<h3 style="margin-top:4px">By sub-module (full bank)</h3><div class="wr t h"><span>Sub-module</span><span>Accuracy</span><span>Wrong</span><span></span></div>'+rows.map(row).join('');
+  const ts=typeStats().filter(r=>r.n);
+  if(ts.length){ts.sort((a,b)=>a.ok/a.n-b.ok/b.n);
+    h+='<h3>By question type (full bank)</h3><div class="wr t h"><span>Type</span><span>Accuracy</span><span>Wrong</span><span></span></div>'+ts.map(r=>{const p=Math.round(r.ok/r.n*100);
+      return `<div class="wr t"><span>${esc(r.name)} ${status(p,r.n)}<br><small style="color:var(--mute)">${r.n} of ${r.tot} done</small></span><span>${p}%</span><span>${r.wr}</span><span class="bb"><button data-k="twrong" data-s="${esc(r.name)}" data-set="bank" ${r.wr?'':'disabled'}>Fix wrong</button><button data-k="tnew" data-s="${esc(r.name)}" data-set="bank" ${r.n<r.tot?'':'disabled'}>Learn new</button></span><div class="bar"><div style="width:${p}%;background:${p>=75?'var(--ok)':p>=60?'var(--rev)':'var(--bad)'}"></div></div></div>`}).join('')}
+  if(tops.length){tops.sort((a,b)=>a.ok/a.n-b.ok/b.n);h+='<h3>High-probability set</h3>'+tops.map(row).join('')}
+  const hard=Object.entries(C).filter(([k,c])=>c[1]>=2&&H[k]===0).map(([k,c])=>{const [set,i]=k.split(':');return{q:data(set)&&data(set)[+i],c}}).filter(x=>x.q).sort((a,b)=>b.c[1]-a.c[1]).slice(0,15);
+  if(hard.length)h+='<h3>Missed more than once: learn these by heart</h3>'+hard.map(x=>missRow(x.q,`wrong ${x.c[1]} of ${x.c[0]} times`)).join('');
+  $('weakT').innerHTML=h;
 }
-$('weakT').onclick=async e=>{const b=e.target.closest('button[data-s]');if(!b)return;
-  const set=b.dataset.set;if(set==='bank')await ensureBank();
-  const D=data(set),ids=D.map((_,i)=>i).filter(i=>D[i].s===b.dataset.s&&H[hk(set,i)]===0);
-  $('set').value=set;fillSecs();build(set,'retry','',true,ids)};
-$('resetH').onclick=()=>{H={};saveH();weak()};
+function nextNew(n,filter){
+  const ts={};topicStats('bank').forEach(r=>ts[r.s]=r.n?r.ok/r.n:0.7);
+  const ids=BANK.map((_,i)=>i).filter(i=>H[hk('bank',i)]===undefined&&(!filter||filter(BANK[i])));
+  ids.sort((a,b)=>ts[BANK[a].s]-ts[BANK[b].s]||(BANK[b].t==='rec')-(BANK[a].t==='rec')||a-b);
+  return ids.slice(0,n)}
+function wrongIds(filter){return BANK.map((_,i)=>i).filter(i=>H[hk('bank',i)]===0&&(!filter||filter(BANK[i])))}
+function planRender(){
+  const N=BANK.length;let ok=0,wr=0;BANK.forEach((_,i)=>{const h=H[hk('bank',i)];if(h===1)ok++;else if(h===0)wr++});
+  const un=N-ok-wr,t=today(),lg=P.log[t]||{n:0,nw:0,ok:0},ready=Math.round(ok/N*100);
+  const past=Object.entries(P.log).sort().slice(-5).map(([d,l])=>`${fmtD(d)}: ${l.n} answered, ${l.n?Math.round(l.ok/l.n*100):0}% right`).join(' · ');
+  $('planT').innerHTML=`<div class="top">
+    <div class="kpi"><b style="color:var(--ok)">${ok}</b><span>known (last answer right)</span></div>
+    <div class="kpi"><b style="color:var(--bad)">${wr}</b><span>to fix (last answer wrong)</span></div>
+    <div class="kpi"><b>${un}</b><span>not seen yet</span></div>
+    <div class="kpi"><b>${ready}%</b><span>of 1,202 known</span></div>
+    <div class="kpi"><b>${lg.n}</b><span>answered today</span></div></div>
+    <div class="big" aria-label="Progress"><div style="width:${ok/N*100}%;background:var(--ok)"></div><div style="width:${wr/N*100}%;background:var(--bad)"></div></div>
+    <div class="acts">
+      <button class="btn pri" id="pNew" ${un?'':'disabled'}>Learn next ${Math.min(50,un||50)} new (weakest areas first)</button>
+      <button class="btn" id="pWrong" ${wr?'':'disabled'}>Fix my ${wr} mistakes</button>
+      <button class="btn" id="pMock" ${ok+wr>=20?'':'disabled'}>Mock exam from my weak areas</button>
+    </div>
+    ${past?`<p class="note" style="margin-top:10px">Your last days: ${past}</p>`:''}`;
+  $('pNew').onclick=()=>startBank(nextNew(50),false);
+  $('pWrong').onclick=()=>startBank(wrongIds(),true);
+  $('pMock').onclick=()=>{const w=shuffle(wrongIds()).slice(0,16);const ts=topicStats('bank').filter(r=>r.n).sort((a,b)=>a.ok/a.n-b.ok/b.n).slice(0,3).map(r=>r.s);
+    const pool=shuffle(BANK.map((_,i)=>i).filter(i=>!w.includes(i)&&ts.includes(BANK[i].s)));const rest=shuffle(BANK.map((_,i)=>i).filter(i=>!w.includes(i)&&!ts.includes(BANK[i].s)));
+    const ids=[...w,...pool.slice(0,Math.max(0,28-w.length)),...rest].slice(0,40);$('set').value='bank';fillSecs();build('bank','mock','',false,shuffle(ids))};
+}
+function startBank(ids,shuf){$('set').value='bank';fillSecs();build('bank','retry','',shuf,ids)}
+$('weakT').onclick=e=>{const b=e.target.closest('button[data-s]');if(!b)return;
+  const set=b.dataset.set,k=b.dataset.k,name=b.dataset.s,D=data(set);
+  if(k==='twrong'||k==='tnew'){const fn=TYPES.find(x=>x[0]===name)[1];startBank(k==='twrong'?wrongIds(fn):nextNew(50,fn),k==='twrong');return}
+  const ids=k==='new'?D.map((_,i)=>i).filter(i=>D[i].s===name&&H[hk(set,i)]===undefined).slice(0,50):D.map((_,i)=>i).filter(i=>D[i].s===name&&H[hk(set,i)]===0);
+  $('set').value=set;fillSecs();build(set,'retry','',k!=='new',ids)};
+$('resetH').onclick=()=>{if(!window.confirm('Clear all your progress on this device?'))return;H={};C={};P={log:{}};saveH();saveC();saveP();weak()};
 $('opts').onclick=e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.i)};
 $('pal').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)};
 $('prev').onclick=()=>go(st.cur-1);
