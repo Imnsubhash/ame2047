@@ -157,6 +157,30 @@
   .mod-meta { color:var(--muted); font-size:.88rem; }
   .mod-card.mock { border-color:rgba(240,180,41,.45); }
   h2.section { margin:34px 0 14px; color:#fff; font-family:'Rajdhani',Arial,sans-serif; font-size:1.35rem; }
+  /* ---------- Compact one-screen home ---------- */
+  #p2047-comments { display:none !important; }
+  body { padding:58px 16px 46px; }
+  main { width:min(100%,1080px); min-height:calc(100vh - 104px); display:flex; flex-direction:column; justify-content:center; padding:10px 0; }
+  main > h1 { margin:0 0 4px; font-size:clamp(1.35rem,3.4vw,2rem); }
+  .lead { margin:0 0 14px; font-size:.95rem; }
+  .hub { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:12px; }
+  .hub-card { display:grid; grid-template-columns:auto 1fr; column-gap:12px; row-gap:3px; align-content:start; min-height:0; height:100%; padding:14px 16px; border-radius:14px; }
+  .hub-icon { grid-row:1 / span 3; font-size:1.8rem; align-self:start; padding-top:2px; }
+  .hub-title { font-size:1.2rem; line-height:1.2; }
+  .hub-card.soon .hub-title { padding-right:84px; }
+  .hub-text { font-size:.88rem; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .hub-meta { margin-top:2px; font-size:.84rem; }
+  .badge { top:12px; right:12px; padding:2px 8px; font-size:.68rem; }
+  .more { margin:14px 0 0; font-size:.9rem; }
+  @media (max-width:600px) {
+    body { padding:54px 10px 70px; }
+    main { min-height:calc(100vh - 124px); }
+    .hub { gap:8px; }
+    .hub-card { padding:10px 12px; }
+    .hub-icon { font-size:1.5rem; }
+    .hub-title { font-size:1.05rem; }
+    .hub-text { font-size:.82rem; }
+  }
 </style>
 </head>
 <body>
