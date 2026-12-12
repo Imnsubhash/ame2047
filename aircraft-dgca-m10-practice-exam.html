@@ -186,6 +186,8 @@ const addDays=(ds,n)=>{const d=new Date(ds+'T12:00:00');d.setDate(d.getDate()+n)
 const dayDiff=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
 const fmtD=ds=>new Date(ds+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
 P.log=P.log||{};
+// Answers saved before this version have no attempt counts: start each one at one attempt, so earlier work shows in the analysis at once.
+Object.keys(H).forEach(k=>{if(!C[k])C[k]=[1,H[k]===0?1:0]});saveC();
 const TYPES=[
  ['CA forms',q=>/\bform\b/i.test(q.q+' '+q.o.join(' '))],
  ['Rule, Section, Annex and Schedule numbers',q=>/\b(rule|section|annex|schedule|article)\s*\d/i.test(q.q+' '+q.o.join(' '))],
