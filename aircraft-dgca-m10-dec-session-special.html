@@ -222,7 +222,8 @@ function finish(){
   if (a) fetch('/api/activity/quiz', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ quiz: 'dgca-m10-dec-special', quizTitle: 'Module 10 Dec Session Special', path: location.pathname,
       chapter: String(t + 1), chapterName: 'Test ' + (t + 1), score: r, total: n, answered: a,
-      durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) }) }).catch(() => {});
+      durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) }) })
+    .then(res => { if (res.ok && a === n && store.get('m10dec-best-' + t) === r) store.set('m10dec-synced-' + t, r); }).catch(() => {});
   $('rtitle').textContent = 'Test ' + (t + 1) + ' result';
   $('rscore').textContent = r + ' / ' + n;
   $('rpc').textContent = Math.round(100 * r / n) + ' %' + (r / n >= 0.75 ? ' · Pass (75 % needed)' : ' · Below 75 % pass mark');
@@ -234,6 +235,19 @@ function finish(){
 $('review').onclick = () => start(t, true);
 $('retry').onclick = () => start(t);
 $('nextTest').onclick = () => start(t + 1);
+// Scores finished before saving to My activity existed are kept only in this browser.
+// When a signed-in user opens the page, send each such best score once, so it shows in My activity.
+window.addEventListener('p2047:user', e => {
+  if (!e.detail) return;
+  TESTS.forEach((q, k) => {
+    const best = store.get('m10dec-best-' + k);
+    if (best == null || store.get('m10dec-synced-' + k) === best) return;
+    fetch('/api/activity/quiz', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ quiz: 'dgca-m10-dec-special', quizTitle: 'Module 10 Dec Session Special', path: location.pathname,
+        chapter: String(k + 1), chapterName: 'Test ' + (k + 1), score: best, total: q.length, answered: q.length }) })
+      .then(r => { if (r.ok) store.set('m10dec-synced-' + k, best); }).catch(() => {});
+  });
+});
 function toTests(){ grid(); screen('pick'); try { history.replaceState(null, '', location.pathname); } catch(e){} }
 $('toTests').onclick = toTests; $('toTests2').onclick = toTests;
 
