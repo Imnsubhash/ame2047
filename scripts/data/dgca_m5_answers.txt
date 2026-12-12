@@ -1,0 +1,1165 @@
+5.1-1|B|L1|The EHSI can show VOR, MAP, PLAN and weather radar formats; attitude is shown on the EADI.
+5.1-2|A|L2|On the final approach the runway symbol rises towards the aircraft symbol as height reduces; if it moves down (away) the aircraft is above the required path and must fly down.
+5.1-3|A|L1|Engine parameters are presented on ECAM (EICAS on Boeing), not on the EHSI or the FMS CDU.
+5.1-4|B|L2|Flight director command bars show the required path relative to the actual aircraft path; the pilot flies the aircraft symbol onto the bars.
+5.1-5|C|L1|The rising runway symbol appears on the EADI during an ILS approach below about 200 ft radio altitude.
+5.1-6|A|L1|Turbine speeds and other engine parameters are shown on ECAM (or EICAS).
+5.1-7|B|L1|EHSI modes include full arc (expanded), weather radar and map modes.
+5.1-8|B|L1|Flight director command bars on the EADI are coloured magenta.
+5.1-9|A|L2|The EFIS control panel selects the display format/mode while the source select panel selects the data sources for the displays.
+5.1-10|C|L1|The EADI shows attitude plus flight director command bars, slip indicator, rate/radio altitude and autoland information.
+5.1-11|C|L1|Besides pitch and roll the EADI shows flight director bars, autoland status, altitude data, range to altitude and decision height.
+5.1-12|C|L1|Weather radar returns are overlaid on the EHSI (navigation display).
+5.1-13|B|L1|The EADI's primary function is pitch and roll attitude display.
+5.1-14|B|L1|Radio altitude is shown on the EADI (PFD).
+5.1-15|C|L1|The EFIS ADI shows pitch and roll plus autoland status, radio altitude, decision height and the slip indicator.
+5.1-16|A|L2|An EFIS display system comprises the mode control panel, the raster/stroke symbol generator and display units driven by microprocessors.
+5.1-17|B|L1|A basic EFIS consists of EADI and EHSI display units driven by symbol generators.
+5.1-18|C|L1|PLAN mode is a static, north-up display of the route, so weather radar cannot be overlaid on it.
+5.1-19|A|L1|The EHSI shows waypoints, ILS steering, distance to go and magnetic heading.
+5.1-20|C|L1|In aeroplanes the captain sits on the left and the co-pilot on the right, each with an EFIS set.
+5.1-21|C|L1|ECAM (Airbus) presents engine and system information in glass cockpits.
+5.1-22|B|L1|EFIS = Electronic Flight Instrument System.
+5.1-23|A|L1|Pointers, dials, scales and alphanumerics are drawn with stroke (vector) writing; raster fills large areas.
+5.1-24|A|L1|The rising runway symbol is part of the EADI display.
+5.1-25|A|L1|Drift angle is the angle between true heading and track, caused by wind.
+5.1-26|C|L2|Command bars show the required flight path relative to the actual flight path.
+5.1-27|B|L1|Heading, airspeed and height (with time) allow the aircraft position to be assessed (dead reckoning).
+5.1-28|B|L1|Large aircraft EFIS uses separate primary flight displays and navigation displays.
+5.1-29|B|L1|The magnetic compass provides secondary (standby) heading.
+5.1-30|C|L2|EFIS replaces many electromechanical instruments, greatly reducing moving parts on the flight deck.
+5.1-31|A|L1|EFIS comprises the primary flight display (PFD) and navigation display (ND).
+5.1-32|A|L1|An EFIS system consists of the PFD and ND.
+5.1-33|C|L1|ILS lateral and vertical deviation scales appear on both the EADI and the EHSI.
+5.1-34|C|L1|Inactive (modified/non-active) route data is shown in cyan.
+5.1-35|C|L2|The disagree message shows when the FMC or weather radar range differs from the range selected on the control panel.
+5.1-36|A|L1|Radio altitude appears digitally on the EADI between 2500 ft and 1000 ft AGL, then as a round dial below 1000 ft.
+5.1-37|C|L1|The classic T groups the four basic flight instruments: airspeed, attitude, altitude and direction (heading).
+5.1-38|B|L1|The aircraft symbol is fixed; the horizon, pointers and bars move relative to it.
+5.1-39|A|L1|A head-up guidance system projects attitude-director type information onto a combiner in the pilot's line of sight.
+5.1-40|C|L1|Static pressure feeds the ASI, altimeter and VSI.
+5.1-41|B|L1|The basic air data instruments are the ASI, altimeter and VSI, all fed from the pitot-static system.
+5.1-42|A|L1|Under VFR the pilot relies mainly on the view outside the cockpit.
+5.1-43|B|L1|In the basic T the attitude indicator is top centre, the ASI to its left, the altimeter to its right and the heading indicator below.
+5.1-44|C|L1|The flight director computes commands from both attitude/altitude data and VOR/localiser deviation.
+5.1-45|B|L1|The attitude indicator is also called the artificial horizon.
+5.1-46|A|L1|In the basic T the ADI is at the top centre with the HSI directly below it.
+5.1-47|A|L1|The HSI combines heading with VOR/ILS course deviation from the navigation receivers.
+5.1-48|B|L1|Flight director inputs include attitude, VOR/localiser and compass.
+5.1-49|B|L1|The radio altimeter is active and displayed from about 2,500 ft above ground level down to touchdown.
+5.1-50|A|L1|The ASI, altimeter and VSI use pitot/static pressure.
+5.1-51|C|L1|Static pressure feeds the ASI, altimeter and rate-of-climb indicator.
+5.1-52|B|L1|The vertical speed indicator shows rate of climb or descent.
+5.1-53|C|L1|The ASI, VSI and altimeter take air data.
+5.1-54|C|L1|Static pressure feeds the ASI, altimeter and rate-of-climb indicator.
+5.1-55|A|L2|The glideslope pointer is a fly-to indication: a pointer below centre means the beam is below the aircraft, so the aircraft is above the glideslope.
+5.1-56|B|L1|A radio-coupled autopilot uses VOR and ILS (localiser/glideslope) receiver inputs.
+5.1-57|C|L2|A pointer below the centre mark means the glideslope beam is below the aircraft, so the aircraft is above the glideslope.
+5.1-58|B|L1|With no faults the lower EICAS display normally shows secondary engine parameters.
+5.1-59|B|L1|A matt finish reduces glare and reflections on the flight deck.
+5.1-60|B|L1|EICAS = Engine Indicating and Crew Alerting System.
+5.1-61|C|L1|ECAM = Electronic Centralised Aircraft Monitoring.
+5.1-62|A|L2|If the aircraft is below the glideslope the beam is above it, so the fly-to pointer is above the centre line.
+5.1-63|A|L1|ILS marker beacons transmit on 75 MHz.
+5.1-64|C|L1|The lateral deviation scale flashes when the deviation is excessive.
+5.1-65|B|L2|Levelling aligns the accelerometers with the local horizontal so they do not sense a gravity component.
+5.1-66|A|L1|Electronic instruments are more reliable and lighter than electromechanical analogue instruments.
+5.1-67|C|L1|Excessive localiser/glideslope deviation changes the pointer from white to amber and makes it flash.
+5.1-68|C|L1|Active ('fly to') route and flight path information is magenta.
+5.2-1|B|L2|Group the bits in threes from the right: 011 101 = 3 5, so 35 (octal).
+5.2-2|C|L2|1×8³ + 0 + 0 + 1 = 512 + 1 = 513.
+5.2-3|B|L2|1×16² + 1×16 + 0 = 256+16 = 272.
+5.2-4|A|L1|Hex digits A–F represent 10–15, so D = 13.
+5.2-5|C|L2|44 (octal) = 4×8+4 = 36 decimal = 2×16+4 = 24 hex.
+5.2-6|C|L1|Decimal 15 is F in hexadecimal.
+5.2-7|C|L2|2C = 44 decimal = 5×8+4, i.e. 54 octal.
+5.2-8|B|L1|Hexadecimal is base 16 (digits 0–9 and A–F).
+5.2-9|C|L2|1×8³ + 0 + 0 + 1 = 513.
+5.2-10|C|L2|Group in threes from the right: 011 100 001 = 3 4 1, so 341 (octal).
+5.2-11|C|L2|Group in fours: 1010 1000 1110 0101 = A 8 E 5.
+5.2-12|C|L2|A 16-bit binary word can be grouped to represent hexadecimal, octal or (as BCD) decimal numbers; binary is the machine language itself.
+5.2-13|C|L1|The digit B is only valid in hexadecimal, so 3B4 is a hex number.
+5.2-14|C|L2|54 octal = 5×8+4 = 44 decimal = 2×16+12 = 2C hex.
+5.2-15|C|L1|84 = 5×16 + 4, i.e. 54 hex.
+5.2-16|C|L1|1×16 + 6 = 22.
+5.2-17|C|L1|The decimal system uses base 10.
+5.2-18|C|L1|Hexadecimal uses base 16.
+5.2-19|C|L2|F = 1111, 8 = 1000, 6 = 0110, giving 111110000110.
+5.2-20|C|L1|Decimal place values are powers of 10.
+5.2-21|A|L1|The decimal system uses base 10.
+5.2-22|A|L2|33 octal = 3×8+3 = 27 decimal = 1×16+11 = 1B hex.
+5.2-23|B|L2|3F = 0011 1111; regrouped in threes this is 111 111 (77 octal).
+5.2-24|B|L2|F = 1111, 8 = 1000, 6 = 0110, giving 111110000110.
+5.2-25|A|L1|The digit B only exists in hexadecimal, so 3B8 is a hex address.
+5.2-26|C|L2|AE5 = 1010 1110 0101; regrouped in threes: 101 011 100 101 = 5345 octal.
+5.2-27|B|L1|5 = 0101 and C = 1100, giving 1011100.
+5.2-28|B|L2|Group in threes from the right: 11 001 101 = 3 1 5.
+5.2-29|A|L2|124 = 7×16 + 12, i.e. 7C.
+5.2-30|C|L1|Octal digits run from 0 to 7, so a number containing 9 cannot be octal.
+5.2-31|B|L1|7×8 + 3 = 59.
+5.2-32|C|L2|Group in threes: 100 010 001 = 4 2 1.
+5.2-33|C|L2|111 hex = 256+16+1 = 273 decimal = 4×64+2×8+1 = 421 octal.
+5.2-34|C|L1|C9 = 12×16 + 9 = 201.
+5.2-35|B|L1|1011 = B and 0011 = 3, giving B3.
+5.2-36|A|L1|A = 1010 and D = 1101, giving 10101101.
+5.2-37|D|L1|1001 = 9 decimal = 1×8+1 = 11 octal.
+5.2-38|D|L2|133 octal = 64+24+3 = 91 decimal = 5×16+11 = 5B.
+5.2-39|A|L1|Binary 111 = 7 in both octal and decimal.
+5.2-40|B|L2|2×8 + 4 + 6/8 = 20.75.
+5.2-41|A|L1|65535 = 2¹⁶ − 1 = FFFF.
+5.2-42|B|L2|91 = 1×64 + 3×8 + 3 = 133 octal.
+5.2-43|A|L1|9 = 1001, A = 1010, F = 1111.
+5.2-44|A|L2|541 = 2×256 + 1×16 + 13, i.e. 21D.
+5.2-45|A|L1|Octal uses the eight digits 0 to 7.
+5.2-46|B|L1|0 0010 1111 = 2F.
+5.2-47|A|L1|4×8 + 2 = 34.
+5.2-48|B|L1|1×256 + 15×16 + 15 = 511.
+5.2-49|B|L1|1011 = B and 0011 = 3.
+5.2-50|A|L1|Each octal digit corresponds to a group of three bits.
+5.2-51|A|L1|A = 10, so 10×16 + 7 = 167.
+5.2-52|A|L2|706 octal = 7×64 + 6 = 454 decimal = 1×256 + 12×16 + 6 = 1C6 hex.
+5.2-53|C|L2|101110000 = 256+64+32+16 = 368 decimal.
+5.2-54|B|L2|BCD is read in groups of four bits: 1001 = 9, 1000 = 8, giving 98 decimal.
+5.2-55|B|L1|Each BCD digit is coded in a minimum group of four bits.
+5.2-56|B|L2|A Gray code encoder converts a shaft (analogue) position into a digital code.
+5.2-57|B|L1|1001 = 9 and 0001 = 1, giving 91.
+5.2-58|A|L1|3 = 0011 and 7 = 0111, giving 00110111.
+5.2-59|A|L1|Gray code is a reflected binary code in which only one bit changes between successive values.
+5.2-60|D|L1|Standard ASCII is a 7-bit code (128 characters).
+5.2-61|C|L1|Each digit position has a weight that is a power of the base (positive left of the point, negative right of it).
+5.2-62|A|L1|LSD and MSD stand for least significant digit and most significant digit.
+5.2-63|A|L1|In one's complement, an MSB of 0 shows a positive number.
+5.2-64|A|L2|Invert 10110 to get 01001, then add 1: 01010.
+5.2-65|A|L1|An unsigned 8-bit byte represents 0 to 255.
+5.2-66|B|L1|Two's complementing twice returns the original number.
+5.2-67|A|L2|1101 (13) + 101101 (45) = 111010 (58).
+5.2-68|C|L2|10101 (21) + 11001 (25) = 101110 = 46 decimal.
+5.2-69|C|L1|Binary subtraction rules: 0 - 0 = 0, 1 - 0 = 1, 1 - 1 = 0, and 0 - 1 = 1 with a borrow of 1.
+5.2-70|B|L1|Multiplication is a short method of adding a number to itself a specified number of times.
+5.2-71|A|L2|128+64+16+4+2+1 = 215.
+5.2-72|B|L2|345 = 256+64+16+8+1, giving 101011001.
+5.2-73|C|L1|8+4 = 12.
+5.2-74|C|L1|A message made of 1s and 0s is a digital signal (expressed in binary form).
+5.2-75|B|L1|8+4+2 = 14.
+5.2-76|B|L1|32+16+2 = 50.
+5.2-77|A|L1|15 = 8+4+2+1 = 1111.
+5.2-78|A|L1|1 = 0001 and D = 1101, giving 11101.
+5.2-79|C|L1|101 (binary) = 4+0+1 = 5 decimal.
+5.2-80|B|L1|7 = 4+2+1 = 111 (binary).
+5.2-81|B|L2|128+64+16+4+2+1 = 215.
+5.2-82|B|L1|2×16 + 13 = 45.
+5.2-83|C|L1|10 = 8+2 = 1010.
+5.2-84|C|L2|97 − 44 = 53 = 110101 (binary).
+5.2-85|C|L1|29 = 16+8+4+1 = 11101 = 0001 1101.
+5.2-86|B|L1|Base 10 uses the ten digits 0 to 9.
+5.2-87|C|L1|Binary has a base of 2.
+5.2-88|A|L1|The binary digits 0 and 1 are called bits.
+5.2-89|B|L2|91 = 64+16+8+2+1 = 1011011.
+5.2-90|B|L1|16+4+1 = 21.
+5.2-91|C|L1|29 = 16+8+4+1 = 11101.
+5.2-92|A|L1|The most significant bit is the leftmost bit.
+5.2-93|D|L1|4+2+1 = 7.
+5.2-94|A|L2|4+2 = 6 and .001 = 1/8 = 0.125, giving 6.125.
+5.2-95|B|L1|A group of four bits is a nibble.
+5.2-96|A|L1|Decimal is base 10.
+5.2-97|A|L1|A nibble is 4 bits.
+5.2-98|B|L2|23 = 10111; 0.6 → 1,0,0,1,1,0 by repeated doubling, so 10111.100110.
+5.2-99|D|L2|256+64+16+4+2 = 342.
+5.2-100|A|L1|85 = 64+16+4+1 = 1010101.
+5.3-1|B|L2|Feedback from position transducers is analogue and must be converted to digital for the flight control computer.
+5.3-2|A|L1|Converting an analogue voltage into bits requires an ADC.
+5.3-3|B|L1|An R-2R ladder uses only two resistor values, R and 2R, which must be precise.
+5.3-4|C|L1|A Gray code encoder converts a shaft (analogue) position into a digital code.
+5.3-5|B|L2|An inverting amplifier in series with the output inverts the range to 0 to −10 V.
+5.3-6|A|L1|Only two values of resistor are used and their relative precision must be accurate.
+5.3-7|B|L1|Op amps used in converters have high input impedance and low output impedance.
+5.3-8|A|L1|The precision amplifier ensures the output voltages remain accurate.
+5.3-9|B|L1|The precision op amp gives the output at the required level.
+5.3-10|C|L1|The ladder's accuracy depends on precise R and 2R resistor values.
+5.3-11|C|L2|10110 = 22, and 22 × 0.3 V = 6.6 V DC.
+5.3-12|A|L1|An ADC converts a continuously varying waveform into a series of coded pulses.
+5.3-13|A|L1|Transistor switches connect each input into the network ('ON').
+5.3-14|A|L1|256 = 2⁸, so 8 bits.
+5.3-15|C|L1|The R-2R ladder needs only two resistor values instead of many binary-weighted values.
+5.3-16|C|L1|2¹⁰ = 1024 levels.
+5.3-17|C|L1|Each input resistor value is weighted in binary ratio and sets the gain for that bit.
+5.3-18|C|L1|DAC resolution is stated by the number of bits.
+5.3-19|B|L1|A successive approximation ADC usually uses a binary-weighted DAC.
+5.3-20|A|L1|ADCs convert analogue signals into digital form.
+5.3-21|C|L1|The DAC output depends on its weighting resistors and its reference voltage.
+5.3-22|A|L1|More bits give smaller steps, i.e. finer resolution.
+5.3-23|A|L1|A low-pass filter smooths the stepped DAC output.
+5.3-24|D|L2|DAC resolution depends on the number of bits, not on any of the items listed.
+5.3-25|B|L1|Analogue quantities vary continuously, e.g. a voltage or a shaft angle.
+5.3-26|C|L1|A signal expressed as a continuously variable voltage or physical position is analogue.
+5.3-27|C|L2|Successive approximation needs only n comparisons for n bits, so it is much faster than a counter/ramp converter.
+5.3-28|C|L1|A commutator samples a number of parameters in sequence.
+5.3-29|B|L2|The faithfulness of the digital representation depends on how often the signal is sampled.
+5.3-30|C|L1|The analogue input to an ADC is applied continuously while it is being converted.
+5.3-31|A|L2|A ramp (counter/tracking) converter counts up until the count equals the input and then follows it down.
+5.3-32|B|L1|The flash (parallel) converter is the fastest method.
+5.3-33|B|L1|A charge-balancing ADC uses a closed loop to compare the analogue input and give the required output.
+5.3-34|C|L1|Sample-and-hold keeps the input steady while the ADC converts it.
+5.3-35|B|L1|An ADC needs a reference voltage, an input gate and a comparator.
+5.3-36|B|L1|Resolution is the number of discrete values that the digital word can represent.
+5.3-37|C|L1|A number represented by a physical quantity is analogue.
+5.3-38|A|L1|A continuous-balance (tracking) ADC uses a closed loop to compare the analogue input with the DAC output.
+5.3-39|B|L1|Of the types listed, successive approximation is the fastest (flash would be faster still).
+5.3-40|C|L1|In a bipolar ADC the MSB is the sign bit; 1 indicates a positive input.
+5.3-41|B|L1|The flash ADC uses parallel comparators and is the fastest type.
+5.3-42|B|L1|Approximating to discrete levels is quantising.
+5.3-43|A|L1|Flash ADCs convert in about 50 ns to 1 µs.
+5.3-44|C|L1|The time from start of conversion to end of conversion is the conversion time.
+5.3-45|B|L1|Integrating over a fixed period averages out noise, giving good noise rejection.
+5.3-46|A|L1|A dual-slope converter is an integrating (ramp) type ADC.
+5.3-47|B|L2|The ±½ LSB uncertainty inherent in converting a continuous signal to discrete levels is the quantisation error.
+5.3-48|A|L2|1/2¹⁰ = 1/1024 ≈ 0.1% of full scale.
+5.3-49|B|L1|A flash ADC uses 2ⁿ − 1 comparators.
+5.3-50|A|L1|The analogue input to an ADC can vary continuously.
+5.3-51|C|L1|A digital oscilloscope's performance depends on both its analogue input bandwidth and its sampling frequency.
+5.3-52|A|L1|The ADC has one analogue input and several digital (bit) outputs.
+5.3-53|A|L1|More bits give finer resolution.
+5.3-54|B|L1|The dual-slope ADC is very accurate and rejects noise, but it is slow.
+5.3-55|A|L2|5 V / 2⁴ = 5/16 = 0.3125 V per step.
+5.3-56|B|L1|Like most semiconductors, a thyristor has a negative temperature coefficient of resistance.
+5.3-57|B|L2|A basic DAC summing amplifier gives a negative output; an inverting op amp in series makes the range 0 to +10 V.
+5.3-58|B|L1|The precision (output) amplifier ensures that the output voltage levels remain accurate.
+5.3-59|B|L1|Logic 1 corresponds to a switch closed, or a magnetised state.
+5.3-60|A|L1|Digital recording gives superior quality and wide bandwidth.
+5.3-61|C|L1|The transistors act as switches that change the state of the inputs to the resistor network.
+5.3-62|B|L1|Logic 1 corresponds to a closed circuit (Q = 1).
+5.3-63|A|L1|The accuracy amplifier gives the output at the required level.
+5.3-64|A|L1|Throughput rate is the number of complete digital words encoded per unit time.
+5.3-65|B|L1|Digital signals are represented by a series of discrete numbers (integers).
+5.3-66|A|L1|Digital signals are more stable and resistant to drift and noise than analogue signals.
+5.3-67|B|L1|Real-world quantities (pressure, temperature, position) are analogue in nature.
+5.3-68|A|L1|Digitising means representing the signal by a set of discrete voltage levels.
+5.4-1|B|L1|The ARINC 429 label (bits 1–8) is coded in octal.
+5.4-2|A|L1|ARINC 429 data words may be BCD, BNR (binary), discrete or alphanumeric.
+5.4-3|C|L1|ARINC 636 covers fibre optic (FDDI-based) networks on aircraft.
+5.4-4|A|L1|ARINC 429 uses a shielded twisted pair of wires.
+5.4-5|A|L1|ARINC 429 data is coded as BCD or binary (BNR) words.
+5.4-6|B|L1|Bits 1–8 are the label, which identifies the parameter being sent.
+5.4-7|C|L1|The SDI (source/destination identifier) occupies bits 9 and 10.
+5.4-8|C|L1|The parity bit (bit 32) allows the receiver to detect corruption during transmission.
+5.4-9|C|L1|One ARINC 429 transmitter can feed up to 20 receivers.
+5.4-10|B|L1|A BCD word's data field occupies bits 11–29.
+5.4-11|A|L1|A BCD word's data field occupies bits 11–29 (BNR uses 11–28).
+5.4-12|B|L1|ARINC 429 sends 32-bit words over a twisted pair of wires.
+5.4-13|C|L2|Each receiver loads the bus; their parallel input impedance limits the number to 20.
+5.4-14|A|L1|Only the ARINC 429 label is coded in octal (base 8).
+5.4-15|B|L1|ARINC 429 low speed is 12–14 kbit/s and high speed is 100 kbit/s.
+5.4-16|B|L2|ARINC 629 and 429 are not directly compatible; systems interface them through card files/gateways.
+5.4-17|C|L1|ARINC 629 is the main data bus for normal flight (e.g. on the B777).
+5.4-18|B|L2|206 octal = 10 000 110; the label is sent with its LSB first (reversed), giving 01100001.
+5.4-19|B|L1|ARINC 429 sends words one after another in time sequence (time division multiplexing).
+5.4-20|B|L1|The number of receivers is limited by their combined parallel input impedance.
+5.4-21|C|L1|ARINC 429 uses bipolar return-to-zero signalling (the option is a garbled form of that name).
+5.4-22|A|L1|ARINC 629 is bidirectional; 429 and 573 are unidirectional.
+5.4-23|C|L2|With bits 11–18 used as pad bits, the least significant data bit is bit 19.
+5.4-24|C|L1|ARINC 429 is unidirectional, so two-way communication needs two buses.
+5.4-25|B|L2|With bits 11–15 used as padding, the least significant data bit is bit 16.
+5.4-26|B|L2|320 octal = 11 010 000; transmitted LSB first in bits 1–8 this reads 00001011.
+5.4-27|B|L1|ARINC 429 is unidirectional, so two-way transfer needs two buses.
+5.4-28|B|L1|The differential voltage between the two lines is +10 V (HI), 0 V (NULL) or −10 V (LO).
+5.4-29|C|L1|Bit 32 (parity) lets the receiver detect whether the data is valid.
+5.4-30|A|L1|One transmitter (source) feeds many receivers (sinks).
+5.4-31|B|L1|Production breaks divide the bus cable into sections for easier removal and installation.
+5.4-32|B|L1|ARINC 429 data travels in one direction only.
+5.4-33|B|L1|Bit 32 is the parity bit.
+5.4-34|B|L1|A BCD word's data field occupies bits 11–29.
+5.4-35|A|L1|ARINC 429 is an open-loop system: the receiver does not acknowledge receipt.
+5.4-36|C|L1|An ARINC 429 word is 32 bits.
+5.4-37|B|L1|Bits 1–8 are the label, identifying the measured parameter.
+5.4-38|C|L1|ARINC 429 is the standard for transferring digital data between avionics components on commercial aircraft.
+5.4-39|A|L1|A parity bit checks validity.
+5.4-40|C|L1|The label is 8 bits (1–8).
+5.4-41|A|L1|Each line swings ±5 V with respect to ground (±10 V differential).
+5.4-42|B|L1|ARINC 429 runs at up to 100 kbit/s (high speed).
+5.4-43|B|L1|NULL is 0 V.
+5.4-44|A|L1|ARINC 429 uses bipolar return-to-zero encoding.
+5.4-45|A|L1|Up to 20 receivers per ARINC 429 transmitter.
+5.4-46|A|L1|Parity, SSM, data, SDI and label make five fields.
+5.4-47|A|L1|Parity detects corruption.
+5.4-48|B|L1|ARINC 429 is unidirectional.
+5.4-49|C|L1|32 bits.
+5.4-50|A|L1|ARINC 429 uses odd parity.
+5.4-51|C|L1|Five primary fields: label, SDI, data, SSM and parity.
+5.4-52|C|L1|ARINC 629 is bidirectional and much faster (2 Mbit/s).
+5.4-53|A|L1|Each line is ±5 V relative to ground.
+5.4-54|A|L1|Each line is ±5 V relative to ground.
+5.4-55|C|L1|MIL-STD-1553 is a military digital information transfer (data bus) standard.
+5.4-56|A|L1|In MIL-STD-1553 all transfers are commanded by the bus controller.
+5.4-57|B|L1|MIL-STD-1553B uses Manchester II bi-phase encoding.
+5.4-58|A|L1|A simplex bus has one transmitter and multiple receivers.
+5.4-59|A|L1|Simplex: one transmitter and many receivers.
+5.4-60|C|L1|MIL-STD-1553B is a military (also NATO) multiplex standard allowing transmission from more than one source.
+5.4-61|A|L1|MIL-STD-1773 is the fibre optic version of 1553.
+5.4-62|C|L1|MIL-STD-1553 runs at 1 Mbit/s.
+5.4-63|B|L2|The ARINC 629 transmitter/receiver (serial interface) multiplexes data onto, and demultiplexes it from, the single bus.
+5.4-64|A|L1|ARINC 629 terminals take turns: only one LRU transmits at a time.
+5.4-65|A|L1|ARINC 629 uses a single bidirectional bus cable shared by all terminals.
+5.4-66|A|L1|ARINC 573 is the data format sent to the digital flight data recorder.
+5.4-67|B|L1|ARINC 573 is the flight data recorder data standard.
+5.4-68|B|L1|ARINC 573 is the flight data recorder data standard.
+5.4-69|C|L1|ARINC 629 current-mode couplers couple inductively to the bus cable.
+5.4-70|A|L1|The transmit interval (TI) is common to all terminals on an ARINC 629 bus.
+5.4-71|C|L1|Periodic mode is the normal mode of ARINC 629 operation.
+5.4-72|B|L1|Data is coupled to the ARINC 629 bus by inductive (current-mode) couplers.
+5.4-73|B|L1|An ARINC 629 bus carries data in both directions on one cable.
+5.4-74|C|L1|Engine data reaches the DFDR in ARINC 573 format via the flight data acquisition unit.
+5.4-75|B|L1|ARINC 629 allows up to 120 current-mode couplers (terminals) per bus.
+5.4-76|B|L1|The ARINC 629 bus cable is terminated with a 130 Ω resistor at each end.
+5.4-77|B|L1|The stub cable carries bidirectional data between the LRU and its current-mode coupler.
+5.4-78|C|L2|Damage alters the cable's impedance, causing reflections and standing waves.
+5.4-79|C|L1|After transmitting, the LRU waits until the end of the transmit interval before it can transmit again.
+5.4-80|C|L1|ARINC 561 is an INS data standard.
+5.4-81|A|L2|With bits 11–18 used as pad bits, the least significant data bit is bit 19.
+5.4-82|A|L1|Only one terminal transmits at a time on the single ARINC 629 bus: half duplex.
+5.4-83|C|L1|ARINC 629 uses a twisted pair of wires (or fibre optics).
+5.4-84|A|L1|ARINC 629 comprises the bus cable, current-mode couplers and stub cables.
+5.4-85|B|L1|ARINC 629 bus cables are terminated in 130 Ω resistors.
+5.4-86|B|L1|ARINC 629 uses a twisted pair of wires or fibre optics.
+5.4-87|A|L1|Serial transmission needs fewer wires, saving weight.
+5.4-88|A|L1|An LRU can transmit and receive on more than one ARINC 629 bus.
+5.4-89|C|L1|An ARINC 629 terminal transmits when it senses its own terminal gap of bus silence.
+5.4-90|C|L1|In aperiodic mode terminals transmit in order of their terminal gaps, shortest first.
+5.4-91|C|L1|Aperiodic mode handles non-routine transfers such as database loads; periodic mode is for normal operation.
+5.4-92|B|L1|The ARINC 629 label field is 12 bits.
+5.4-93|C|L1|Each terminal's gap is unique and is set by its configuration (software/strapping).
+5.4-94|B|L1|ARINC 629 terminals couple to the bus inductively through current-mode couplers.
+5.4-95|B|L1|An ARINC 629 word has 20 bits (3-bit sync, 16 data bits and a parity bit).
+5.4-96|B|L1|A stub cable connects the LRU to its current-mode coupler.
+5.4-97|C|L2|The ARINC 629 bus must be terminated at both ends in addition to having current-mode couplers.
+5.4-98|B|L1|ARINC = Aeronautical Radio Incorporated.
+5.4-99|A|L1|ARINC produces specifications and reports (standards) for avionics.
+5.4-100|C|L1|ARINC 629 stub cables carry Manchester encoded serial data.
+5.4-101|C|L1|FDDI supports data rates up to 100 Mbit/s.
+5.4-102|B|L1|ARINC 629 is half duplex: one transmitter at a time on a bidirectional bus.
+5.4-103|B|L1|ARINC 573 FDR data is a continuous stream of 12-bit words.
+5.4-104|A|L1|Up to 120 terminals per ARINC 629 bus.
+5.4-105|A|L1|ARINC 708 defines the weather radar data sent from the receiver to the display.
+5.4-106|A|L1|The parity bit checks the validity of the data word.
+5.4-107|C|L1|An LRU needs a current-mode coupler, a serial interface module and a terminal controller.
+5.4-108|B|L1|Fibre optic data bus links can be bidirectional.
+5.4-109|B|L1|Each terminal controller transmits only once in each transmit interval.
+5.4-110|A|L1|Bits sent simultaneously on separate lines are parallel data.
+5.4-111|A|L1|Data to the FDR uses 12-bit words in Harvard bi-phase code.
+5.4-112|B|L1|The parity bit is the last bit (bit 32, the MSB position).
+5.4-113|C|L1|Bipolar RZ has three states: HI, NULL and LO.
+5.4-114|A|L1|The E-core couples the signal inductively between the stub and the bus cable.
+5.4-115|B|L2|320 octal = 011 010 000 in binary.
+5.4-116|B|L1|A typical data bus is a shielded twisted pair of wires.
+5.4-117|B|L1|A bidirectional bus transfers data both ways.
+5.4-118|C|L1|A self-clocking bus carries its own timing in the data signal (e.g. Manchester or RZ coding), so no separate clock line is needed; this is asynchronous transmission.
+5.4-119|C|L1|Serial buses greatly reduce the amount, size and weight of cabling.
+5.4-120|B|L1|Bus terminators matched to the cable impedance prevent reflections.
+5.4-121|A|L1|BNR (binary number representation) words such as ARINC 429 BNR represent negative values in two's complement form.
+5.4-122|B|L1|A self-clocking bus interface that converts parallel to serial and back carries the timing in the data stream, which is asynchronous transfer.
+5.4-123|B|L1|Termination in the characteristic impedance eliminates reflections.
+5.4-124|A|L1|Matched bus terminators.
+5.4-125|A|L1|Terminating both ends prevents reflections.
+5.4-126|B|L1|Differential signalling rejects common-mode noise.
+5.4-127|A|L1|A serial bus sends one bit at a time.
+5.5-1|B|L1|Logic 1 corresponds to positive, magnetised or Q.
+5.5-2|B|L1|In a ripple counter each stage is clocked by the Q output of the previous stage.
+5.5-3|A|L1|An R-S flip-flop has SET and RESET inputs.
+5.5-4|B|L1|Q = 0 means the bistable is reset.
+5.5-5|A|L1|Latches and flip-flops are sequential (memory) circuits.
+5.5-6|A|L1|A flip-flop stores one bit.
+5.5-7|A|L1|A bistable has two stable states.
+5.5-8|B|L2|2⁴ = 16 < 19 ≤ 2⁵ = 32, so 5 flip-flops.
+5.5-9|B|L1|A flip-flop is a bistable multivibrator.
+5.5-10|A|L1|RESET is an input to the bistable.
+5.5-11|B|L1|TTL runs from a 5 V ±5% supply.
+5.5-12|C|L1|A standard TTL output can drive 10 standard inputs.
+5.5-13|C|L1|CMOS uses far less power and has better noise immunity than TTL.
+5.5-14|A|L1|Standard TTL noise margin is 0.4 V.
+5.5-15|A|L1|CMOS dissipates much less power.
+5.5-16|A|L1|The 74 series is the standard TTL family.
+5.5-17|B|L1|Noise margin measures the ability to reject noise.
+5.5-18|A|L1|CMOS uses very little power, so it suits battery-powered portable equipment.
+5.5-19|A|L2|For 12 V CMOS, inputs below about 1/3 Vdd (4 V) are logic 0.
+5.5-20|A|L1|Gate operation is described by Boolean algebra.
+5.5-21|A|L1|Boolean algebra is the mathematics of logic systems.
+5.5-22|A|L1|A truth table lists outputs for all input combinations.
+5.5-23|C|L1|NAND is universal and Boolean expressions are simplified with Boolean algebra; both statements are true.
+5.5-24|C|L1|Either a truth table or a Boolean expression describes a combinational circuit.
+5.5-25|C|L1|Either a truth table or Boolean algebra.
+5.5-26|B|L2|Inverting both inputs of a NOR gives NOT(Ā + B̄) = A·B, an AND gate.
+5.5-27|A|L1|An AND gate needs all (both) inputs high to give a high output.
+5.5-28|B|L2|An AND gate with inverted inputs gives Ā·B̄ = NOT(A + B), a NOR gate.
+5.5-29|A|L1|By De Morgan's theorem, OR-ing inverted inputs gives NOT(A AND B), which is a NAND gate.
+5.5-30|A|L1|Switches in parallel behave as an OR gate.
+5.5-31|A|L1|Connecting the inputs of a NAND or NOR together makes an inverter.
+5.5-32|A|L1|An AND gate output is 1 only when both inputs are 1.
+5.5-33|A|L1|An AND gate needs both inputs high (positive).
+5.5-34|A|L1|A NAND gives 0 only when all inputs are 1.
+5.5-35|A|L1|A NOT gate inverts, so an output of 1 means the input is 0.
+5.5-36|C|L1|In negative logic the logic 1 voltage is lower than the logic 0 voltage.
+5.5-37|C|L1|An AND output of 1 requires A = 1 and B = 1.
+5.5-38|A|L1|A NAND output is 0 only when both inputs are 1.
+5.5-39|C|L1|An AND gate gives a 1 output only when all its inputs are 1.
+5.5-40|C|L1|Joining the inputs of a NAND or NOR gate together turns it into a NOT gate.
+5.5-41|C|L2|Inverting the inputs and output of an AND gives NOT(Ā·B̄) = A + B, an OR gate.
+5.5-42|B|L1|Logic gates are built from transistors.
+5.5-43|B|L1|AND followed by an inverter is a NAND gate.
+5.5-44|A|L2|The output is 1 only when the inputs differ: exclusive-OR.
+5.5-45|B|L1|In positive logic, state 1 is the more positive voltage.
+5.5-46|A|L2|The output is 1 only when the inputs differ (0,1,1,0), which is exclusive-OR.
+5.5-47|A|L1|Fan-in is the number of inputs to a gate.
+5.5-48|B|L1|Tristate (three-state) devices are used on output circuits so that several outputs can share a bus.
+5.5-49|A|L1|A full adder has three inputs (A, B, carry in) and two outputs (sum, carry out).
+5.5-50|A|L1|A priority encoder gives the binary code of the highest-priority active input and ignores lower-priority ones.
+5.5-51|B|L1|A logic gate has no memory, so it cannot store a bit; a flip-flop can.
+5.5-52|B|L1|A truth table lists every input combination and the resulting output.
+5.5-53|C|L2|An OR gate with all its inputs inverted is equivalent to a NAND gate (De Morgan).
+5.5-54|C|L1|A full adder has inputs A, B and Ci, and outputs S and Co.
+5.5-55|A|L1|Different logical outputs are obtained by combining logic gates.
+5.5-56|A|L1|A logic element is an electronic circuit that produces an output from the state of one or more inputs.
+5.5-57|B|L1|Logic elements let digital circuits make decisions based on their inputs.
+5.5-58|A|L1|More complex decisions need more logic elements.
+5.5-59|B|L1|An AND gate is equivalent to switches in series: all must be closed for an output.
+5.5-60|B|L1|Gate operation is described by a truth table.
+5.5-61|B|L1|An exclusive OR gate gives a 1 output when its inputs are different.
+5.5-62|C|L1|A NAND gives 0 only when all inputs are 1.
+5.5-63|B|L1|Enable inputs and outputs allow encoders to be cascaded.
+5.5-64|A|L1|An inverter (NOT gate) complements its input.
+5.5-65|A|L1|Using a circuit only in its two states (on/off, 1/0) is switching operation.
+5.5-66|C|L1|Waveforms against time are shown in a timing diagram.
+5.5-67|B|L1|Switches in series act as an AND gate.
+5.5-68|B|L1|Any basic gate can be built from NAND gates alone.
+5.5-69|A|L1|An OR gate with an inverted output is a NOR gate.
+5.5-70|D|L1|A buffer's output equals its input.
+5.5-71|B|L1|A NOR output is 1 only when all inputs are 0.
+5.5-72|C|L1|XOR gives 0 when the inputs are equal and 1 when they differ.
+5.5-73|B|L1|An OR gate with an output bubble is a NOR gate.
+5.5-74|A|L1|Drawing bubbles to show active-LOW signals is assertion-level logic.
+5.5-75|D|L1|Exclusive-OR gives 0 for equal inputs and 1 when they differ.
+5.5-76|D|L1|With both inputs high, AND and OR give 1 while NAND, NOR and XOR give 0.
+5.5-77|C|L1|Inverting a NAND output gives AND.
+5.5-78|B|L1|NOR gives 1 only when all inputs are 0.
+5.5-79|A|L1|NOR is high only when all inputs are low.
+5.5-80|A|L1|Inverting each bit of 01011 gives 10100.
+5.5-81|B|L1|A buffer does not change the logic state; it only gives drive or isolation.
+5.5-82|A|L1|An encoder outputs the binary code of the active input.
+5.5-83|A|L1|Series switches give AND logic.
+5.5-84|D|L1|OR gives 1 when any input is 1.
+5.5-85|A|L1|2⁴ = 16 combinations.
+5.5-86|A|L1|OR gives 1 when any input is 1.
+5.5-87|A|L1|A decoder converts a binary code into decimal (one-of-n) outputs.
+5.5-88|A|L1|XOR (parity) output is high for an odd number of high inputs.
+5.5-89|A|L1|A negative-AND (inputs inverted) equals NOR (De Morgan).
+5.5-90|A|L1|Using only two points on the load line (fully on or off) is two-state (switching) operation.
+5.5-91|B|L1|OR output is 1 when any input is 1.
+5.5-92|A|L1|NOR = NOT OR.
+5.5-93|A|L1|NAND = AND followed by NOT.
+5.5-94|B|L1|An inverter complements the logic state.
+5.6-1|B|L1|Magnetic tape is sequential access, giving the slowest access time of the computer memory devices listed.
+5.6-2|A|L1|A byte is normally 8 bits.
+5.6-3|C|L1|The baud rate here is taken as one bit per second (signalling rate).
+5.6-4|B|L1|A bistable (flip-flop) memory is volatile: data is lost when power is removed.
+5.6-5|C|L1|A CD-ROM (CD-R) is written once and read many times.
+5.6-6|C|L1|RAM is an integrated circuit (chip) memory.
+5.6-7|B|L1|Some RAM (e.g. magnetic core memory) uses magnetic materials.
+5.6-8|B|L1|EPROM = Erasable Programmable Read Only Memory.
+5.6-9|B|L1|32 bits ÷ 8 bits per byte = 4 bytes.
+5.6-10|A|L1|Ferrite (magnetic) storage is non-volatile; data remains after power is removed.
+5.6-11|A|L1|Working data is stored in RAM.
+5.6-12|B|L1|Registers hold a small amount of data temporarily.
+5.6-13|A|L1|A computer comprises the CPU plus memory and input/output ports.
+5.6-14|B|L1|A basic computer consists of memory, I/O ports and the CPU.
+5.6-15|A|L1|DRAM stores data as charge on capacitors and must be refreshed.
+5.6-16|A|L1|EPROM is non-volatile.
+5.6-17|B|L1|Static RAM cells are bistables (flip-flops); DRAM stores charge.
+5.6-18|B|L2|In real time the output keeps pace with the input data as it occurs.
+5.6-19|B|L2|Each 16K×4 device holds 8 KB; 32 KB needs 4 devices.
+5.6-20|B|L1|Multivibrator (flip-flop) memory is volatile.
+5.6-21|B|L1|An EPROM can be erased and reprogrammed; fusible-link PROMs cannot.
+5.6-22|A|L1|A bistable memory loses its data when power is removed.
+5.6-23|B|L1|Processing speed depends largely on memory access time.
+5.6-24|C|L1|Start-up (boot) instructions are held in ROM.
+5.6-25|A|L1|EPROM is erasable (by UV light).
+5.6-26|B|L1|EPROMs are erased by exposing the chip to intense ultraviolet light.
+5.6-27|C|L1|A reference computer is a source of information or data.
+5.6-28|C|L1|Control surface actuators are driven by analogue signals.
+5.6-29|C|L1|The microprocessor unit is effectively the CPU.
+5.6-30|B|L1|Memory stores information and programs.
+5.6-31|A|L1|The address bus specifies memory locations.
+5.6-32|B|L1|Arbitration prevents two devices driving the bus at once (contention).
+5.6-33|B|L1|Random access means equal access time for any location.
+5.6-34|C|L1|An EPROM can be erased (UV) and reprogrammed.
+5.6-35|C|L1|Dynamic MOS memory stores charge on capacitors.
+5.6-36|C|L1|CAS = column address select.
+5.6-37|C|L1|256 × 256 = 65,536 bits = 64K.
+5.6-38|B|L1|SRAM is fast and is used for cache.
+5.6-39|B|L1|ROM provides permanent storage.
+5.6-40|B|L1|ROM is pre-programmed and read-only.
+5.6-41|B|L1|Disks are mass storage devices.
+5.6-42|A|L1|Cache memory gives the fastest access.
+5.6-43|A|L1|RAM access time is independent of location.
+5.6-44|B|L1|Flash memory is a form of electrically erasable PROM (EEPROM).
+5.6-45|B|L1|Finding the data in cache is a hit.
+5.6-46|A|L1|RAM is read/write memory.
+5.6-47|B|L1|Not finding the data in cache is a miss.
+5.6-48|A|L1|Sequential memory access time depends on location.
+5.6-49|A|L1|Mask ROM is programmed by the manufacturer.
+5.6-50|B|L1|A double-layer DVD holds about 8.5 GB.
+5.6-51|B|L1|SRAM is high-speed cache.
+5.6-52|B|L1|A computer comprises CPU, ROM, RAM and I/O.
+5.6-53|D|L1|FMS memory includes CMOS RAM, bubble memory and UV-PROM.
+5.6-54|A|L1|A standard single-layer DVD holds 4.7 GB.
+5.6-55|A|L1|Tape is sequential and too slow for RAM.
+5.6-56|A|L1|Mask ROM is set by the manufacturer.
+5.6-57|B|L1|Cache memory is fast memory similar to primary memory.
+5.6-58|B|L1|RAM is volatile.
+5.6-59|A|L1|Tape is sequential access.
+5.6-60|A|L1|The address bus identifies the location.
+5.6-61|A|L1|Configuration control applies to software; analogue computers have none.
+5.6-62|C|L1|Either aircraft-type databases or pin programming allow one computer to serve different types.
+5.6-63|C|L1|A compiler translates a high-level language program into machine (binary) code.
+5.6-64|B|L1|Strapping (pin programming) adapts a computer to different airframes.
+5.6-65|B|L1|Physical equipment is hardware.
+5.6-66|B|L1|Coding comes before simulation and verification in the VHDL design flow.
+5.6-67|B|L1|A computer uses data, address and control buses.
+5.6-68|C|L1|Analogue computers are built from hardware specific to their task, so they cannot be swapped between types.
+5.6-69|C|L1|24 bits = 6 hex digits: FFFFFF.
+5.6-70|A|L1|Daisy-chain (serial) arbitration depends on card position.
+5.6-71|C|L1|A bus bridge transfers data between buses.
+5.6-72|B|L1|The data bus buffer is bidirectional.
+5.6-73|C|L1|2¹⁶ = 65,536 addresses.
+5.6-74|B|L1|The control bus carries timing and control signals.
+5.6-75|A|L2|The ALU is only one part of the CPU, so it has the fewest components.
+5.6-76|A|L1|Serial transmission needs only one pair of conductors.
+5.6-77|C|L1|Magnetic storage media use ferromagnetic material.
+5.6-78|A|L1|Ferrite storage keeps data after power is removed.
+5.6-79|A|L1|Digital computers process binary states.
+5.6-80|A|L1|Digital inputs are high or low (1 or 0).
+5.6-81|B|L1|The IRS is a reference computer.
+5.6-82|A|L1|An interactive computer performs different tasks depending on operator inputs.
+5.6-83|B|L1|All inputs must be in binary form.
+5.6-84|A|L1|The word is the basic unit of information handled by the computer.
+5.6-85|A|L1|The LSB is the rightmost bit.
+5.6-86|C|L1|An interrupt request (IRQ) signal gains the CPU's attention.
+5.6-87|B|L1|Clock speed is in hertz (cycles per second).
+5.6-88|B|L1|DRAM needs periodic refresh.
+5.6-89|A|L1|A 32-bit computer has 32 data lines.
+5.7-1|A|L1|The status (flag) register holds flag bits such as carry, zero, sign and overflow that show the state of the processor after an operation.
+5.7-2|A|L1|A CPU is made up of the ALU, the timing and control section and a set of registers.
+5.7-3|A|L1|The instruction set is the set of codes the processor decodes to fetch the right data and tell the ALU what operation to perform.
+5.7-4|C|L1|A processor contains the ALU, the control section and registers; memory and buses are outside the processor.
+5.7-5|A|L1|HLT stops the processor, so it is a processor control instruction.
+5.7-6|A|L1|In MOV AX,07FEh the operation code (mnemonic) is MOV; AX and 07FEh are the operands.
+5.7-7|B|L1|The stack is an area of read/write memory used for temporary storage of data such as return addresses and register contents.
+5.7-8|C|L1|The stack is set up in external read/write memory (RAM) and is addressed by the stack pointer.
+5.7-9|A|L1|Logical operations such as inversion (NOT/complement) are performed by the ALU.
+5.7-10|A|L1|The instruction pointer (program counter) holds an address, so its output is placed on the address bus.
+5.7-11|A|L1|The instruction pointer is also called the program counter; it holds the address of the next instruction.
+5.7-12|B|L1|Machine cycle M1 is the opcode fetch cycle, in which the instruction is fetched and decoded.
+5.7-13|A|L1|At 50 MHz one T-state is 1/50,000,000 = 20 ns, so 11 T-states take 11 x 20 ns = 220 ns.
+5.7-14|B|L1|The fetched operation code is placed in the instruction register, where it is decoded.
+5.7-15|C|L1|AX = 07FEh, so AH = 07h and AL = FEh = 11111110 in binary.
+5.7-16|C|L1|Segmentation (segment register plus offset) lets a 16-bit x86 processor address a larger memory range, e.g. 1 MB on the 8086.
+5.7-17|D|L1|In immediate addressing the operand (data) is part of the instruction itself.
+5.7-18|A|L1|The address from the program counter is moved to the memory address register (MAR), which drives the address bus.
+5.7-19|C|L1|The program counter (instruction pointer) holds the address of the next instruction to be executed.
+5.7-20|B|L1|The ALU adds or subtracts the contents of registers and enters the result into a register (usually the accumulator).
+5.7-21|B|L1|The program counter keeps track of which instruction in memory is to be executed next.
+5.7-22|C|L1|The CPU contains the ALU, the control unit and registers.
+5.7-23|B|L1|The arithmetic logic unit is the part of the CPU that carries out arithmetic and logic operations on data.
+5.7-24|A|L1|A simple ALU multiplies by repeated addition (with shifting); division is done by repeated subtraction.
+5.7-25|C|L1|The smallest operation is one clock (time) cycle, also called a T-state; machine cycles and instruction cycles are built from several of these.
+5.7-26|C|L1|The control (timing and control) unit generates and distributes the clock and timing signals that synchronise the microprocessor.
+5.7-27|C|L1|The operating program is held in the memory unit, from where the CPU fetches its instructions.
+5.7-28|A|L1|The smallest operation is one timing (clock) cycle, also known as a clock pulse or T-state.
+5.7-29|A|L1|The clock pulse synchronises all operations of the processor and its associated circuits.
+5.7-30|A|L1|The ALU performs the arithmetic operations (addition, subtraction, and multiplication and division by repeated addition and subtraction) as well as logic operations.
+5.7-31|B|L1|The clock frequency sets the speed at which the CPU steps through its operations.
+5.7-32|B|L1|An asynchronous system does not use a common clock; data is handled as it arrives, using handshake or start and stop signals.
+5.7-33|A|L1|The ALU performs computations (arithmetic and logic operations).
+5.7-34|D|L1|All are true: the clock is a pulse train produced by a clock generator, and every microprocessor needs one to time its operations.
+5.7-35|A|L1|One high-level language statement is translated into several low-level (assembly or machine) instructions.
+5.7-36|A|L1|MPU stands for microprocessor unit.
+5.7-37|C|L1|Word length (the number of bits processed at once) is the most important characteristic of a microprocessor, as it sets data handling and addressing capability.
+5.7-38|B|L1|Pipelining overlaps fetch and execute, reducing execution time.
+5.7-39|A|L1|Pipelining overlaps the fetch, decode and execute stages of successive instructions, increasing speed and efficiency.
+5.7-40|A|L1|The Pentium 4 ran at clock speeds from about 1.3 GHz to 3.8 GHz.
+5.7-41|C|L1|The microprocessor is the heart of a microcomputer.
+5.8-1|B|L1|Very large scale integration (VLSI) means more than about 10,000 gates on one chip (SSI under 12, MSI 12 to 99, LSI 100 to 9,999).
+5.8-2|B|L1|Of SSI, MSI and LSI, large scale integration (LSI) has the most gates per chip.
+5.8-3|B|L1|64 gates falls in the medium scale integration range (about 12 to 99 gates), so it is MSI.
+5.8-4|A|L1|A standard logic gate package (e.g. a quad NAND) has only a few gates, so it is small scale integration (SSI).
+5.8-5|C|L1|A microprocessor contains many thousands of gates (transistors in the millions), so it is VLSI.
+5.8-6|C|L1|Tooley classifies VLSI as 1,000 to 9,999 gates.
+5.8-7|B|L1|Viewed from the top with the notch at the top, pin 1 is next to the notch and pins are numbered anticlockwise around the package.
+5.8-8|A|L1|Like other DIL ICs, op-amp pins are numbered anticlockwise from pin 1 (next to the notch or dot) when viewed from above.
+5.8-9|A|L1|PLCC packages allow more pins in a smaller area than DIP.
+5.8-10|B|L1|SOIC is a surface-mount package that must be soldered to the board; DIL and PGA packages can be fitted in sockets.
+5.8-11|C|L1|The fine gold or aluminium wires from the die pads to the package leads are welded (thermocompression or ultrasonic bonding).
+5.8-12|A|L1|The ICs are probe-tested while still on the wafer, before it is cut into individual chips, so faulty dies can be marked and discarded.
+5.8-13|B|L1|Each individual integrated circuit cut from the wafer is called a die.
+5.8-14|C|L1|The dual-in-line (DIL) package is the most popular IC package.
+5.8-15|B|L1|Each binary stage divides by 2, so four stages in cascade divide by 2 x 2 x 2 x 2 = 16.
+5.8-16|B|L1|Each binary stage divides by 2, so three stages in cascade divide by 2 x 2 x 2 = 8.
+5.8-17|C|L1|A 3-bit binary counter has 2^3 = 8 states, so it divides the input frequency by 8.
+5.8-18|C|L1|An encoder converts data from one format or code to another, for example decimal inputs into a binary code.
+5.8-19|A|L1|When Q = 1 the flip-flop is in the set state; Q = 0 is the reset state.
+5.8-20|C|L1|Flip-flop storage (static RAM) needs power to hold its state, so it is volatile memory.
+5.8-21|C|L1|An RS flip-flop with output Q = 1 is set.
+5.8-22|A|L1|A J-K flip-flop is set when its Q output is 1.
+5.8-23|C|L1|A shift register can load data serially and read it out in parallel, or the reverse, so it converts between serial and parallel data.
+5.8-24|B|L1|A parallel register loads all the bits to be stored at the same time on one clock pulse.
+5.8-25|B|L1|A shift register converts serial data to parallel and parallel data to serial.
+5.8-26|B|L1|A BCD-to-seven-segment decoder (decoder/driver) converts the 4-bit BCD code into the seven segment drive outputs.
+5.8-27|C|L1|A frequency counter first shapes the input waveform into a standard square wave, then counts the pulses over a fixed gate time.
+5.8-28|B|L2|With J = K = 1 the J-K flip-flop toggles; a negative-edge-triggered master-slave type changes state on the trailing (falling) edge of the clock pulse.
+5.8-29|C|L1|CMOS logic draws almost no current except when switching, so its main characteristic is very low power dissipation.
+5.8-30|B|L1|The number of devices on one chip is limited by the resolution of the photolithographic process, which sets the smallest feature size.
+5.8-31|D|L1|DACs, ADCs and timer ICs all work between analogue and digital signals.
+5.8-32|C|L1|A PAL has a programmable AND array and a fixed OR array.
+5.9-1|B|L1|Parallel-to-serial and serial-to-parallel conversion is multiplexing and demultiplexing.
+5.9-2|B|L1|16 channels need 2^4 = 16 select combinations, so a 4-bit parallel address (select) line is used.
+5.9-3|B|L1|An 8-input multiplexer needs 3 address (select) lines, since 2^3 = 8.
+5.9-4|A|L1|Parallel data is converted to serial form by loading it into a shift register and clocking it out one bit at a time.
+5.9-5|A|L1|A multiplexer takes many input signals and sends them one at a time on a single serial output line.
+5.9-6|B|L1|A multiplexer lets one ADC in test equipment sample many analogue inputs in turn.
+5.9-7|B|L1|8 data inputs need 3 data select lines, since 2^3 = 8.
+5.9-8|B|L1|A shift register converts parallel data to serial (and serial to parallel).
+5.9-9|A|L1|A multiplexer is also called a data selector, because the select inputs choose which data input reaches the output.
+5.9-10|B|L1|A 4-to-1 multiplexer needs two select inputs, since 2^2 = 4.
+5.9-11|A|L1|Sending each signal in turn in its own time slot is time division multiplexing (TDM).
+5.9-12|B|L1|A 4-to-1 multiplexer has 4 data inputs and 2 control (select) lines.
+5.9-13|A|L1|Two select lines give only 4 combinations, so 5 inputs need 3 select lines.
+5.9-14|C|L1|A multiplexer is also called a data selector, and as an IC it is an MSI device.
+5.9-15|B|L1|A multiplexer selects one of many inputs onto one output.
+5.9-16|B|L2|Two 16 x 1 multiplexers handle 16 inputs each, and a 2 x 1 multiplexer selects between their outputs to give 32 x 1.
+5.9-17|B|L1|Multiplexing sends many channels over shared lines, reducing IFE wiring to the seats.
+5.10-1|A|L1|Fibre optic systems normally use infrared light (e.g. 850 nm or 1300 nm), where fibre losses are lowest.
+5.10-2|B|L1|Continuity and loss are checked by injecting light from a calibrated light source and measuring the output with an optical power meter.
+5.10-3|B|L1|A laser diode converts electrical energy into light, so it is an optoelectronic device; triacs and thyristors are not.
+5.10-4|C|L1|The light source in a fibre optic system is an LED or a laser diode.
+5.10-5|B|L2|A single mode fibre core is very small (about 8 to 10 um), chosen to suit the wavelength of light so only one mode travels.
+5.10-6|B|L1|A laser diode emits photons by stimulated emission: incoming photons stimulate electrons to release more photons.
+5.10-7|A|L1|A lens coupling with an integral LED focuses more light into the fibre, so it is more efficient than end-fire coupling.
+5.10-8|C|L1|Fibre optic LEDs emit infrared light (about 850 nm), slightly longer in wavelength than visible light (about 400 to 700 nm).
+5.10-9|A|L1|Fibre optic systems use infrared light, which has a longer wavelength than visible light.
+5.10-10|C|L1|The acceptance angle is measured from the fibre axis, so it is half of the full cone of acceptance.
+5.10-11|C|L1|Transmitters are LEDs or laser diodes; receivers are photodiodes or phototransistors.
+5.10-12|B|L1|Wavelength division multiplexing lets many transmitters, each on its own wavelength, share one fibre.
+5.10-13|B|L1|Fibre signals can suffer modal, chromatic and other distortion (dispersion), depending on the source and fibre type.
+5.10-14|C|L1|A low-power laser diode (or LED) is a suitable optical transmitter; photodiodes and phototransistors are receivers.
+5.10-15|C|L1|Standard single mode (monomode) fibre has a core of about 8 to 10 um and a cladding diameter of 125 um.
+5.10-16|A|L1|Typical fibre wavelengths are 0.85, 1.3 and 1.55 um, so 1.3 um is typical.
+5.10-17|C|L1|Red LEDs emit at about 620 to 660 nm, typically 635 nm.
+5.10-18|A|L1|Every fibre optic link needs a light source (transmitter), the fibre and a receiver.
+5.10-19|B|L1|Visible light spans roughly 400 to 700 nm, i.e. 0.4 um to 0.7 um.
+5.10-20|C|L1|Fibres commonly use infrared light at 850, 1300 or 1550 nm, so 1300 nm is typical.
+5.10-21|B|L1|At the critical angle the refracted ray travels along the boundary (refraction angle 90 degrees); above it the light is totally reflected.
+5.10-22|B|L1|Fibre optic wavelengths are normally given in nanometres (e.g. 850 nm, 1300 nm).
+5.10-23|C|L1|Pulse stretching in a multimode fibre is caused by dispersion, mainly modal dispersion.
+5.10-24|C|L1|Wavelength regions of very low attenuation (around 850, 1300 and 1550 nm) are called windows.
+5.10-25|A|L1|Single-mode and multimode describe the number of modes (light paths) a fibre supports.
+5.10-26|A|L1|Fibre optic systems use light in the infrared spectrum.
+5.10-27|A|L2|A numerical aperture of 1 means the acceptance angle is 90 degrees, so all the light from the source is captured.
+5.10-28|A|L1|Bringing two aligned, parallel fibre ends close together without touching is end-to-end (butt) coupling.
+5.10-29|B|L1|Connector end faces are easily contaminated by dirt and moisture, which causes high light loss; this is a key disadvantage.
+5.10-30|A|L1|The fibre itself does not pick up HIRF; opto-isolated coupling at the terminals keeps electrical interference out of the optical link.
+5.10-31|C|L1|The main problems are the minimum bend radius and moisture or dirt ingress at connectors.
+5.10-32|B|L1|Typical fibre optic connectors are coupling types fitted with lenses to collect and focus the light between fibres.
+5.10-33|B|L1|Single mode fibre has a very large bandwidth (data rate) compared with copper wire.
+5.10-34|A|L1|On aircraft, fibre optic cables are identified by a purple jacket.
+5.10-35|A|L1|A butt-type connector is used where the connection is not regularly disconnected; lens types suit frequent disconnection.
+5.10-36|B|L1|Fibre optic maintenance problems are kinking (exceeding the bend radius) and contamination of the connectors.
+5.10-37|A|L1|Fibre connectors must be connected carefully so the fibre ends are aligned, which keeps light loss low.
+5.10-38|B|L1|Most fibre optic connectors are designed so they cannot be over-tightened, which protects the fibre end faces.
+5.10-39|C|L1|Aligning two fibres carefully and bringing them close together is called end-to-end coupling.
+5.10-40|A|L1|An optical time domain reflectometer displays a trace whose slope and steps show the cable loss and the position of faults.
+5.10-41|A|L1|In aircraft installations most attenuation comes from poor terminations and connectors rather than the fibre itself.
+5.10-42|B|L1|A butt-type connector is preferred where the cable is not frequently disconnected.
+5.10-43|B|L1|Fibre optic cable is much lighter than equivalent copper wiring, giving a significant weight saving on large aircraft.
+5.10-44|C|L1|Depending on the connector design, alignment is by keys and grooves or by guide pins and cavities.
+5.10-45|D|L1|All are listed disadvantages: resistance to new technology, the precision needed to fit connectors, and concerns about strength and bend radius.
+5.10-46|C|L1|Needing a high degree of precision when fitting cables and connectors is a disadvantage; the others are advantages.
+5.10-47|B|L1|Modal dispersion spreads pulses in time, which limits how fast pulses can be sent, so it limits bandwidth.
+5.10-48|B|L1|Fibre optic cable is smaller and lighter, non-conductive, more secure (hard to tap) and has a much higher bandwidth than copper.
+5.10-49|A|L1|A fibre has a silica glass core surrounded by cladding of lower refractive index, which gives total internal reflection.
+5.10-50|B|L1|Light is guided along the fibre by total internal reflection at the core/cladding boundary.
+5.10-51|B|L1|A star coupler links each unit to the central star point on its own fibre, giving point-to-point connections.
+5.10-52|B|L1|Single mode fibre has no modal dispersion, so it gives the highest bandwidth and speed.
+5.10-53|C|L1|Light in a fibre travels at c/n, so it is always slower than (never greater than) the speed of light in free space.
+5.10-54|B|L1|The maximum angle of incidence (the acceptance angle) is half of the cone of acceptance, measured from the fibre axis.
+5.10-55|B|L1|Fibre is non-conductive, has much greater bandwidth and gives greater signal security than copper cable.
+5.10-56|C|L1|An optical fibre has a silica glass core with cladding of lower refractive index.
+5.10-57|B|L1|The core refractive index is larger than the cladding index, which is needed for total internal reflection.
+5.10-58|C|L1|A high data rate needs a wide bandwidth.
+5.10-59|B|L1|Single-mode fibre has no modal dispersion, so it supports very high data speeds.
+5.10-60|A|L1|In multimode fibre the different light paths have different lengths, so pulses spread out (modal dispersion).
+5.10-61|C|L1|Monomode fibre has no modal dispersion, so it supports faster data rates.
+5.10-62|A|L1|Fibre losses come from absorption, scattering and radiation (bending) losses.
+5.10-63|B|L2|Numerical aperture = sin(acceptance angle) = sin 45 degrees = 0.707.
+5.10-64|C|L1|Light propagates along the fibre by total internal reflection.
+5.10-65|A|L1|Modern fibre attenuation is typically well under 2 dB per km.
+5.10-66|B|L1|Fibre attenuation is due to absorption, scattering and radiation (bending) losses.
+5.10-67|A|L1|Light in glass fibre is not affected by electromagnetic fields, so fibre optic cables are immune to EMI.
+5.10-68|B|L1|By using different wavelengths (WDM), one fibre optic bus can carry several channels at the same time.
+5.10-69|A|L1|Using wavelength division multiplexing, one fibre optic data bus can transmit several messages at the same time.
+5.10-70|A|L1|The cladding is glass of lower refractive index than the core, so it is a refractive outer shell that causes total internal reflection.
+5.10-71|A|L1|Light travels along the fibre by repeated total internal reflection.
+5.10-72|A|L1|Using wavelength division multiplexing, several data signals can be sent down one fibre at the same time.
+5.10-73|C|L1|Fibre optics relies on light reflecting off the core/cladding boundary (total internal reflection).
+5.10-74|B|L1|Passive optical sensors in a fly-by-light system need no electrical power at the sensor; the light signal itself carries the information.
+5.10-75|B|L1|With wavelength multiplexing, a fibre can carry data in both directions at the same time.
+5.10-76|A|L1|The cladding is glass of lower refractive index than the core, so it is a refractive outer cladding.
+5.10-77|C|L1|Fibre optics give no crosstalk and no EMI, and also save weight and give wide bandwidth.
+5.10-78|B|L2|A bus network is controlled by a master (bus controller) that commands the slave terminals.
+5.10-79|C|L1|System information is sent to peripherals as electrical or fibre optic signals over data buses.
+5.10-80|C|L1|In multi-core fibre cables the buffer coatings are colour coded to identify each fibre.
+5.10-81|C|L1|ARINC 636 adapts the FDDI fibre optic local area network standard for aircraft use.
+5.10-82|A|L1|Fibre optic cable is light in weight and small in size.
+5.10-83|A|L1|An optical fibre is a cylindrical silica glass core surrounded by glass cladding of lower refractive index.
+5.10-84|B|L1|One fibre has enough bandwidth to carry as many voice channels as a large multi-pair copper cable.
+5.10-85|B|L1|The cladding is refractive glass of lower refractive index than the core.
+5.10-86|B|L1|Light changes direction when it enters water: refraction.
+5.10-87|C|L1|Fibre optics depends on refraction (light entering the fibre) and total internal reflection (guiding it).
+5.10-88|B|L1|Light bends entering glass: refraction.
+5.11-1|A|L1|LCDs are driven with AC, because a DC voltage causes electrolytic breakdown of the liquid crystal material.
+5.11-2|A|L1|An LCD produces far less heat than a CRT, so it does not need the forced cooling a CRT display needs.
+5.11-3|B|L1|LCDs need a continuous AC drive; DC would cause electrolytic breakdown of the liquid crystal.
+5.11-4|A|L1|The supply to an LCD is AC, because DC causes electrolytic damage to the liquid crystal.
+5.11-5|C|L1|A CRT can be viewed over a wider angle than an LCD, whose contrast falls off at large viewing angles.
+5.11-6|A|L1|At low temperature the liquid crystal becomes more viscous, so the display is slower to respond to changing data.
+5.11-7|B|L1|An LCD uses much less current than an LED display, because it does not generate light itself.
+5.11-8|A|L1|Submarining is when a slow LCD cannot keep up with a fast-moving cursor, which briefly disappears.
+5.11-9|C|L1|A back-lit colour LCD has red, green and blue sub-pixels that mix to give many colours, so it is multicoloured.
+5.11-10|C|L1|A dot matrix display can form the widest range of characters (all letters, numbers and symbols).
+5.11-11|B|L1|Applying a voltage to the electrode over a segment twists the liquid crystal so that segment blocks light and appears dark.
+5.11-12|A|L1|Glass cockpit refers to the use of electronic LCD and CRT displays in place of electromechanical instruments.
+5.11-13|C|L1|AMLCDs are much thinner (smaller volume) and more reliable than CRTs.
+5.11-14|A|L1|Each AMLCD pixel has its own transistor switch, so it is faster and sharper than a passive matrix LCD.
+5.11-15|A|L1|An LCD has much less volume and weight than a CRT.
+5.11-16|B|L1|A CRT can be viewed over a larger angle than an LCD.
+5.11-17|D|L1|An AMLCD uses less power and is smaller and lighter than a CRT.
+5.11-18|D|L1|AMLCDs are lighter, use less power and are more reliable than CRTs.
+5.11-19|A|L1|LCDs use an AC supply; DC would damage the liquid crystal.
+5.11-20|B|L1|LCDs emit no light of their own; they need a backlight or ambient light.
+5.11-21|B|L1|A passive matrix display has rows and columns of conductors with no switching element at each pixel.
+5.11-22|B|L1|AMLCD stands for active matrix liquid crystal display.
+5.11-23|A|L1|A field across the cell aligns the molecules with it, which destroys the twist, so polarised light is no longer rotated.
+5.11-24|A|L1|LCDs are non-emissive: they modulate light from a backlight or ambient light.
+5.11-25|A|L1|Each LED emits one colour, fixed by its semiconductor material, so an LED display is monochrome.
+5.11-26|C|L1|An LED emits light only when it is forward biased.
+5.11-27|B|L1|A 16-segment (starburst) display can show all capital letters and the numerals.
+5.11-28|A|L1|A seven segment display shows numerals and a limited set of letters (alphanumeric characters such as A to F).
+5.11-29|A|L1|The shorter lead, next to the flat on the LED rim, is the cathode.
+5.11-30|B|L1|Segments a, b, c, d and g form the digit 3.
+5.11-31|C|L1|BCD 1001 = 8 + 1 = 9, so the display shows 9.
+5.11-32|A|L1|Typical LED indicators have a maximum forward current of about 20 to 30 mA, i.e. 0.03 A.
+5.11-33|A|L1|An LED works on electroluminescence: light is emitted when electrons and holes recombine at a forward-biased junction.
+5.11-34|B|L1|A character generator ROM works with a CRT controller.
+5.11-35|C|L1|The horizontal timebase uses a sawtooth waveform: a linear ramp sweeps the beam across the screen, then a fast flyback returns it.
+5.11-36|B|L2|The Y plates are horizontal, so a magnetic field parallel to them is horizontal; the force on the moving electrons is at right angles to it, so the beam moves vertically.
+5.11-37|C|L1|The primary colours of a colour CRT are red, green and blue.
+5.11-38|A|L1|The Y plates deflect the beam vertically and the X plates deflect it horizontally.
+5.11-39|C|L1|The large shaded sky and ground areas on the EADI are painted by raster scanning; symbols are drawn by stroke writing.
+5.11-40|A|L1|The raster field is scanned at about 50/60 Hz, fast enough for the eye to see a steady picture.
+5.11-41|A|L1|Electromagnetic deflection coils have inductance and resistance, so a trapezoidal voltage is applied to get a linear sawtooth current.
+5.11-42|C|L1|A trapezoidal voltage waveform overcomes the coil impedance (resistance plus inductance) and gives a sawtooth deflection current.
+5.11-43|B|L1|Magnetic deflection coils are driven by a trapezoidal voltage waveform so that the coil current is a linear sawtooth.
+5.11-44|A|L1|The timebase is a sawtooth oscillator (generator) followed by an amplifier that drives the deflection system.
+5.11-45|A|L1|The raster is produced by sawtooth sweep signals: a fast horizontal sweep and a slower vertical sweep.
+5.11-46|B|L2|The X plates are vertical, so a field parallel to them is vertical; the force on the electrons is at right angles to it, so the beam moves horizontally.
+5.11-47|B|L1|EFIS CRTs use electromagnetic deflection (coils around the neck of the tube).
+5.11-48|C|L1|Two equal sine waves 90 degrees out of phase on the X and Y deflection produce a circle (a Lissajous figure).
+5.11-49|B|L2|For horizontal deflection the field must be vertical, so the horizontal deflection coils are placed top and bottom of the neck.
+5.11-50|C|L2|The force on the beam is at right angles to the magnetic field, so a horizontal field deflects the trace along the vertical axis.
+5.11-51|C|L1|EFIS display CRTs normally use electromagnetic deflection (Boeing 757 EADI: magnetic deflection).
+5.11-52|A|L1|Weather radar indicators were typical CRT displays.
+5.11-53|A|L1|A colour CRT screen has a single phosphor layer made of red, green and blue phosphor dots (triads) or stripes.
+5.11-54|A|L1|Alphanumeric characters and symbols are drawn on the CRT by stroke (cursive) writing.
+5.11-55|A|L1|EFIS CRTs use electromagnetic deflection coils to move the beam in X and Y.
+5.11-56|A|L1|A trapezoidal voltage is applied to the deflection coils to offset their resistance and inductance, giving a linear current ramp.
+5.11-57|A|L1|The voltage applied to an electromagnetic CRT deflection coil is trapezoidal, which gives a sawtooth current.
+5.11-58|A|L1|Blue plus green light gives cyan.
+5.11-59|B|L1|The three beams of a colour CRT excite the red, green and blue phosphors.
+5.11-60|B|L1|The grid is negative with respect to the cathode; its voltage controls the number of electrons in the beam (brightness).
+5.11-61|A|L1|The final anode, at a high positive voltage, accelerates the electron beam towards the screen.
+5.11-62|C|L1|Electromagnetic deflection uses coils fitted around the neck of the CRT.
+5.11-63|C|L1|The final anode needs a high voltage DC supply (several kV) to accelerate the beam.
+5.11-64|B|L1|Electrostatic deflection plates are fed with a ramp (sawtooth) voltage for a linear sweep.
+5.11-65|C|L1|Character patterns are held in a character generator ROM.
+5.11-66|B|L1|The control grid sets the number of electrons in the beam, i.e. the beam intensity.
+5.11-67|C|L1|The raster is scanned line by line from left to right, and line after line from top to bottom.
+5.11-68|B|L1|Red plus green light gives yellow.
+5.11-69|A|L1|Automatic brightness control uses a remote light sensor that measures the ambient light in the cockpit.
+5.11-70|A|L1|The control grid sets the intensity of the electron beam.
+5.11-71|A|L1|Large background areas are filled quickly by raster (line-by-line) scanning.
+5.11-72|A|L1|Varying the intensity of the red, green and blue beams gives any number of colours and hues.
+5.11-73|A|L1|The final anode accelerates the electron beam.
+5.11-74|A|L1|The anode is the positive electrode.
+5.11-75|A|L1|A CRT converts electrical signals into a visual display.
+5.11-76|B|L1|The colour of an LED is fixed by its semiconductor material, so an LED display element is monochrome.
+5.11-77|B|L1|Flight plan waypoints are shown on the EHSI (navigation display) in map mode.
+5.11-78|B|L1|The symbol generator converts the sensor inputs into the format needed to drive the EADI and EHSI displays.
+5.11-79|B|L1|A multi-function display can be configured to show more than one type of information (e.g. navigation, radar, checklists).
+5.11-80|B|L1|The EHSI shows heading, track and VOR/navigation information.
+5.11-81|B|L1|The third (centre) symbol generator is a standby that can be switched in if the captain's or first officer's generator fails.
+5.11-82|B|L1|The eye's spectral response peaks at about 550 nm (green-yellow).
+5.11-83|C|L1|The human eye is most sensitive to green light (about 555 nm).
+5.11-84|B|L1|VOR course deviation is shown on the EHSI.
+5.11-85|A|L1|A display that produces light itself when its elements are energised is an active (emissive) display.
+5.11-86|D|L1|The EHSI map shows a curved trend vector (predicted path) and a range-to-altitude arc.
+5.11-87|A|L1|Primary engine indications such as RPM and fuel flow are shown on the upper (primary) EICAS display.
+5.12-1|A|L1|At 10 to 20% relative humidity, walking across a carpet can generate about 35,000 V.
+5.12-2|A|L1|Moisture in the air makes surfaces slightly conductive, so a humid atmosphere reduces static charge (it does not eliminate it).
+5.12-3|C|L1|Electrostatic discharge happens when objects at different potentials come close enough for charge to jump between them.
+5.12-4|C|L1|In dry conditions, walking across a carpet can generate more than 20 kV (up to about 35 kV).
+5.12-5|B|L1|Glass is near the positive end of the triboelectric series; polyester and nickel are on the negative side, wood is near neutral.
+5.12-6|A|L1|Nylon is high on the triboelectric scale and readily builds up static, so nylon overalls cause the most static problems.
+5.12-7|A|L1|An ionizer neutralises static charge on insulating materials that cannot be grounded.
+5.12-8|C|L1|Glass is on the positive side of the triboelectric series.
+5.12-9|B|L1|Materials at the same triboelectric position exchange practically no charge when rubbed together.
+5.12-10|D|L1|Static voltages depend strongly on humidity; dry air gives much higher voltages.
+5.12-11|A|L1|Cotton is close to neutral in the triboelectric series.
+5.12-12|B|L1|A relative humidity of about 50 to 60% reduces static generation without causing moisture problems.
+5.12-13|A|L1|The triboelectric series ranks materials by how they charge when rubbed with another material.
+5.12-14|A|L1|Rubbing two different materials together transfers charge, creating an electrostatic charge.
+5.12-15|C|L1|Dry air lets charge build up, so very large potentials are generated.
+5.12-16|A|L1|Walking across a wool or nylon carpet generates the highest static charge (up to about 35 kV in dry air).
+5.12-17|A|L1|Dry weather greatly increases static build-up.
+5.12-18|A|L1|Before removing ESDS equipment, wear a wrist strap connected to an approved ground point so you are at the same potential as the aircraft.
+5.12-19|B|L1|The ESDS label warns not to touch the connector pins and not to leave them exposed; fit protective caps.
+5.12-20|A|L1|When fitting an ESDS display unit, do not touch the connector terminals.
+5.12-21|C|L1|The wrist strap includes a resistor (typically about 1 megohm, range about 250 kilohm to 1.5 megohm) that limits current for the wearer's safety while still draining static.
+5.12-22|A|L1|The wrist strap drains static from the operator and prevents it building up.
+5.12-23|B|L1|When replacing an ESDS-labelled unit, do not touch the pins, and fit protective covers to the connectors.
+5.12-24|A|L1|The wrist strap has a built-in series resistor, so the skin-to-earth resistance must be well above 10 kilohm (typically about 1 megohm) for safety.
+5.12-25|A|L1|The wrist strap resistance is about 250 kilohm to 1.5 megohm (nominally 1 megohm).
+5.12-26|B|L1|If the strap's ground resistance is too high, static is not drained from the wearer, so sensitive components could be damaged.
+5.12-27|B|L1|Equipment containing ESDS devices is identified by ESDS warning labels fitted to it.
+5.12-28|C|L1|A wrist strap lead has a resistance of about 1 megohm.
+5.12-29|A|L1|ESDS devices are transported in conductive (static-shielding) packaging, which keeps all pins at the same potential.
+5.12-30|A|L1|Use a low-voltage soldering iron with a grounded bit, so no leakage voltage reaches the device.
+5.12-31|A|L1|Devices on a grounded ESD mat are all at the same potential, so they are protected from damage.
+5.12-32|A|L1|A wrist strap tester shows green (pass) when the strap resistance is within limits.
+5.12-33|C|L1|Wear a wrist strap, and keep the grounding lead short.
+5.12-34|D|L1|Heel straps, static-dissipative mats and benches, and grounded test equipment are all ESD protection measures.
+5.12-35|A|L1|A low-voltage soldering iron with its bit grounded prevents leakage voltages reaching ESDS devices.
+5.12-36|B|L1|An SCR is a robust bipolar power device and withstands much higher static voltages than MOSFET or ECL devices.
+5.12-37|C|L1|You must be bonded to the aircraft (low-resistance path between you and the aircraft) so you are at the same potential before touching the card.
+5.12-38|C|L1|Static charge cannot easily be seen or felt until it discharges, so devices can be damaged without anyone noticing.
+5.12-39|C|L1|A MOSFET's very thin gate oxide is easily punctured by static, so it is the most susceptible of these devices.
+5.12-40|B|L1|ESDS Class 2 devices are damaged by voltages of about 2,000 to 4,000 V; of the options given, 1,000 to 4,000 V fits.
+5.12-41|A|L1|Susceptibility depends on device geometry: smaller features and thinner oxides are damaged more easily.
+5.12-42|A|L1|MOS devices (MOSFETs, VLSI MOS microprocessors) have thin gate oxides and are the most static-sensitive.
+5.12-43|A|L1|ESDS warning notices are black text and symbols on a yellow background.
+5.12-44|A|L1|Smaller device geometry means thinner insulation and finer tracks, so susceptibility increases as size decreases.
+5.12-45|A|L1|Field effect (MOS) devices are the most prone to ESD damage.
+5.12-46|B|L1|Printed circuit boards carrying semiconductor devices are prone to electrostatic damage.
+5.12-47|B|L1|Small semiconductor junctions and thin oxides are easily damaged by electrostatic voltage.
+5.12-48|A|L1|Cardboard and cotton are antistatic (they do not readily hold a static charge); glass and polyester charge easily.
+5.12-49|A|L1|Electrostatic sensitive devices (ESDS) are easily damaged by static electricity.
+5.13-1|B|L2|A failure giving a significant reduction in safety margins is a Major condition (DO-178/ED-12), which may include injuries to some occupants.
+5.13-2|A|L2|Level C software relates to a Major failure condition: significant reduction in safety margins, possibly with injuries to some occupants.
+5.13-3|B|L1|A Hazardous (severe-major) failure condition requires Software Level B.
+5.13-4|A|L1|A slight increase in crew workload is a Minor failure condition, which requires Software Level D.
+5.13-5|A|L1|Level D software relates to a Minor failure condition: a slight reduction in safety margins.
+5.13-6|B|L1|A failure with no injuries to occupants (slight reduction in safety margins) is a Minor effect.
+5.13-7|C|L1|Under the old AWN 45 classes, Level 1 software is critical (Level 2 essential, Level 3 non-essential).
+5.13-8|C|L1|A Level 1 (critical) software failure could cause loss of the aircraft and/or fatalities.
+5.13-9|C|L1|Level 1 software is defined as critical: its failure can lead to loss of the aircraft.
+5.13-10|C|L1|Level C (Major) failures can cause discomfort or possibly injuries to passengers or crew, but not aircraft loss or fatalities.
+5.13-11|B|L1|Level B (Hazardous) failure conditions must be extremely remote in probability.
+5.13-12|A|L1|Level A is the highest level, for software whose failure could cause a catastrophic failure condition.
+5.13-13|D|L1|Level C software relates to a Major failure condition.
+5.13-14|A|L1|Level A software is associated with catastrophic failure conditions.
+5.13-15|A|L1|Level C corresponds to a Major failure condition.
+5.13-16|A|L1|Flight-critical systems such as flight controls need Level A software certification.
+5.13-17|B|L1|Under the old UK system, field loadable software control was given in AWN 43 (now covered by DO-178/ED-12).
+5.13-18|B|L1|Software changes are controlled using the same rules as modifications to hardware.
+5.13-19|C|L1|Software documentation procedures were laid down in the old AWN 45 (now RTCA DO-178/EUROCAE ED-12).
+5.13-20|B|L1|The software load is certified by an appropriately licensed engineer, following the approved data from the design organisation.
+5.13-21|C|L1|Under AWN 45, software and its changes are the responsibility of the aircraft constructor (design organisation).
+5.13-22|A|L1|Under BCAR, new software had to be designed by an organisation approved under BCAR Section A, sub-section A8.
+5.13-23|C|L2|Verification checks the product against its requirements, which includes performance testing of a programmed EPROM.
+5.13-24|C|L1|AWN 43 made the aircraft constructor responsible for software assessment.
+5.13-25|A|L1|Requirements for configuration management of field loadable software were found in AWN 43.
+5.13-26|C|L1|Rules for upgrading (field loading) software were in AWN 43.
+5.13-27|C|L1|The software configuration can be checked electronically (e.g. on a maintenance page) and by reading the software part number on the LRU placard.
+5.13-28|A|L1|Loadable software is treated as an aircraft part with its own part number (LSAP).
+5.13-29|A|L1|Software held permanently in hardware (ROM) is called firmware.
+5.13-30|C|L1|The design organisation that produces the software creates and maintains its configuration management plan.
+5.13-31|B|L1|EEC software is a loadable software aircraft part (LSAP).
+5.13-32|A|L1|Operator selectable software (OSS) and user modifiable software (UMS) are classes of field loadable software (FLS).
+5.13-33|B|L1|After loading, the software part number and integrity are verified to confirm the correct software is installed.
+5.13-34|A|L1|Hardware changes may need matching software, so the loaded software should be updated as required.
+5.13-35|A|L1|LSAP stands for Loadable Software Aircraft Part.
+5.13-36|A|L1|User-modifiable software is designed to be changed by the aircraft operator within set limits.
+5.13-37|B|L1|Software is a set of programs and data, a non-physical entity that cannot be touched.
+5.13-38|D|L1|Field-loadable software includes LSAP, UMS and OSS.
+5.13-39|A|L1|The operator can change user-modifiable software within the defined limits without review by the authority.
+5.13-40|A|L1|Airborne software is approved using RTCA DO-178B/C (EUROCAE ED-12).
+5.13-41|B|L1|An interpreter translates and executes the source program one statement at a time; a compiler translates the whole program first.
+5.14-1|B|L1|Manufacturers design shielded avionics bays and screened areas that protect equipment from HIRF.
+5.14-2|B|L1|LRUs are protected against HIRF by built-in filters and overvoltage protection circuits at their connectors.
+5.14-3|B|L1|HIRF susceptibility testing is done during design, production and initial certification.
+5.14-4|C|L1|Primary airframe bonding resistance must be less than 0.05 ohm (50 milliohms).
+5.14-5|B|L1|HIRF stands for High Intensity Radiated Field(s).
+5.14-6|C|L1|The maximum bonding resistance for HIRF protection is 0.05 ohm.
+5.14-7|A|L1|HIRF protection is layered: the conductive airframe skin shields first, then shielded wiring and protected LRUs.
+5.14-8|A|L1|HIRF stands for High Intensity Radiated Field.
+5.14-9|C|L1|HIRF effects are reduced by screening, bonding and filtering.
+5.14-10|A|L1|Electromagnetic compatibility (EMC) is the ability to operate without causing or suffering from EMI.
+5.14-11|B|L1|HIRF comes from high-power RF transmitters outside the aircraft (radio, TV and radar stations).
+5.14-12|A|L1|HIRF comes from external radio frequency sources.
+5.14-13|A|L1|Grounding and bonding ensure the electrical integrity of the aircraft structure and systems.
+5.14-14|B|L1|High-power RF transmissions in free space create high intensity radiated fields (HIRF).
+5.14-15|A|L2|Earthing alternate conductors of a ribbon cable puts a grounded line between signal lines, reducing mutual coupling and current-loop pick-up.
+5.14-16|C|L1|The fibre itself carries no electrical signal; interference enters only at the electrical ends, so opto-isolators are used there.
+5.14-17|C|L1|Earthing the cable screen at one end only prevents an earth loop through the screen.
+5.14-18|B|L1|Anodic film is an insulator, so it must be removed locally to get a good electrical contact for the bonding check.
+5.14-19|A|L1|EMC is achieved by shielding, screening, earthing, bonding and interference filtering.
+5.14-20|C|L1|HF aerials are protected from lightning by a spark gap (lightning arrestor), which diverts the strike current to the airframe.
+5.14-21|A|L1|Grounding the screen at one end only prevents earth (ground) loops.
+5.14-22|B|L1|Bonding keeps a low resistance path between parts of the aircraft so they stay at the same potential.
+5.14-23|B|L1|Enclosing a wire in a metal covering is shielding.
+5.14-24|C|L1|Lightning current through the structure is handled by bonding and conductive paths, and its electromagnetic effects are also induced indirectly into electrical and avionic systems.
+5.14-25|C|L1|EMI is reduced by screening, bonding and filtering.
+5.14-26|B|L1|All parts of the metal structure must be bonded together so lightning and static currents flow safely through a low-resistance path.
+5.14-27|C|L1|Secondary bonding keeps parts at the same potential and dissipates static; primary bonding carries lightning and fault currents.
+5.14-28|B|L1|Structural damage from a lightning strike is usually greatest at the exit points of the discharge.
+5.14-29|A|L1|Static wicks on the trailing edges discharge static charge from the aircraft into the atmosphere.
+5.14-30|B|L1|Lightning damage is usually found at the exit area of the strike.
+5.14-31|A|L1|Clamps must not distort a coaxial cable, because changing its geometry changes the dielectric spacing and its impedance.
+5.14-32|C|L1|Aerial (RF coaxial) cables are routed separately from other wiring looms to avoid interference.
+5.14-33|B|L1|Braiding keeps radiated power inside the emitting assembly or keeps it away from susceptible circuits.
+5.14-34|B|L1|Equipment is tested to HIRF levels during certification to ensure it is safe for use on the aircraft.
+5.14-35|C|L1|Aperiodic noise is entirely random in nature.
+5.14-36|C|L1|EMI reaches a receiver by conduction (through wires) and by radiation (through space).
+5.14-37|C|L1|A spectrum analyser displays amplitude against frequency.
+5.14-38|A|L1|Supply-borne noise is high frequency, so a low-pass filter on the supply removes it.
+5.14-39|C|L1|Fast switching of high currents gives high di/dt and so the most noise.
+5.14-40|D|L1|EMI affects avionics through unwanted voltages, causes instrument errors and communication noise, and can degrade the emitting device itself.
+5.14-41|B|L1|Uniform twists make the induced noise cancel equally along the pair, preventing cross-talk.
+5.14-42|C|L1|EMI can be classified as periodic, aperiodic or random, and also as broadband or narrowband.
+5.14-43|D|L1|Radio and radar, microprocessor-based equipment and electric instruments are all susceptible to EMI.
+5.14-44|D|L1|EMI is reduced by suppressing it at source, reducing coupling paths and making equipment less susceptible.
+5.14-45|A|L1|Fibre optic cable neither radiates interference nor picks it up, so it has less interference and less susceptibility than copper.
+5.14-46|B|L1|Unwanted voltages induced by external fields are electromagnetic interference (EMI).
+5.14-47|A|L1|Unwanted induced voltages and currents are electromagnetic interference (EMI).
+5.14-48|C|L1|A square wave is a fundamental plus odd harmonics, which is why fast digital edges radiate high-frequency interference.
+5.14-49|D|L1|Fluorescent lights, radio and radar transmitters and power lines are all sources of EMI.
+5.14-50|A|L1|The twist rate is specified to give the required protection against EMI.
+5.14-51|C|L1|EMI cannot always be eliminated, but it can be reduced, for example by suppressing it at its source.
+5.15-1|C|L1|Older FDRs recorded on ferrite-coated magnetic tape; modern ones use solid-state memory.
+5.15-2|B|L1|An FDR can take data from aircraft instruments provided there is adequate isolation, so a recorder fault cannot affect the instrument.
+5.15-3|B|L1|The DFDR only records; its data is read out on the ground, so it has no outputs to aircraft systems.
+5.15-4|C|L1|A helicopter FDR must start recording before the helicopter can move under its own power, i.e. from engine start.
+5.15-5|A|L1|JAR/EU-OPS requires the CVR to start automatically before the aircraft can move under its own power, i.e. from engine start.
+5.15-6|B|L1|The CVR must start before the aircraft can move under its own power (JAR-OPS 1.700), i.e. from engine start.
+5.15-7|A|L1|Clock (UTC) outputs go to systems that need real time: flight data acquisition, the FMC and voice recorders.
+5.15-8|C|L1|The clock output gives GMT (UTC) to the flight recorder and other systems.
+5.15-9|C|L1|The minimum requirement is for the CVR to start recording on first engine start, before the aircraft can move under its own power.
+5.15-10|C|L1|The FDR starts recording automatically before the aircraft can move under its own power, i.e. after first engine start.
+5.15-11|C|L1|FDR data can be taken from a shared data bus only when isolation of the sources has been considered.
+5.15-12|C|L1|The FDR must start recording before the aircraft can move under its own power, i.e. when the first engine starts.
+5.15-13|A|L1|The CVR must operate from before the aircraft can move under its own power (first engine start), which is before take-off.
+5.15-14|B|L1|Electromagnetic FDRs recorded on plastic tape coated with a ferrite (iron oxide) layer.
+5.15-15|C|L1|The CVR must start recording before the aircraft is capable of moving under its own power (JAR-OPS 1.700).
+5.15-16|C|L1|The CVR must start recording before the aircraft is ready to move under its own power.
+5.15-17|B|L1|Digital flight data recorders use ARINC 573.
+5.15-18|A|L1|A DFDR digitises data so it can later be decoded back into engineering (analogue) values.
+5.15-19|A|L1|A radar mile (one nautical mile out and back) takes about 12.36 microseconds.
+5.15-20|A|L1|ECAM is built around display management computers (multi-function symbol generators) that create the displays.
+5.15-21|B|L1|Engineers update the FMS database by loading new data from a data loader (tape or disk).
+5.15-22|B|L1|ACARS reports in-flight faults to the ground engineering station.
+5.15-23|A|L1|A Resolution Advisory (RA) tells the pilot to manoeuvre; a Traffic Advisory only gives information.
+5.15-24|C|L1|ACARS stands for Aircraft Communications Addressing and Reporting System.
+5.15-25|C|L1|The TCAS RA pitch command is shown on the EADI, and TA/RA traffic is shown on the EHSI.
+5.15-26|C|L2|With its transponder faulty, the aircraft does not reply to interrogations, so other TCAS aircraft cannot see it: no TAs or RAs.
+5.15-27|B|L1|The TCAS system has a TCAS processor, two antennas and an ATC/TCAS control panel (and works with the Mode S transponder).
+5.15-28|B|L1|-02 means 200 ft below own aircraft, and the up arrow means it is climbing.
+5.15-29|A|L1|A message the crew initiates is sent in demand mode.
+5.15-30|A|L1|A Mode S intruder reports altitude, so both TAs and RAs are available against it.
+5.15-31|A|L1|TCAS tau is the time to the closest point of approach.
+5.15-32|C|L1|ACARS is defined in ARINC 724 (with the ARINC 618 protocol).
+5.15-33|B|L1|ACARS uses VHF channels (and also HF and SATCOM on some aircraft).
+5.15-34|B|L1|ACARS uses VHF in the 118 to 136 MHz band.
+5.15-35|B|L1|In demand mode the crew (or aircraft) starts the message.
+5.15-36|C|L1|In polled mode the ground station interrogates the aircraft system.
+5.15-37|A|L1|TCAS II requires a Mode S transponder.
+5.15-38|C|L1|Built-in test equipment (BITE) monitors systems in real time, isolates faulty modules and gives go/no-go indications.
+5.15-39|A|L1|ACARS uses VHF data link channels at the upper end of the VHF COM band (about 129 to 137 MHz).
+5.15-40|A|L1|ACARS carries routine information such as fuel data, departure and arrival times and maintenance reports.
+5.15-41|B|L1|ACARS lets operators exchange data with the aircraft without human intervention.
+5.15-42|B|L1|ACARS works in demand mode and polled mode.
+5.15-43|A|L1|ACARS works on VHF.
+5.15-44|C|L1|Fly-by-wire systems have redundant channels, so a single failure has no effect on aircraft operation.
+5.15-45|C|L2|Load alleviation moves the ailerons and some spoilers symmetrically upwards to reduce wing bending loads in turbulence.
+5.15-46|A|L1|Fly-by-wire roll control uses both ailerons and roll spoilers.
+5.15-47|C|L1|FBW control surfaces are electrically controlled (signalled) and hydraulically actuated.
+5.15-48|C|L2|In active/standby (active/damped) operation, one actuator is active and the other is in damping mode, ready to take over.
+5.15-49|A|L2|On the Airbus FBW system the stabiliser trim is controlled by the ELAC, with the SEC as backup.
+5.15-50|C|L1|FBW pitch control uses the elevators and the trimmable horizontal stabiliser.
+5.15-51|A|L1|A side stick receives no feedback from the control surfaces.
+5.15-52|A|L1|Surface position feedback goes to the flight control computer only; the side stick gets no feedback.
+5.15-53|C|L2|Without hydraulic power the actuator holds roughly in place, but the surface may be moved by aerodynamic loads.
+5.15-54|A|L1|High speed protection limits overspeed and prevents Mach tuck (nose-down tuck under).
+5.15-55|B|L1|FBW computers are redundant, so a single computer failure has no operational effect.
+5.15-56|A|L1|ARINC 429 low speed is 12 to 14.5 kbit/s; high speed is 100 kbit/s.
+5.15-57|C|L1|The feedback signal is proportional to control surface deflection (position).
+5.15-58|C|L1|A single failure in a fly-by-wire system should have no effect on its operation, because of redundancy.
+5.15-59|C|L1|Four satellites are needed for a 3D fix: three for position and a fourth to solve the receiver clock error.
+5.15-60|C|L1|A warning flag in view means the information is invalid; heading is valid when the flag is out of view.
+5.15-61|A|L1|The original GPS constellation was 24 satellites: 21 active and 3 operating spares.
+5.15-62|B|L2|IRS alignment is certified only up to about 78.25 degrees latitude; nearer the poles the earth-rate components are too small to find north accurately.
+5.15-63|B|L1|Each GPS satellite is identified by its own pseudo-random (PRN) code; all use the same frequencies.
+5.15-64|A|L1|Signals from satellites below the mask angle pass through more atmosphere and suffer multipath, giving range errors.
+5.15-65|A|L1|The aircraft's present position (latitude and longitude) must be entered before the INS completes alignment.
+5.15-66|A|L1|The accelerometers are mounted at 90 degrees to each other, one along each axis.
+5.15-67|B|L1|The FMS can update the IRS position using radio aids and GPS: GPS, DME, localiser and VOR.
+5.15-68|A|L1|The current present position must be entered before the IRS can complete alignment.
+5.15-69|C|L1|The earth rotates 360 degrees in 24 hours, about 15 degrees per hour.
+5.15-70|B|L1|An IRS has three accelerometers, one for each axis.
+5.15-71|A|L1|A ring laser gyro measures the rate of rotation about its axis.
+5.15-72|A|L1|Four satellites are needed for precise 3D positioning (three for position, one for time).
+5.15-73|A|L1|Acceleration is integrated once to give velocity and again to give distance.
+5.15-74|C|L1|The latitude and longitude of the gate (pier) must be entered into the IRS before the aircraft moves.
+5.15-75|A|L1|A strapdown IRS has its accelerometers and gyros fixed to the airframe.
+5.15-76|C|L1|Wind is computed from IRS ground speed and track together with TAS and heading data from the air data computer.
+5.15-77|A|L1|The FMS rho/theta (radio) fix gives an accurate latitude/longitude position, used to update the IRS-derived position.
+5.15-78|C|L1|A basic strapdown IRS has three accelerometers and three laser gyros.
+5.15-79|B|L1|Present position must be entered into the IRS before the aircraft is moved.
+5.15-80|C|L1|Accelerometer output is integrated twice to give distance.
+5.15-81|B|L1|The IRS battery unit gives standby power whenever needed, airborne or on the ground.
+5.15-82|A|L1|IRS alignment takes about 10 minutes, and present position can be entered at any time during the alignment.
+5.15-83|B|L1|Select HDG/STS on the ISDU, read the fault code, and take the action it indicates.
+5.15-84|A|L1|A laser gyro detects the rate of rotation about an aircraft axis.
+5.15-85|A|L1|True heading is the angle between true north and the aircraft's longitudinal axis.
+5.15-86|A|L2|In the performance test, the latitude entered must agree within limits with the latitude the IRU computes during alignment.
+5.15-87|A|L1|Track angle error is the angle in degrees by which the aircraft's track is to the right or left of the desired track.
+5.15-88|B|L2|A stable platform keeps the accelerometers level so that gravity and unwanted accelerations do not affect them.
+5.15-89|B|L1|An inertial system needs true airspeed from the air data computer, e.g. for wind calculation.
+5.15-90|C|L1|Cross track (XTK) is the perpendicular distance from the desired track.
+5.15-91|A|L1|The INS supplies attitude signals to the attitude indicators.
+5.15-92|A|L1|The three accelerometers are mounted at 90 degrees to each other.
+5.15-93|C|L1|Gyro-compassing is self-alignment in azimuth: finding true north by sensing the earth's rotation.
+5.15-94|B|L1|An IRU interface test is done only on the ground.
+5.15-95|C|L1|During alignment the IRS finds initial (true) heading by sensing the earth's rotation (gyro-compassing).
+5.15-96|C|L1|A 3D fix needs a minimum of four satellites in view.
+5.15-97|C|L2|The latitude entered must be within limits of the latitude computed by the IRU during alignment.
+5.15-98|C|L1|A warning flag in view shows that the displayed information is invalid.
+5.15-99|C|L1|GPS calculates position (latitude, longitude, altitude) and velocity (north/south, east/west and vertical).
+5.15-100|C|L1|The gyros provide attitude information and keep the platform level in all attitudes.
+5.15-101|B|L1|Only present latitude and longitude are entered; the INS finds heading itself during alignment.
+5.15-102|B|L1|GPS time comes from the satellite atomic clocks (GPS time related to UTC).
+5.15-103|C|L1|A continuous tracking receiver has a separate hardware channel for each satellite tracked, so it has the most channels.
+5.15-104|C|L2|Rotation changes the path length for the two counter-rotating beams, so their resonant frequencies differ; this frequency difference measures the rotation.
+5.15-105|A|L1|A strapdown IRS uses laser gyros and eliminates the gimbal assembly; accelerometers are still needed.
+5.15-106|A|L1|The aircraft must not be moved while the INS is in ALIGN mode.
+5.15-107|A|L1|A strapdown INS needs three accelerometers and three gyros.
+5.15-108|A|L1|The standby position is used for data entry and automatic check-out of the INS.
+5.15-109|B|L1|The GPS constellation is 24 satellites in six orbital planes.
+5.15-110|A|L1|GPS has space, control and user segments.
+5.15-111|C|L1|GPS works by measuring the range to satellites from signal travel time.
+5.15-112|B|L1|Besides navigation and performance management, the FMS provides dedicated status and warning messages; GPWS warnings come from the GPWS computer.
+5.15-113|B|L1|The FMS navigation database is updated every 28 days (AIRAC cycle).
+5.15-114|A|L1|The CADC supplies air data to users such as the cabin pressure controller, the machmeter and the altimeter.
+5.15-115|C|L1|Data is entered into the FMS manually through the Control and Display Unit (CDU).
+5.15-116|C|L1|Box prompts on the CDU show data the FMS must have before it can operate; dashes show optional entries.
+5.15-117|B|L1|FMS failures and warnings are displayed on EICAS (also on EFIS and the CDU).
+5.15-118|B|L1|The FMS navigation database is updated every 28 days.
+5.15-119|B|L2|The FMS holds a performance database and two navigation databases (current and next 28-day cycle).
+5.15-120|A|L1|The FMS provides discrete warnings, e.g. of failed or unavailable equipment.
+5.15-121|C|L1|The symbol generators contain comparators that compare the data shown on the left and right displays.
+5.15-122|B|L1|The FMS operational data is fed with aircraft weight, cruise altitude and cost index for the flight.
+5.15-123|A|L1|The FMS has two databases: navigation and performance.
+5.15-124|B|L1|If one EICAS display fails, the remaining display shows the primary EICAS data (compacted format).
+5.15-125|A|L1|ECAM displays both airframe and engine information.
+5.15-126|C|L1|FMS CDU annunciators include MSG, FAIL and OFST.
+5.15-127|B|L1|The FMS navigation database is updated every 28 days.
+5.15-128|C|L1|The FMS sends steering and thrust commands through the AFCS and autothrottle, and auto-tunes the VOR/DME radios.
+5.15-129|A|L1|Each FMC can perform the complete function, so if one fails the other still operates fully.
+5.15-130|C|L1|When the onside FMC fails, the FMC source select switch is used to route data from the other FMC to the onside CDU.
+5.15-131|A|L1|FMS faults are detected by automatic continuous comparison of outputs.
+5.15-132|C|L1|The FMS navigation database is updated every 28 days.
+5.15-133|A|L1|In take-off mode the FMS computes take-off EPR limits for the outside air temperature entered by the crew.
+5.15-134|A|L1|The GS key shows present ground speed, computed from TAS and the wind component.
+5.15-135|C|L1|The CDU shows advisory data to the crew in alphanumeric form.
+5.15-136|A|L1|Bubble memory was used to hold the bulk navigation and performance databases.
+5.15-137|A|L1|BITE performs real-time monitoring of critical systems.
+5.15-138|A|L1|MFD stands for multi-function display.
+5.15-139|B|L1|EICAS shows engine parameters and the alerting messages for aircraft systems.
+5.15-140|A|L1|A central maintenance computer collects BITE data and performs monitoring and testing on board, in flight and on the ground.
+5.15-141|C|L1|The third symbol generator is a standby that can replace either No.1 or No.2.
+5.15-142|C|L1|ECAM displays red warnings and amber cautions about system status, with the corrective action.
+5.15-143|C|L1|The third EFIS symbol generator is a standby to the No.1 and No.2 systems.
+5.15-144|B|L1|A B-RNAV system must be able to display distance and bearing to the active waypoint.
+5.15-145|C|L1|A modern ADC supplies the flight control computers, air data instruments and engine systems.
+5.15-146|C|L1|Each display normally has its own symbol generator; both sides share one only when the others have failed.
+5.15-147|C|L1|Lines, scales and symbols on EFIS displays are drawn by stroke writing.
+5.15-148|C|L1|White lines and symbols on the EADI are drawn by stroke writing.
+5.15-149|C|L1|Light sensors built into the displays (and remote sensors) adjust brightness automatically for changing light.
+5.15-150|A|L1|The EFIS self-test is done on the ground only.
+5.15-151|A|L1|Through source switching, any symbol generator's output can be shown on each display.
+5.15-152|C|L1|Central fault displays are accessed through an easily accessible multifunction control and display unit (MCDU).
+5.15-153|A|L1|The EICAS maintenance mode is shown on the lower screen and is only available on the ground.
+5.15-154|B|L1|Loss of part of a display can be caused by a faulty symbol generator or a failed input sensor.
+5.15-155|C|L1|The watchdog (cyclic) test runs continuously during operation, including in flight.
+5.15-156|A|L1|The central maintenance computer performs in-flight and ground BITE tests of aircraft systems.
+5.15-157|C|L1|Brake temperatures are shown in different colours for different temperature ranges, e.g. white for normal and amber for hot.
+5.15-158|B|L1|During display BITE the symbol generator injects a test signal, and the test pattern with the word TEST is displayed.
+5.15-159|A|L1|EICAS provides engine parameters and system warnings (crew alerts).
+5.15-160|A|L1|ECAM was introduced on the Airbus A310; Boeing uses EICAS.
+5.15-161|A|L1|EICAS messages use different colours to show severity: red warnings, amber cautions and advisories.
+5.15-162|B|L1|The flight warning computers acquire system data and generate warnings, alerts and their messages.
+5.15-163|C|L1|Modern BITE uses watchdog routines that detect hardware failures continuously.
+5.15-164|B|L1|Weather radar is displayed by raster scan, which fills areas line by line.
+5.15-165|A|L1|The slip indicator is shown on the EADI.
+5.15-166|C|L1|The upper ECAM display (E/WD) shows engine parameters and warnings.
+5.15-167|B|L1|If every display lacks data from one source, the fault lies in that sensor, its input bus or the display controller, not the symbol generators.
+5.15-168|B|L1|EICAS stands for Engine Indicating and Crew Alerting System.
+5.15-169|A|L1|EICAS has operational, status and maintenance display modes.
+5.15-170|D|L1|Linking the FMS with thrust management and the AFCS gives more precise power and flight path control and takes the crew out of the control loop.
+5.15-171|A|L1|Level A EICAS warnings are shown in red with an aural alert.
+5.15-172|A|L1|The Boeing 777 uses the Honeywell AIMS (Airplane Information Management System).
+5.15-173|B|L1|EICAS shows engine parameters and system warnings.
+5.15-174|A|L1|ATE provides computerised testing with printouts of the action needed.
+5.15-175|A|L1|Both EICAS (Boeing) and ECAM (Airbus) use CRT or LCD displays.
+5.15-176|A|L1|Primary engine parameters are shown on the upper EICAS display.
+5.15-177|A|L1|ATE gives computerised testing with displays of further action needed.
+5.15-178|A|L1|ECAM display modes are three automatic (flight phase, advisory, failure-related) and one manual.
+5.15-179|A|L1|ECAM modes: flight phase-related, advisory, failure-related and manual.
+5.15-180|A|L1|Each flight warning computer has a monitoring module that checks its acquisition and processing modules.
+5.15-181|A|L1|The monitoring system's maintenance mode is used on the ground only.
+5.15-182|C|L2|A full system BITE test checks the whole system against its design requirements, without moving the controls to their stops.
+5.15-183|B|L1|A centralised monitoring computer tests systems in flight and on the ground from one on-board computer.
+5.15-184|C|L1|Ground-only BITE tests are inhibited from take-off onwards.
+5.15-185|A|L1|Ground-only BITE is switched off at take-off.
+5.15-186|A|L1|Modern BITE monitors continuously while the system is operating.
+5.15-187|B|L1|The CMC monitors the individual system BITE and presents the data in one place.
+5.15-188|C|L2|During BITE on a system with moving parts, the parts are operated but not driven to their mechanical stops.
+5.15-189|C|L1|A central maintenance computer provides in-flight fault monitoring and testing.
+5.15-190|C|L1|AIDS records data used to analyse both aircraft (and engine) performance and maintenance needs.
+5.15-191|D|L1|BITE provides real-time critical monitoring, failure isolation to module level and go/no-go alarms.
+5.15-192|A|L1|Automatic test equipment (ATE) makes many simultaneous connections to an LRU or card and tests it quickly.
+5.15-193|C|L1|The flight director command bars show the path required: the pilot flies the aircraft symbol to the bars.
+5.15-194|B|L1|The CADC takes pitot and static pressure (plus temperature) and outputs altitude, CAS, Mach and vertical speed.
+5.15-195|B|L1|The rising runway symbol on the EADI is positioned from radio altimeter height.
+5.15-196|B|L1|Position feedback drives the flight director command bars to the correct position.
+5.15-197|B|L1|Rate (velocity) feedback controls how fast the command bars move, damping the movement.
+5.15-198|B|L1|A digital air data computer outputs TAS, Mach, altitude, TAT and SAT (and others such as CAS and vertical speed).
+5.15-199|A|L1|ACARS is a datalink used to send aircraft status and maintenance reports to the ground.
+5.15-200|B|L1|Radar measures range from the time delay between the transmitted pulse and its echo.
+5.15-201|B|L1|CADC outputs include altitude, vertical speed, TAS, CAS, Mach, SAT and TAT.
+5.15-202|C|L1|INS navigation flies great circle routes between waypoints.
+5.15-203|C|L1|Small deviations are corrected by feedback within the instrument servo loop.
+5.15-204|B|L2|Earthing each alternate conductor puts a grounded line between signal lines, reducing mutual coupling and loop pick-up.
+5.15-205|A|L1|Under JAR/EU-OPS the CVR must start before the aircraft can move under its own power, i.e. from engine start.
+5.15-206|B|L1|The short pins are interlock pins: they make contact last, so the external power contactor closes only when the plug is fully home, preventing arcing at the main pins.
+5.15-207|A|L1|A flat plate antenna is an array of slotted waveguides.
+5.15-208|B|L2|The magnified feedback makes the computer think the surface has reached its commanded position early, so the surface deflects less than normal.
+5.15-209|C|L1|ACARS generates reports automatically and sends them to the ground over VHF or SATCOM.
+5.15-210|B|L1|Aural alerts sound for warnings and cautions; advisories have no aural alert.
+5.15-211|B|L1|Digital technology allows a high degree of systems integration and gives designers flexibility.
+5.15-212|C|L1|With the gear down and locked, the green lights are on and the red (in transit or disagree) lights are off.
+5.15-213|C|L1|ARINC 653 defines time and space partitioning for IMA real-time operating systems.

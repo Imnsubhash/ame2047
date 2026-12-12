@@ -1,0 +1,860 @@
+8.1-1|A|L2|Rime ice is opaque, rough and brittle (low shear strength). Glaze (clear) ice is smooth, hard and clear.
+8.1-2|B|L1|Humid air is less dense than dry air, so the aircraft needs a longer take-off run.
+8.1-3|B|L1|Warm air can hold much more water vapour than cold air.
+8.1-4|C|L2|Large supercooled raindrops spread out before freezing and form clear glaze ice. Rime forms from small droplets. The source key, A, is wrong.
+8.1-5|A|L1|The dew point is the temperature to which air must be cooled at constant pressure to become saturated.
+8.1-6|B|L1|Absolute humidity is the actual amount of water vapour in the air. The ratio to saturation is relative humidity.
+8.1-7|B|L2|Absolute humidity is the actual amount of water vapour in the air.
+8.1-8|C|L1|Hot, humid air is the least dense, so the true landing speed (TAS) is greatest.
+8.1-9|B|L1|Relative humidity is the actual water vapour divided by the amount at saturation.
+8.1-10|B|L1|Water vapour weighs about 62% as much as dry air, so the mixture with the most vapour weighs least.
+8.1-11|A|L1|A barometer measures atmospheric (static) pressure.
+8.1-12|C|L2|Above the tropopause temperature is constant but pressure keeps falling exponentially with height.
+8.1-13|C|L2|ISA sea level is 15 °C (288 K), 1013.25 mb (1.013 × 10^5 N/m²) and 1.225 kg/m³; density is mass per cubic metre.
+8.1-14|A|L1|One atmosphere is 14.7 psi (1013.25 mb, 29.92 in Hg).
+8.1-15|C|L1|Pressure falls exponentially with altitude: quickly at first, then more slowly.
+8.1-16|A|L1|ISA sea level pressure is 14.7 psi (1013.25 mb).
+8.1-17|C|L1|Absolute pressure = gauge + atmospheric = 25 + 14.7 = 39.7 psi.
+8.1-18|A|L2|ISA sea level pressure is 1013.25 mb (hPa), which is 14.7 psi or 29.92 inHg.
+8.1-19|A|L2|Absolute pressure = gauge pressure + atmospheric pressure.
+8.1-20|A|L1|Hotter than ISA means lower density, so the density altitude is higher than the pressure altitude.
+8.1-21|A|L2|Pressure acts equally in all directions at a point, so it is a scalar quantity.
+8.1-22|A|L2|Atmospheric pressure is greatest at the surface and falls with altitude.
+8.1-23|A|L2|A barometer measures atmospheric pressure. A hygrometer measures humidity.
+8.1-24|B|L1|QFE is the pressure at the airfield, so the altimeter reads zero on the ground there.
+8.1-25|C|L1|QNE is the standard setting of 1013.25 mb (29.92 inHg), used for flight levels.
+8.1-26|C|L1|QNH is the sea level pressure setting, so the altimeter reads the aerodrome's altitude above mean sea level when on the ground there.
+8.1-27|B|L1|The weight of the air above exerts pressure on the Earth's surface.
+8.1-28|C|L2|Sea level pressure is about 101.3 kN/m², equal to 760 mm of mercury.
+8.1-29|B|L2|An altimeter measures height by sensing the static pressure.
+8.1-30|C|L1|The millibar is a unit of (barometric) pressure: 1 mb = 1 hPa = 100 N/m².
+8.1-31|A|L2|Pressure in a fluid at rest increases with depth (p = ρgh).
+8.1-32|B|L2|Pressure falls quickly with height near the surface, where the air is dense, and more slowly higher up.
+8.1-33|A|L1|The three altimeter settings are QFE, QNH and QNE.
+8.1-34|C|L2|At 30,000 ft the temperature, density and pressure are all lower than at sea level.
+8.1-35|D|L2|Pressure is force per unit area. It has no direction, so it is a scalar, and it is measured by the force it produces on an area.
+8.1-36|B|L2|Pressure acting on a surface produces a force (force = pressure × area).
+8.1-37|C|L1|Pressure falls to half its sea level value at about 18,000 ft.
+8.1-38|B|L2|Pressure falls faster than density with height, because the falling temperature partly offsets the drop in density.
+8.1-39|C|L2|Air density has the greatest effect on lift, drag, thrust and engine power, and so on performance.
+8.1-40|B|L2|A pressure altimeter shows only the height at which the measured pressure would occur in the ISA, not the true height.
+8.1-41|B|L1|Pressure falls proportionally much faster than (absolute) temperature as altitude increases.
+8.1-42|C|L1|Above about 65,800 ft (20 km) the ISA temperature rises by about 0.3 °C per 1,000 ft (1 °C per km) up to about 105,000 ft.
+8.1-43|D|L2|The viscosity of air depends on temperature: it falls with height up to the tropopause and stays constant in the stratosphere.
+8.1-44|C|L1|The stratosphere begins at the tropopause, about 36,000 ft in ISA.
+8.1-45|B|L1|In ISA the tropopause is at about 36,000 ft (11 km).
+8.1-46|C|L2|Temperature falls steadily with height in the troposphere, below the tropopause.
+8.1-47|C|L2|The fall in temperature with height takes place in the troposphere, below the tropopause.
+8.1-48|A|L1|ISA sea level density is 1.225 kg/m³.
+8.1-49|A|L2|ISA defines the temperature, pressure and density at each height.
+8.1-50|A|L2|The ISA tropopause is at 11,000 m (about 36,090 ft).
+8.1-51|C|L2|ISA uses a constant (linear) lapse rate of 6.5 °C per km (about 2 °C per 1000 ft) up to the tropopause.
+8.1-52|A|L2|A temperature inversion is temperature rising with height instead of falling.
+8.1-53|C|L2|The ISA temperature lapse rate is 6.5 °C per 1000 m (a fall in temperature).
+8.1-54|C|L1|Lapse rate is the rate at which temperature falls with height: about 2 °C per 1000 ft in the ISA, up to about 36,000 ft.
+8.1-55|C|L2|The speed of sound depends on temperature. On a standard day sea level is the warmest, so the speed of sound is greatest there.
+8.1-56|A|L2|From the ground up: troposphere, tropopause, stratosphere.
+8.1-57|A|L2|ISA sea level temperature is 15 °C = 288 K.
+8.1-58|B|L2|The speed of sound at ISA sea level (15 °C) is about 340 m/s (661 kt).
+8.1-59|B|L2|The speed of sound depends only on the air temperature (a ∝ √T).
+8.1-60|B|L1|ISA sea level temperature is 15 °C.
+8.1-61|B|L1|Above the tropopause (about 36,000 ft) the ISA temperature stays constant at −56.5 °C, up to about 65,600 ft.
+8.1-62|B|L2|The ISA temperature falls by 6.5 °C per 1000 m up to 11,000 m.
+8.1-63|A|L1|In the lower stratosphere the temperature stays constant (−56.5 °C in ISA).
+8.1-64|A|L2|Balloons, kites, parachutes and aeroplanes all depend on air density for their supporting forces.
+8.1-65|B|L1|The ISA is based on average conditions at mid latitudes (about 45° N).
+8.1-66|B|L1|In the lower stratosphere (11–20 km) the ISA temperature is constant, so the lapse rate is zero.
+8.1-67|A|L2|In the troposphere the temperature falls steadily with height.
+8.1-68|A|L2|The troposphere is the layer below the tropopause, where the temperature changes (falls) with height.
+8.1-69|B|L1|The speed of sound in air depends only on temperature.
+8.1-70|C|L2|The ISA lapse rate is about 2 °C per 1000 ft (1.98 °C).
+8.1-71|C|L2|The ISA tropopause is at about 36,000 ft (11 km).
+8.1-72|C|L2|The temperature falls with height up to the tropopause, so the speed of sound decreases.
+8.1-73|D|L2|Air viscosity falls with temperature, so it decreases with altitude in the troposphere and stays constant in the isothermal lower stratosphere.
+8.1-74|A|L1|The ISA temperature lapse rate is 1.98 °C per 1000 ft (about 2 °C) up to the tropopause.
+8.1-75|C|L1|ISA: 15 °C − (2 °C × 30) = −45 °C at 30,000 ft.
+8.1-76|B|L1|Temperature measures the average kinetic energy of the molecules.
+8.1-77|B|L1|In the ISA troposphere temperature decreases with altitude, by about 2 °C per 1000 ft.
+8.1-78|B|L2|Air is about four-fifths nitrogen and one-fifth oxygen (78 % and 21 %).
+8.1-79|C|L2|1 nautical mile is about 1.15 statute miles, so multiply knots by 1.15 to get mph.
+8.1-80|C|L2|A body stays at rest or in uniform motion unless a force acts: Newton's first law.
+8.1-81|B|L2|All three of Newton's laws of motion apply to air.
+8.1-82|A|L2|The slug is the Imperial unit of mass (about 14.6 kg).
+8.1-83|C|L2|The proportion of nitrogen to oxygen stays the same through the lower atmosphere.
+8.1-84|B|L2|At altitude the air is less dense, so true airspeed is greater than indicated airspeed.
+8.1-85|B|L2|Coefficient of viscosity = viscous (shear) stress / velocity gradient.
+8.1-86|B|L1|Density does not fall at a constant rate; the rate itself changes with altitude.
+8.1-87|B|L1|Density is mass per unit volume.
+8.1-88|B|L2|Due to viscosity (friction with the ground) wind speed increases from the ground upwards.
+8.1-89|C|L2|The atmosphere is about one fifth oxygen and four fifths nitrogen.
+8.1-90|B|L2|Compression or expansion with no heat transfer is adiabatic.
+8.1-91|B|L2|Supercharging blows extra air into a piston engine, so it can keep its power at altitude where the air is less dense.
+8.1-92|C|L2|1 knot = 1 nautical mile per hour = 1.852 km/h = 0.514 m/s.
+8.1-93|C|L2|Air density is shown by the Greek letter ρ (rho), in kg/m³.
+8.1-94|A|L2|The ISA is an agreed standard atmosphere used worldwide, so that performance figures and instruments can be compared.
+8.1-95|B|L2|At ISA sea level the density is 1.225 kg/m³, so a cubic metre of air has a mass of about 1.225 kg.
+8.1-96|A|L2|The increase of wind speed with height near the ground is the wind gradient.
+8.1-97|A|L1|Cold, dry air at low altitude is the densest, so it gives the most lift.
+8.1-98|B|L1|Air is about 21% oxygen and 78% nitrogen.
+8.1-99|B|L2|Air density decreases with altitude.
+8.1-100|C|L2|Density is mass per unit volume (kg/m³).
+8.1-101|A|L2|A rocket carries its own oxidiser and needs no air. Parachutes and kites depend on air density.
+8.1-102|A|L1|Air at low altitude is denser.
+8.2-1|B|L2|Above the critical Mach number shock waves form and the drag coefficient starts to rise sharply (drag divergence).
+8.2-2|C|L1|A low aspect ratio delta wing gives less lift than a swept wing at the same speed and angle of attack.
+8.2-3|C|L2|Above about Mach 0.4 compressibility can no longer be ignored, so air at Mach 0.7 is treated as compressible.
+8.2-4|A|L1|Sweepback raises the critical Mach number, so transonic aircraft mostly use swept wings.
+8.2-5|B|L2|An oblique shock is weaker; the flow is usually still supersonic on both sides.
+8.2-6|B|L1|At low subsonic speed air is treated as incompressible.
+8.2-7|B|L2|Flow is supersonic ahead of a normal shock wave and subsonic behind it.
+8.2-8|A|L2|Speeds above Mach 1 up to about Mach 5 are supersonic; above Mach 5 is hypersonic.
+8.2-9|B|L2|A Mach trimmer automatically trims out the nose-down tuck that occurs at transonic speeds.
+8.2-10|C|L2|Above the critical Mach number the centre of pressure moves aft, giving a nose-down pitch (Mach tuck).
+8.2-11|A|L2|Above the tropopause temperature, and so the speed of sound, stays constant; at constant TAS the Mach number is unchanged.
+8.2-12|B|L2|Descending below the tropopause the air gets warmer, the speed of sound rises, so Mach number falls at constant TAS.
+8.2-13|C|L2|As Mach number rises the CP moves rearward and downwash on the tailplane falls, giving a nose-down change of trim.
+8.2-14|B|L2|Through the transonic region the centre of pressure moves rearward.
+8.2-15|A|L2|As speed rises the angle of attack is reduced to hold height, so the centre of pressure moves aft.
+8.2-16|A|L2|Shock stall happens at high speed and small angles of attack, due to shock-induced separation.
+8.2-17|B|L2|Induced drag is the price of lift: wherever lift is produced there is induced drag.
+8.2-18|A|L1|With higher Mach number the transition point moves forward and more of the boundary layer is turbulent.
+8.2-19|A|L2|For subsonic flight aspect ratios vary from about 6:1 up to about 10:1.
+8.2-20|C|L2|Subsonic aircraft use aspect ratios of about 6:1 and above.
+8.2-21|C|L2|The first shock forms near the point of maximum curvature (thickness), where the local speed is highest.
+8.2-22|B|L2|On a symmetrical aerofoil at zero incidence shocks form on both surfaces and move aft as speed rises.
+8.2-23|B|L2|Near Mach 1 wave drag is added, so total drag rises sharply.
+8.2-24|B|L2|Above about Mach 2.2 kinetic heating makes aluminium alloys lose strength.
+8.2-25|B|L2|Above Mach 1 a bow shock forms at the leading edge and tail shocks at the trailing edge.
+8.2-26|A|L2|At subsonic speeds the aerodynamic centre is at about one quarter chord from the leading edge.
+8.2-27|B|L2|A thinner wing accelerates the air less, so its critical Mach number is higher.
+8.2-28|C|L2|Approaching and passing the critical Mach number the CP moves aft and the nose pitches down.
+8.2-29|C|L1|Compressibility effect is the rise in drag in transonic flight due to shock waves.
+8.2-30|B|L2|Sweepback raises the critical Mach number.
+8.2-31|B|L2|Critical Mach is the free-stream Mach number at which local flow somewhere on the aircraft first reaches Mach 1.
+8.2-32|B|L2|Across a normal shock the flow slows, and pressure, temperature and density rise.
+8.2-33|A|L2|Flow passing through an expansion wave speeds up, and its pressure, density and temperature fall.
+8.2-34|A|L1|The speed of sound falls as temperature falls with height. At constant IAS the TAS rises, so the Mach number increases.
+8.2-35|A|L2|A machmeter shows the aircraft's speed as a ratio of the local speed of sound.
+8.2-36|A|L2|A thinner section (lower thickness/chord ratio) accelerates the air less, so Mcrit rises. Sweepback also raises Mcrit.
+8.2-37|A|L1|For incompressible flow the volume flow rate is constant (A1V1 = A2V2), so the speed must increase where the area is smaller.
+8.2-38|A|L2|Behind the weak oblique shocks met in practice, the flow stays supersonic, but slower. Behind a normal shock it is always subsonic.
+8.2-39|B|L2|Sweepback reduces the velocity component normal to the leading edge, which raises the critical Mach number.
+8.2-40|B|L2|At low subsonic speeds (below about M 0.3–0.4) the air can be treated as incompressible.
+8.2-41|B|L1|Wave drag makes drag rise sharply at supersonic speed, so L/D is higher at subsonic speeds.
+8.2-42|C|L2|Mach number = true airspeed / local speed of sound.
+8.2-43|B|L2|Sharp, thin leading edges keep the shock waves attached and weaker, which reduces wave drag.
+8.2-44|A|L2|Shock stall is separation caused by shock waves at high (transonic) speeds.
+8.2-45|C|L2|Across a shock wave the air slows down, and its pressure, temperature and density all increase.
+8.2-46|C|L2|Supersonic flow accelerates in a divergent duct, so the velocity increases and the pressure decreases.
+8.2-47|B|L2|Sweep reduces the velocity component normal to the leading edge, so the air is accelerated less over the highest point of the section, and Mcrit rises.
+8.2-48|B|L2|Shock stall shows as buffet, loss of control effectiveness and instability (for example Mach tuck).
+8.2-49|A|L1|Behind a normal shock the flow is always subsonic and its direction is unchanged. An oblique shock deflects the flow.
+8.2-50|C|L2|The critical Mach number is the free stream Mach number at which the flow first reaches the speed of sound somewhere on the aircraft.
+8.2-51|B|L2|When local supersonic flow first appears (above Mcrit), the aircraft enters the transonic range.
+8.2-52|C|L2|Sweepback increases the critical Mach number.
+8.2-53|B|L2|Sharp leading edges let the shock wave stay attached and weak, which decreases wave drag. The source key, A, is wrong.
+8.2-54|A|L2|The best low-drag subsonic streamline shapes have a fineness ratio of about 3 to 4.
+8.2-55|A|L2|For least drag, the maximum thickness should be about one-third of the way back from the nose.
+8.2-56|C|L2|In the transonic range the flow is mixed: subsonic in some places and supersonic in others.
+8.2-57|A|L2|Swept wings increase the critical Mach number.
+8.2-58|A|L2|In the transonic range, shock waves make elevators ineffective. An all-moving tailplane keeps pitch control.
+8.2-59|A|L2|A Mach trimmer counteracts tuck-under by trimming the nose up as the Mach number rises.
+8.2-60|C|L2|Tuck-under comes from shock stall near the root of a swept wing. The CP moves aft and the downwash at the tail is reduced, so the nose drops.
+8.2-61|C|L2|Wave drag appears and rises steeply in the transonic region as shock waves form.
+8.2-62|B|L2|Wave drag comes from shock waves, which form at transonic and supersonic speeds.
+8.2-63|B|L2|Shock stall causes tuck-under.
+8.2-64|B|L2|Shock stall starts once the critical Mach number is passed and shock waves cause separation.
+8.2-65|A|L2|A thinner aerofoil and sweepback both raise the critical Mach number.
+8.2-66|A|L2|A streamline shape gives the least possible resistance (drag) for its size.
+8.2-67|B|L1|A laminar boundary layer gives less skin friction drag than a turbulent one.
+8.2-68|B|L1|As angle of attack increases the stagnation point moves back under the leading edge onto the lower surface.
+8.2-69|B|L1|With higher angle of attack both the centre of pressure and the transition point move forward.
+8.2-70|B|L2|A more turbulent boundary layer gives greater skin friction.
+8.2-71|A|L2|As speed increases the transition point moves forward, so more of the boundary layer is turbulent.
+8.2-72|A|L2|As speed increases the transition point moves forward towards the leading edge.
+8.2-73|A|L1|At high angle of attack (stall) the stagnation point moves onto the lower surface.
+8.2-74|A|L2|A pitot tube facing the airflow measures stagnation (total) pressure.
+8.2-75|C|L1|Bernoulli: at constant height, an increase in velocity gives a decrease in static pressure.
+8.2-76|B|L2|Dynamic pressure (½ρV²) results from the velocity of the flow.
+8.2-77|B|L2|A fluid cannot resist a shear force: it keeps deforming (flowing) for as long as a shear stress is applied.
+8.2-78|B|L2|An ideal (inviscid) fluid has zero viscosity.
+8.2-79|A|L2|Re = ρVL/μ, so a higher density gives a higher Reynolds number.
+8.2-80|B|L2|A higher Reynolds number makes the boundary layer turn turbulent sooner.
+8.2-81|A|L2|In a fluid at rest there is no shear stress. Only normal stress (pressure) acts.
+8.2-82|A|L2|Mach number compares inertia forces with elastic (compressibility) forces. Reynolds number compares inertia with viscous forces.
+8.2-83|A|L1|L = CL × ½ρV² × S: wing area, air density and the square of the velocity.
+8.2-84|B|L2|Streamlines show the direction of flow at each point at a given moment.
+8.2-85|A|L2|Dynamic pressure = stagnation (total) pressure − static pressure.
+8.2-86|B|L1|On a swept wing the boundary layer drifts spanwise towards the tips, thickens there and encourages tip stall.
+8.2-87|A|L2|Reynolds number = inertia force / viscous force = ρVL/μ.
+8.2-88|A|L2|A smooth surface helps the boundary layer stay laminar for longer.
+8.2-89|A|L2|Stagnation (total) pressure = static pressure + dynamic pressure.
+8.2-90|A|L2|Bernoulli's equation: static pressure + dynamic pressure = total (stagnation) pressure, which is constant along a streamline.
+8.2-91|B|L1|The boundary layer grows thicker from the leading edge towards the trailing edge.
+8.2-92|C|L1|In the boundary layer the speed changes from zero at the surface to the free stream speed at its outer edge.
+8.2-93|B|L1|The boundary layer is the air next to the surface that moves slower than the free stream.
+8.2-94|A|L2|Form (pressure) drag comes from separation of the boundary layer and the wake it forms.
+8.2-95|A|L2|Bernoulli: as velocity (kinetic energy) increases, static pressure decreases.
+8.2-96|B|L2|This is Bernoulli's theorem: higher velocity, lower static pressure.
+8.2-97|B|L1|The slower-moving layer next to the surface is the boundary layer.
+8.2-98|B|L2|The transition point is where the laminar boundary layer becomes turbulent.
+8.2-99|B|L2|The boundary layer starts at the leading edge (stagnation point) and thickens towards the trailing edge.
+8.2-100|C|L2|Mach number = inertia force / elastic (compressibility) force.
+8.2-101|B|L2|The aerodynamic centre is the point about which the pitching moment does not change with angle of attack.
+8.2-102|A|L1|At the stagnation point the air is at rest, so the pressure there is the total pressure: static plus dynamic.
+8.2-103|C|L1|At the stagnation point the airflow is brought completely to rest.
+8.2-104|C|L2|At the stalling angle CL is at its maximum. Beyond it CL falls because the flow separates.
+8.2-105|B|L2|A turbulent boundary layer has a steeper velocity gradient at the surface, so skin friction is much higher than with a laminar layer.
+8.2-106|C|L2|Suction removes the slow air, and blowing re-energises it. Both stop the boundary layer separating.
+8.2-107|B|L2|Vortex generators trip the boundary layer to turbulent earlier (transition moves forward). The energised layer then resists separation.
+8.2-108|C|L1|Vortex generators are most useful at high angles of attack, where they delay separation.
+8.2-109|A|L2|As the angle of attack increases, the stagnation point moves down and under the leading edge.
+8.2-110|C|L1|The boundary layer is slow, low-energy air next to the surface. Its speed rises from zero at the skin to the free stream speed.
+8.2-111|B|L2|The point where the air is brought to rest at the leading edge is the stagnation point.
+8.2-112|C|L1|Washout makes the root stall before the tip, so the ailerons keep working at high angles of attack.
+8.2-113|A|L1|Aerofoil efficiency is measured by the lift/drag ratio.
+8.2-114|C|L2|Camber well forward (15 to 20 percent chord) gives low drag and high lift but a sharp, poor stall.
+8.2-115|B|L1|A high aspect ratio wing has smaller tip vortices and so less induced drag.
+8.2-116|B|L1|Induced drag decreases as aspect ratio increases.
+8.2-117|A|L2|Aerofoils with camber well forward (15 to 20 percent chord) have low drag but a sharp stall.
+8.2-118|B|L2|At the critical Mach number shock-induced separation causes a large loss of lift and a big rise in drag.
+8.2-119|C|L2|An ideal aerofoil has a high maximum lift coefficient and a good lift/drag ratio.
+8.2-120|A|L2|Profile drag varies with V², so doubling the speed gives four times the drag: 3 × 4 = 12 lb.
+8.2-121|C|L1|An untapered straight wing stalls first at the root, which is the desired stall pattern.
+8.2-122|C|L1|At the stall lift falls and drag rises, so the lift/drag ratio is much lower than before the stall.
+8.2-123|A|L1|Profile (parasite) drag increases with the square of speed.
+8.2-124|A|L1|At high speed induced drag is small, less than about 10 percent of total drag.
+8.2-125|A|L1|A very high aspect ratio wing has low induced drag, but its drag rises sharply at high angles of attack.
+8.2-126|A|L2|Scale models are tested in wind tunnels to find the forces, especially drag.
+8.2-127|A|L2|Reduced incidence towards the tip is washout.
+8.2-128|A|L2|The drag coefficient depends mainly on the shape of the body; speed and density appear separately in the drag formula.
+8.2-129|B|L1|Tip downwash reduces tip angle of attack on a constant chord wing, so it stalls first at the root.
+8.2-130|B|L2|Parasite drag (form, skin friction, interference) is proportional to surface area. Induced drag depends on lift, span and aspect ratio instead.
+8.2-131|C|L2|Parasite drag rises with V². Induced drag falls as speed rises (it is proportional to 1/V²).
+8.2-132|C|L1|Induced drag is inversely proportional to aspect ratio, so a low aspect ratio wing has more induced drag at the same angle of attack.
+8.2-133|A|L1|Induced drag depends on the dynamic pressure, which IAS measures. At the same IAS and weight the CL needed is the same, so induced drag does not change with altitude. (The source key, B, is wrong.)
+8.2-134|B|L1|Less weight needs less lift, so at the same speed induced drag decreases.
+8.2-135|B|L2|Form (pressure) drag is reduced by streamlining. A smooth skin reduces skin friction drag.
+8.2-136|C|L1|Forward swept wings are structurally divergent: as they bend up their incidence increases, so the load grows and can destroy the wing unless the structure is very stiff.
+8.2-137|B|L2|A higher aspect ratio weakens the tip vortices, so induced drag is less.
+8.2-138|C|L1|An infinite aspect ratio wing has no tips, so there are no tip vortices and no induced drag.
+8.2-139|B|L1|Induced drag is reduced by a higher aspect ratio (longer span for the same area).
+8.2-140|B|L1|Induced drag is inversely proportional to aspect ratio, so doubling the aspect ratio halves the induced drag.
+8.2-141|A|L1|A heavier aircraft needs more lift (a higher CL) at the same speed, so induced drag increases.
+8.2-142|A|L2|Induced drag is inversely proportional to aspect ratio, so as aspect ratio increases induced drag decreases.
+8.2-143|A|L1|Downwash tilts the relative airflow, so the effective angle of attack is less than the geometric angle.
+8.2-144|C|L1|Induced drag is lift-dependent drag. It comes from the tip vortices and downwash that lift produces.
+8.2-145|C|L1|At the minimum drag speed (Vmd), induced drag equals profile drag.
+8.2-146|C|L1|More weight needs more lift, and induced drag (lift-dependent drag) rises with lift.
+8.2-147|B|L1|High aspect ratio wings weaken the tip vortices, so induced drag is lower. Streamlining and fairings reduce parasite drag instead.
+8.2-148|A|L1|Induced drag is inversely proportional to the square of the speed.
+8.2-149|C|L1|Induced drag comes mainly from the tip vortices, so it is greatest towards the tip. Per the source, downwash decreases from tip to root.
+8.2-150|A|L2|Induced drag is the drag that comes with producing lift.
+8.2-151|A|L2|Induced drag is the rearward component of the wing's lift (total reaction) that downwash tilts back.
+8.2-152|A|L2|At high speed the CL is small and induced drag (∝ 1/V²) is negligible.
+8.2-153|A|L2|Induced drag is least with the highest possible aspect ratio.
+8.2-154|A|L2|The pressure difference between the lower and upper surfaces makes air flow round the tips, which forms vortices and induced drag.
+8.2-155|D|L2|L = CL × ½ρV² × S: lift and drag depend on the shape and area of the aerofoil, the air density and the square of the velocity.
+8.2-156|B|L2|The centre of pressure is the point on the chord through which the resultant lift acts.
+8.2-157|B|L1|Total drag is least where profile drag equals induced drag (at Vmd).
+8.2-158|B|L2|The centre of pressure moves with angle of attack (forward as the angle increases, on a cambered aerofoil).
+8.2-159|A|L2|At low speed a slender delta must fly at a high angle of attack with high induced drag, so L/D is reduced.
+8.2-160|A|L1|Profile (parasite) drag is made up of form drag, skin friction drag and interference drag.
+8.2-161|C|L2|Profile drag increases with speed (it is proportional to V²).
+8.2-162|A|L1|Streamlining reduces form (pressure) drag.
+8.2-163|A|L1|The chord line is the straight line from the leading edge to the trailing edge.
+8.2-164|B|L2|Kermode: the drag component has hardly any effect on the position of the centre of pressure, which is decided mainly by the lift.
+8.2-165|C|L1|The best L/D occurs at one optimum angle of attack, about 4°, well below the stall.
+8.2-166|C|L2|Kermode: the ideal aeroplane would have no parasite drag, only the drag needed to produce lift.
+8.2-167|A|L2|Induced drag is inversely proportional to the square of the speed.
+8.2-168|C|L1|Induced drag decreases as speed increases, because less CL is needed.
+8.2-169|B|L1|At the stall lift falls and drag rises sharply, so L/D decreases.
+8.2-170|C|L2|Kermode: L/D is greatest at about 3° or 4° angle of attack, where the aerofoil gives its best all-round results.
+8.2-171|C|L1|Maximum L/D occurs at about 4°, well below the angle for maximum lift (the stalling angle).
+8.2-172|C|L2|The centre of pressure moves with angle of attack (lift). Weight does not affect it.
+8.2-173|C|L1|The optimum angle of attack is the one that gives the highest L/D.
+8.2-174|A|L2|Streamlining reduces profile (form) drag.
+8.2-175|C|L1|The rams horn vortex (at the tips of rearward swept wings) is less on a forward swept wing, where the spanwise flow is towards the root.
+8.2-176|B|L2|The component of the resultant force at right angles to the airflow is lift. The component parallel to it is drag.
+8.2-177|C|L2|Total drag against speed is a U-shaped curve. It falls to a minimum at Vmd and then rises, so it simply changes with speed.
+8.2-178|A|L1|Low pressure above and high pressure below make the air curl round the tips into vortices. The low pressure in the vortex cores cools the air and condenses its moisture.
+8.2-179|C|L1|Skin friction drag depends on the surface smoothness and the wetted area.
+8.2-180|A|L1|Air flows outward under the wing towards the tip and inward on top towards the root, forming trailing vortices and induced drag.
+8.2-181|B|L2|L/D is highest at about 4° angle of attack.
+8.2-182|B|L2|Whenever lift is produced, induced drag is produced too.
+8.2-183|B|L2|Seen from behind, air at the left tip flows out underneath and in on top, so the left wing vortex turns clockwise.
+8.2-184|C|L2|Induced drag decreases when the angle of attack (CL) is reduced, so statement C is incorrect.
+8.2-185|A|L2|Profile drag includes skin friction and form drag. Induced and wave drag are separate.
+8.2-186|C|L2|Profile drag = skin friction drag + form drag (and interference drag). Induced drag is separate.
+8.2-187|B|L1|At a constant true airspeed, the lower density at height needs a higher CL (angle of attack), so induced drag increases.
+8.2-188|A|L2|Profile drag increases with V². Induced drag decreases with V².
+8.2-189|C|L2|Tip vortices are strongest when CL is high: slow flight at high angles of attack (heavy, clean and slow).
+8.2-190|B|L1|Wing tip vortices produce induced drag.
+8.2-191|C|L1|A higher aspect ratio reduces induced drag.
+8.2-192|B|L1|As speed rises, profile drag increases (∝ V²) and induced drag decreases.
+8.2-193|A|L1|About two thirds of the lift comes from the reduced pressure over the upper surface.
+8.2-194|A|L1|A delta wing has a much higher stalling angle than a straight wing, in some cases around 35 to 40 degrees.
+8.2-195|A|L2|Aerodynamic (kinetic) heating rises rapidly with airspeed.
+8.2-196|B|L1|Aspect ratio = span / mean chord, so a high aspect ratio wing has a long span and a short chord.
+8.2-197|A|L1|Over the top surface the air drifts inward towards the root; under the wing it flows outward towards the tip.
+8.2-198|A|L2|Maximum camber well forward gives low drag but poor (sharp) stalling characteristics.
+8.2-199|C|L1|Lift = CL × ½ρV² × S, where CL depends on angle of attack and aerofoil shape.
+8.2-200|A|L1|The resultant lift acts through the centre of pressure.
+8.2-201|A|L2|A reflex curve near the trailing edge keeps the centre of pressure almost stationary.
+8.2-202|B|L2|A symmetrical aerofoil gives zero lift at zero angle of attack.
+8.2-203|C|L1|Lift comes from relatively higher pressure below the wing and lower pressure above it.
+8.2-204|C|L1|A thicker section separates earlier, so a straight wing with a thicker root stalls first at the root.
+8.2-205|B|L1|Aspect ratio 6:1 means the span is six times the mean chord.
+8.2-206|B|L2|A wing always stalls at the same (critical) angle of attack, but not at a fixed speed.
+8.2-207|A|L1|An aspect ratio of 8 means the span is 8 times the mean chord.
+8.2-208|A|L1|Aspect ratio = span / mean chord = 64 / 8 = 8.
+8.2-209|B|L2|A cambered aerofoil still gives some lift at small negative angles of attack, down to its zero-lift angle.
+8.2-210|B|L2|The optimum angle of attack, giving the best lift/drag ratio, is about 3 to 4 degrees.
+8.2-211|B|L2|Angle of attack is the angle between the chord line and the relative airflow.
+8.2-212|A|L1|Higher speed gives a larger pressure difference between upper and lower surfaces, so more lift.
+8.2-213|B|L2|Movement of the centre of pressure on a cambered aerofoil is a disadvantage because it makes the aerofoil unstable.
+8.2-214|B|L1|As angle of attack increases the centre of pressure moves forward towards the leading edge.
+8.2-215|C|L1|Over the cambered upper surface velocity increases and pressure decreases (Bernoulli).
+8.2-216|A|L2|As angle of attack increases the centre of pressure moves forward.
+8.2-217|B|L1|Aspect ratio = span / mean chord = span² / area.
+8.2-218|C|L1|Aspect ratio is wingspan divided by mean chord.
+8.2-219|B|L1|As angle of attack decreases the centre of pressure moves rearwards.
+8.2-220|D|L2|The CP moves forward as angle of attack increases to about 16 degrees, to less than one third chord, then moves back after the stall.
+8.2-221|C|L1|Up to the stall, more angle of attack gives a bigger pressure difference and more lift.
+8.2-222|A|L1|The centre of pressure moves forward as angle of attack increases.
+8.2-223|B|L1|An untwisted rectangular wing stalls first at the root, since tip downwash lowers the tip angle of attack.
+8.2-224|C|L1|Tip vortex downwash reduces the effective angle of attack at the tips.
+8.2-225|B|L1|A swept wing tends to stall first at the tips, due to spanwise flow.
+8.2-226|C|L1|Lift and drag both change in proportion to density, so the L/D ratio stays the same at a constant angle of attack.
+8.2-227|B|L2|At the stall the centre of pressure moves back towards the trailing edge.
+8.2-228|B|L1|Lift varies with V²; three times the speed gives nine times the lift: 90,000 N.
+8.2-229|C|L1|High speed wings are thin with little or no camber.
+8.2-230|A|L2|Concorde's wing had a thickness/chord ratio of only about 3 percent.
+8.2-231|C|L2|Newton's third law: for every action there is an equal and opposite reaction.
+8.2-232|B|L2|Newton's second law: force equals mass times acceleration (F = ma).
+8.2-233|C|L1|A cambered section gives lift at 0°, so lift falls to zero only at a small negative angle of attack.
+8.2-234|C|L1|Bernoulli: on the upper surface the air is faster and the pressure is lower. So the lower surface (1) has the higher pressure and the lower speed.
+8.2-235|A|L2|Terminal velocity is reached when drag equals weight, so the object stops accelerating.
+8.2-236|B|L2|Water vapour is lighter than dry air, so at the same temperature and pressure dry air is denser than humid air.
+8.2-237|B|L1|A delta wing has a low aspect ratio, so at the same angle of attack it gives less lift than a high aspect ratio wing.
+8.2-238|C|L2|g = 9.81 m/s², which is about 32 ft/s².
+8.2-239|C|L1|Aspect ratio = span/chord: 12/2 = 6 and 6/1 = 6, so they are the same.
+8.2-240|B|L2|A thick, rounded leading edge gives a gradual stall that starts at the trailing edge, so the stall characteristics are good.
+8.2-241|A|L2|At the same altitude IAS is proportional to TAS, so halving the TAS halves the IAS.
+8.2-242|A|L1|On a normal cambered aerofoil the centre of pressure moves forward as the angle of attack increases (up to the stall).
+8.2-243|A|L2|A cambered wing produces lift at zero angle of attack. A symmetrical wing does not.
+8.2-244|A|L1|L = CL × ½ρV² × S, so lift is directly proportional to air density.
+8.2-245|B|L2|The chord line is the straight line from the leading edge to the trailing edge.
+8.2-246|A|L1|TAS = IAS / √σ. Density falls with height, so at altitude TAS is greater than IAS.
+8.2-247|B|L2|On a flat plate the centre of pressure moves back towards mid-chord as the angle of attack increases. This is the opposite of a cambered aerofoil.
+8.2-248|A|L2|In the NACA four-digit series the first digit is the maximum camber as a percentage of the chord.
+8.2-249|D|L2|The second digit gives the position of maximum camber from the leading edge in tenths of the chord.
+8.2-250|A|L2|The last two digits give the maximum thickness as a percentage of the chord.
+8.2-251|D|L2|The lift curve shows CL against angle of attack. A cambered section already gives lift at 0°, and CL reaches its maximum at about 15°.
+8.2-252|B|L2|Most lift (about two thirds) comes from the reduced pressure on the upper surface.
+8.2-253|A|L1|Like any wing, a delta wing gives more lift as the angle of attack increases, up to its stalling angle (which is high for a delta).
+8.2-254|A|L2|NACA stands for National Advisory Committee for Aeronautics, which came before NASA.
+8.2-255|C|L2|NACA 0009: the first two digits are 0, so the section has no camber. It is symmetrical and 9% thick.
+8.2-256|A|L2|NACA 4412: maximum camber is 4% of the chord, at 40% of the chord, and thickness is 12%.
+8.2-257|B|L2|In NACA 4412 the second digit, 4, puts the maximum camber at 40% of the chord back from the leading edge.
+8.2-258|B|L2|NACA 4412 has 4% camber, so it is cambered (unsymmetrical).
+8.2-259|B|L2|A first digit of 0 means no camber: NACA 0009 is a symmetrical section 9% thick.
+8.2-260|C|L2|A flat plate and a symmetrical aerofoil both give no lift at zero angle of attack.
+8.2-261|A|L2|Power = work done per unit time = force × distance / time.
+8.2-262|A|L2|Up to the stall, CL increases roughly in direct proportion to angle of attack.
+8.2-263|C|L2|An aeroplane's speed means its speed relative to the air, its airspeed.
+8.2-264|B|L1|Over the upper surface the air speeds up and its pressure falls (Bernoulli).
+8.2-265|A|L1|Lift is greatest near the root and falls to zero at the tips, where the air leaks round.
+8.2-266|A|L1|The angle of attack is the angle between the chord line and the relative airflow.
+8.2-267|B|L2|The rigger's angle of incidence is the angle between the wing chord and a fixed datum (the longitudinal axis) of the aircraft.
+8.2-268|A|L1|The angle of attack is the angle between the chord line and the relative airflow.
+8.2-269|A|L1|The angle of incidence is between the wing chord line and the aircraft's longitudinal axis.
+8.2-270|B|L2|The upper surface of a normal aerofoil has the greater (convex) camber.
+8.2-271|A|L1|Camber is the curvature of the mean (median) line of the aerofoil.
+8.2-272|A|L1|The centre of pressure is the point on the chord through which the resultant lift is said to act.
+8.2-273|A|L1|At normal angles of attack the centre of pressure lies about 30–40% of the chord back from the leading edge.
+8.2-274|A|L1|The chord line is always straight. The mean camber line is curved, except on a symmetrical section where it is straight.
+8.2-275|D|L2|An aerofoil's shape is described by its camber line, the position of maximum camber, thickness and the leading edge radius.
+8.2-276|B|L1|A low aspect ratio delta has a shallower lift curve slope than a high aspect ratio wing.
+8.2-277|A|L1|Higher pressure means higher density and more lift. Higher humidity and temperature reduce density.
+8.2-278|B|L2|Mass is the amount of matter in a body and is the same anywhere. Weight depends on gravity.
+8.2-279|B|L2|The optimum angle of attack (best L/D) is used in cruise.
+8.2-280|C|L2|The point where the line of the resultant force cuts the chord line is the centre of pressure.
+8.2-281|B|L2|Momentum = mass × velocity.
+8.2-282|B|L2|Aspect ratio = span/chord (or span²/area).
+8.2-283|B|L1|At high speed the angle of attack and tip vortices are smaller, so the spanwise flow is less.
+8.2-284|A|L1|Only the velocity component normal to the leading edge (V cos sweep) contributes to lift, so it is less than the aircraft speed.
+8.2-285|C|L1|In these exams the thickness/chord ratio is called the fineness ratio. Strictly, fineness ratio is chord/thickness, its inverse.
+8.2-286|A|L1|The upper surface produces most of the lift (about two-thirds) through reduced pressure.
+8.2-287|A|L1|The wing setting angle is the angle of incidence.
+8.2-288|C|L1|Both symmetrical and cambered aerofoils produce lift when at a positive angle of attack.
+8.2-289|D|L2|Drag depends on the body's shape and frontal area, the air density and the square of the velocity.
+8.2-290|A|L2|Two equal, opposite, parallel forces that do not act in the same line form a couple.
+8.2-291|B|L2|Weight = mass × g.
+8.2-292|A|L1|For sonic or supersonic flow a converging duct slows the air, and its pressure and density increase.
+8.2-293|C|L1|Countersunk (flush) rivets keep the skin smooth, which controls turbulence and skin friction drag.
+8.2-294|B|L1|The angle of incidence is between the wing chord line and the aircraft's longitudinal axis.
+8.2-295|C|L1|The angle of incidence is the angle between the chord and the longitudinal datum, which is horizontal in the rigging position.
+8.2-296|A|L2|Moment = force × perpendicular distance.
+8.2-297|A|L1|Slower air over the upper surface means higher pressure there, so lift decreases.
+8.2-298|A|L2|Near the speed of sound, shock waves and separation can make the pressure above the wing higher than below it in places.
+8.2-299|C|L1|The angle of incidence is a fixed rigging angle. It does not change in flight.
+8.2-300|B|L2|They are equal when the relative airflow is parallel to the longitudinal axis.
+8.2-301|A|L1|In level flight, more speed needs a smaller angle of attack, and the CP moves aft.
+8.2-302|C|L2|The angle of maximum lift is called both the stalling angle and the critical angle.
+8.2-303|C|L2|For a tapered wing, aspect ratio = span/mean chord = span²/area.
+8.2-304|B|L1|Lift acts at right angles to the relative airflow, and weight always acts vertically downwards.
+8.2-305|B|L1|Lift ∝ V², so halving the speed reduces lift by a factor of 4.
+8.3-1|A|L2|A leading edge slat opens to form a slot that re-energises the airflow over the wing.
+8.3-2|C|L2|Spoilers (lift dumpers) spoil the airflow over the wing and dump lift.
+8.3-3|B|L2|High lift devices (flaps and slats) are used for take-off and landing.
+8.3-4|A|L2|Of the choices, air brakes or ground spoilers are used to dump lift and add drag after landing.
+8.3-5|B|L2|A Krueger flap is a leading edge flap that hinges forward from the lower surface.
+8.3-6|A|L2|A slat delays separation and increases the stalling angle of the wing.
+8.3-7|A|L2|An automatic slat is pulled open by the low pressure over the leading edge at high angles of attack.
+8.3-8|A|L2|A plain flap is a hinged part of the trailing edge; it adds camber but not wing area.
+8.3-9|A|L2|A split flap forms part of the lower surface at the trailing edge when retracted.
+8.3-10|C|L2|A split flap gives most of its lift early; from mid to full travel it mainly adds drag.
+8.3-11|C|L2|Asymmetric flaps give more lift on one side, so that wing rises and the aircraft rolls.
+8.3-12|B|L2|Take-off flap settings give a large increase in lift for only a small increase in drag.
+8.3-13|C|L1|A wing fence stops spanwise flow on a swept wing, delaying tip stall and cutting the tip vortex losses.
+8.3-14|C|L2|One flap extended gives extra lift on that wing, a steady rolling tendency corrected with aileron.
+8.3-15|C|L2|Blown and jet flaps rely on engine air, so they lose effect if power fails.
+8.3-16|C|L2|Camber and split flaps increase both the maximum lift coefficient and the drag.
+8.3-17|C|L2|A split flap increases camber and adds a lot of drag.
+8.3-18|A|L1|Lowering flaps increases camber and lift but the wing stalls at a smaller angle of attack.
+8.3-19|B|L2|Flaps raise the lift coefficient, so the nose must be lowered to keep lift constant.
+8.3-20|A|L2|After extending flaps the nose is lowered (smaller angle of attack) to keep the same lift.
+8.3-21|A|L2|Flaps increase downwash on the tailplane, reducing its angle of attack and tending to pitch the nose up.
+8.3-22|B|L2|A slat lowers and moves the leading edge forward, so the chord line tilts nose-down relative to the airflow and the angle of attack is reduced, while the stalling angle is increased.
+8.3-23|B|L2|A fixed slot or slat is always open, so it adds drag at high speed when it is not needed.
+8.3-24|B|L2|If one flap extends and the other does not, the wings produce unequal lift and the aircraft rolls, one wing down.
+8.3-25|A|L2|Landing flap gives a higher CLmax, so the aircraft can land at a lower speed. Take-off uses a smaller flap setting.
+8.3-26|B|L2|Flight spoilers used symmetrically reduce lift and add drag, giving a steeper descent without an increase in airspeed.
+8.3-27|C|L2|Lowering a plain flap increases the camber and also rotates the chord line, increasing the angle of attack.
+8.3-28|C|L1|Krueger flaps are leading edge devices that hinge forward from the lower surface (as on the Boeing 737 and 747).
+8.3-29|A|L2|A Krueger flap is a leading edge flap.
+8.3-30|A|L2|A retracted Krueger flap forms part of the lower surface of the wing leading edge.
+8.3-31|B|L2|Flaps and slats raise CLmax, so the stalling and landing speeds decrease.
+8.3-32|B|L2|Flaps increase the pressure difference between the surfaces, so the spanwise flow under the wing towards the tips increases.
+8.3-33|B|L1|Vortex generators energise the boundary layer ahead of the ailerons, so the ailerons keep working at high angles of attack.
+8.3-34|A|L2|Leading edge flaps and slats delay separation and increase the stalling angle.
+8.3-35|B|L2|Flaps add more drag than lift, so L/D falls and the glide is steeper.
+8.3-36|C|L2|Lowering flaps increases both lift (CL) and drag.
+8.3-37|B|L2|Speed brakes other than spoilers are often panels on either side of the rear fuselage, as on the BAe 146.
+8.3-38|A|L2|A slat feeds high-energy air over the upper surface, keeping the boundary layer attached to higher angles of attack.
+8.3-39|A|L1|Slats raise CLmax and the stalling angle, so the stall speed is reduced.
+8.3-40|D|L2|A jet flap is a sheet of high-pressure air blown out at or near the trailing edge. It controls the boundary layer and acts like a flap without being a solid flap.
+8.3-41|C|L2|Flaps alter the lift (CL) of the wing, mainly so it can fly slower for take-off and landing.
+8.3-42|A|L2|Spoilers (lift dumpers) disturb the airflow to reduce lift, and they also add drag.
+8.3-43|C|L2|A slot is a venturi that accelerates air from below over the top surface, re-energising the boundary layer.
+8.3-44|B|L2|A slat (with its slot) re-energises the boundary layer, delaying the stall to a higher angle of attack.
+8.3-45|C|L2|A Fowler flap moves rearwards and then down, increasing wing area as well as camber.
+8.3-46|C|L2|Ground spoilers dump lift after touchdown, putting the weight on the wheels so the brakes work better.
+8.3-47|A|L2|Take-off flap gives a higher CLmax, so it reduces the take-off speeds.
+8.3-48|B|L2|Flaps increase both lift and drag.
+8.3-49|B|L2|Air brakes let the pilot reduce speed quickly, for example in turbulence or to stay below VNE.
+8.3-50|A|L2|A slot feeds high-energy air from below the wing onto the upper surface, re-energising the boundary layer.
+8.3-51|A|L2|The slot behind an extended leading edge device lets air through to re-energise the upper surface boundary layer.
+8.3-52|B|L1|The slat gap lets air from below flow over the top of the wing, re-energising the boundary layer.
+8.3-53|A|L1|A slat retracts against the upper leading edge of the wing.
+8.3-54|A|L2|A Krueger flap hinges down and forward from the lower leading edge, increasing the leading edge camber.
+8.3-55|B|L2|Trailing edge flaps increase CLmax but reduce the stalling angle of attack.
+8.3-56|B|L2|Lowering a trailing edge flap moves the centre of pressure back.
+8.3-57|A|L2|Lowering flaps moves the lift vector (CP) rearward.
+8.3-58|B|L2|The CP moves aft when flaps are lowered, so the aircraft usually pitches nose down (though downwash on the tail can change this).
+8.3-59|C|L2|A Fowler flap moves back and down, increasing both wing area and camber.
+8.3-60|B|L2|The Fowler flap moves rearward as it extends, increasing wing area.
+8.3-61|C|L2|A wing flap is a high-lift (lift augmentation) device.
+8.3-62|B|L2|Wing spoilers are used as ground spoilers (lift dumpers) on landing.
+8.3-63|C|L2|More flap gives more CLmax but a lower stalling angle of attack.
+8.3-64|B|L1|Flaps increase CLmax, so the stalling speed decreases.
+8.3-65|B|L2|Banking further without more angle of attack tilts the lift so its vertical part is less than weight; the aircraft slips in and loses height.
+8.3-66|A|L1|Banking with no change in speed or angle of attack leaves too little vertical lift, so the aircraft slips in and loses height.
+8.3-67|C|L1|In a level turn lift must always exceed weight, since part of it provides the turning force.
+8.3-68|B|L1|In straight and level flight lift equals weight, so the load factor is 1 (1 g).
+8.3-69|A|L2|As bank increases, more total lift is needed to keep the vertical part equal to weight.
+8.3-70|B|L2|Turn radius = V²/(g tan bank), so at high speed the radius is large.
+8.3-71|B|L2|In a correct turn total lift must increase so its vertical part still equals weight.
+8.3-72|C|L1|The stalling angle stays the same in a turn; only the stalling speed rises.
+8.3-73|B|L2|In a climbing turn the inner wing has less speed and a smaller angle of attack, so less lift; the aircraft tends to overbank.
+8.3-74|A|L2|In a climbing turn the outer wing has more lift, so the aircraft tends to roll inwards (overbank).
+8.3-75|B|L2|A flat turn is made with rudder alone, so it is yaw only, without bank.
+8.3-76|C|L2|In inverted level flight the accelerometer reads -1 g.
+8.3-77|A|L2|In a vertical dive the wing produces no lift, so the load factor is zero.
+8.3-78|B|L2|Straight and level flight is 1 g.
+8.3-79|B|L1|In a turn the outer wing travels faster and gives more lift.
+8.3-80|A|L2|In a turn the wing must produce more lift than in level flight.
+8.3-81|A|L2|Load factor in a level coordinated turn is 1/cos(bank angle), so it depends only on the bank angle and not on the weight or the rate of turn.
+8.3-82|C|L2|A steep level turn needs much more lift, so the aircraft needs high speed and a high angle of attack, possibly close to the stalling angle.
+8.3-83|A|L1|Load factor = apparent weight / actual weight = 6000/3000 = 2g.
+8.3-84|C|L2|When the aircraft is being controlled into a left turn, the airflow speed over the left wing stays practically the same. Once established in the turn it is only very slightly slower than over the right wing.
+8.3-85|A|L1|A slip (inward sideslip) means the bank angle is too great for the rate of turn.
+8.3-86|A|L2|Stall speed rises with the square root of the load factor. At 2g it is √2 times (about 1.41 times) higher.
+8.3-87|A|L1|At the same speed, a smaller turn radius needs more centripetal force (more bank and lift), so the load factor increases.
+8.3-88|B|L1|More bank tilts the lift vector, so its vertical part no longer supports the weight. Without more speed or angle of attack the aircraft sideslips inwards and loses height.
+8.3-89|C|L1|In a banked turn the lift vector is tilted, so extra total lift is needed to support the weight and provide the turning force.
+8.3-90|C|L2|Banking tilts the lift, and its horizontal component provides the centripetal force for the turn.
+8.3-91|B|L2|If the centrifugal force is more than the horizontal component of lift, the aircraft slides outward, which is a skid.
+8.3-92|A|L2|In a climbing turn the outer wing has a higher angle of attack as well as more speed, so the overbanking tendency is greater and more holding off of bank is needed.
+8.3-93|A|L2|For the same turn radius, a higher speed needs a greater angle of bank (tan θ = V²/gr).
+8.3-94|B|L1|A flat turn uses rudder alone, without bank, so it is a yawing movement only.
+8.3-95|B|L2|In a correct turn the horizontal component of lift is equal and opposite to the centrifugal force.
+8.3-96|A|L2|In a steep turn the controls change roles: the elevator tightens the turn (as the rudder would) and the rudder controls the nose height.
+8.3-97|B|L2|The four fundamentals of flight manoeuvres are straight-and-level flight, turns, climbs and descents. The source key, A, is wrong.
+8.3-98|C|L2|Kermode: sideways motion along the lateral axis is called sideslipping (inward) or skidding (outward).
+8.3-99|A|L2|For a correct turn tan(bank) = V²/(g r), so the bank angle does not depend on the weight.
+8.3-100|A|L2|In a level coordinated turn, load factor = 1/cos(bank), so it depends on bank angle only.
+8.3-101|B|L2|More centripetal acceleration means a higher load factor, so the stalling speed is higher.
+8.3-102|A|L1|A turn needs more lift, so induced drag is higher, and more power is needed than in level flight at the same speed.
+8.3-103|B|L2|For the same speed, a larger turn radius needs less bank.
+8.3-104|A|L2|At the same speed, a steeper bank gives a smaller turn radius (r = V²/(g tan θ)).
+8.3-105|A|L1|Adding power (speed) restores the lift needed to stop the height loss.
+8.3-106|B|L2|The limit load factor for the normal category is +3.8g. Utility is 4.4g and aerobatic is 6.0g.
+8.3-107|A|L1|The horizontal component of lift gives the centripetal force that makes the aircraft follow a circular path.
+8.3-108|C|L1|Banking tilts the lift. Without more power and angle of attack, its vertical part is less than the weight.
+8.3-109|B|L2|In a turn the load factor is greater than 1, so the stalling speed is higher than in straight flight (as when landing).
+8.3-110|B|L2|In a banked turn the total lift must be greater than the weight.
+8.3-111|B|L2|At 90° of bank the wings give no vertical lift, so height cannot be held.
+8.3-112|A|L2|A stall warning must operate at a speed a little above the stalling speed.
+8.3-113|B|L2|A stick shaker warns of an approaching stall, before it happens.
+8.3-114|A|L1|Stall sensing vanes are normally on the lower surface just behind the leading edge, where the stagnation point moves at high AoA.
+8.3-115|B|L2|A down aileron increases camber and the wing's angle of attack, so it stalls at a smaller angle.
+8.3-116|A|L1|The stalling IAS is practically constant at all heights, because IAS already allows for the change in density.
+8.3-117|C|L1|Ice spoils the wing section, lowering CLmax and the stalling angle, so the aircraft stalls at a higher speed.
+8.3-118|C|L1|A stall strip makes the wing root stall first. If it is missing, one wing may stall differently and aileron control becomes asymmetric near the stall.
+8.3-119|B|L1|A lowered aileron increases camber and CL, so that part of the wing reaches its stall at a smaller angle of attack.
+8.3-120|A|L1|The tips of a swept wing are behind the CG. Losing their lift moves the centre of pressure forward, so the nose pitches up.
+8.3-121|B|L1|1 knot = 1.15 mph (1 mph = 0.87 kt), so 75 kt = 75 / 0.87 ≈ 86 mph.
+8.3-122|B|L1|Stall speed is proportional to the square root of wing loading (W/S), so lower wing loading gives a lower stall speed.
+8.3-123|A|L2|Stall speed is proportional to √(W/S), so a heavier aircraft stalls at a higher speed.
+8.3-124|A|L2|Stall speed is proportional to √(W/S), so it rises as wing loading rises.
+8.3-125|A|L2|As weight decreases, the stall speed falls (Vs ∝ √W).
+8.3-126|C|L1|Low wing loading (W/S) means a lower stalling speed, landing speed and landing run.
+8.3-127|A|L1|A straight (rectangular) wing stalls first at the root, which is usually the thickest part, so the ailerons keep working.
+8.3-128|C|L1|A stick pusher, triggered after the stall warning, pushes the nose down to prevent a stall.
+8.3-129|B|L1|A root stall sends turbulent air over the tailplane, and the buffet warns the pilot before full loss of lift. The ailerons also keep working.
+8.3-130|C|L1|Stall inducers (stall strips) are fitted at the root so that the root stalls first.
+8.3-131|B|L1|Stall strips are small sharp wedges on the wing leading edge, usually inboard.
+8.3-132|A|L1|Stall speed is proportional to √W, so it increases with weight.
+8.3-133|A|L2|Flaps and slats change the stalling angle of attack (slats increase it). Weight changes the stalling speed, not the stalling angle.
+8.3-134|B|L1|An aerofoil stalls at its critical angle of attack, whatever the speed.
+8.3-135|C|L2|The stall margin depends on the angle of attack and the flap/slat position.
+8.3-136|A|L2|Stall wedges (strips) go on the leading edge at the wing root, so the root stalls first.
+8.3-137|B|L1|The stalling IAS stays the same, but as density falls the TAS for that IAS rises, so the true stalling speed increases with altitude.
+8.3-138|C|L1|At the stall, lift decreases sharply and drag increases.
+8.3-139|C|L1|Left rudder yaws the aircraft left. The left wing slows and, near the stall, it stalls first.
+8.3-140|A|L1|A stick shaker warns of an approaching stall. A stick pusher acts to prevent it.
+8.3-141|B|L2|The stick pusher works automatically and pushes the nose down if the pilot does not respond to the stall warning.
+8.3-142|A|L2|Spanwise flow thickens the boundary layer at the tips of a swept wing, so the tips stall first.
+8.3-143|B|L2|A rectangular wing stalls at the root first. A tapered wing tends to stall nearer the tip.
+8.3-144|A|L1|The stalling angle of attack does not change with altitude. Only the true stalling speed changes.
+8.3-145|C|L1|Rate of climb depends on excess power, the power available minus the power required for level flight.
+8.3-146|C|L2|At take-off and in the climb the angle of attack must stay below the stalling angle.
+8.3-147|A|L2|Absolute ceiling is where the power required and power available curves just touch, so the rate of climb is zero.
+8.3-148|C|L1|Glide angle depends only on the lift/drag ratio, so the gliding distance is the same at any weight (only the glide speed changes).
+8.3-149|B|L1|Propulsive efficiency is best when the jet speed is close to flight speed; a very high-speed efflux is less efficient.
+8.3-150|A|L2|A nose dive is an extreme (steep) form of the glide.
+8.3-151|B|L1|Colder air is denser, so lift and engine thrust improve and the service ceiling increases.
+8.3-152|A|L2|At low altitude the true airspeed for a given EAS is lower, so the power required is less.
+8.3-153|C|L2|In steady level flight lift equals weight.
+8.3-154|A|L2|Climb performance is studied with performance curves (power required and available).
+8.3-155|A|L2|Distance flown per unit of fuel is the specific air range.
+8.3-156|B|L1|Pulling up from a dive the speed gained means less thrust is needed than in level flight at first.
+8.3-157|B|L1|In a glide there is no thrust; lift, drag and weight act, with weight giving the forward force.
+8.3-158|C|L2|More weight means more drag and fuel used, so both range and endurance are reduced.
+8.3-159|B|L2|In a steady climb part of the weight is balanced by thrust, so lift is less than weight.
+8.3-160|B|L2|Climb performance is worked out from the performance curves.
+8.3-161|B|L2|After leaving the ground the aircraft is held down so the speed can build up well above the stalling speed before pulling off.
+8.3-162|A|L2|Take-off is made into (against) the wind to reduce the ground speed and run.
+8.3-163|A|L2|Performance curves plot power available and power required against speed, so they show climb and speed limits.
+8.3-164|B|L2|Thrust from the engine or propeller and drag (air resistance) are the external forces along the flight path.
+8.3-165|A|L2|The extra force needed to accelerate a mass is the inertia force (F = ma).
+8.3-166|B|L1|In a glide there is no thrust. Lift, drag and weight act, and a component of weight provides the forward force.
+8.3-167|B|L1|A glider has no engine. The forward component of its weight along the glide path provides the forward motion.
+8.3-168|A|L1|The glide angle is between the glide path and the horizontal (ground). A better L/D gives a flatter glide.
+8.3-169|A|L2|A jet gets its best range by flying faster than the minimum drag speed (at about 1.32 × VMD).
+8.3-170|A|L1|Weight does not change the glide angle (it depends only on L/D), so range is unchanged. The stalling angle is also unchanged. Only the speed increases.
+8.3-171|B|L2|Stalling and landing speeds rise with the square root of wing loading, so a high wing loading gives higher landing speeds.
+8.3-172|A|L2|Gliding downwind gives a greater groundspeed for the same rate of descent, so the path over the ground is flatter.
+8.3-173|A|L2|A colder atmosphere is denser at any given height, so the engine and wing perform better and the ceiling increases.
+8.3-174|B|L2|Lowering the nose (a higher speed than the best L/D speed) makes the glide steeper.
+8.3-175|B|L2|Flying faster or slower than the best gliding speed lowers L/D, so the glide path becomes steeper.
+8.3-176|A|L2|In a steady climb thrust must balance drag plus the component of weight along the flight path, so thrust is greater than drag.
+8.3-177|B|L2|Speed range is the difference between minimum and maximum speed, so a low minimum and a high maximum give a good speed range.
+8.3-178|C|L1|In a steady glide the resultant of lift and drag is equal and opposite to the weight.
+8.3-179|C|L2|Where the power available curve meets the power required curve at the high speed end there is no spare power, so this is the maximum level-flight speed. The source key, A, is wrong.
+8.3-180|A|L2|The performance of a propeller-driven aircraft depends on engine power. For jets and rockets it depends on thrust.
+8.3-181|A|L2|Kermode: the practical way of approaching the climbing problem is through performance curves (power available and power required against speed).
+8.3-182|B|L2|A propeller converts engine torque into thrust.
+8.3-183|B|L2|Power available falls with height while power required rises, so rate of climb decreases with altitude.
+8.3-184|A|L2|The service ceiling is the height where the maximum rate of climb has fallen to 0.5 m/s (100 ft/min).
+8.3-185|A|L2|Streamlining reduces drag, so L/D improves and the glide is flatter.
+8.3-186|A|L2|The IAS for best rate of climb falls slightly with height, but the TAS for best rate of climb increases.
+8.3-187|C|L2|Motion along the normal axis means going upward or downward, as in climbing and descending.
+8.3-188|B|L1|Thrust is calculated from Newton's second law: force = mass flow × change in velocity (rate of change of momentum).
+8.3-189|B|L1|Thrust is the reaction to accelerating air or gas backwards, per Newton's third law.
+8.3-190|A|L1|Drag opposes thrust.
+8.3-191|B|L2|The glide angle depends on the lift/drag ratio: tan(glide angle) = D/L.
+8.3-192|A|L2|With a flatter glide path there is less change of path when flattening out for landing.
+8.3-193|A|L2|The higher the L/D, the flatter the glide.
+8.3-194|B|L2|Power required = drag × TAS. At the same IAS the drag is the same but the TAS is higher, so power required rises with height.
+8.3-195|A|L2|More drag lowers L/D, so the gliding angle becomes steeper.
+8.3-196|C|L1|Of these engines, the high-bypass turbofan uses the least fuel per unit of thrust.
+8.3-197|A|L2|Kermode: the engine's normal job is to propel the aeroplane at high speed and a small angle of attack.
+8.3-198|A|L2|Engine power available (piston or unsupercharged) falls as air density falls with altitude.
+8.3-199|C|L1|At the same IAS the drag is the same, but TAS is lower at low altitude, so power required (D × TAS) is lower.
+8.3-200|B|L2|Power required = drag × TAS. At the same IAS the TAS is higher at altitude, so power required increases.
+8.3-201|B|L2|The air driven back by the propeller over the airframe is the slipstream.
+8.3-202|B|L2|The propeller's reaction torque is equal and opposite to the engine torque that drives it (Newton's third law).
+8.3-203|C|L1|Of these engines the turbofan is the quietest, because its exhaust velocity is lower.
+8.3-204|B|L2|Propeller efficiency = useful work output (thrust × speed) / work put in by the engine.
+8.3-205|C|L2|A steeper glide needs a bigger change of path to flatten out, so more speed in hand is needed.
+8.3-206|A|L2|tan(glide angle) = D/L, so it depends directly on the L/D ratio.
+8.3-207|C|L1|The best glide range is at the speed for maximum L/D.
+8.3-208|B|L2|Endurance is greatest when fuel flow is least, which for a propeller aircraft is at the speed for minimum power required.
+8.3-209|B|L1|Taking off into the wind reduces the groundspeed needed, so the take-off run is shorter.
+8.3-210|C|L1|Weight pulls the aircraft towards the earth.
+8.3-211|B|L2|Specific air range is the distance flown per unit of fuel used.
+8.3-212|A|L1|In steady level flight lift equals weight and thrust equals drag.
+8.3-213|A|L2|Level flight is possible wherever power available is above power required.
+8.3-214|B|L2|Cold air at sea level is the densest, which gives the shortest take-off.
+8.3-215|B|L1|In level flight, lift, weight, thrust and drag all act.
+8.3-216|A|L2|In a climb, lift is perpendicular to the flight path, and weight still acts vertically down.
+8.3-217|A|L2|The greatest gliding distance is at maximum L/D.
+8.3-218|A|L1|The four forces are lift, weight (gravity), thrust and drag.
+8.3-219|B|L2|After flattening out the excess speed is lost in the hold-off, keeping the aircraft just off the ground until it settles.
+8.3-220|A|L1|Ground effect reduces downwash and induced drag, so the wing gives more lift near the ground.
+8.3-221|B|L1|Ground speed = true airspeed minus headwind: 350 - 75 = 275 mph.
+8.3-222|C|L2|With height density falls, so at the same angle of attack and speed lift decreases.
+8.3-223|C|L1|Steady flight means constant height and velocity in a fixed direction.
+8.3-224|A|L2|Vortex generators mix high-energy air into the boundary layer and delay separation.
+8.3-225|B|L2|The centre of drag depends on the relative resistance of the different parts of the aircraft.
+8.3-226|B|L1|More weight needs more lift, which brings more induced drag, so total drag changes.
+8.3-227|B|L2|Kermode: except in special cases it is inadvisable to fly flat out (at full power), because of engine wear and fuel use.
+8.3-228|B|L1|A swept-back wing twists nose-down as it bends up (wash-out), so the lift and hence the flexure decrease.
+8.3-229|B|L2|The flattest glide is at the angle of attack for best L/D. Any other angle gives a lower L/D and a steeper glide.
+8.3-230|A|L2|In straight and level flight the forces balance and the aircraft keeps a uniform velocity, as Newton's first law states.
+8.3-231|A|L2|L/D is greatest at the angle of attack (and speed) where total drag is least for the lift required.
+8.3-232|C|L2|In level flight the angle of attack is the same at all heights, provided the IAS stays the same.
+8.3-233|C|L2|The best L/D depends on the aerofoil and angle of attack only, so it occurs at the same angle of attack whatever the height or weight.
+8.3-234|B|L1|Lift and drag both contain ρ, so L/D and the angle that gives the best L/D do not depend on density.
+8.3-235|A|L2|Drag depends on dynamic pressure, so at the same IAS (and weight) the drag is the same at all heights.
+8.3-236|A|L2|For the same IAS, the higher we go the greater the TAS.
+8.3-237|B|L2|A lighter aircraft needs less lift, so it flies at a lower IAS for the same angle of attack.
+8.3-238|B|L2|Lowering the nose and keeping level flight means flying faster at a smaller angle of attack.
+8.3-239|C|L2|The stall happens at a given dynamic pressure, so the indicated stalling speed is the same at all heights.
+8.3-240|B|L2|Washout means the wing tip has a lower angle of incidence than the root, so the root stalls first.
+8.3-241|B|L1|A heavier aircraft has more induced drag, so the speed where induced drag equals profile drag (Vmd) increases.
+8.3-242|C|L1|Drag opposes forward movement.
+8.3-243|B|L1|Wing loading = maximum all-up weight / wing area.
+8.3-244|B|L2|Wing loading is weight/wing area, so it does not depend on altitude.
+8.4-1|B|L2|A balance tab moves opposite to the control surface, so its air load helps the pilot move the control.
+8.4-2|C|L2|Mass balance weights are fitted forward of the hinge line so the surface C of G is on or ahead of the hinge, preventing flutter.
+8.4-3|A|L2|Aerodynamic balance (horn, inset hinge) uses air load ahead of the hinge to reduce the force the pilot needs.
+8.4-4|C|L2|Differential ailerons move further up than down, to reduce adverse aileron yaw.
+8.4-5|B|L2|The down-going aileron on the outer (raised) wing moves less, so its drag is reduced and adverse yaw is cut.
+8.4-6|B|L2|Aerodynamic balance makes the flying controls easier to move; mass balance prevents flutter.
+8.4-7|A|L2|A horn balance places part of the surface ahead of the hinge line, giving aerodynamic balance.
+8.4-8|C|L2|Aerodynamic balance puts a portion of the control surface ahead of the hinge line.
+8.4-9|B|L2|A mass balance weight brings the control surface C of G close to (or onto) the hinge line to prevent flutter.
+8.4-10|C|L2|A horn balance is an extension of the outer end of the control surface forward of the hinge line.
+8.4-11|A|L2|Ailerons give roll (lateral) control.
+8.4-12|B|L2|To raise the low left wing the left aileron must go down, so its trim tab is moved up.
+8.4-13|A|L2|An anti-balance tab is driven by a fixed linkage so it moves the same way as the control surface.
+8.4-14|C|L2|An anti-balance tab moves with the surface and increases stick force, giving the pilot more feel.
+8.4-15|A|L2|An anti-servo (anti-balance) tab moves the same way as the surface, adding feel and helping it return to neutral.
+8.4-16|C|L2|The elevator controls pitch.
+8.4-17|B|L2|The elevator gives control in pitch, about the lateral axis.
+8.4-18|B|L2|Elevator trim tab down pushes the elevator up, raising the nose, so it corrects a nose-heavy aircraft.
+8.4-19|B|L2|A trim tab holds the control surface in position so the pilot need not keep a force on the control column.
+8.4-20|C|L2|Too much aerodynamic balance moves the surface centre of pressure ahead of the hinge, giving overbalance (instability).
+8.4-21|A|L2|The pilot moves the servo tab directly; its air load then moves the main control surface.
+8.4-22|B|L2|A geared balance tab moves automatically opposite to the control surface, helping the pilot.
+8.4-23|A|L2|Play in tab attachments lets the tab vibrate and can cause flutter.
+8.4-24|B|L2|Differential ailerons reduce adverse yaw, working with the rudder to give a coordinated roll.
+8.4-25|A|L2|With differential ailerons the up-going aileron moves through a larger angle than the down-going one.
+8.4-26|B|L1|The rudder gives directional control.
+8.4-27|A|L2|The elevator gives control in pitch, about the lateral axis.
+8.4-28|B|L2|Elevons combine the elevator and aileron functions, as on delta-wing and flying-wing aircraft.
+8.4-29|B|L2|Mass balancing puts the control surface CG on or ahead of its hinge line, which prevents flutter.
+8.4-30|C|L1|The nose of an up-going Frise aileron projects below the wing and adds drag on that side, which reduces adverse yaw.
+8.4-31|B|L2|A balance tab moves opposite to its control surface by an amount proportional to the control surface movement, to reduce the pilot's effort.
+8.4-32|B|L2|Roll spoilers are interconnected with the ailerons and rise on the down-going wing.
+8.4-33|B|L2|To raise the left wing the left aileron must go down, so its trim tab is moved up.
+8.4-34|C|L2|To stop a left yaw the rudder must move right, so the trim tab is set to the left.
+8.4-35|B|L2|Both ailerons change the local lift and so the induced drag. The down-going aileron makes more lift and therefore more induced drag (the cause of adverse yaw).
+8.4-36|C|L2|To correct nose heaviness the elevator must be held up, so the trim tab is moved down.
+8.4-37|A|L2|With differential ailerons the up-going aileron moves further than the down-going one, to reduce adverse yaw.
+8.4-38|A|L2|A reversed-camber tailplane produces a download. Raising the elevator adds more camber in the same sense, so the download increases.
+8.4-39|A|L2|Roll spoilers rise on the wing with the up-going aileron, to help that wing go down.
+8.4-40|A|L2|Mach trim counters the nose-down tuck (longitudinal instability) at high Mach numbers.
+8.4-41|C|L2|Mach trim is signalled by the Mach number computed by the CADC (air data computer). The source key, vertical gyro, is wrong.
+8.4-42|B|L2|At high Mach numbers the CP moves aft and the nose tucks down. Mach trim prevents this nose drop.
+8.4-43|B|L2|Mach trim works in the high subsonic range where tuck begins, typically about M 0.7–0.8 and above.
+8.4-44|C|L2|A spring tab is a modified servo tab: its spring gives the pilot direct control at low speeds and tab assistance at high speeds.
+8.4-45|B|L2|Spoilers kill lift on their own side. Raising the right spoilers drops the right wing, rolling the aircraft right.
+8.4-46|B|L1|Pulling the column back raises the elevator. Turning it left raises the left aileron and lowers the right one.
+8.4-47|A|L2|The fin and rudder are associated with directional stability and control (yaw).
+8.4-48|C|L2|Ruddervators move together for pitch and opposite each other for yaw.
+8.4-49|B|L2|A servo tab moves opposite to the control surface, and its aerodynamic force helps move the surface.
+8.4-50|B|L2|Spoilers are placed so that deploying them does not change the pitch trim.
+8.4-51|A|L2|Stick fixed: the elevators are held in neutral relative to the tailplane.
+8.4-52|B|L2|Stick free: the pilot lets go and the elevators float to their own positions.
+8.4-53|C|L2|Flaperons are ailerons that also droop together to act as flaps.
+8.4-54|A|L2|A balance tab moves automatically, opposite to the control surface, to help the pilot move it.
+8.4-55|B|L2|Control surfaces are placed as far as possible from the CG, to give a long lever arm.
+8.4-56|C|L1|Directional (and longitudinal) stability can be considered stick (or rudder) fixed and stick free.
+8.4-57|C|L2|The slipstream's extra speed keeps the rudder and elevator effective when the aircraft is slow: when taxying, taking off or flying near the stall.
+8.4-58|B|L2|Mass balance weights are fitted forward of the hinge line.
+8.4-59|A|L2|Outboard ailerons are locked out at high speed to avoid wing twisting and aileron reversal. The inboard ailerons and spoilers do the work.
+8.4-60|C|L2|An anti-balance tab moves in the same direction as the surface, which increases the stick force and gives more feel.
+8.4-61|A|L1|The rigging angle of incidence is measured from the mean chord line in the rigging position.
+8.4-62|C|L2|The rudder gives directional control (yaw).
+8.4-63|C|L2|A trim tab is set so that the pilot needs no (zero) stick force to hold the attitude.
+8.4-64|B|L2|On a delta (tailless) aircraft, elevons control both pitch and roll.
+8.4-65|A|L1|Lowering the left ruddervator and raising the right one moves both trailing edges to the left, which yaws the aircraft left.
+8.4-66|C|L2|A trim tab removes the steady control load, easing the pilot's workload.
+8.4-67|B|L2|Ruddervators (V-tail) control pitch and yaw.
+8.4-68|A|L2|Trim tabs correct any steady tendency to move away from the desired attitude, so the pilot need not hold a force.
+8.4-69|C|L2|The full range is checked by moving the cockpit controls until the system reaches the primary stops.
+8.4-70|A|L2|Spoilers used asymmetrically (roll spoilers) work with the ailerons.
+8.4-71|B|L2|Ruddervators (V-tail) give directional and pitch control.
+8.4-72|C|L1|Tailerons are all-moving tailplane halves that move together for pitch and differentially for roll.
+8.4-73|A|L2|The primary flight controls are the elevators, ailerons and rudder.
+8.4-74|B|L1|The empennage is the tail unit: fin, rudder, tailplane and elevators.
+8.4-75|B|L2|The fixed tailplane is a stabiliser, not a primary flying control.
+8.4-76|C|L2|Both ailerons add drag, but the down-going aileron adds more, because its wing has more lift and induced drag (adverse yaw).
+8.4-77|A|L1|The rising wing (down-going aileron) has more drag and yaws the nose away from the turn (adverse yaw). Rudder is used to correct it.
+8.4-78|C|L2|With differential ailerons the down-going aileron moves through a smaller angle, to reduce adverse yaw.
+8.4-79|C|L1|The rising (upper) wing, with its aileron down, has more lift and so more induced drag. Profile drag also rises on both wings.
+8.4-80|A|L2|Yaw dampers damp out Dutch roll.
+8.4-81|A|L2|For a nose-heavy aircraft the elevator must be held up, so the trim tab moves down.
+8.4-82|A|L1|With the C of G near its aft limit the aircraft tends to pitch nose up and the longitudinal stability margin is reduced.
+8.4-83|B|L1|Oscillations of constant amplitude mean the aircraft is neutrally stable longitudinally (dynamically).
+8.4-84|A|L1|The pendulum effect of the fuselage hanging below a high wing gives more lateral stability.
+8.4-85|A|L1|Longitudinal stability is stability in pitch, about the lateral axis.
+8.4-86|A|L2|The angle between the mainplane and tailplane settings is the longitudinal dihedral.
+8.4-87|B|L2|With the C of G near its aft limit longitudinal stability is low, so the stick forces needed to manoeuvre in pitch are light.
+8.4-88|B|L1|Sweepback adds to lateral stability; with sharp sweep it can be excessive, so anhedral is often used.
+8.4-89|C|L1|Azimuth means direction; directional stability comes from the keel surface and fin.
+8.4-90|A|L2|Stability characteristics about the three axes are all different.
+8.4-91|A|L1|Rolling is about the longitudinal axis, so recovery restores lateral stability.
+8.4-92|A|L2|Side area ahead of the C of G reduces directional stability; more area behind increases it.
+8.4-93|C|L2|The restoring moment depends on the size of the force and its distance (arm) from the C of G.
+8.4-94|B|L1|With low-mounted engines the thrust/drag couple gives a nose-up moment. Losing power removes it, so the nose pitches down.
+8.4-95|A|L2|With the CG ahead of the centre of pressure, weight and lift form a nose-down couple, so the nose drops.
+8.4-96|B|L2|A high wing with a low CG gives a pendulum effect, which adds to lateral stability.
+8.4-97|A|L2|Lift acting behind the CG gives a nose-down moment, so the nose drops.
+8.4-98|B|L2|Pitching moments disturb the aircraft about its lateral axis, which is longitudinal stability.
+8.4-99|A|L1|With the CG behind the CP, an increase in lift pitches the nose up, which increases lift further. The aircraft is longitudinally unstable.
+8.4-100|B|L1|Fuel and oil burnt in flight change the CG position, so it must be checked again for landing.
+8.4-101|C|L1|Rotation about the lateral axis is pitch, so the aircraft climbs or dives.
+8.4-102|B|L1|Thrust acting above the drag line gives a nose-down couple.
+8.4-103|A|L1|Longitudinal stability depends mainly on the tailplane (horizontal stabiliser) area and its moment arm (fuselage length behind the CG).
+8.4-104|B|L1|A longitudinally stable aircraft gains lift as speed rises, so the nose lifts unless it is re-trimmed.
+8.4-105|A|L2|Thrust above the drag line gives a nose-down couple.
+8.4-106|C|L2|A reversed-camber (inverted aerofoil) tailplane is designed to produce a down-force.
+8.4-107|A|L2|Longitudinal instability comes from the pitching moments of the mainplane (centre of pressure movement), which the tailplane must overcome.
+8.4-108|A|L2|Longitudinal stability (pitch) is about the lateral axis.
+8.4-109|A|L2|Longitudinal stability depends on the wing's pitching moments and CP position relative to the CG, balanced by the tailplane. The fin and rudder affect directional stability.
+8.4-110|C|L1|The horizontal tailplane gives longitudinal stability. The fin gives directional stability and dihedral gives lateral stability.
+8.4-111|B|L1|The CG position (how far it is ahead of the neutral point) has the greatest effect on longitudinal stability.
+8.4-112|C|L1|With the CG ahead of the CP, the aircraft has a nose-down tendency and the tailplane restores it. A forward CG increases longitudinal stability.
+8.4-113|C|L2|The tailplane's stabilising effect depends on its area, aspect ratio and distance (moment arm) from the CG.
+8.4-114|C|L2|Movement about the normal axis is yawing.
+8.4-115|C|L2|The CG moves in flight as fuel is burnt and as passengers or loads move.
+8.4-116|C|L2|By convention a nose-up pitching moment is positive and a nose-down moment is negative.
+8.4-117|B|L1|Nose-up pitch needs more tail download, so the leading edge of an all-moving tailplane is lowered (its incidence is decreased).
+8.4-118|B|L2|The elevator controls pitch (the pitching moment).
+8.4-119|A|L1|Porpoising is an oscillation in pitch, about the lateral axis.
+8.4-120|B|L2|The longitudinal axis runs from nose to tail.
+8.4-121|C|L1|Burning fuel (and oil) is the most common cause of CG movement in flight.
+8.4-122|C|L2|Kermode: longitudinal dihedral (wing incidence greater than tailplane incidence) is used on most aircraft for longitudinal stability.
+8.4-123|D|L2|Longitudinal stability depends on the CG position and on the tailplane, its area and its distance from the CG.
+8.4-124|A|L2|Longitudinal stability depends mainly on the tailplane design and the CG position.
+8.4-125|A|L1|All three axes pass through the centre of gravity.
+8.4-126|A|L2|A CG that is too far aft reduces the restoring moment and causes longitudinal instability.
+8.4-127|C|L2|Dead-beat stability (return to equilibrium without any oscillation) is very rarely achieved.
+8.4-128|B|L2|The tailplane makes positive or negative lift as needed to give the moment that keeps the aircraft in trim.
+8.4-129|B|L1|The longitudinal, lateral and normal axes all pass through the CG.
+8.4-130|A|L1|All three axes pass through the centre of gravity.
+8.4-131|A|L2|Weight acts through the centre of gravity.
+8.4-132|B|L1|For level flight, mainplane lift minus tail download equals the weight. With less tail download, less mainplane lift is needed.
+8.4-133|A|L1|A forward CG needs more tail download, which adds to the effective weight, so the stalling speed increases.
+8.4-134|C|L2|The rudder is hinged to the rear of the vertical stabiliser.
+8.4-135|C|L1|Sideways (horizontal) movement of the nose is yaw.
+8.4-136|C|L1|With the CG ahead of the CP the aircraft has a nose-down tendency. When it rolls, the vertical lift is reduced and the nose drops.
+8.4-137|A|L2|The normal axis passes through the CG at right angles to the longitudinal and lateral axes.
+8.4-138|A|L2|The CG position is the most important factor in longitudinal stability.
+8.4-139|B|L2|The wing (CP position and pitching moment) contributes to longitudinal stability. The fin gives directional stability.
+8.4-140|C|L2|With an aft CG (within limits) the tail needs less download, so trim drag is lower and cruise speed slightly higher.
+8.4-141|C|L2|A forward CG gives greater stability, so the control forces (especially elevator) increase.
+8.4-142|B|L1|Rolling is movement about the longitudinal axis, which runs nose to tail.
+8.4-143|B|L2|Slot-cum-aileron control (and differential or Frise ailerons) counteracts adverse yaw; washout only delays tip stall.
+8.4-144|A|L1|A high wing gives more lateral stability than a low wing because of the pendulum effect.
+8.4-145|C|L2|Weak directional stability compared with strong lateral stability (dihedral) leads to Dutch roll.
+8.4-146|B|L1|In a sideslip dihedral rolls the aircraft level and the fin yaws it into the relative airflow.
+8.4-147|A|L1|The down-going wing meets an upward relative airflow, so its angle of attack increases, which opposes the roll (roll damping).
+8.4-148|C|L2|A small fin at the end of a long fuselage has a long moment arm, so it is effective for directional stability.
+8.4-149|C|L2|Yaw is movement about the normal axis, the subject of directional stability.
+8.4-150|C|L1|Dihedral corrects sideslip: the lower wing gets more angle of attack and lift and rolls the aircraft level.
+8.4-151|A|L1|Directional stability is stability in yaw, about the normal axis.
+8.4-152|C|L1|Directional stability comes from the keel surface and fin; control is by the rudder.
+8.4-153|C|L1|Yaw dampers add artificial directional stability and damp Dutch roll.
+8.4-154|B|L1|In a sideslip on a high wing aircraft the fuselage changes the flow so lift changes on the wings give a stabilising roll.
+8.4-155|B|L1|The fuselage shields the upper wing in a sideslip, so the upper wing loses lift and the aircraft rolls level.
+8.4-156|A|L2|Dutch roll is usually eliminated by a yaw damper.
+8.4-157|A|L2|Yawing right speeds up the left wing, so it gains lift and the aircraft rolls right wing low.
+8.4-158|B|L2|Dutch roll is a coupled yawing and rolling oscillation.
+8.4-159|C|L2|Dutch roll is a combination of yaw and roll.
+8.4-160|A|L1|Dutch roll is a combined rolling and yawing motion.
+8.4-161|A|L2|In a turn the inner (lower) wing has the greater angle of attack (Kermode, Mechanics of Flight).
+8.4-162|A|L2|Strong directional stability with weak lateral stability leads to spiral instability.
+8.4-163|A|L2|Roll is movement about the longitudinal axis.
+8.4-164|C|L2|Yaw is movement about the normal (vertical) axis.
+8.4-165|A|L2|A sideslip brings the dihedral effect into play, which is lateral stability. The fin's response to sideslip gives directional stability.
+8.4-166|B|L1|In a sideslip the lower wing of a dihedral wing meets the air at a greater angle of attack, which rolls the aircraft level and stops the sideslip.
+8.4-167|A|L1|When lateral stability is strong compared with directional stability, the aircraft rolls level and yaws back and forth (Dutch roll), skidding from side to side.
+8.4-168|A|L2|Dutch roll is a combined rolling and yawing oscillation.
+8.4-169|C|L2|Lateral stability is helped by sweepback and by a fin area that sits above the CG (and by dihedral and a high wing).
+8.4-170|A|L1|Lateral stability is stability in roll, about the longitudinal axis.
+8.4-171|B|L1|Wing dihedral gives lateral stability. The tailplane gives longitudinal stability.
+8.4-172|A|L2|Sweepback adds to lateral stability, because in a sideslip the leading wing meets the air more nearly head-on and gains lift.
+8.4-173|A|L1|Anhedral (downward slope of the wings) reduces lateral stability.
+8.4-174|A|L1|Increasing lateral dihedral increases lateral stability.
+8.4-175|B|L2|Strong directional stability with weak lateral stability gives spiral divergence.
+8.4-176|A|L1|Movement about the lateral axis is pitching.
+8.4-177|A|L1|In a sideslip the leading swept wing meets the airflow more nearly head-on and gains lift, which rolls the aircraft level. Sweepback increases lateral stability.
+8.4-178|B|L2|A symmetrical fin gives a side force only when it meets the air at an angle, from yaw (sideslip) or from rudder deflection.
+8.4-179|B|L2|Control about the lateral axis (pitch) is by the elevator.
+8.4-180|B|L1|The fin gives directional stability, about the normal (vertical) axis.
+8.4-181|A|L2|The fin gives directional stability about the normal axis.
+8.4-182|A|L2|The lateral axis passes through the CG parallel to a line joining the wingtips.
+8.4-183|A|L2|The most common way of getting lateral stability is mainplane dihedral.
+8.4-184|A|L1|On a high wing aircraft the low CG acts as a pendulum and increases lateral stability.
+8.4-185|B|L2|Inherent stability is the stability designed into the aircraft.
+8.4-186|A|L1|Dutch roll is damped mainly by a yaw damper acting about the vertical (normal) axis.
+8.4-187|B|L1|Dihedral is the upward and outward slope of the wings.
+8.4-188|A|L1|The vertical stabiliser (fin) gives directional stability.
+8.4-189|B|L2|Kermode: in a sideslip, the effective keel area behind the CG yaws the nose into the direction of the sideslip.
+8.4-190|A|L1|Pitching is motion about the lateral axis.
+8.4-191|C|L1|Yaw is rotation about the normal axis, controlled by the rudder.
+8.4-192|A|L2|Aerodynamic balance reduces the aerodynamic load the pilot must overcome to move the control.
+8.4-193|C|L1|It returns to its trimmed state (statically stable) and the oscillations die away (dynamically stable).
+8.4-194|A|L2|To roll out to level flight the lift on the raised (upper) wing must be reduced.
+8.4-195|A|L1|Returning to the original flight path without pilot action is stability.
+8.4-196|C|L2|Static stability is the initial tendency to return towards equilibrium after a disturbance.
+8.4-197|B|L1|Returning initially towards equilibrium shows positive static stability. Whether it settles there depends on its dynamic stability.
+8.4-198|A|L2|A stable aircraft returns to its trimmed attitude after a disturbance.
+8.4-199|C|L1|An aircraft that returns to equilibrium is positively stable.
+8.4-200|C|L1|Aerodynamic damping comes from aerodynamic forces, which are proportional to density, so it increases.
+8.4-201|C|L1|In a roll the up-going wing has a reduced angle of attack and less lift, which opposes the roll (damping, a stabilising effect).
+8.4-202|C|L1|Neutral stability lies between stability and instability: the aircraft stays in its new attitude.
+8.4-203|B|L1|In a roll the down-going wing meets an up-flow, so its angle of attack and lift increase. This opposes the roll (a stabilising, damping effect).
+8.4-204|A|L1|The up-going wing meets a down-flow, so its angle of attack and lift decrease. This damps the roll.
+8.4-205|A|L1|Stability is the tendency to return to the original trimmed condition after a disturbance.
+8.4-206|A|L1|If the thrust-drag couple (nose-up) is stronger than the lift-weight couple (nose-down), the tailplane must give an upward force to balance it.
+8.4-207|A|L2|The thrust line is offset slightly so that the propeller's torque and slipstream effects do not turn the aircraft.
+8.4-208|B|L2|In transonic flight the CP moves aft. Pumping fuel aft (as on Concorde) moves the CG back to match it and reduces trim drag.
+8.4-209|A|L2|Oscillations that die away with time show positive dynamic stability.

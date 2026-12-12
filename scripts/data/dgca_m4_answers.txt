@@ -1,0 +1,1182 @@
+4.1.1-1|C|L1|A thyristor (such as an SCR) is a high current switching.
+4.1.1-2|B|L1|The thyristor (such as an SCR or TRIAC) is basically a switch which provides a high resistance when switched off. Question Number. Option A. 18. What does the circuit shown do?. Full wave rectifier. Option B. Half wave rectifier. Option C. Voltage doubler. Correct Answer is. Half wave rectifier. Explanation. The diagram shows a half wave rectifier. The capacitor is for smoothing the output. A full wave rectifier requires 4 diodes and a voltage doubler requires two capacitors.
+4.1.1-3|C|L1|A thyristor (especially an SCR) is often used for rectification.
+4.1.1-4|A|L1|The electrodes of an SCR are the anode, cathode and the gate. Aircraft Electricity and Electronics 5th Edition Eismin Page 120.
+4.1.1-5|C|L1|To switch off a thyristor (such as an SCR) you must disconnect the supply voltage. Aircraft Electricity and Electronics 5th Edition Eismin Page 120.
+4.1.1-6|A|L1|An SCR is basically a switch, which, when switched on has a low resistance. Aircraft Electricity and Electronics 5th Edition Eismin Page 120.
+4.1.1-7|A|L1|A positive pulse is required to switch an SCR on.
+4.1.1-8|B|L1|http://hyperphysics.phy-astr.gsu.edu/hbase/electronic/diac.html#c4
+4.1.1-9|A|L1|Once latched, the gate loses control; the SCR turns off only when anode current falls below holding current, e.g. when the anode goes negative.
+4.1.1-10|C|L1|Thyristors include, SCRs, Triacs and diacs. Aircraft Electricity and Electronics 5th Edition Eismin Page 120.
+4.1.1-11|B|L1|http://en.wikipedia.org/wiki/TRIAC
+4.1.1-12|C|L1|Positive pulse only.
+4.1.1-13|C|L2|The SCR acts as a switch, so the load goes in series with the anode circuit and carries the anode current when the SCR is triggered on.
+4.1.1-14|C|L1|Thyristors (SCRs) are used for controlled rectification and power control on AC, and as latching switches in DC circuits.
+4.1.1-15|A|L1|It conducts only from anode to cathode.
+4.1.1-16|A|L1|A DIAC conducts in both directions once breakover voltage is reached, so it switches AC.
+4.1.1-17|B|L1|Four layers PNPN form three junctions.
+4.1.1-18|C|L1|An SCR has four layers (PNPN).
+4.1.1-19|A|L1|Anode, cathode and gate.
+4.1.1-20|A|L1|It conducts only from anode to cathode.
+4.1.1-21|D|L1|The SCR is the basic thyristor.
+4.1.1-22|B|L1|SCRs are made of silicon.
+4.1.1-23|C|L1|The anode is positive to the cathode when it is to conduct.
+4.1.1-24|B|L1|An SCR is a rectifier whose conduction is controlled like a transistor.
+4.1.1-25|D|L1|The gate controls turn-on.
+4.1.1-26|C|L1|Normal turn-on is by a gate current pulse.
+4.1.1-27|A|L2|Removing (reducing to zero) the anode voltage drops the current below holding value and turns it off; the gate cannot turn it off.
+4.1.1-28|B|L1|An SCR is triggered by gate current.
+4.1.1-29|B|L2|Supply voltage is kept below breakover voltage so the gate decides turn-on.
+4.1.1-30|C|L2|Silicon has much lower leakage current than germanium.
+4.1.1-31|A|L1|It turns off when anode current falls to (below holding current) zero.
+4.1.1-32|B|L1|In the off state only a small leakage current flows.
+4.1.1-33|A|L1|Once conducting, the gate has no further control.
+4.1.1-34|B|L1|Zener diodes are usually used in voltage regulator circuits. Aircraft Electricity and Electronics 5th Edition Eismin Page 385.
+4.1.1-35|B|L1|Comment/Reference (if available).
+4.1.1-36|A|L1|Reverse biasing a diode will cause avalanche breakdown at a certain value. Aircraft Electricity and Electronics 5th Edition Eismin Page 120.
+4.1.1-37|C|L1|A two directional zener diode (actually 2 zener diodes back-to-back) is used to stop power spikes.
+4.1.1-38|C|L1|A zener diode is designed to operate above its breakdown voltage continuously. Aircraft Electricity and Electronics 5th Edition Eismin Page 120.
+4.1.1-39|C|L1|A Zener diode is the main component in a voltage regulator.
+4.1.1-40|A|L1|A zener regulates in reverse breakdown; forward biased it is just an ordinary diode.
+4.1.1-41|C|L1|Heavier doping gives a narrower depletion layer and lower breakdown voltage.
+4.1.1-42|A|L1|A zener is a single PN junction diode designed to work in reverse breakdown.
+4.1.1-43|C|L1|Zeners are more heavily doped to get a sharp, low breakdown voltage.
+4.1.1-44|A|L1|A zener regulator is connected in reverse bias.
+4.1.1-45|B|L1|It works on its reverse (breakdown) characteristic.
+4.1.1-46|A|L1|In breakdown the voltage stays nearly constant: a constant voltage source.
+4.1.1-47|B|L1|The series resistor limits zener current and protects it.
+4.1.1-48|B|L1|A zener has a sharp, well-defined breakdown voltage.
+4.1.1-49|A|L1|The barrier (knee) voltage of a silicon junction is about 0.6 to 0.7 V. Germanium is about 0.3 V. 1.1 eV is the band gap of silicon, not a voltage drop.
+4.1.1-50|A|L2|A suppression device across the coil absorbs the back EMF when the coil is switched off. Of the options, a bi-directional zener (transient suppressor) is the one used. On DC coils a plain freewheeling diode is also common.
+4.1.1-51|B|L1|Zener diodes are made of silicon, which gives sharp, stable reverse breakdown and can handle the heat.
+4.1.1-52|A|L1|In breakdown the zener voltage stays nearly constant over a wide range of current, so it is used as a voltage reference or regulator.
+4.1.1-53|B|L2|Light doping gives a wide depletion layer, so the junction can withstand a high reverse voltage before breakdown. Heavy doping lowers the breakdown voltage, as in a zener.
+4.1.1-54|C|L1|Zener diodes hold a constant voltage in reverse breakdown.
+4.1.1-55|C|L1|Zener diodes are breakdown diodes used for voltage regulation.
+4.1.1-56|D|L2|The very thin, heavily doped junction has an intense field that pulls electrons out of their bonds.
+4.1.1-57|A|L1|Zener diodes are designed to work in reverse breakdown.
+4.1.1-58|C|L1|The zener is the regulating element.
+4.1.1-59|C|L2|Placed across the coil, they clamp the inductive spikes in either polarity.
+4.1.1-60|B|L1|Heavier doping gives a thinner depletion layer, so breakdown occurs at a lower reverse voltage.
+4.1.1-61|A|L1|Avalanche multiplication causes a sudden large reverse current.
+4.1.1-62|C|L1|Exceeding rated current overheats and destroys the zener.
+4.1.1-63|A|L1|Its V-I curve is non-linear.
+4.1.1-64|A|L1|The active element is the element used in the doping of the semiconductor material. Aircraft Electricity and Electronics 5th Edition Eismin Page 121.
+4.1.1-65|A|L1|An LED has a high forward bias voltage drop but is easily damaged when reverse biased. AC is therefore not good for an LED.
+4.1.1-66|A|L1|Each LED type emits a narrow band of wavelengths (one colour) set by its semiconductor material.
+4.1.1-67|C|L1|The dopant is what gives the LED its colour.
+4.1.1-68|A|L1|Photons = light, so a diode which emits light is a Light Emitting Diode.
+4.1.1-69|C|L1|It is the doping element which gives an LED its colour.
+4.1.1-70|C|L1|An LED volts drop is typically 1.6 - 2.4V. Aircraft Electricity and Electronics 5th Edition Eismin Page 121.
+4.1.1-71|A|L1|LEDs give off light (photons) when forward biased.
+4.1.1-72|C|L1|The negative half cycle of the AC must be bypassed around the LED.
+4.1.1-73|A|L1|The word 'photons' implies light emission - i.e. a light emitting diode (LED).
+4.1.1-74|A|L1|http://www.oksolar.com/led/led_color_chart.htm
+4.1.1-75|A|L1|Light increases the reverse current of a reverse-biased photodiode.
+4.1.1-76|C|L1|http://en.wikipedia.org/wiki/Photodiodes
+4.1.1-77|B|L1|An LED is a light source used as an indicator or display element (for example a power-on light or seven-segment display). It does not amplify.
+4.1.1-78|B|L2|The resistor drops 10 - 1.5 = 8.5 V. R = V / I = 8.5 / 0.02 = 425 ohms.
+4.1.1-79|A|L1|LEDs use compound semiconductors such as gallium arsenide (and gallium arsenide phosphide or gallium phosphide). Silicon and germanium do not give out useful light.
+4.1.1-80|C|L2|A bi-colour LED has two LED chips connected in inverse (reverse) parallel. The polarity of the supply decides which one lights.
+4.1.1-81|A|L1|The colour (wavelength) of the light depends on the semiconductor compound and dopant used in the junction, the active material.
+4.1.1-82|B|L1|An LED has a low reverse voltage rating. A diode in inverse parallel conducts on the reverse half-cycles and protects the LED if AC is applied.
+4.1.1-83|A|L1|Light falling on the reverse-biased junction creates extra electron-hole pairs, so the reverse current rises with light intensity.
+4.1.1-84|C|L2|The reverse current is proportional to the light intensity E. The constant m is the sensitivity of the photodiode (current per unit illumination).
+4.1.1-85|B|L1|The band printed on a diode body marks the cathode end, like the bar in the diode symbol.
+4.1.1-86|D|L1|Conductivity of a semiconductor changes with temperature, light falling on it and the impurity (doping) content.
+4.1.1-87|D|L1|Trivalent impurities are boron, gallium and indium; arsenic is pentavalent.
+4.1.1-88|A|L1|In an LED, recombination energy is released as light.
+4.1.1-89|C|L1|Digit 0 uses segments a–f; the middle segment g stays off.
+4.1.1-90|D|L1|Digit 8 uses all seven segments.
+4.1.1-91|A|L1|The semiconductor compound (e.g. GaAsP, GaP) sets the photon energy and so the colour.
+4.1.1-92|C|L1|Light generates a voltage across the junction.
+4.1.1-93|D|L1|Photovoltaic diodes and solar cells convert light into voltage; an LED does the reverse.
+4.1.1-94|C|L1|LEDs use compound semiconductors such as gallium arsenide; silicon and germanium do not emit light efficiently.
+4.1.1-95|A|L1|Depending on colour, an LED drops about 1.5 V (red) to 3.3 V (blue/white).
+4.1.1-96|A|L1|Single LEDs are used as indicators.
+4.1.1-97|B|L2|R = (10 − 1.5) / 0.02 = 425 Ω.
+4.1.1-98|B|L1|Photodiodes sense interruptions of a light beam for counting and alarms.
+4.1.1-99|B|L1|Light output rises with forward current.
+4.1.1-100|A|L1|Interrupting the light on the photodiode triggers the alarm.
+4.1.1-101|B|L2|GaP LEDs typically give green light.
+4.1.1-102|B|L1|Photodiodes detect interruptions of a light beam, e.g. in counters.
+4.1.1-103|C|L1|The CRT turns electrical signals into a visible display.
+4.1.1-104|B|L1|Light generates electron-hole pairs in a reverse-biased photodiode.
+4.1.1-105|B|L1|LEDs are easily damaged by small reverse voltages (typically about 5 V).
+4.1.1-106|A|L1|LED = light emitting diode.
+4.1.1-107|C|L1|LEDs use compound semiconductors such as gallium arsenide.
+4.1.1-108|B|L2|Gallium phosphide gives green light.
+4.1.1-109|C|L2|Gallium arsenide phosphide (with suitable composition) gives yellow/amber light.
+4.1.1-110|A|L1|Recombination energy is released as light and heat.
+4.1.1-111|A|L1|Light output rises with forward current.
+4.1.1-112|B|L1|Reverse current with no light is dark current.
+4.1.1-113|B|L1|Photodiodes work reverse biased.
+4.1.1-114|A|L1|More light gives more reverse current.
+4.1.1-115|A|L1|http://en.wikipedia.org/wiki/Tunnel_diode
+4.1.1-116|A|L1|http://en.wikipedia.org/wiki/Varactor_diode
+4.1.1-117|B|L1|PIN diodes switch quickly and are used as RF/microwave switches and attenuators.
+4.1.1-118|C|L1|An IMPATT diode oscillates by operating in its negative-resistance region.
+4.1.1-119|C|L1|A schottky diode has very little junction capacitance and can be used for very high frequency switching applications.
+4.1.1-120|C|L1|The first part of the device is a basic RC differentiator, providing positive and negative pulses from the square wave input. The diode blocks the negative pulses. Since the amplitude is small, a fast acting diode with a low forward bias voltage is required. The Schottky diode fits the bill.
+4.1.1-121|B|L1|http://www.tpub.com/content/neets/14179/css/14179_131.htm
+4.1.1-122|C|L1|More reverse bias widens the depletion layer, which lowers capacitance (C = εA/d).
+4.1.1-123|B|L1|A tunnel diode is very heavily doped (about 1000 times a normal diode), giving a very thin depletion layer through which electrons tunnel. A zener is more heavily doped than a rectifier diode, but far less than a tunnel diode.
+4.1.1-124|B|L1|The varactor (varicap) diode is used as a voltage-variable capacitor.
+4.1.1-125|A|L1|In a tunnel diode, the current falls as voltage rises over part of the forward characteristic: a negative resistance region.
+4.1.1-126|A|L1|More reverse voltage widens the depletion layer. The plates of the junction capacitor move further apart, so capacitance falls.
+4.1.1-127|C|L1|Varactor capacitance changes with reverse voltage.
+4.1.1-128|B|L1|The depletion layer of a reverse-biased junction acts as the capacitor dielectric.
+4.1.1-129|B|L1|C = εA/d: a wider depletion layer (greater d) gives less capacitance.
+4.1.1-130|C|L2|Abrupt-junction varactors give roughly 4:1; hyper-abrupt types give 10:1 or more.
+4.1.1-131|D|L1|All use its voltage-controlled capacitance.
+4.1.1-132|C|L1|PIN = P, Intrinsic, N.
+4.1.1-133|D|L2|A Schottky diode is a metal–semiconductor junction; metals such as gold, silver, platinum, molybdenum or tungsten are used.
+4.1.1-134|A|L1|The varactor's depletion layer acts as a voltage-variable capacitor.
+4.1.1-135|A|L1|Less reverse voltage narrows the depletion layer and raises capacitance.
+4.1.1-136|A|L1|Germanium diode has the least forward bias voltage drop and is best for rectification.
+4.1.1-137|A|L1|With only the diode reverse resistance r in the discharge path, C×r is very large: a long time constant.
+4.1.1-138|B|L1|A band-pass filter excludes frequencies above and below a particular frequency. Aircraft Electricity and Electronics 5th Edition Eismin Page 288.
+4.1.1-139|C|L1|A positive clamping circuit.
+4.1.1-140|A|L1|A fully serviceable bridge rectifier produces an output ripple twice the input frequency. If one diode goes open circuit, one of the output 'humps' drops to zero.
+4.1.1-141|B|L1|A bridge is full-wave: the output is pulsating DC at twice the input frequency.
+4.1.1-142|B|L1|Assuming the rectifier does not contain any smoothing circuitry.
+4.1.1-143|B|L1|Read up on low pass, high pass, band stop and band pass filters.
+4.1.1-144|B|L1|A diode is mainly used as a rectifier.
+4.1.1-145|B|L2|Semiconductor junctions break down at lower reverse voltages than vacuum diodes.
+4.1.1-146|D|L1|The diode must withstand the peak inverse voltage in the reverse half cycle.
+4.1.1-147|A|L1|A semiconductor (solid-state) diode has a forward resistance of only a few ohms.
+4.1.1-148|C|L1|Half-wave output has large, low-frequency ripple, which is hard to filter.
+4.1.1-149|B|L2|PIV of a half-wave rectifier equals the peak input, Vm = √2 × 400/√2 = 400 V.
+4.1.1-150|B|L2|Half-wave ripple factor is 1.21; full-wave is 0.48.
+4.1.1-151|B|L1|The centre-tap rectifier needs a centre-tapped transformer.
+4.1.1-152|A|L2|Bridge diode PIV is Vm; centre-tap diode PIV is 2Vm.
+4.1.1-153|D|L2|The centre-tap circuit uses only half the secondary at a time.
+4.1.1-154|B|L1|Exceeding PIV causes reverse breakdown, which destroys an ordinary rectifier diode.
+4.1.1-155|C|L1|Low-voltage supplies need large capacitance, which electrolytics provide.
+4.1.1-156|A|L2|A choke-input (L-section) filter keeps the output voltage nearly constant as load changes.
+4.1.1-157|D|L2|Secondary = 240/8 = 30 V rms; peak = 30 × √2 ≈ 42.4 V.
+4.1.1-158|A|L2|The maximum efficiency of a half wave rectifier is 40.6%. 81.2% is the full wave figure.
+4.1.1-159|C|L1|The bridge needs no centre-tapped transformer and each diode has a lower PIV.
+4.1.1-160|A|L1|Power rectifier diodes carry large currents and are often housed in metal stud cases that bolt to a heat sink.
+4.1.1-161|B|L2|The maximum efficiency of a full wave rectifier is 8 / pi squared = 0.812, or 81.2%. A half wave rectifier reaches only 40.6%.
+4.1.1-162|C|L2|A three-phase half-wave rectifier gives one output pulse per phase per cycle, so the ripple frequency is three times the supply frequency (150 Hz on 50 Hz, 1200 Hz on 400 Hz).
+4.1.1-163|A|L2|A bridge rectifier uses the whole secondary winding on each half-cycle. A centre-tap rectifier uses only half the secondary at a time.
+4.1.1-164|C|L1|A half wave rectifier gives one output pulse per input cycle, so the ripple frequency equals the supply frequency. A full wave rectifier doubles it.
+4.1.1-165|B|L2|The maximum efficiency of a half wave rectifier is 4 / pi squared = 0.406, or 40.6%. A full wave rectifier is 81.2%.
+4.1.1-166|B|L1|A centre-tap full wave rectifier uses two diodes, one for each half of the secondary. A bridge rectifier uses four.
+4.1.1-167|B|L1|The centre-tap rectifier uses the transformer centre tap as the common return.
+4.1.1-168|B|L2|Each diode pair conducts on alternate half cycles, so each diode carries half the average load current.
+4.1.1-169|A|L1|The two halves of a centre-tapped secondary give voltages 180° out of phase.
+4.1.1-170|C|L1|Dry disk (copper oxide/selenium) rectifiers use a junction of dissimilar materials.
+4.1.1-171|C|L1|Semiconductor diodes have replaced the older types.
+4.1.1-172|B|L1|N side is the cathode, P side the anode.
+4.1.1-173|D|L2|Ripple factor = AC component / DC component, i.e. how pure the DC is.
+4.1.1-174|C|L1|Pulsating DC is acceptable for battery charging.
+4.1.1-175|A|L1|Ripple factor = AC component / DC component, so a small ripple factor means purer DC.
+4.1.1-176|B|L2|Maximum half-wave efficiency is 40.6%.
+4.1.1-177|C|L1|Full-wave maximum efficiency is 81.2%.
+4.1.1-178|A|L1|Half-wave uses one diode.
+4.1.1-179|B|L1|A centre-tap full-wave rectifier uses two diodes.
+4.1.1-180|D|L1|A bridge rectifier uses four diodes.
+4.1.1-181|A|L1|One output pulse per input cycle: f out = f in.
+4.1.1-182|B|L1|Two pulses per cycle: f out = 2 f in.
+4.1.1-183|B|L1|A bridge is full-wave: f out = 2 f in.
+4.1.1-184|A|L1|Half-wave PIV = Vm.
+4.1.1-185|B|L2|Centre-tap full-wave PIV = 2Vm.
+4.1.1-186|A|L2|Full-wave (bridge) ripple factor is 0.482.
+4.1.1-187|A|L1|A positive clipper removes positive half cycles.
+4.1.1-188|B|L1|A negative clipper removes negative half cycles.
+4.1.1-189|A|L2|A positive biased clipper removes part of the positive half cycle above the bias level.
+4.1.1-190|B|L2|A negative biased clipper removes part of the negative half cycle.
+4.1.1-191|C|L2|A combination clipper clips parts of both half cycles.
+4.1.1-192|B|L2|Adding another diode-capacitor section to a doubler gives a tripler.
+4.1.1-193|A|L1|To test forward bias, the positive lead of the multimeter must be placed on the anode. Note: If the question says 'moving coil meter' then it would be the negative lead on the anode, since the negative side of the battery in such a meter is connected to the + lead. Aircraft Electricity and Electronics 5th Edition Eismin Page 113.
+4.1.1-194|A|L1|Aircraft Electricity and Electronics 5th Edition Eismin Page 121 reading material.
+4.1.1-195|A|L1|To forward bias a diode with a multimeter, the positive lead must be connected to the anode. Note: If it were a moving coil meter, you must connect the negative lead to the anode since the positive end of the battery is connected to the negative lead.
+4.1.1-196|B|L1|http://en.wikipedia.org/wiki/Voltage_stabiliser, http://en.wikipedia.org/wiki/Zener_diode
+4.1.1-197|A|L1|Semiconductor devices are identified by alphanumeric codes such as 1N4001 or 2N2222.
+4.1.1-198|B|L1|The ions set up the barrier potential across the depletion zone.
+4.1.1-199|C|L1|In the JEDEC system 1N = one junction (diode), 2N = two junctions (transistor).
+4.1.1-200|A|L1|The P region has holes as majority carriers, so electrons there are minority carriers.
+4.1.1-201|A|L1|Si = 0.6V, Ge = 0.2V. Aircraft Electricity and Electronics 5th Edition Eismin Page 111.
+4.1.1-202|C|L1|An atom with five electrons in its outer shell (pentavalent) will provide an extra free electron and make the material an N type. Aircraft Electricity and Electronics 5th Edition Eismin Page 110.
+4.1.1-203|B|L1|Si = 0.6V, Ge = 0.2V Aircraft Electricity and Electronics 5th Edition Eismin Page 111 or 113.
+4.1.1-204|C|L1|ELECTRON FLOW (i.e. American notation) is cathode to anode (against the arrow direction). Aircraft Electricity and Electronics 5th Edition Eismin Page 111.
+4.1.1-205|A|L1|Forward bias voltage of germanium diode = 0.2 V. Silicon diode = 0.6 V. Aircraft Electricity and Electronics 5th Edition Eismin Page 111.
+4.1.1-206|A|L1|In a solid piece of semiconductor material, all the valence electrons are occupied in the covalent bond. It does not conduct electricity. Aircraft Electricity and Electronics 5th Edition Eismin Page 110.
+4.1.1-207|B|L1|Forward bias = majority carriers.
+4.1.1-208|C|L1|To forward biased, connect Positive to P, Negative to N. Aircraft Electricity and Electronics 5th Edition Eismin Page 117.
+4.1.1-209|A|L1|Majority carriers are electrons in the N material, and holes in the P material.
+4.1.1-210|B|L1|Both germanium and silicon are neutrally charged, even when doped. Aircraft Electricity and Electronics 5th Edition Eismin Page 110.
+4.1.1-211|B|L1|Silicon about 0.6V, Germanium about 0.2V. Aircraft Electricity and Electronics 5th Edition Eismin Page 111.
+4.1.1-212|C|L1|Intrinsic is a pure material.
+4.1.1-213|B|L1|Aircraft Electricity and Electronics 5th Edition Eismin Page 111.
+4.1.1-214|B|L1|explainAnswer[3]="Electrons jump accross the depletion layer from the Cathode (-ve) to the Anode (+ve) to recombine with the holes and close the depletion layer".
+4.1.1-215|A|L2|Pentavalent materials make an N type material due to its extra electron. Aircraft Electricity and Electronics 5th Edition Eismin Page 110.
+4.1.1-216|C|L1|http://en.wikipedia.org/wiki/P-n_junction
+4.1.1-217|B|L1|Forward biased - majority carriers.
+4.1.1-218|C|L1|N' type materials have excess electrons, therefore the impurity element is a donor of electrons. Aircraft Electricity and Electronics 5th Edition Eismin Page 110.
+4.1.1-219|A|L1|http://en.wikipedia.org/wiki/P-type_semiconductor
+4.1.1-220|D|L1|Silicon forward drop is about 0.7 V.
+4.1.1-221|D|L1|Reverse resistance is tens of thousands of times the forward resistance.
+4.1.1-222|B|L1|Heavier doping narrows the depletion layer.
+4.1.1-223|C|L1|Electronic circuits need DC supplies.
+4.1.1-224|B|L1|Trivalent (acceptor) impurities such as boron, gallium and indium create holes, so the material becomes P type.
+4.1.1-225|A|L2|Germanium diodes have a low forward voltage (about 0.2 to 0.3 V), so they are used to detect (demodulate) small signals. Power rectifiers are normally silicon.
+4.1.1-226|A|L2|Small-signal detector diodes are often germanium because its low forward voltage lets them respond to very small signals.
+4.1.1-227|A|L2|Barrier potential is set by the material (about 0.3 V for germanium, 0.7 V for silicon), and it also changes with doping level and temperature (falling about 2 mV per degree C).
+4.1.1-228|B|L2|Reverse saturation (leakage) current comes from thermally generated minority carriers, so it depends mainly on temperature (and on doping and material). It is almost independent of the reverse voltage below breakdown.
+4.1.1-229|A|L1|Valence electrons are in the outermost shell. They are the most loosely held, so they decide how the material conducts.
+4.1.1-230|A|L1|A trivalent impurity (boron, gallium, indium) accepts electrons and creates holes, giving P type material.
+4.1.1-231|C|L1|The depletion layer is emptied of mobile holes and electrons. Only fixed ions are left, so it acts as an insulator.
+4.1.1-232|A|L1|In P type material, acceptor impurities create holes, which are the majority carriers. Electrons are the minority carriers.
+4.1.1-233|B|L1|Heat breaks more covalent bonds and frees more electron-hole pairs, so a semiconductor has a negative temperature coefficient: its resistance falls as temperature rises.
+4.1.1-234|C|L1|A silicon junction starts conducting at about 0.6 to 0.7 V. Germanium is about 0.2 to 0.3 V.
+4.1.1-235|C|L1|A normal atom has equal numbers of protons and electrons, so it is electrically neutral.
+4.1.1-236|B|L1|A pentavalent (donor) impurity such as arsenic, antimony or phosphorus gives a spare electron, so the material becomes N type with excess electrons.
+4.1.1-237|B|L1|Silicon and germanium are tetravalent: 4 valence electrons in a shell that can hold 8, so the shell is half full.
+4.1.1-238|B|L1|In N type material, donor impurities supply free electrons, which are the majority carriers.
+4.1.1-239|C|L2|Once the depletion region has formed, its barrier potential stops further diffusion. The region next to the junction has no mobile charge carriers.
+4.1.1-240|D|L1|Semiconductor devices work at low voltage, dissipate little power and are highly reliable compared with vacuum tubes.
+4.1.1-241|B|L1|Vacuum tubes still outperform semiconductors in high-power, high-frequency applications such as large transmitters.
+4.1.1-242|A|L1|The periodic table lists elements in order of increasing atomic number.
+4.1.1-243|D|L1|Semiconductors (metalloids) sit between metal conductors and non-metal insulators.
+4.1.1-244|A|L1|Germanium's high leakage current at higher temperature makes it less useful than silicon.
+4.1.1-245|D|L1|A pentavalent (five valence electron) impurity gives excess free electrons, producing N-type material.
+4.1.1-246|B|L1|The fifth electron is not used in covalent bonding and becomes an excess free electron.
+4.1.1-247|A|L2|In P-type material holes are majority carriers, so current carried by electrons is minority-carrier current.
+4.1.1-248|A|L2|In N-type material electrons are majority carriers, so hole movement is minority-carrier current.
+4.1.1-249|C|L1|The PN junction is the basis of all semiconductor electronic devices.
+4.1.1-250|A|L1|A diode conducts in one direction only, so it rectifies AC into DC.
+4.1.1-251|B|L1|Semiconductors have a negative temperature coefficient: heat frees more carriers.
+4.1.1-252|C|L2|The extra electrons are balanced by the positive donor ions, so the material is neutral overall.
+4.1.1-253|C|L1|Covalent (electron-pair) bonds hold the crystal together.
+4.1.1-254|B|L1|A hole is a vacancy left in a covalent bond.
+4.1.1-255|D|L1|Germanium barrier potential is about 0.3 V (silicon about 0.7 V).
+4.1.1-256|C|L1|More doping gives more carriers and lower resistance.
+4.1.1-257|B|L2|Heat creates electron-hole pairs, which greatly increases the small number of minority carriers.
+4.1.1-258|B|L1|They carry opposite charges and attract (and recombine).
+4.1.1-259|A|L1|Each broken bond produces one electron and one hole.
+4.1.1-260|B|L1|Thermal energy breaks a few bonds, producing a few electron-hole pairs.
+4.1.1-261|D|L1|At 0 K all electrons are held in bonds; the material is an insulator.
+4.1.1-262|A|L1|Carriers spread from high to low concentration by diffusion.
+4.1.1-263|C|L1|Pure silicon has very few free carriers at room temperature.
+4.1.1-264|C|L1|Silicon barrier potential is about 0.7 V.
+4.1.1-265|C|L1|Insulators have a gap of several eV; semiconductors about 1 eV (Si 1.1 eV, Ge 0.7 eV).
+4.1.1-266|D|L2|Hole mobility is lower than electron mobility, and electrons drift randomly; a larger gap means lower conductivity.
+4.1.1-267|B|L1|A free electron filling a hole is recombination.
+4.1.1-268|B|L1|Trivalent doping creates holes as majority carriers.
+4.1.1-269|B|L2|Donor atoms that have given up an electron become fixed positive ions.
+4.1.1-270|B|L1|Diffusion across the junction occurs on its own until the barrier potential builds up.
+4.1.1-271|B|L1|Silicon and germanium atoms share valence electrons in covalent bonds.
+4.1.1-272|C|L2|Germanium band gap is about 0.7 eV; silicon about 1.1 eV.
+4.1.1-273|B|L1|Ge ≈ 0.7 eV, Si ≈ 1.1 eV (0.3 V is germanium's barrier potential, not its energy gap).
+4.1.1-274|B|L2|Silicon and germanium have 4 valence electrons, half of the 8 needed for a stable shell. (The handwritten key marked option c.)
+4.1.1-275|A|L1|Atomic weight (mass number) = protons + neutrons; electrons have negligible mass.
+4.1.1-276|B|L1|Atomic number is the number of protons in the nucleus.
+4.1.1-277|A|L1|In a solid the energy levels of each orbit spread into a range of energies called an energy band.
+4.1.1-278|A|L1|Outermost-orbit electrons are valence electrons.
+4.1.1-279|A|L1|The gap between valence and conduction bands is the forbidden energy gap.
+4.1.1-280|A|L1|Insulators have a very wide gap, about 15 eV.
+4.1.1-281|B|L1|Semiconductors have a narrow gap of about 1 eV (Si 1.1 eV, Ge 0.7 eV).
+4.1.1-282|C|L1|In conductors the bands overlap, so there is no gap.
+4.1.1-283|A|L1|A pure semiconductor is intrinsic; a doped one is extrinsic.
+4.1.1-284|A|L1|Adding impurities is called doping.
+4.1.1-285|A|L1|Germanium is tetravalent: four valence electrons.
+4.1.1-286|A|L1|Trivalent impurities create holes, giving P-type material.
+4.1.1-287|A|L1|Semiconductor atoms are held by covalent bonds.
+4.1.1-288|C|L1|Resistance falls as temperature rises: negative temperature coefficient.
+4.1.1-289|B|L1|Silicon is by far the most used semiconductor.
+4.1.1-290|D|L1|Semiconductors such as Si and Ge have four valence electrons.
+4.1.1-291|B|L2|Pure germanium has a resistivity of about 60 Ω cm.
+4.1.1-292|D|L1|Pentavalent (donor) impurity gives N-type material.
+4.1.1-293|A|L1|Each donor atom contributes one free electron.
+4.1.1-294|B|L1|Pentavalent means five valence electrons (e.g. arsenic, antimony, phosphorus).
+4.1.1-295|D|L1|Trivalent means three valence electrons (e.g. boron, gallium, indium).
+4.1.1-296|A|L1|Each acceptor atom creates a hole.
+4.1.1-297|B|L2|Typical doping is about 1 impurity atom per 10^8 semiconductor atoms.
+4.1.1-298|C|L1|Both holes and free electrons carry current.
+4.1.1-299|B|L1|The depletion region is depleted of mobile carriers (holes and electrons); only fixed ions remain.
+4.1.1-300|A|L1|The contact surface is the PN junction.
+4.1.1-301|A|L1|Reverse leakage current is carried by thermally generated minority carriers.
+4.1.1-302|C|L1|Reverse bias pulls carriers away from the junction, widening the depletion layer.
+4.1.1-303|B|L1|A junction diode is a single PN junction.
+4.1.1-304|A|L1|Reverse bias widens the depletion layer and raises the potential barrier.
+4.1.1-305|C|L2|Forward bias is anode to cathode. 4V fwd bias and 2V reverse bias, the diode is 2V fwd bias in total.
+4.1.1-306|B|L1|Although a thyristor (SCR) can be used, a diode is more common. Aircraft Electricity and Electronics 5th Edition Eismin Page 113.
+4.1.1-307|B|L1|Positive lead to cathode.
+4.1.1-308|B|L1|Only answer which is correct in both bias configurations.
+4.1.1-309|B|L1|http://en.wikipedia.org/wiki/Op_amp#DC_behavior
+4.1.1-310|C|L1|A forward biased PN junction will conduct only when the forward bias voltage exceeds the junction barrier - i.e Si = 0.6V, Ge = 0.2V.
+4.1.1-311|A|L1|In equilibrium, diffusion and drift currents across the junction are equal and opposite, so the net current is zero.
+4.1.1-312|C|L1|If a junction diode is reverse biased too far, it will 'breakdown' and a high current will flow.
+4.1.1-313|B|L1|If the reverse bias voltage is too high, the diode will break down and pass current.
+4.1.1-314|B|L1|The purpose of the capacitor between amplifier circuits is to block the DC. Hence only AC is fed across the amplifier
+4.1.1-315|A|L1|LEDs typically drop about 1.5 to 2.5 V depending on colour.
+4.1.1-316|A|L1|A crystal diode is a single PN junction.
+4.1.1-317|B|L1|Forward resistance is only a few ohms.
+4.1.1-318|A|L1|Arrow (anode) positive with respect to the bar (cathode) means forward bias.
+4.1.1-319|C|L1|Reverse leakage is of the order of microamperes.
+4.1.1-320|A|L1|An ideal diode is a perfect conductor (zero resistance) when forward biased.
+4.1.1-321|C|L1|Leakage (minority-carrier) current rises with temperature.
+4.1.1-322|D|L1|Current rises sharply once the applied voltage exceeds the barrier potential (knee voltage).
+4.1.1-323|A|L1|A straight-line V-I graph means a linear device.
+4.1.1-324|A|L1|Large current flows only with forward bias.
+4.1.1-325|A|L1|Its V-I characteristic is not a straight line, so it is non-linear.
+4.1.1-326|B|L1|Rectification uses the forward conduction characteristic.
+4.1.1-327|A|L1|Conventional current flows from anode to cathode when the diode is forward biased (in the direction of the arrow). Electron flow is the opposite way.
+4.1.1-328|A|L2|Electrical zero is the reference position of a synchro: the rotor is aligned with its stator datum winding (S2) as marked, and all synchros in a chain are set up from it.
+4.1.1-329|A|L1|A resistor is linear: current is proportional to voltage. A diode is non-linear.
+4.1.1-330|C|L1|Common emitter is the most used configuration because it gives both current and voltage gain, and so the highest power gain.
+4.1.1-331|A|L2|In common emitter both the current gain (beta, typically 50 to 300) and the voltage gain are much greater than one.
+4.1.1-332|B|L1|The sudden discharge current produces excessive heat in the tiny junctions and damages them.
+4.1.1-333|A|L1|Conventional current is taken as flowing from positive to negative; electron flow is the opposite.
+4.1.1-334|D|L1|All three statements describe the diode.
+4.1.1-335|B|L1|A diode has an anode and a cathode.
+4.1.1-336|B|L1|Only a tiny leakage current flows under reverse bias.
+4.1.1-337|A|L2|Diode characteristics are temperature sensitive; heat shifts the curve.
+4.1.1-338|C|L1|Forward bias needs the cathode negative to the anode.
+4.1.1-339|A|L1|Thermally generated minority carriers form leakage current.
+4.1.1-340|D|L2|Inductive (E and I bar / LVDT-type) pick-offs are used in all of these.
+4.1.1-341|B|L1|A step is a sudden change of position.
+4.1.1-342|B|L2|High impedance keeps the current small since it feeds a CT, not a torque receiver.
+4.1.1-343|D|L1|C = εA/d: plate distance, plate area and dielectric constant all matter.
+4.1.1-344|B|L1|Fuel changes the dielectric of tank probes.
+4.1.1-345|A|L2|A TDR takes signals from two transmitters and shows their sum or difference.
+4.1.1-346|D|L1|Material, doping level and temperature all affect barrier potential.
+4.1.1-347|A|L1|Forward bias: positive to P, negative to N.
+4.1.1-348|C|L1|A PN junction conducts in one direction only.
+4.1.1-349|B|L1|The arrow shows conventional current (anode to cathode).
+4.1.1-350|B|L1|A forward-biased diode conducts like a closed (on) switch.
+4.1.1-351|B|L2|Silicon diode reverse current is very small, of the order of microamperes or less.
+4.1.1-352|B|L1|Raising forward voltage increases forward current.
+4.1.1-353|A|L1|Positive to P side and negative to N side.
+4.1.2-1|C|L1|The biggest advantage of a FET is its high input impedance.
+4.1.2-2|A|L1|The leads of a FET are called drain, source and gate. Aircraft Electricity and Electronics 5th Edition Eismin Page 120.
+4.1.2-3|C|L1|A JFET is voltage sensitive, whereas a normal transistor is current sensitive. Aircraft Electricity and Electronics 5th Edition Eismin Page 119.
+4.1.2-4|B|L1|A FET has a high input resistance and a low output resistance. Question Number. Option A. Option B. Z. X. 34. The typical bandwidth for an audio frequency amplifier is shown by line. Option C. Y. Correct Answer is. X. Explanation. Audio frequency is typically 15Hz - 20 kHz, so X is the closest.
+4.1.2-5|A|L2|FETs are more temperature stable, less affected by radiation and quieter than bipolar transistors. They are generally not faster switching devices.
+4.1.2-6|B|L1|Only one type of carrier carries the current in a FET.
+4.1.2-7|C|L2|The flat drain characteristic resembles a pentode's plate characteristic.
+4.1.2-8|B|L1|Gate-source voltage controls drain current.
+4.1.2-9|A|L1|FETs have very low noise.
+4.1.2-10|C|L1|An oscillator provides positive in-phase feedback to switch itself over.
+4.1.2-11|C|L2|Loop gain above 1 lets oscillations build up from noise; it then settles to 1.
+4.1.2-12|B|L1|Two stable states (flip-flop).
+4.1.2-13|A|L1|Its negative-resistance region suits high-frequency oscillators and fast switching.
+4.1.2-14|C|L1|Eismin Aircraft Electricity and Electronics 5th Edition page 116. Question Number. Option A. Β. Option B. a. Option C. Hcg. Correct Answer is. Explanation. NIL. 4.
+4.1.2-15|A|L1|Sketch the circuit and work it out.
+4.1.2-16|C|L1|For a transistor to switch on, the base-emitter (or just emitter) junction must be forward biased. Aircraft Electricity and Electronics 5th Edition Eismin Page 116.
+4.1.2-17|B|L1|PNP, current (conventional) flows emitter to collector.
+4.1.2-18|C|L1|The quiescent state of a transistor is when DC is supplied to the base to bias the transistor. No signal is applied.
+4.1.2-19|A|L1|Thermal runaway is caused by excessive temperature creating an increase in current flow and hence an increase in temperature etc. etc..
+4.1.2-20|C|L1|Thermal runaway is caused by the 'negative temperature coefficient' of semiconductors. More heat, less resistant, hence more current. More current, more heat etc. etc..
+4.1.2-21|C|L1|The emitter resistor is a stabilizing resistor.
+4.1.2-22|A|L1|Sketch the circuit and work it out.
+4.1.2-23|A|L1|Thermal runaway is caused by excessive temperature creating an increase in current flow and hence an increase in temperature etc. etc..
+4.1.2-24|B|L1|Class B is biased at cut-off, conducting for half the cycle.
+4.1.2-25|A|L1|Forward bias means the anode (P side) is made positive with respect to the cathode (N side).
+4.1.2-26|A|L2|The forward-biased emitter-base junction lets the heavily doped emitter inject a large number of charge carriers into the thin base, from where most of them are swept on to the collector.
+4.1.2-27|A|L2|A varactor works reverse biased. Its depletion layer acts as the dielectric, so less reverse bias gives a thinner depletion layer and more capacitance. More reverse bias gives less capacitance.
+4.1.2-28|B|L2|More reverse bias widens the depletion layer (and so lowers the capacitance). That is how a varactor gives a voltage-controlled capacitance.
+4.1.2-29|B|L2|Forward bias narrows the depletion layer and lets a large current of majority carriers flow. Reverse bias allows only a small leakage current of minority carriers.
+4.1.2-30|A|L1|To forward bias the diode the positive lead goes to the anode (P side) and the negative lead to the cathode. A good diode then shows low resistance.
+4.1.2-31|B|L1|At cut-off both junctions are reverse biased and only leakage current flows. In saturation both are forward biased.
+4.1.2-32|B|L2|In thermal runaway, heat increases the collector leakage current, which increases dissipation and heat further, until the transistor destroys itself.
+4.1.2-33|B|L1|Reverse bias widens the depletion layer, so resistance is very high.
+4.1.2-34|B|L1|An open diode reads high in both directions; a good one reads low forward and high reverse.
+4.1.2-35|A|L1|Forward resistance is only a few ohms.
+4.1.2-36|A|L1|Forward bias pushes carriers into the junction and narrows the depletion layer.
+4.1.2-37|B|L1|Light increases the reverse leakage current of a reverse-biased photodiode.
+4.1.2-38|C|L1|The base-emitter junction is forward biased, so its resistance is low.
+4.1.2-39|A|L2|Semiconductor junction resistance falls with temperature (negative temperature coefficient).
+4.1.2-40|D|L1|A heat sink conducts heat away from the junction.
+4.1.2-41|B|L1|In normal (active) operation the collector-base junction is reverse biased.
+4.1.2-42|C|L1|In reverse bias the positive terminal goes to the N region; positive to P is forward bias.
+4.1.2-43|B|L1|Regulation uses the reverse breakdown region.
+4.1.2-44|A|L1|Unbiased means no external voltage across the junction.
+4.1.2-45|A|L1|An LED emits light when forward biased.
+4.1.2-46|B|L1|Active region: E-B forward biased, C-B reverse biased.
+4.1.2-47|A|L2|Avalanche occurs at reverse breakdown, and the diode's resistance then becomes very low, not infinite. (The class-test key marked option 3, which is wrong.)
+4.1.2-48|C|L1|LEDs serve as indicators and light only when forward biased.
+4.1.2-49|A|L1|The forward-biased E-B junction has low resistance.
+4.1.2-50|B|L1|More reverse bias widens the depletion layer and so reduces capacitance.
+4.1.2-51|A|L1|In normal operation the collector-base junction is reverse biased.
+4.1.2-52|A|L1|E-B forward, C-B reverse in the active region.
+4.1.2-53|A|L1|Less reverse bias narrows the depletion layer and increases capacitance.
+4.1.2-54|C|L1|It holds two LED chips connected in inverse parallel.
+4.1.2-55|C|L1|Negative feedback reduces gain but improves stability, bandwidth and distortion.
+4.1.2-56|B|L1|For normal operation the emitter-base junction is forward biased.
+4.1.2-57|A|L1|Light output is roughly proportional to forward current.
+4.1.2-58|A|L2|The negative-resistance region lies in the forward characteristic.
+4.1.2-59|D|L1|Active region: BE forward, CB reverse.
+4.1.2-60|C|L2|In saturation both junctions are forward biased; in cut-off both are reverse biased.
+4.1.2-61|D|L1|The collector-base junction is reverse biased; the emitter-base junction forward biased.
+4.1.2-62|A|L1|Forward current is carried by majority carriers crossing the lowered barrier.
+4.1.2-63|B|L1|Biasing sets the DC (zero-signal) conditions.
+4.1.2-64|A|L1|Biasing keeps proper DC currents and voltages for faithful amplification.
+4.1.2-65|C|L1|The operating (Q) point is the zero-signal IC and VCE.
+4.1.2-66|B|L1|A wrongly placed Q point causes clipping and distortion.
+4.1.2-67|A|L2|In potential divider bias IC is almost independent of transistor characteristics such as β.
+4.1.2-68|A|L1|Bias is provided by a biasing resistor network from the supply.
+4.1.2-69|C|L1|Voltage (potential) divider bias gives the best stability.
+4.1.2-70|A|L2|The Q point lies where the DC and AC load lines intersect.
+4.1.2-71|D|L2|The ideal stability factor S is 1 (lowest possible).
+4.1.2-72|B|L2|Base resistor bias makes IC depend directly on β, so it is unstable.
+4.1.2-73|B|L1|The operating point is the quiescent (Q) point.
+4.1.2-74|B|L1|A Q point at the middle of the load line allows maximum undistorted swing.
+4.1.2-75|C|L2|It needs more resistors than simpler methods.
+4.1.2-76|C|L2|Collector feedback gives a lower (better) stability factor than base resistor bias.
+4.1.2-77|A|L2|RC is chosen to give the required VCE at the operating point.
+4.1.2-78|B|L2|VBE falls by about 2.5 mV per °C rise.
+4.1.2-79|A|L2|The emitter resistor RE provides the stabilising feedback.
+4.1.2-80|A|L2|Temperature mainly changes ICBO (also VBE and β), shifting the Q point.
+4.1.2-81|A|L1|Common collector - output is in-phase with the input.
+4.1.2-82|B|L1|Increasing the (unbypassed) emitter resistance adds negative feedback and reduces voltage gain; increasing collector resistance would increase gain.
+4.1.2-83|A|L1|A CE amplifier inverts the signal: input and output are 180° out of phase.
+4.1.2-84|B|L1|Common base has the lowest input capacitance effects, giving the best high-frequency response.
+4.1.2-85|A|L1|The emitter follower (common collector) has the lowest output resistance of all three configurations.
+4.1.2-86|A|L2|Only the common base configuration provides a current gain of less than 1.
+4.1.2-87|C|L1|The emitter (output) voltage follows the base (input) voltage, less about 0.7 V.
+4.1.2-88|B|L1|Only the common emitter configuration provides both current and voltage gain greater than 1.
+4.1.2-89|C|L1|The common emitter amplifier is the only configuration which provides an output which is anti-phase with the input.
+4.1.2-90|A|L1|The base terminal is common to both input (emitter) and output (collector) circuits.
+4.1.2-91|B|L1|A push pull amplifier is wired emitter to emitter.
+4.1.2-92|A|L1|Common emitter configuration has a high power gain. Question Number. Option A. C. Option B. B. 24. What class of amplifier is biased at cut off?. Option C. A. Correct Answer is. Explanation. NIL. B.
+4.1.2-93|A|L1|Common collector is a voltage follower, with high current gain.
+4.1.2-94|C|L1|CE gives both current and voltage gain, hence high power gain.
+4.1.2-95|C|L1|http://www.vishay.com/brands/measurements_group/guide/glossary/commodvt.htm
+4.1.2-96|A|L1|forward current between Collector and Emitter with Base connected to signal.
+4.1.2-97|B|L1|http://www.tpub.com/content/neets/14180/css/14180_48.htm
+4.1.2-98|C|L1|Kirchhoff's current law: IE = IB + IC.
+4.1.2-99|A|L1|CE current gain is β (hfe = IC/IB).
+4.1.2-100|C|L2|The common emitter amplifier gives both current gain (beta) and voltage gain greater than one, so it has the highest power gain of the three configurations.
+4.1.2-101|B|L2|Common emitter gives both high current gain and high voltage gain, so it gives the highest power gain. That is why it is the most widely used configuration.
+4.1.2-102|A|L1|A rising input increases the collector current, so the collector voltage falls. The common emitter output is therefore inverted, 180 degrees out of phase with the input.
+4.1.2-103|A|L1|A common emitter stage gives voltage gain (and current gain), with the output inverted.
+4.1.2-104|A|L2|Common emitter gives high voltage gain together with current gain. Common base can give a similar voltage gain but has a current gain below one, and common collector has a voltage gain just under one. The usual answer is common emitter.
+4.1.2-105|A|L2|Without the bypass capacitor the emitter resistor gives negative (current series) feedback for AC signals, so the voltage gain falls (but stability improves).
+4.1.2-106|C|L1|Common emitter gives both voltage and current gain, so it gives the highest power gain of the three configurations.
+4.1.2-107|A|L2|A Darlington pair is two emitter followers in cascade: the emitter of the first drives the base of the second, giving a very high current gain.
+4.1.2-108|A|L2|A Darlington pair is two emitter followers in cascade, giving a current gain about equal to the product of the two betas.
+4.1.2-109|B|L1|The input is a forward-biased junction, so impedance is low.
+4.1.2-110|A|L1|CE gives voltage, current and power gain.
+4.1.2-111|B|L1|Common collector (emitter follower) has the highest input impedance.
+4.1.2-112|D|L1|CB and CC are non-inverting; only CE inverts.
+4.1.2-113|A|L1|CE has both current and voltage gain, so the highest power gain.
+4.1.2-114|C|L2|In practical circuits the CE stage gives the highest voltage gain; CC gain is below 1.
+4.1.2-115|D|L1|The emitter follower has voltage gain slightly less than 1.
+4.1.2-116|A|L2|ICEO = (β+1) ICBO, so CE leakage is much larger.
+4.1.2-117|C|L1|CE gives both, hence the highest power gain.
+4.1.2-118|B|L1|Negative (degenerative) feedback opposes the input.
+4.1.2-119|B|L1|The emitter follower (CC) output is in phase with its input.
+4.1.2-120|B|L1|The common emitter configuration is most used.
+4.1.2-121|B|L1|A transistor can amplify either current or voltage or both, depending on the configuration (CE, CB, CC). Question Number. Option A. Option B. Option C. 15. Under normal operating conditions X will be. negative with respect to Z. positive with respect to Z. negative with respect to Y. Correct Answer is. positive with respect to Z. Explanation. The collector on a NPN transistor is more positive than the base and the emitter. Aircraft Electricity and Electronics 5th Edition Eismin Page 116/117.
+4.1.2-122|A|L1|Amplifiers are classified as either voltage or power amplifiers.
+4.1.2-123|C|L1|A capacitor lets AC pass only.
+4.1.2-124|C|L1|A modulator amplifier is a basic input/output amplifier used for amplifying a signal. It 'multiplies' the input signal by the value of the gain.
+4.1.2-125|B|L1|Coupling capacitors pass AC signals and block DC, keeping each stage's bias separate.
+4.1.2-126|B|L1|Close' is an important requirement. The capacitor has to be as close as possible to the +ve power supply pin. Answer a) could also be true assuming pin 8 to be ground, but in the real world not all pin 8’s are negative, especially in DIL packages with more than 8 pins.
+4.1.2-127|C|L1|Best amplifier is a Class A.
+4.1.2-128|C|L1|A common-mode voltage is one applied equally to both inputs; the question asks about the resulting (ideally zero) output.
+4.1.2-129|A|L1|http://www.safarix.com/0131470469/ch11lev1sec6
+4.1.2-130|A|L1|http://www.safarix.com/0131470469/ch11lev1sec6
+4.1.2-131|C|L1|Push-pull transistor configuration has their emitters commoned. 6 In a Common Emitter Amplifier RE is used for a) biasing b) stabilisation c) load control The correct answer is b The emitter resistor is a stabilizing resistor
+4.1.2-132|B|L2|In a cascaded amplifier the overall gain is the product of the stage gains, so it is higher than the gain of any single stage.
+4.1.2-133|C|L2|The ear responds to the logarithm of sound power, so the logarithmic decibel scale matches what we hear. Decibels also let stage gains be added instead of multiplied.
+4.1.2-134|B|L2|Series negative feedback raises the input impedance and widens the bandwidth (gain times bandwidth stays constant). It lowers the output impedance, but it does not reduce bandwidth.
+4.1.2-135|B|L2|Most of the power is dissipated at the reverse-biased collector-base junction, where the large collector current flows through a high voltage. That is why the collector is the largest region and is bonded to the case or heat sink.
+4.1.2-136|C|L1|The coupling capacitor passes the AC signal to the next stage but blocks the DC, so each stage keeps its own bias conditions.
+4.1.2-137|A|L1|In the active region the emitter-base junction is forward biased and the collector-base junction reverse biased, and the collector current follows the base current, so the transistor amplifies.
+4.1.2-138|C|L1|In class A the transistor is biased to conduct for the whole 360 degrees of the input cycle. Class B conducts for 180 degrees and class C for less than 180.
+4.1.2-139|B|L2|A transistor output stage has a fairly high impedance and a load such as a loudspeaker has a low one. A step-down transformer matches them, since impedance is transformed by the turns ratio squared.
+4.1.2-140|A|L1|Between saturation and cut-off is the active region, where the transistor works as an amplifier.
+4.1.2-141|B|L1|A basic differential amplifier is a matched pair of transistors with their emitters joined, one input on each base.
+4.1.2-142|B|L2|An inverting summing amplifier gives Vout = -(V1 + V2 + V3) for equal resistors (or a weighted sum), the negative sum of the input voltages.
+4.1.2-143|B|L2|The power output stage usually uses transformer coupling to match the amplifier's impedance to the low-impedance load for maximum power transfer.
+4.1.2-144|A|L1|Negative feedback subtracts part of the output from the input, so the overall gain falls. In return it gives better stability, wider bandwidth and less distortion.
+4.1.2-145|B|L2|Class B push-pull amplifiers are used as efficient audio power output stages, for example to drive a loudspeaker.
+4.1.2-146|B|L1|A differential amplifier needs at least two matched transistors, one for each input.
+4.1.2-147|B|L1|A single PN junction has no gain; amplification needs a transistor.
+4.1.2-148|C|L1|A transistor amplifies (or switches); rectifying and doubling use diodes.
+4.1.2-149|C|L1|It passes the signal between stages while isolating their DC bias.
+4.1.2-150|B|L2|Push-pull class B stages are typical audio power output stages.
+4.1.2-151|B|L2|Series voltage negative feedback raises input impedance and bandwidth and lowers output impedance.
+4.1.2-152|B|L2|A step-down output transformer matches the high output impedance to the low-impedance load.
+4.1.2-153|B|L1|It passes the signal but isolates each stage's DC bias.
+4.1.2-154|A|L1|The reverse-biased collector junction gives a high output impedance.
+4.1.2-155|C|L2|RE gives negative feedback that limits changes in IE, stabilising the Q point.
+4.1.2-156|A|L1|VCE = VCB + VBE.
+4.1.2-157|C|L1|NPN or PNP, the middle one is always the Base. Aircraft Electricity and Electronics 5th Edition Eismin Page 116.
+4.1.2-158|C|L1|Phototransistors are more sensitive (they have gain) but slower than photodiodes.
+4.1.2-159|A|L1|Conventional current in a PNP transistor flows from EMITTER to BASE. Note: In an NPN transistor it would be collector to emitter.
+4.1.2-160|C|L1|In a PNP transistor, the main current flow is Emitter to Collector (reverse of what it is with an NPN transistor).
+4.1.2-161|A|L1|To switch a PNP on, the emitter must be positive compared to the base (opposite to an NPN).
+4.1.2-162|A|L1|Sketch an NPN circuit and mark the two current flows. Aircraft Electricity and Electronics 5th Edition Eismin Page 116.
+4.1.2-163|B|L1|Without looking too deeply into it, a transistor is two diodes back-to-back, so have high resistance both ways. Aircraft Electricity and Electronics 5th Edition Eismin Page 119.
+4.1.2-164|C|L1|In a NPN electrons (NOT conventional current) leave at the Emitter.
+4.1.2-165|B|L1|The emitter arrow shows the direction of conventional current.
+4.1.2-166|A|L1|For normal NPN operation the collector is more positive than the base (C-B junction reverse biased).
+4.1.2-167|A|L1|Less light means less base (photo) current, so less collector current.
+4.1.2-168|C|L1|Two depletion zones means two junctions, i.e. three layers of semiconductor (NPN or PNP).
+4.1.2-169|C|L1|Draw a transistor as 2 back to back diodes and work it out from there (same for PNP as NPN). Aircraft Electricity and Electronics 5th Edition Eismin Page 119.
+4.1.2-170|A|L1|A transistor at saturation is switched on - therefore has low resistance.
+4.1.2-171|A|L1|A bipolar transistor has two PN junctions (emitter-base and collector-base), so it can be modelled as two diodes back to back.
+4.1.2-172|B|L1|A bipolar transistor has two PN junctions: emitter-base and collector-base.
+4.1.2-173|A|L2|The heavily doped emitter injects charge carriers into the base across the forward-biased emitter-base junction. Most then cross on to the collector, but the charge is injected into the base.
+4.1.2-174|A|L1|All the current entering the transistor leaves through the emitter, so IE = IB + IC.
+4.1.2-175|A|L1|The emitter arrow shows conventional current through the emitter-base junction, which always points from the P material to the N material (outward for NPN, inward for PNP).
+4.1.2-176|A|L1|The base is very thin and lightly doped. The collector is the largest region because it must get rid of the most heat.
+4.1.2-177|B|L1|The arrow on the emitter shows conventional current through the forward-biased base-emitter junction. In an NPN transistor it points outward, from base to emitter.
+4.1.2-178|D|L2|Resistors, inductors and capacitors are linear (bilateral) elements: their current is proportional to the applied voltage. Diodes and transistors are non-linear devices.
+4.1.2-179|A|L2|Transistor means transfer resistor: the signal enters the low-resistance forward-biased input junction and appears across the high-resistance reverse-biased output junction, which gives the gain.
+4.1.2-180|B|L1|The emitter-base junction is forward biased (low resistance) and the collector-base junction is reverse biased (high resistance).
+4.1.2-181|A|L2|Current is injected through the low-resistance forward-biased emitter junction and collected through the high-resistance reverse-biased collector junction. This transfer of current to a high resistance gives voltage and power gain.
+4.1.2-182|A|L1|For normal NPN operation the base-emitter junction is forward biased, so the emitter (N) is negative with respect to the base (P). The collector is the most positive terminal.
+4.1.2-183|A|L1|A bipolar transistor has two PN junctions: emitter-base and collector-base.
+4.1.2-184|B|L1|Switching between saturation (fully on, switch closed) and cut-off (fully off, switch open) makes the transistor work as a switch.
+4.1.2-185|A|L1|The arrow shows conventional current through the emitter-base junction. In a PNP transistor it points inward, from emitter to base.
+4.1.2-186|A|L2|For normal PNP operation the base is negative to the emitter (forward-biased EB junction) and the collector is more negative still (reverse-biased CB junction).
+4.1.2-187|C|L2|Both base and collector are negative with respect to the emitter, and the collector is the more negative so that the collector-base junction is reverse biased.
+4.1.2-188|B|L2|In normal operation the base and the collector are both positive (NPN) or both negative (PNP) with respect to the emitter.
+4.1.2-189|B|L1|In the NPN symbol the emitter arrow points outward, away from the base. In PNP it points inward.
+4.1.2-190|C|L1|The arrow is always drawn on the emitter lead. Its direction (out for NPN, in for PNP) shows the transistor type.
+4.1.2-191|A|L1|At cut-off both junctions are non-conducting (reverse biased), so the transistor is OFF and only leakage current flows. C describes the active region.
+4.1.2-192|D|L2|For NPN operation the base is positive to the emitter (forward-biased BE junction) and the collector is more positive than the base (reverse-biased CB junction).
+4.1.2-193|B|L1|A single PN junction (diode) rectifies; amplification needs a transistor.
+4.1.2-194|D|L1|One depletion layer at each of its two junctions.
+4.1.2-195|C|L1|A thin, lightly doped base lets most carriers pass to the collector.
+4.1.2-196|A|L1|The collector is largest so it can dissipate heat.
+4.1.2-197|D|L1|In PNP the majority carriers from the emitter are holes.
+4.1.2-198|A|L1|A BJT's collector current is controlled by base current.
+4.1.2-199|B|L1|In NPN, electrons are majority carriers and holes are minority carriers.
+4.1.2-200|D|L1|About 95% or more of the emitter current reaches the collector.
+4.1.2-201|C|L1|The base is thin and lightly doped, so few carriers recombine there.
+4.1.2-202|A|L2|The N-type emitter injects electrons.
+4.1.2-203|B|L1|Transistor = transfer resistor: low-resistance input to high-resistance output.
+4.1.2-204|C|L1|The arrow on the emitter shows conventional (hole) current direction.
+4.1.2-205|B|L1|Silicon has lower leakage and better temperature stability.
+4.1.2-206|C|L1|Heavy doping gives a sharp, low reverse breakdown voltage.
+4.1.2-207|C|L2|Diffusion is caused by a concentration difference.
+4.1.2-208|B|L1|Its constant breakdown voltage is used for regulation.
+4.1.2-209|C|L2|Once triggered, an SCR stays on (latches) until its current falls below the holding current, like a holding relay. (The class-test key marked zener diode; SCR is correct.)
+4.1.2-210|C|L1|It keeps a constant voltage across the load.
+4.1.2-211|A|L1|Emitter heavily, base lightly, collector moderately doped.
+4.1.2-212|B|L1|PNP: "Pointing iN Proudly"; NPN arrow points out.
+4.1.2-213|C|L1|NPN needs the base about 0.7 V positive to the emitter.
+4.1.2-214|A|L1|An SCR is a four-layer PNPN device with three junctions.
+4.1.2-215|A|L1|The SCR is the basic thyristor.
+4.1.2-216|C|L1|It regulates in reverse breakdown.
+4.1.2-217|C|L1|Basic DC supply: transformer, rectifier and filter.
+4.1.2-218|C|L1|Recombination releases energy as photons.
+4.1.2-219|C|L1|Modern flat-panel aircraft displays are LCDs.
+4.1.2-220|B|L2|In the active region the transistor amplifies, with VCE well above saturation (EISMIN gives about 1–40 V).
+4.1.2-221|C|L1|A saturated transistor is fully on with VCE(sat) of a few tenths of a volt; switching uses saturation and cut-off.
+4.1.2-222|A|L1|The thin base lies between emitter and collector.
+4.1.2-223|A|L1|A BJT has two PN junctions, like two back-to-back diodes.
+4.1.2-224|A|L1|The NPN emitter-base junction is forward biased: base positive, emitter negative.
+4.1.2-225|B|L1|The Shockley diode is a two-terminal PNPN device.
+4.1.2-226|A|L1|Bipolar (and field-effect) transistors have replaced valves; the UJT is a special-purpose device.
+4.1.2-227|B|L1|The thin, lightly doped base lets about 95–99% pass to the collector.
+4.1.2-228|B|L1|Varactors give voltage-controlled capacitance for tuning.
+4.1.2-229|B|L1|The NPN emitter arrow points outward, the direction of conventional current from base to emitter.
+4.1.2-230|C|L1|A photodiode works reverse biased; light generates carriers that increase the reverse current.
+4.1.2-231|B|L1|Switching uses cut-off (off) and saturation (on).
+4.1.2-232|A|L1|Three regions (E, B, C) with two junctions between them.
+4.1.2-233|A|L1|E-B is forward biased (low resistance); C-B is reverse biased (high resistance).
+4.1.2-234|D|L1|Emitter current divides into collector and base currents: IE = IC + IB.
+4.1.2-235|B|L1|In European coding the first letter B means silicon (A = germanium).
+4.1.2-236|A|L1|Silicon is the most used semiconductor.
+4.1.2-237|B|L1|The NPN base is P-type, so holes are its majority carriers.
+4.1.2-238|B|L1|One depletion layer at each of the two junctions.
+4.1.2-239|C|L1|The collector is moderately doped.
+4.1.2-240|D|L1|IE = IC + IB.
+4.1.2-241|B|L1|α = IC/IE is slightly less than 1 (about 0.95–0.99).
+4.1.2-242|D|L2|β = IC/IB is typically between about 20 and 500.
+4.1.2-243|B|L1|Silicon is used for most transistors.
+4.1.2-244|B|L1|The collector junction must be reverse biased.
+4.1.2-245|B|L2|Base resistor bias is unstable but simple, so it is used mainly in switching circuits.
+4.1.2-246|B|L1|VCE = VCC − IC·RC, so VCE falls as IC rises.
+4.1.3-1|B|L1|In a non-inverting amplifier the signal goes to the non-inverting input; the inverting input takes the feedback.
+4.1.3-2|B|L1|An op amp is characterised by its high input impedance and low output impedance. Aircraft Electricity and Electronics 5th Edition Eismin Page 288.
+4.1.3-3|B|L1|741 Op-Amp (for example) is the non-inverting input.
+4.1.3-4|C|L1|An integrator has a capacitor in its feedback path.
+4.1.3-5|C|L2|Gain = Feedback/input resistance = 100,000/100 = 1000 (minus because it is inverting).
+4.1.3-6|B|L1|An op-amp has two inputs: inverting (-) and non-inverting (+). It amplifies the difference between them.
+4.1.3-7|A|L1|SSI chips hold fewer than about 12 gates.
+4.1.3-8|C|L1|Negative feedback returns part of the output to the inverting input.
+4.1.3-9|A|L1|Inverting gain = −Rf/R1.
+4.1.3-10|D|L1|Non-inverting gain = 1 + Rf/R1.
+4.1.3-11|B|L2|In a voltage follower the output is joined directly to the inverting input (Rf = 0).
+4.1.3-12|A|L2|In a voltage follower R1 is absent (open, i.e. infinite).
+4.1.3-13|A|L2|Av = −Rf/R1 = −1 MΩ/1 kΩ = −1000.
+4.1.3-14|A|L2|Av = 1 + Rf/R1 = 1 + 1000 = 1001.
+4.1.3-15|A|L1|On the 741, pin 2 is the inverting input.
+4.1.3-16|B|L1|On the 741, pin 3 is the non-inverting input.
+4.1.3-17|B|L1|The inverting amplifier output is 180° out of phase.
+4.1.3-18|A|L1|The non-inverting amplifier output is in phase.
+4.1.3-19|C|L1|The inputs are inverting (−) and non-inverting (+).
+4.1.3-20|A|L1|An integrator has a capacitor in the feedback path.
+4.1.3-21|B|L1|Integrating a constant (square) input gives a ramp.
+4.1.3-22|B|L2|Differentiating a ramp gives a constant, so a triangular (ramp) input gives a rectangular output.
+4.1.3-23|B|L1|A subtractor (difference amplifier) gives V2 − V1.
+4.1.3-24|A|L1|The integrator uses a capacitor as its feedback element.
+4.1.3-25|B|L1|The voltage follower is the unity-gain buffer.
+4.1.3-26|A|L1|A voltage follower has unity closed-loop gain.
+4.1.3-27|C|L2|Instrumentation amplifiers have very high CMRR.
+4.1.3-28|D|L2|Instrumentation amplifiers commonly amplify the small output of a Wheatstone bridge.
+4.1.3-29|A|L1|A comparator detects when input exceeds a reference.
+4.1.3-30|C|L1|A Schmitt trigger output is either high or low.
+4.1.3-31|B|L1|Hysteresis prevents noise causing false switching.
+4.1.3-32|C|L1|Integrating a rectangular pulse gives a ramp.
+4.1.3-33|A|L1|A Schmitt trigger squares up a sine wave.
+4.1.3-34|B|L1|A zero trip point gives a zero-crossing detector.
+4.1.3-35|C|L1|At the trip point the output switches state.
+4.1.3-36|A|L2|The discharge time constant must be much longer than the signal period to hold the peak.
+4.1.3-37|D|L1|A window comparator detects when input lies between two limits.
+4.1.3-38|B|L1|The ideal op-amp has infinite gain and input impedance, and zero output impedance.
+4.1.3-39|A|L1|Although the input waves are anti-phase, the inverter input of the op amp inverts one of the inputs, so the two waves actually add to each other.
+4.1.3-40|C|L1|impedance and zero output impedance are characteristics of the ideal op amp.
+4.1.3-41|C|L1|The output of an op-amp is controlled by the external resistor circuit.
+4.1.3-42|B|L1|Pins on an IC are always numbered counter-clockwise from the dot. Aircraft Electricity and Electronics 5th Edition Eismin Page 140.
+4.1.3-43|B|L1|Inverting and non-inverting input, output, positive and negative supply, two offset null connections (for a potentiometer) plus one leg not used = 8. Aircraft Electricity and Electronics 5th Edition Eismin Page 140.
+4.1.3-44|B|L1|Power supplies vary from op-amp to op-amp (manufacturer to manufacturer) but most are +/- 5v to +/- 15v.
+4.1.3-45|A|L1|This is the definition of an Op-Amp.
+4.1.3-46|A|L1|During the positive portion of the AC input signal, the NPN follower drives the output, and during the negative half, the PNP drives the output.
+4.1.3-47|B|L1|Power supplies vary from op-amp to op-amp (manufacturer to manufacturer) but most are +/- 5v to +/- 15v
+4.1.3-48|A|L2|A differential amplifier amplifies the difference between its two inputs and rejects signals common to both. Ideally the common-mode gain is zero (infinite common-mode rejection ratio).
+4.1.3-49|B|L2|An op-amp has a differential amplifier input stage (giving its inverting and non-inverting inputs), a high-gain middle stage and a push-pull output stage.
+4.1.3-50|A|L1|An op-amp has a very high input impedance (megohms, ideally infinite), so it draws almost no current from the source.
+4.1.3-51|A|L1|An ideal op-amp has very high (infinite) input impedance and very low (zero) output impedance.
+4.1.3-52|D|L1|An ideal op-amp has very high Zin and very low Zout.
+4.1.3-53|A|L1|An op-amp is a linear IC.
+4.1.3-54|A|L1|Open-loop gain is typically 100,000 or more.
+4.1.3-55|C|L1|Op-amps are direct-coupled, so they amplify DC and AC.
+4.1.3-56|B|L1|The IC 741 is the standard general-purpose op-amp.
+4.1.3-57|A|L1|An ideal op-amp has infinite open-loop gain.
+4.1.3-58|A|L1|Ideal input impedance is infinite.
+4.1.3-59|B|L1|Ideal output impedance is zero.
+4.1.3-60|A|L1|Ideal bandwidth is infinite.
+4.1.3-61|B|L1|An op-amp rejects common-mode signals, so common-mode gain is very low.
+4.1.3-62|A|L2|The 741 has an input impedance of about 2 MΩ.
+4.1.3-63|A|L1|Op-amps typically use a dual ±15 V supply.
+4.1.3-64|A|L1|Ideal bandwidth is infinite.
+4.1.3-65|B|L1|Cascaded voltage gains multiply.
+4.1.3-66|A|L1|An op-amp is a linear IC amplifier.
+4.1.3-67|C|L1|Infinite input resistance means zero input current.
+4.1.3-68|A|L2|Open-loop gain is very high, of the order of 10^5 to 10^6.
+4.1.3-69|D|L2|The output cannot exceed the supply; the op-amp saturates near 15 V.
+4.1.3-70|B|L1|A differential amplifier rejects common-mode signals.
+4.1.3-71|A|L2|Input offset current = difference between the two input (base) bias currents.
+4.1.3-72|C|L1|A common-mode signal is applied equally to both inputs.
+4.1.3-73|A|L2|Common-mode gain is much smaller than the differential voltage gain.
+4.1.3-74|A|L1|The op-amp input stage is a differential amplifier.
+4.1.3-75|B|L1|CMRR should be as high as possible.
+4.1.3-76|C|L2|The input stage takes a differential input and its output feeds the next stage single-ended.
+4.1.3-77|A|L2|Offset current is typically much less than bias current.
+4.1.3-78|C|L2|With both inputs grounded, the input offset voltage causes the output error.
+4.1.3-79|C|L2|Loading reduces voltage gain.
+4.1.3-80|A|L2|By definition, open-loop gain falls to 1 at the unity-gain frequency.
+4.1.3-81|D|L2|funity = Av × fc = 1,000,000 × 20 Hz = 20 MHz.
+4.1.3-82|A|L2|If the signal changes faster than the slew rate, the output distorts.
+4.1.3-83|C|L2|The 741 uses active-load resistors (transistors) instead of large resistors.
+4.1.3-84|D|L2|BIFET op-amps have JFET inputs, giving extremely high input impedance.
+4.1.3-85|C|L2|The 741C unity-gain frequency is about 1 MHz.
+4.1.3-86|B|L2|Vin = Vout / A = 1 / 200,000 = 5 µV.
+4.1.3-87|D|L2|The 741C has gain about 100,000, Zin about 2 MΩ and Zout about 75 Ω.
+4.1.3-88|D|L2|Resistor mismatch limits the CMRR of a discrete differential amplifier.
+4.1.3-89|D|L2|In non-linear circuits (comparators etc.) the op-amp may saturate.
+4.1.3-90|A|L1|A.B.C means A AND B AND C.
+4.1.3-91|B|L1|A+B+C represents an OR gate.
+4.1.3-92|C|L1|An AND gate can be made by inverting both the inputs and the output of an OR gate.
+4.1.3-93|B|L1|CMOS logic operates from about 3 V to 18 V DC.
+4.1.3-94|B|L1|Logic circuit outputs are either 0 or 1, regardless of the number of gates in the circuit.
+4.1.3-95|A|L1|http://en.wikipedia.org/wiki/Very-large-scale_integration, http://en.wikipedia.org/wiki/Intergrated_circuit
+4.1.3-96|A|L1|When the value on reset (R) is 1, the value of Q is set to 0 and vice versa.
+4.1.3-97|B|L1|The D type Flip Flop has only 1 input (besides the clock input).
+4.1.3-98|B|L1|Scales of integration: SSI up to about 10 gates, MSI 10 to 100, LSI 100 to 1000 and VLSI over 1000 gates on one chip.
+4.1.3-99|A|L1|Computers process binary data, so they use digital ICs (logic gates, microprocessors and memory). Linear ICs such as op-amps handle analogue signals.
+4.1.3-100|A|L1|TTL logic runs from a regulated 5 V DC supply (within about 4.75 to 5.25 V).
+4.1.3-101|C|L1|An LED needs only a small forward current (typically 10 to 20 mA) at a low voltage (about 1.5 to 3 V), so it uses little power.
+4.1.3-102|B|L2|Exceeding forward break-over voltage switches the SCR on even without gate current.
+4.1.3-103|A|L1|This is the forward break-over voltage.
+4.1.3-104|B|L2|Digital ICs need many identical transistors and few passive parts, which suits monolithic fabrication.
+4.1.3-105|C|L1|There are both linear and digital ICs.
+4.1.3-106|B|L1|Digital ICs handle two-level (binary) signals. (The handwritten key marked "both", which is wrong.)
+4.1.3-107|B|L1|TTL runs from a 5 V ± 5% supply; CMOS works over about 3 to 18 V.
+4.1.3-108|B|L1|A gate current pulse switches the SCR on.
+4.1.3-109|A|L1|Computers use digital ICs.
+4.1.3-110|A|L1|A bistable circuit has 2 stable states and it will be in only one at a time.
+4.1.3-111|C|L2|On an IC the pins are counted anti-clockwise. Aircraft Electricity and Electronics 5th Edition Eismin Page 140.
+4.1.3-112|A|L1|Components on an integrated circuit are on the surface of the substrate.
+4.1.3-113|A|L1|Monostable multivibrators can remain only in one state permanently. When an external trigger pulse is applied, the circuit moves from its permanent stable state then drops back after a short while.
+4.1.3-114|C|L1|An astable multivibrator flips on/off continuously providing it has a power supply.
+4.1.3-115|B|L1|An integrated circuit is produced by masking and doping each P and N component successively. Aircraft Electricity and Electronics 5th Edition Eismin Page 121.
+4.1.3-116|A|L1|Silicon is most commonly used.
+4.1.3-117|A|L1|Aircraft Instruments and Integrated Systems Pallett Page 149/150.
+4.1.3-118|A|L1|A monostable vibrator is switched on by a trigger pulse then within a pre-set time will eventually return to its original state.
+4.1.3-119|C|L1|Hence the term 'integrated circuit'.
+4.1.3-120|C|L1|An integrated circuit puts a complete circuit on one tiny silicon chip, so it is extremely small compared with the same circuit built from discrete parts.
+4.1.3-121|B|L1|Monolithic ICs, where every component is formed in one silicon chip, are by far the most common type. Thin and thick film ICs are used for special hybrid circuits.
+4.1.3-122|A|L2|Large capacitors (and inductors) take too much chip area, so only small capacitors can be formed in an IC. Resistors, diodes and transistors are easy to form. Of the options given, the capacitor is the hardest.
+4.1.3-123|A|L1|An IC puts a complete circuit on one tiny chip of silicon, so it is extremely small.
+4.1.3-124|B|L1|ICs have fewer external connections, so they are more reliable. Mass production makes them cheap, and their small size means low power consumption.
+4.1.3-125|B|L2|In a linear (analogue) IC such as an op-amp, the output voltage is proportional to the input voltage over its working range.
+4.1.3-126|C|L1|ESD protection grounds both the work (benches, mats and containers) and the person, by a wrist strap.
+4.1.3-127|D|L1|Semiconductor devices are made as discrete components and also as integrated circuits.
+4.1.3-128|D|L2|The negative-resistance region and very fast switching suit all three uses.
+4.1.3-129|A|L1|Silicon dioxide insulates and masks areas during diffusion.
+4.1.3-130|B|L1|IC components cannot be repaired individually.
+4.1.3-131|D|L1|All components are formed on one small silicon chip.
+4.1.3-132|A|L1|Most ICs are monolithic: all components on one silicon chip.
+4.1.3-133|A|L1|Inductors and transformers need coils and magnetic cores, which cannot be made on a chip.
+4.1.3-134|A|L1|Silicon is the standard IC substrate.
+4.1.3-135|B|L1|Large capacitors take too much chip area.
+4.1.3-136|B|L1|ICs consume less power than equivalent discrete circuits.
+4.1.3-137|B|L2|VK Mehta: the chief advantage of ICs is extremely high reliability.
+4.1.3-138|C|L2|Impurities are diffused into the silicon chip to form all components.
+4.1.3-139|C|L1|ICs are built on a silicon wafer.
+4.1.3-140|A|L2|Film components are better isolated, giving better high-frequency response.
+4.1.3-141|C|L1|An entire circuit is on a tiny chip.
+4.1.3-142|B|L1|Monolithic ICs are cheapest in volume and most widely used.
+4.1.3-143|A|L1|The dual-in-line (DIL) package is the most popular.
+4.1.3-144|D|L1|Large inductors and transformers need coils and cores.
+4.1.3-145|B|L1|Audio amplifiers handle continuously varying (linear) signals.
+4.1.3-146|C|L1|Active components can amplify or switch: transistors and diodes.
+4.1.3-147|A|L1|Inductors take a lot of area; transistors are tiny.
+4.1.3-148|D|L1|Monolithic ICs dominate.
+4.1.3-149|D|L1|Capacitors need large area; only small values are practical.
+4.1.3-150|B|L1|The two FET families are the junction-gate FET (JFET/JUGFET) and the MOSFET.
+4.1.3-151|B|L1|Faulty IC elements cannot be replaced; the whole IC is changed.
+4.1.3-152|A|L1|ICs operate over wide temperature ranges with low power and cost.
+4.1.3-153|A|L2|Virtual ground: the inverting input sits at practically 0 V.
+4.1.3-154|A|L1|Negative feedback stabilises gain.
+4.1.3-155|C|L1|Ideally, zero differential input gives zero output.
+4.1.3-156|C|L2|Mismatches give an output error (offset) voltage.
+4.2-1|A|L1|A thin copper foil is bonded to the laminate and etched to form tracks.
+4.2-2|A|L1|CAIPs MMC/1-1 Para 15.
+4.2-3|A|L2|Holes in multilayer boards are plated through with copper so they connect the conductor layers together electrically.
+4.2-4|B|L1|A multilayer board is a stack of several conductor layers separated by insulation and connected by plated-through holes.
+4.2-5|C|L2|Surface mount devices sit on pads instead of going through holes, so a board can carry them on one side or on both sides. That flexibility is one reason SMT gives higher component density.
+4.2-6|D|L2|Flexible circuits are made by etching copper on a polyimide film, laminating (bonding) the cover layers and die-cutting the outline, so all these processes are used.
+4.2-7|A|L1|Surface mount components need special tools such as hot-air rework stations or tweezer irons to remove and replace them without damaging the board.
+4.2-8|A|L1|The conductor layers of a multilayer board are joined electrically through plated-through holes (vias).
+4.2-9|C|L2|Surface mount components can be fitted on one side or on both sides of a board. Both statements are correct.
+4.2-10|C|L1|All three methods are used.
+4.2-11|C|L1|SMD boards may be single- or double-sided.
+4.2-12|C|L1|Surface-mount parts are normally attached by reflow soldering of solder paste.
+4.2-13|A|L2|On a single-sided board, components sit on the side opposite the copper tracks.
+4.2-14|A|L1|A double-sided board has tracks etched on both sides.
+4.2-15|D|L1|Flexible circuits are used in cameras, satellites and many compact assemblies.
+4.2-16|A|L1|Although varnish is often used on PCBs, 'conformal coating' is the name of the process usually applied to aircraft use PCBs. Aircraft Electricity and Electronics 5th Edition Eismin Page 120.
+4.2-17|C|L1|MOS devices such as microprocessors are easily damaged by static discharge.
+4.2-18|A|L1|CAIPs MMC/1-1 para 4.1.7.
+4.2-19|C|L1|PCB conductors are etched from copper foil bonded to the insulating laminate. Copper is used for its low resistance and ease of etching and soldering.
+4.2-20|C|L1|A finished PCB must be clean and free of loose copper slivers, dirt, dust and damage, any of which could cause short circuits or later failure.
+4.2-21|C|L1|Assembled aircraft PCBs get a conformal coating (acrylic, polyurethane, silicone or similar) that follows the board shape and protects it from moisture, dust and fungus.
+4.2-22|A|L1|A conformal protective coating seals the assembled board against moisture, dust and fungus. Anodising is a treatment for aluminium, not for PCBs.
+4.2-23|D|L2|Electrical tests on PCB laminates include surface and volume resistivity, dielectric loss tangent and the resistance of the copper foil.
+4.2-24|C|L1|Charge only transfers between bodies at different potentials.
+4.2-25|A|L1|Conformal coating seals the board against moisture and contaminants.
+4.2-26|D|L2|All three affect how flat the board must be.
+4.2-27|C|L2|For low-loss dielectrics loss tangent, dissipation factor and power factor are practically the same.
+4.2-28|C|L2|Loss tangent measures dielectric loss, which appears as heat.
+4.2-29|C|L2|CAAIP: an aqueous solution of hydrochloric acid or a suitable organic solvent may be used.
+4.2-30|A|L2|Each batch of boards is electrically tested.
+4.2-31|A|L2|Gold gives a durable, low-resistance, corrosion-resistant contact finish.
+4.2-32|B|L2|CAAIP: silver is particularly suitable for power switching where low contact resistance is important.
+4.2-33|A|L2|Static cannot be eliminated, only controlled and reduced.
+4.2-34|A|L2|Peel strength is specified as the minimum load needed to peel a foil strip of given width from the laminate.
+4.2-35|A|L2|Palladium is a noble metal cheaper than rhodium or gold; copper is not a noble metal.
+4.2-36|C|L1|Boards are protected by solder mask and conformal coating.
+4.2-37|A|L1|Common boards are glass-fibre (epoxy) laminate clad with copper that is etched into tracks.
+4.2-38|D|L2|PCB plating (for example tin-lead, nickel or gold) protects the copper and improves solderability and contact performance. It is chosen for the working conditions and is not decorative, so both B and C are true.
+4.2-39|B|L1|PCB track patterns are produced from computer-generated artwork, then printed or photo-imaged onto the copper foil and etched.
+4.2-40|A|L1|Components are replaced with proper soldering and de-soldering equipment (such as desoldering stations and wick) so the board and tracks are not damaged.
+4.2-41|B|L1|Copper-clad sheets are cut to board size with a guillotine.
+4.2-42|B|L2|Rhodium is very hard and resists wear and corrosion, so it is used on switching contact surfaces (CAAIP).
+4.2-43|A|L2|CAAIP: phenolic paper boards are drilled with sharp, slow-spiral high-speed steel drills.
+4.2-44|C|L2|Glass fibre is very abrasive, so solid tungsten carbide drills are used.
+4.2-45|A|L1|These chemicals dissolve unwanted copper: they are etchants.
+4.2-46|B|L1|The solder mask (resist) gives the usual green (or other) colour.
+4.2-47|D|L1|Common electronic solder is 60% tin, 40% lead.
+4.2-48|C|L1|Faults can be traced to a module and the plug-in board replaced.
+4.2-49|A|L1|A decoupling capacitor decouples the AC from the DC in a signal, and blocks the DC.
+4.2-50|A|L1|Insulator. Aircraft Electricity and Electronics 5th Edition Eismin Page 122.
+4.2-51|D|L2|Pre-preg laminate material is kept partly cured in the "B-stage". It must be stored at low temperature so that it does not continue curing before it is used.
+4.2-52|C|L1|Common PCB substrates are paper-based phenolic laminate (cheaper, for simple boards) and woven glass fibre with epoxy resin (FR-4, used in aircraft equipment).
+4.2-53|B|L1|PCB conductive tracks are made from copper foil bonded to the board and etched to shape.
+4.2-54|B|L1|PCB laminates include resin-impregnated paper and epoxy-impregnated woven glass cloth. Glass cloth pre-preg is used to bond the layers of multilayer boards.
+4.2-55|B|L1|PCB track patterns are produced from computer-generated artwork and transferred onto the copper foil for etching.
+4.2-56|D|L1|PCBs are used in almost every electronic device, from a simple mouse to complex avionics, so all the statements are true.
+4.2-57|A|L1|The standard PCB thickness is about 1/16 inch (1.6 mm).
+4.2-58|B|L1|PCB laminates are made from resin-impregnated paper (phenolic) or epoxy-impregnated woven glass cloth (FR-4). Both are used.
+4.2-59|C|L2|PCB conductor patterns can end in finger or edge contacts (gold-plated tabs along the board edge) that plug into an edge connector.
+4.2-60|C|L2|In the subtractive (etching) process unwanted copper is removed from a fully clad board. In the additive process copper is plated only where the conductors are wanted.
+4.2-61|A|L1|A plug-in printed circuit board is often called a card. The card cage is the rack that holds the cards.
+4.2-62|A|L1|Each board is laid out to suit the circuit it carries and its specification.
+4.2-63|C|L1|Both phenolic paper (FR-2) and epoxy glass (FR-4) laminates are used.
+4.2-64|A|L2|Board thickness is chosen for the mechanical strength and stiffness needed; copper thickness sets current rating.
+4.2-65|A|L1|Copper foil is bonded to the laminate and etched to form tracks.
+4.2-66|D|L2|Base thickness is chosen for mechanical strength and stiffness.
+4.2-67|A|L2|Partly cured B-stage resin is kept cool to stop it curing before lamination.
+4.2-68|C|L2|Copper foil for PCBs must be at least 99.5% pure.
+4.2-69|A|L2|Boards are typically 0.8 to 3.2 mm (1/32 to 1/8 in) thick.
+4.2-70|B|L1|LEDs use compounds such as GaAs, GaAsP and GaP.
+4.2-71|B|L2|B-stage (partly cured) material is kept at low temperature until laminated (CAAIP).
+4.2-72|A|L1|The insulating substrate is a resin-impregnated laminate.
+4.2-73|A|L2|Aluminium is occasionally used instead of copper as the conductor.
+4.2-74|A|L2|Mounting components vertically (upright) saves board area.
+4.2-75|A|L1|PCB = printed circuit board.
+4.3-1|C|L1|A resolver has two windings at 90° on the stator and two on the rotor.
+4.3-2|A|L1|Pallett Aircraft Instruments and Integrated Systems pg 135.
+4.3-3|A|L1|Pallett Aircraft Instruments and Integrated Systems pg 135.
+4.3-4|C|L1|Cartesian inputs are the X and Y coordinates and are represented by two voltages. The outputs are represented by a voltage and an angular position.
+4.3-5|B|L1|A resolver synchro has two coils at 90 degrees to each other.
+4.3-6|C|L1|The output of a resolver synchro is angular position and a voltage to represent the distance.
+4.3-7|A|L1|The rotor of a magnesyn transmitter (and receiver) is a permanent magnet.
+4.3-8|C|L1|In a synchro resolver the stator coils are 90 degrees to each other."
+4.3-9|B|L1|AC single phase from each winding.
+4.3-10|C|L1|A resolver synchro converts Cartesian coordinates (grid refs) to polar (compass reading) and can be used to check the accuracy of the compass system.
+4.3-11|C|L1|A resolver converts a position from polar coordinates into cartesian coordinates, and/or vice versa.
+4.3-12|B|L1|To reverse the direction of a two phase induction motor the control phase must be out of phase with the reference phase.
+4.3-13|B|L1|A signal from the permanent magnet flux is induced every time the soft iron comes out of saturation. Therefore, if the supply is 400 Hz the induced signal is 800 Hz.
+4.3-14|B|L1|Aircraft Instruments and Integrated Systems Pallett Page 149/150.
+4.3-15|C|L1|In a synchrotel the rotor coil is fixed; only a light aluminium cup rotates.
+4.3-16|A|L1|A linear variometer is a device which gives an output voltage directly proportional to angle when coupled to a gyro (for example).
+4.3-17|C|L1|This is a trick question, because a synchrotel has NO rotating winding. Aircraft Instruments and Integrated Systems Pallett Page 149/150.
+4.3-18|A|L1|See Pallett Aircraft Instruments and Integrated Systems pg 135.
+4.3-19|C|L2|A resolver has two stator windings and two rotor windings, each pair at 90 degrees, to give sine and cosine outputs.
+4.3-20|A|L2|Resolvers resolve a vector into sine and cosine parts. They are used in flight director and integrated flight instrument systems, for example to resolve heading and course signals.
+4.3-21|C|L2|Resolvers are used in flight director and integrated flight instrument systems to resolve angular data into sine and cosine parts.
+4.3-22|D|L2|A resolver converts between Cartesian (x, y) and polar (r, angle) coordinates. Its two windings at 90 degrees give sine and cosine relationships.
+4.3-23|A|L1|Two windings at 90° give sine and cosine components.
+4.3-24|C|L2|The synchrotel is a low-torque device used as a CT or transmitter.
+4.3-25|C|L2|Resolvers are used in aircraft instruments and navigation/flight director computing.
+4.3-26|A|L2|A resolver splits an angle and magnitude into sine and cosine (X–Y) components.
+4.3-27|D|L1|The resolver gives sine and cosine components of an angle.
+4.3-28|D|L1|Resolvers convert polar to Cartesian co-ordinates and vice versa.
+4.3-29|D|L2|Two rotor and two stator windings give 8 terminals.
+4.3-30|C|L1|Resolvers are used in flight director and integrated instrument systems.
+4.3-31|D|L2|In polar-to-Cartesian use only R1-R2 is excited; R3-R4 is not used (it is shorted).
+4.3-32|A|L2|Stator EMFs depend on the angle of the excited rotor winding R1-R2.
+4.3-33|B|L2|The stator windings are at 90°, so when one output is maximum the other is minimum (sine/cosine).
+4.3-34|A|L2|S3-S4 is maximum when R1-R2 is at 90° to S1-S2.
+4.3-35|B|L1|The desynn indicator uses a permanent-magnet rotor that aligns with the resultant field of its three coils.
+4.3-36|C|L1|A toroidal resistance indicator is better known as a Desynn indicator.
+4.3-37|C|L1|The DC supply is fed only to the transmitter; the indicator coils are energised by the transmitter output.
+4.3-38|B|L1|The desynn indicator rotor is a permanent magnet.
+4.3-39|B|L1|The pick-offs rotate on the slab resistor. Aircraft Electricity and Electronics 5th Edition Eismin Page 352.
+4.3-40|C|L1|A regular increasing error is corrected by adjusting the transmitter lever angle (Pallett).
+4.3-41|A|L2|A Desynn indicator has a permanent magnet rotor which lines up with the resultant field of the three star-connected stator coils fed with DC.
+4.3-42|C|L2|A desyn transmits shaft position continuously through 360°.
+4.3-43|D|L2|It is a low-torque position indicating system.
+4.3-44|B|L1|The receiver pointer follows the transmitter automatically.
+4.3-45|C|L2|The receiver has a three-coil (star/delta) stator and a permanent magnet rotor.
+4.3-46|D|L1|The transmitter potentiometer has continuous 360° rotation.
+4.3-47|A|L1|The desyn is a DC synchronous system.
+4.3-48|A|L1|A resistance wound on a circular former is a toroidal resistor (as in the desyn transmitter).
+4.3-49|B|L1|The desyn is a DC system; the others are AC synchros.
+4.3-50|A|L1|Position feedback opposes (is in anti-phase with) the demand signal.
+4.3-51|B|L1|The device that transfers one energy type to another is called a transducer. Aircraft Electricity and Electronics 5th Edition Eismin Page 171.
+4.3-52|A|L1|A 'transducer' converts one signal type to another. Aircraft Electricity and Electronics 5th Edition Eismin Page 171.
+4.3-53|A|L1|A piezoelectric crystal gives a continuously variable (analogue) voltage proportional to force or pressure.
+4.3-54|C|L1|See Pallett Automatic Flight Control pg 130.
+4.3-55|A|L1|An LVDT has an output winding which is wound in series opposition.
+4.3-56|C|L1|Since an EandI bar transformer secondary winding is wound in series opposition, at datum the voltage in the secondary windings will be equal and opposite and cancel.
+4.3-57|B|L1|Off datum, the E&I transformer has unequal and opposite voltages in the windings (and hence an output).
+4.3-58|A|L2|In an E and I pick-off the AC excited primary is wound on the centre limb of the E core. The two secondaries are on the outer limbs and connected in series opposition, so the output is zero when the I bar is central.
+4.3-59|A|L1|Small inputs within the dead band produce no response.
+4.3-60|B|L1|Two secondaries are wound in opposition either side of the primary.
+4.3-61|B|L1|A movable soft-iron (ferromagnetic) core couples primary to secondaries.
+4.3-62|C|L1|With the core central, the opposing secondary voltages cancel.
+4.3-63|D|L2|LVDTs measure linear displacement in all of these.
+4.3-64|B|L1|LVDT = Linear Variable Differential Transformer.
+4.3-65|C|L1|The liquid changes the dielectric between the probe plates.
+4.3-66|A|L1|It turns a physical quantity into an electrical signal.
+4.3-67|A|L1|LVDTs measure linear displacement.
+4.3-68|A|L1|The RVDT is the rotary form of the LVDT.
+4.3-69|A|L1|Like an LVDT it is AC excited and gives an AC output.
+4.3-70|B|L2|One primary and two secondaries, with a rotating core.
+4.3-71|B|L2|Common-mode signals appear identically on both inputs; differential signals are opposite.
+4.3-72|A|L1|The LVDT converts linear motion into an electrical signal.
+4.3-73|A|L1|A transducer converts one form of energy to another.
+4.3-74|A|L2|The E and I bar transformer is an error detector (pick-off).
+4.3-75|B|L2|Centred I bar: equal secondary EMFs, which cancel.
+4.3-76|A|L1|Tacho output voltage is proportional to rotational speed.
+4.3-77|C|L1|Rate feedback is proportional to speed, so it is zero when the motor stops.
+4.3-78|B|L1|Tachogenerators give speed-proportional (rate/velocity) feedback.
+4.3-79|B|L1|Velocity feedback is used to reduce overshoot and oscillations.
+4.3-80|A|L1|Open loop has no feedback.
+4.3-81|B|L1|Friction devices are sometimes used to increase damping and thus decrease oscillations.
+4.3-82|C|L1|The positive feedback must be in anti-phase if it is to oppose the demand input.
+4.3-83|A|L1|Oscillations are caused by an underdamped system.
+4.3-84|C|L1|Velocity feedback will stop when the load is at rest.
+4.3-85|B|L1|Rate feedback is to prevent excessive overshoot and oscillation.
+4.3-86|B|L1|An AC rate servo is designed to rotate a load (such as a radar dish) at a constant speed continually.
+4.3-87|C|L1|The tachogenerator is to make the load run at a constant speed.
+4.3-88|A|L1|Tachogenerator feedback opposes the error signal and thus reduces amplifier output.
+4.3-89|C|L1|With only a tacho feedback it is a rate servo.
+4.3-90|C|L1|An AC tacho stator has a reference winding and an output winding at 90°.
+4.3-91|C|L1|A small amount of residual voltage exists on the output winding of an AC tachogenerator when it is stationary.
+4.3-92|C|L1|A closed loop servomechanism can have either position feedback or velocity feedback or both.
+4.3-93|A|L1|Velocity feedback is anti-phase to the demand input and opposes it.
+4.3-94|A|L1|Velocity feedback opposes demand input therefore it reduces thew speed the load moves.
+4.3-95|A|L1|A tachogenerator produces rate feedback.
+4.3-96|C|L1|In a rate servo the input voltage makes the load rotate and the tachogenerator output (which is negative feedback) prevents it rotating too fast.
+4.3-97|A|L1|If velocity feedback is increased, there is more opposition to the demand signal and the load will move slower and oscillations will be reduced.
+4.3-98|A|L1|Positive feedback will add to the input of the amplifier and increase the response of the system.
+4.3-99|B|L1|Negative feedback helps to increase the stability of an amplifier with changes in temperature and the effects of age.
+4.3-100|B|L1|Position feedback is proportional to surface position. Meaning, as control surface deflection increases, so does the feedback.
+4.3-101|C|L1|Referring to a 'position gyro' as in artificial horizon and directional gyro.
+4.3-102|A|L1|The velocity feedback must be anti-phase with the error signal in order to oppose it (and thus be negative feedback).
+4.3-103|B|L1|Velocity feedback slows down the operation of the rotor.
+4.3-104|A|L1|A tachogenerator provides feedback proportional to its rate (speed).
+4.3-105|B|L1|Velocity feedback is subtracted from the error signal to reduce the rate of the output.
+4.3-106|C|L1|Rate feedback is to reduce overshoot and oscillation (hunting), therefore, increasing the amplitude (size) of the rate feedback will decrease tendency to hunt.
+4.3-107|A|L1|Negative feedback (position and/or rate) increases stability but makes the servo unresponsive to small changes.
+4.3-108|C|L1|Position feedback is to ensure control surface moves to (and stops at) the demanded position by the controls.
+4.3-109|A|L1|In servo practice "ideal" damping is slightly less than critical: one small overshoot then settles, giving a quick response.
+4.3-110|C|L1|Output voltage is directly proportional to speed.
+4.3-111|C|L1|The feedback transducer output is proportional to control surface position.
+4.3-112|B|L1|A closed loop has feedback; an open loop does not.
+4.3-113|A|L1|Overshoot and oscillation after a step input indicate under-damping.
+4.3-114|A|L1|See Pallett Automatic Flight Control pg 88.
+4.3-115|C|L1|Stick-off voltage is to prevent alignment to a false null (i.e. 180 degrees out) when system is switched off.
+4.3-116|C|L1|The output should be the same waveform as the input, i.e. sinusoidal.
+4.3-117|B|L1|damping results in the fastest time to demand position without any overshoot.
+4.3-118|C|L1|Coulomb friction is one of the things which causes velocity lag.
+4.3-119|C|L1|A tachogenerator output is the same frequency as the input (i.e. constant) but the voltage varies.
+4.3-120|B|L1|Overshoot and oscillation is greatest when the mechanism is heavy and has a high inertia.
+4.3-121|C|L1|Feedback from the tachogenerator prevents overspeed and overshoot, so disconnecting the feedback will cause the load to overshoot and oscillate.
+4.3-122|A|L1|Increasing servo-amplifier gain will make the system respond faster but will also cause it to overshoot and oscillate (hunt).
+4.3-123|C|L1|Velocity lag is the difference between the demand input and the load position. It is therefore a position error.
+4.3-124|C|L1|An AC generator rotor is made from a diamagnetic material such as copper, brass or aluminium.
+4.3-125|A|L1|Transient velocity feedback is a variable feedback which can be switched on when the system is about to overshoot (and anticipates the overshoot). But it can also be switched off when it is not required to reduce the velocity lag.
+4.3-126|A|L1|An LVDT measures position and provides a different phase according to the direction of movement.
+4.3-127|B|L1|If a servo amplifier suffers from drift (e.g. due to age or temperature), the load will move to a new position and stop when the position feedback cancels out the drift signal.
+4.3-128|B|L1|Automatic Flight Control EHJ Pallett Page 91.
+4.3-129|C|L1|The purpose of a flywheel on a synchro is as part of a eddy current (coulomb friction) damping mechanism.
+4.3-130|B|L1|The feedback system is designed to prevent overshoot and oscillation (hunting).
+4.3-131|B|L1|Bearing friction will cause the delicate rotor to stop before the desired position.
+4.3-132|B|L1|The flywheel is coupled to some form of brake (e.g. magnetic) to reduce oscillations.
+4.3-133|A|L2|A 'possible' symptom of a stator line open.
+4.3-134|C|L1|Assuming it is a position servo, not a rate servo (but all three answers are incorrect if it is a rate servo).
+4.3-135|C|L1|Viscous friction is proportional to speed.
+4.3-136|C|L2|The receiver has a damper (a flywheel loosely coupled to the rotor) to stop it oscillating about the correct position and from spinning when large, rapid changes occur. Of these options, preventing spinning at high speed is the standard answer.
+4.3-137|D|L2|The damper (an inertia flywheel loosely coupled to the rotor shaft) stops the receiver rotor oscillating about its final position and stops it spinning during large, fast changes of transmitter position.
+4.3-138|A|L1|An under-damped system overshoots and oscillates before settling. An over-damped system is sluggish with no overshoot, and a critically damped one reaches the demand fastest without overshoot.
+4.3-139|B|L2|Feedback is subtracted from the input to produce the error signal, so position feedback is in anti-phase with the input (negative feedback).
+4.3-140|A|L1|Velocity (rate) feedback comes from a tachogenerator driven by the servomotor, so its output is proportional to motor speed.
+4.3-141|C|L1|A tachogenerator output is proportional to speed, so with the motor stopped there is no velocity feedback.
+4.3-142|B|L2|The tachogenerator is driven by the output shaft, so its voltage is proportional to the output velocity.
+4.3-143|C|L1|The highest gain is the open loop gain, with no feedback (often 100,000 or more). Feedback reduces it to a set value.
+4.3-144|C|L1|Positive (regenerative) feedback replaces the energy lost in each cycle.
+4.3-145|A|L1|A crystal oscillator produces a sine wave at a very stable frequency.
+4.3-146|B|L2|Modern servos use low-friction bearings, so inherent friction provides little damping.
+4.3-147|A|L1|Unlike viscous damping, velocity feedback opposes motion electrically with little power loss.
+4.3-148|A|L1|It is a small generator used as a speed sensor.
+4.3-149|A|L1|It is driven by the output (motor) shaft to give velocity feedback.
+4.3-150|A|L2|The feedback passes through a capacitor, so it acts only while speed changes and causes no steady velocity lag.
+4.3-151|B|L2|Little damping means fast response with hunting, but little velocity lag.
+4.3-152|C|L2|Viscous friction absorbs power, slows the response and causes large velocity lag.
+4.3-153|D|L2|It damps well with little power loss but, acting all the time, causes large velocity lag.
+4.3-154|A|L2|The damping signal depends on rate of change of error, so steady velocity lag stays small.
+4.3-155|A|L2|Velocity feedback acts only during speed changes, so lag stays small.
+4.3-156|A|L2|Its output is at supply frequency with amplitude proportional to speed.
+4.3-157|A|L1|Its speed-proportional output is fed back as velocity feedback.
+4.3-158|C|L2|The damper stops the rotor oscillating about the new position and spinning when large, rapid angle changes occur.
+4.3-159|A|L2|The inertia damper absorbs oscillation of the rotor.
+4.3-160|B|L1|Error feedback makes a closed-loop system.
+4.3-161|A|L1|Positive feedback adds to the original signal.
+4.3-162|C|L1|Feedback may be positive or negative.
+4.3-163|B|L1|Damping reduces oscillation of the pointer.
+4.3-164|C|L1|Damping may be mechanical or electrical.
+4.3-165|C|L1|Damping reduces oscillation.
+4.3-166|A|L1|The control winding is fed 90° leading or lagging (90° or 270°) the reference to give either direction of rotation.
+4.3-167|B|L1|Pallett Aircraft Instruments and Integrated Systems pg 141.
+4.3-168|A|L1|The phase difference of the two phases applied to an induction motor is 90°.
+4.3-169|A|L1|The control windings are fed with variable amplitude AC but the amplitude can be positive (in phase) or negative (anti-phase).
+4.3-170|A|L1|The trim switch often consists of 2 separate switches. One is to release the brake, the other is to switch on the motor.
+4.3-171|C|L1|With two supplies 90° apart a rotating field is produced, so the motor self-starts.
+4.3-172|A|L1|A hysteresis motor develops steady torque from standstill, giving good starting characteristics.
+4.3-173|B|L1|A speed control servo moves the load (e.g. a radar dish) at constant speed.
+4.3-174|B|L1|Reversing the connections to the amplifier will make the motor run backwards. Then the feedback will drive the transformer rotor in the wrong direction.
+4.3-175|C|L1|A two phase motor will stop when the control phase is zero (i.e. no output).
+4.3-176|B|L1|Loss of DC to the servo-amplifier will cause the amplifier to stop working and the motor will therefore stop running.
+4.3-177|B|L1|A demodulator differs from a rectifier in that it can sense the phase of the AC input, and give an output either positive DC or negative DC accordingly. This then drives the DC motor in the correct direction.
+4.3-178|C|L1|The receiver of a control synchro is effectively a slow speed synchronous motor.
+4.3-179|A|L1|DC to phase sensitive AC = 'modulation'.
+4.3-180|C|L1|Output characteristics depend on the configuration (CE, CB or CC).
+4.3-181|B|L1|The phase difference of the two phases applied to an induction motor is 90 degrees.
+4.3-182|B|L1|Read up on induction motors.
+4.3-183|A|L2|An AC servo motor has a high-resistance rotor (high resistance to reactance ratio). This gives a near-linear torque-speed curve, high starting torque and no tendency to keep running when the control phase is removed.
+4.3-184|C|L2|A DC servo motor is designed to work well at low speed and even at stall (static) conditions, giving high torque with low inertia for quick response.
+4.3-185|A|L1|Motor torque follows the amplified error signal input.
+4.3-186|A|L1|A two-phase induction motor with reference and control windings is the standard AC servomotor.
+4.3-187|A|L1|Reference and control windings are fed 90° apart to produce a rotating field.
+4.3-188|A|L1|A light, high-resistance squirrel cage rotor gives low inertia.
+4.3-189|A|L1|The small error signal is amplified to drive the servomotor.
+4.3-190|C|L1|Servo actuators can be linear or rotary.
+4.3-191|A|L1|The TDX is a transmitter, the TDR is a receiver.
+4.3-192|B|L1|In a control synchro the CT gives zero output (null) when its rotor is at 90° to the transmitter rotor.
+4.3-193|B|L1|A differential synchro has three-phase (three winding) stator and rotor.
+4.3-194|A|L1|See Pallett Aircraft Instruments and Integrated Systems pg 135.
+4.3-195|B|L1|Pallett Automatic Flight Control pg 135.
+4.3-196|B|L1|See Pallett Aircraft Instruments and Integrated Systems pg 135.
+4.3-197|A|L1|See Pallett Aircraft Instruments and Integrated Systems pg 135.
+4.3-198|B|L1|In a control synchro current flows in the stator lines at all times, regardless of the position of the transformer rotor.
+4.3-199|C|L1|Pallett Aircraft Instruments and Integrated Systems pg 143.
+4.3-200|C|L1|To convert a differential synchro from subtraction to addition you must swap two of the stator leads AND swap two of the rotor leads at the differential transmitter.
+4.3-201|B|L1|A differential synchro is used to add or subtract a mechanical signal from an electrical signal derived from the synchro transmitter.
+4.3-202|B|L1|The control transformer provides AC voltage in proportion to the error signal.
+4.3-203|B|L2|Cross connecting two stator leads of a control synchro will make the magnetic field in the receiver rotate in the opposite direction as the transmitter.
+4.3-204|A|L1|To convert a differential synchro from subtraction to addition you must swap two of the rotor leads AND swap two of the stator leads.
+4.3-205|B|L1|The CT rotor output is maximum at 0° (aligned with the stator field) and zero at 90° (null).
+4.3-206|B|L1|Synchro capacitors increase the accuracy of the synchro system.
+4.3-207|B|L1|Synchro capacitors reduce stator current and make the synchro system more accurate.
+4.3-208|A|L1|Phase provided by TX rotor direction, amplitude provided by TX rotor displacement (magnitude).
+4.3-209|B|L2|At correspondence the control transformer rotor sits at 90 degrees to the stator field, so no voltage is induced in it. This zero-output position is the null.
+4.3-210|A|L2|A control transformer is built much like a control transmitter, but its rotor is not excited: it gives an error voltage instead of being fed with the reference supply.
+4.3-211|A|L2|A differential synchro has three-phase (three-wire) windings on both the stator and the rotor, so it can add or subtract two angular inputs.
+4.3-212|B|L2|A differential synchro can work as a differential transmitter (adding a mechanical input to an electrical one) or as a differential receiver (giving a shaft output equal to the sum or difference of two electrical inputs).
+4.3-213|A|L2|Both the stator and the rotor of a differential synchro have three windings 120 degrees apart, connected in star.
+4.3-214|A|L1|In a control synchro system the control transformer compares the transmitter angle with its own rotor angle and gives an error voltage proportional to the difference.
+4.3-215|C|L1|The differential synchro has three-winding stators and rotors. Torque and control synchros have a single-winding rotor (except the control transformer, which also has a single rotor winding).
+4.3-216|D|L2|A TDX takes TX data on its stator, a mechanical input on its rotor, and sends the combined angle from its rotor.
+4.3-217|A|L2|A differential adds or subtracts its own rotor angle to the transmitted angle.
+4.3-218|D|L2|The CT rotor gives an error voltage proportional to the misalignment between the transmitted angle and its own rotor position.
+4.3-219|A|L2|The CT stator receives the transmitted field; the rotor output is the induced error voltage.
+4.3-220|B|L1|The control transformer rotor gives an error voltage to the servo amplifier.
+4.3-221|B|L2|A CX is built like a TX but has higher-impedance windings.
+4.3-222|A|L2|The CT null is with its rotor at right angles to the stator field.
+4.3-223|C|L1|Both rotor and stator of a differential have three windings at 120°.
+4.3-224|B|L1|Three windings spaced 120°.
+4.3-225|D|L1|Star connected, 120° apart.
+4.3-226|A|L2|Control synchros use higher-impedance windings than torque types.
+4.3-227|B|L1|The differential rotor has three windings at 120°.
+4.3-228|B|L1|The CT rotor gives the error voltage.
+4.3-229|B|L2|At correspondence the CT rotor lies at 90° to the stator field, so no error voltage is induced.
+4.3-230|B|L1|The control synchro's CT produces an error voltage.
+4.3-231|D|L2|Control synchros drive servo-positioned displays such as the attitude director indicator.
+4.3-232|C|L1|The receiving element is the control transformer (CT).
+4.3-233|C|L2|A differential synchro handles two angular inputs and transmits their sum or difference.
+4.3-234|C|L1|It can show the difference or the sum of two angles depending on connection.
+4.3-235|A|L1|Torque differential transmitter: TDX.
+4.3-236|B|L1|Control differential transmitter: CDX.
+4.3-237|A|L2|With the usual connection the TR shows TX angle minus TDX rotation: 60° − 15° = 45°.
+4.3-238|D|L2|Anticlockwise TDX rotation adds: 60° + 15° = 75°.
+4.3-239|B|L2|With standard connections the TR moves opposite to the TDX rotor.
+4.3-240|D|L2|Servo altimeters and airspeed indicators use control synchro systems.
+4.3-241|B|L2|In a control synchro, electrical zero has the CT rotor 90° from the CX rotor.
+4.3-242|A|L2|At the 90° correspondence position the CT error voltage is zero.
+4.3-243|B|L1|A differential synchro adds or subtracts two signals.
+4.3-244|B|L1|In a torque synchro system both TX and TR rotors are fed from the AC supply.
+4.3-245|A|L1|Pallett Aircraft Instruments and Integrated Systems pg 135. Aircraft Electricity and Electronics 5th Edition Eismin Page 185/6.
+4.3-246|C|L1|Since both rotors are supplied with the same AC, reversing the connections to both will have no effect.
+4.3-247|B|L1|See Pallett Aircraft Instruments and Integrated Systems pg 135.
+4.3-248|C|L1|See Pallett Aircraft /Instruments and Integrated Systems pg 135.
+4.3-249|A|L1|The excitation voltage is that necessary to magnetise the rotor.
+4.3-250|A|L1|TX and TR rotors must be parallel to be at the null position.
+4.3-251|C|L1|The rotor of an autosyn position indicating system is an electromagnet.
+4.3-252|C|L1|Torque synchros are used for indication only, i.e. when the load is low.
+4.3-253|A|L1|Electrical power is connected to a synchro rotor through slip rings.
+4.3-254|C|L1|Synchros work on mutual induction (transformer action) between rotor and stator windings.
+4.3-255|C|L1|Current flows in the stator whenever the rotors are not in correspondence.
+4.3-256|B|L2|Crossing two transmission leads makes the receiver turn the opposite way (here 60° anticlockwise for a 60° clockwise input).
+4.3-257|C|L1|Reversing the transmitter rotor connections reverses its field, shifting the receiver 180°.
+4.3-258|A|L1|Reversing the receiver rotor connections makes it settle 180° from the transmitter.
+4.3-259|C|L1|the output to move the reverse direction to the input.
+4.3-260|B|L1|A synchro indicator moves at the same speed as the input.
+4.3-261|A|L1|The synchro system is only accurate when the two rotors are in correspondence. At this time the stator current is zero.
+4.3-262|B|L1|The rotor of a synchro transmitter induces a current into the stator coils. The stator coils produce a magnetic field which opposes the field in the rotor which created it. (Similar to the secondary field of a transformer).
+4.3-263|B|L1|The cogging effect in a synchro is prevented by skewing (or twisting) the rotor.
+4.3-264|B|L1|Reversal of the power supply to either the transmitter or the receiver will cause a 180 degree displacement of the receiver rotor.
+4.3-265|C|L1|If two stator lines are crossed the receiver will reverse in direction.
+4.3-266|A|L1|Since the synchro stator output is a very low voltage, a high impedance multimeter would be used. Since this is not an answer provided the most sensitive of the three is the Valve Voltmeter.
+4.3-267|A|L1|Synchro capacitors reduce stator current and make the synchro system more accurate.
+4.3-268|C|L1|http://www.tpub.com/content/neets/14187/css/14187_18.htm
+4.3-269|A|L1|TX = torque transmitter.
+4.3-270|B|L1|TR = torque receiver.
+4.3-271|A|L1|In correspondence the induced stator voltages of TX and TR are equal and in phase, so no current flows.
+4.3-272|C|L1|Aircraft Electricity and Electronics, TK Eismin Page 353.
+4.3-273|A|L1|Both rotors are excited by the AC supply in a torque synchro system.
+4.3-274|C|L1|Both TX and TR rotors are fed from the AC supply.
+4.3-275|A|L2|Torque synchro transmitter and receiver are built the same way (three star-connected stator coils and a rotor), but they work in opposite directions: the transmitter turns rotor position into stator signals and the receiver turns those signals back into rotor position. The receiver also carries a damper.
+4.3-276|A|L2|The rotor winding of a torque synchro is a single winding made of two coils in series, wound on the two poles of the rotor and fed with the AC reference supply. The three coils are on the stator.
+4.3-277|A|L1|A torque synchro has very little torque, so it can only drive light loads such as instrument pointers. Heavy loads need a control synchro with an amplifier and servomotor.
+4.3-278|A|L1|In a synchro the stator is fixed and the rotor turns. It can follow the transmitter in either direction.
+4.3-279|B|L2|Capacitors across the stator lines supply the magnetising current that would otherwise flow between the synchros. This lowers the line current and improves accuracy.
+4.3-280|A|L1|The AC reference excitation is fed to the rotor of the torque transmitter. The three stator windings carry the position signals to the receiver.
+4.3-281|A|L1|A synchro stator has three windings spaced 120 degrees apart and connected in star.
+4.3-282|A|L2|Synchro capacitors supply the magnetising current locally, so line current falls and accuracy improves.
+4.3-283|B|L1|Synchros are AC devices. Autosyn and Selsyn are trade names for synchro systems, so B includes A and gives the fuller answer.
+4.3-284|D|L2|In a torque synchro system the transmitter stator windings are connected to the receiver stator windings. The position signal goes stator to stator, and the receiver rotor lines up with the resulting field.
+4.3-285|C|L1|In a torque synchro system the AC excitation goes to the rotors of the transmitter and receiver. The stators are only interconnected and carry the induced signal voltages.
+4.3-286|B|L2|The null is the position where the control transformer rotor sits at 90 degrees to the stator field, so its output voltage is zero.
+4.3-287|A|L1|Synchros transmit angular data electrically with only a few wires, little power and no mechanical linkage.
+4.3-288|C|L1|Remote pressure, position and similar indicators that drive only a light pointer use torque synchros (or Desynn systems).
+4.3-289|B|L2|Torque synchros can only move very light loads such as instrument pointers. A robot arm needs a control synchro servo with an amplifier and motor.
+4.3-290|A|L1|Torque synchro transmitter and receiver are virtually identical; the receiver adds a damper.
+4.3-291|A|L2|The capacitors supply the magnetising current, reducing the stator current and improving accuracy (used with differential synchros).
+4.3-292|C|L1|Torque synchros drive light pointers directly; control synchros supply an error signal to a servo that moves heavy loads.
+4.3-293|A|L2|Equal and opposite stator voltages leave no circulating current, so there is no torque.
+4.3-294|D|L2|A TRX is a dual-purpose torque synchro.
+4.3-295|C|L1|Equal, opposing stator voltages mean no current flows and no torque is produced.
+4.3-296|A|L1|Torque synchros can only move light loads such as instrument pointers.
+4.3-297|B|L1|Three stator windings 120° apart.
+4.3-298|A|L1|The TX and TR rotors each carry a single winding fed with AC.
+4.3-299|C|L1|The basic system is a TX connected to a TR.
+4.3-300|C|L1|At correspondence, stator voltages balance and no current flows.
+4.3-301|A|L1|Rotor position sets how much flux links each stator coil.
+4.3-302|B|L1|Torque synchros can only drive very light loads such as pointers.
+4.3-303|D|L1|Torque synchros give small mechanical outputs only.
+4.3-304|D|L1|The TX turns shaft angle into three stator voltages sent to a TR or TDX.
+4.3-305|A|L1|Synchros transmit angular position electrically.
+4.3-306|C|L1|Torque synchros move light pointers; control synchros with a servo move heavy loads.
+4.3-307|D|L1|Synchro is the general name for rotary, electromechanical, position-sensing devices.
+4.3-308|C|L1|Synchronous (remote indicating) systems are either DC (desyn) or AC (synchro) types.
+4.3-309|B|L1|Torque synchros transmit angular position.
+4.3-310|B|L1|The stator windings act as secondaries; the rotor is the primary.
+4.3-311|A|L1|The TR rotor aligns itself with the TX rotor.
+4.3-312|D|L2|The TX rotor is mechanically driven; the TR rotor is free to rotate.
+4.3-313|A|L1|A synchro consists of a rotor and a stator.
+4.3-314|C|L1|The TX stator receives voltage by magnetic coupling from the rotor.
+4.3-315|A|L1|Its primary (rotor) can rotate relative to the secondary.
+4.3-316|C|L1|A rate control system with a steady input voltage will give a constant speed output.
+4.3-317|C|L1|Trivalent atoms (3 valence electrons) are acceptors used for P-type material.
+4.3-318|B|L1|Microprocessors are MOS devices and are easily damaged by static electricity.
+4.3-319|C|L1|http://www.st-andrews.ac.uk/~jcgl/Scots_Guide/info/comp/active/BiPolar/bpcur.html
+4.3-320|B|L1|http://en.wikipedia.org/wiki/Autotransformer
+4.3-321|C|L2|A servomechanism is a closed-loop system that measures the error between the demanded and actual output and drives the load automatically to remove it.
+4.3-322|B|L1|An open loop system has no feedback: the output is not compared with the input. A closed loop (servo) system feeds part of the output back.
+4.3-323|A|L1|A servomechanism is an automatic closed-loop control system: it senses the error and corrects it without a human in the loop.
+4.3-324|A|L1|Autopilot and flight director servos are closed-loop systems: surface or servo position is fed back and compared with the demand.
+4.3-325|A|L1|In aircraft remote indicating and autopilot servo systems, error and feedback signals are sent electrically (synchros, pick-offs and amplifiers), even when the final actuator is hydraulic.
+4.3-326|C|L2|A servo must both detect the error and produce a correcting signal, and have the power (amplifier and motor) to carry out the correction.
+4.3-327|D|L1|The voltage difference drives current, producing torque that turns the receiver into line.
+4.3-328|D|L1|Feedback, comparison and an error signal are the defining features of a closed loop.
+4.3-329|C|L1|The amplified error drives the motor until the output matches the demand.
+4.3-330|B|L1|RPC servos control position; speed control servos control velocity.
+4.3-331|A|L1|They hold the output speed to the demand.
+4.3-332|A|L2|Motor torque is proportional to error, so acceleration falls to zero as error falls to zero (the load then overshoots on its momentum).
+4.3-333|C|L1|Both use servos to move control surfaces.
+4.3-334|A|L2|AFCS are closed-loop servo systems using feedback.
+4.3-335|D|L1|Power to the load may be controlled electronically, hydraulically or mechanically.
+4.3-336|A|L2|Servos are classified by what is sampled at the output (position, velocity etc.) for comparison with the input.
+4.3-337|D|L2|In an open-loop system the controls set both magnitude and direction of the input to the power amplifier.
+4.3-338|A|L1|With no feedback, open-loop systems cannot correct errors.
+4.3-339|B|L1|Feedback lets a closed-loop system detect load variations.
+4.3-340|C|L1|Automation saves manpower and gives quick, accurate, untiring control.
+4.3-341|A|L1|Power P = I × E; in an ideal transformer VpIp = VsIs.
+4.3-342|A|L1|Voltage steps up 1:5, so current steps down 5:1.
+4.3-343|D|L1|The transmitter is at the measuring point; the receiver positions the indicator.
+4.3-344|C|L1|Induced EMF depends on the number of turns and on the angle between rotor and flux.
+4.3-345|C|L1|At null the rotors correspond and equal, opposite voltages leave no current.
+4.3-346|C|L2|Shorting the unused rotor winding improves accuracy and limits spurious response.
+4.3-347|C|L2|Outputs are in phase with the excitation for 0–90° and 270–360°.
+4.3-348|A|L2|Between 90° and 270° the outputs are in antiphase with the excitation.
+4.3-349|A|L1|Greater voltage unbalance drives greater current.
+4.3-350|D|L1|Short circuits, wrong wiring and power failure are common servo defects.
+4.3-351|C|L2|Check for AC voltage across rotor and stator windings.
+4.3-352|C|L1|Shorts blow fuses and burn components and wiring.

@@ -1,0 +1,411 @@
+14.1-1|B|L1|A flow-type fuel control schedules fuel using several inputs (rpm, ambient pressure, EGT) instead of a single pressure signal.
+14.1-2|B|L2|A FADEC EEC has two channels, A and B.
+14.1-3|A|L1|A FADEC system is made up of the EEC, the hydromechanical unit (HMU) and the engine sensors.
+14.1-4|B|L2|An EEC has two channels, A and B.
+14.1-5|B|L2|The EEC has only two channels, A and B, selected automatically.
+14.1-6|C|L2|In the recall paper the EEC has 7 electrical connectors.
+14.1-7|A|L2|With the engine running the EEC is powered by its own alternator (PMA).
+14.1-8|C|L2|FADEC helps maintenance through both engine condition monitoring and fault isolation.
+14.1-9|C|L2|The EEC has two channels, A and B.
+14.1-10|B|L2|The two channels cross-talk and the EEC decides which channel is in control.
+14.1-11|B|L1|The EEC is powered by aircraft electrical system for start and by its own PMA once the engine is running.
+14.1-12|A|L2|A full-authority FADEC has no hydromechanical backup.
+14.1-13|A|L2|FADEC outputs are electrical signals to torque motors and solenoids.
+14.1-14|A|L2|Once the engine runs, the FADEC is powered by its dedicated PMA.
+14.1-15|C|L1|The FADEC has two channels, each capable of independent control.
+14.1-16|C|L2|The fuel control unit is mounted on the accessory gearbox and linked to the coordinating (power) lever.
+14.1-17|C|L2|The EEC computes the fuel flow required and the FMU meters it.
+14.1-18|A|L2|The HMU is mounted on the accessory gearbox.
+14.1-19|A|L1|Losing ADC input, the FADEC uses its own sensors (soft redundancy) in the short term.
+14.1-20|A|L1|Per the source bank, the pilot selects alternate pitot static if the FADEC loses air data permanently.
+14.1-21|B|L2|After reset, the EEC normally gives preference to channel A.
+14.1-22|B|L1|Channels share sensor data over the cross-channel link, so channel A uses channel B's information.
+14.1-23|B|L2|With the engine running the EEC is powered by the PMA.
+14.1-24|D|L2|A jet fuel control senses rpm and guards against surge, rich blowout and lean flameout.
+14.1-25|A|L1|An EEC has two channels.
+14.1-26|A|L1|On a FADEC engine the EEC electronically controls the hydromechanical unit in all modes.
+14.1-27|C|L2|FADEC operational reliability comes from redundant inputs/outputs and continuous fault monitoring.
+14.1-28|C|L1|The EEC's primary power is its permanent magnet alternator.
+14.1-29|A|L2|EEC channels work independently; if one fails the other controls the engine.
+14.1-30|C|L1|Per the source bank, loss of air data makes the FADEC revert to its failsafe mode.
+14.1-31|C|L1|The EEC can be powered by its dedicated alternator or by the aircraft electrical system.
+14.1-32|A|L1|The EEC exchanges data on ARINC 429 buses.
+14.1-33|C|L1|An EEC saves fuel, reduces crew workload and reduces maintenance cost.
+14.1-34|A|L1|The EEC rating/programming plug stays with the engine when the FADEC is changed.
+14.1-35|B|L2|Ice crystals clogging the fuel filter cause the bypass (filter) light to come on.
+14.1-36|A|L1|The rating plug stays with the engine.
+14.1-37|C|L1|With EEC in control the thrust levers can be anywhere between fully forward and fully aft.
+14.1-38|D|L2|The ADC supplies pressure altitude, total pressure and total air temperature to the FADEC.
+14.1-39|D|L2|The ADC sends air inlet temperature, pressure and pressure altitude to the EEC.
+14.1-40|A|L1|A FADEC measures engine speeds, temperatures and pressures.
+14.1-41|D|L2|The ADC gives inlet temperature, inlet pressure and pressure altitude to the FADEC.
+14.1-42|A|L2|The EEC controls fuel flow through the fuel metering valve.
+14.1-43|D|L2|The ADC gives inlet pressure, inlet temperature and pressure altitude to the FADEC.
+14.1-44|D|L2|FADEC outputs include EPR and N1/N2 for indication.
+14.1-45|B|L2|Fuel leaves the FMU metering valve output via the shut-off valve to the nozzles.
+14.1-46|A|L2|The fuel heater prevents ice crystals forming in the fuel.
+14.1-47|A|L1|In a variable displacement pump fuel flow is varied by changing the swash (cam) plate angle.
+14.1-48|A|L2|After replacing the FMU an engine trim is carried out.
+14.1-49|B|L1|The EEC controls fuel flow through electro-hydraulic servo valves in the HMU.
+14.1-50|A|L1|In a flow type fuel system shut-off is by a mechanical ball valve.
+14.1-51|A|L2|With constant differential pressure, metered flow is proportional to metering valve area.
+14.1-52|C|L2|The EEC positions the fuel metering valve through a torque motor.
+14.1-53|B|L2|The rating (EEC) plug stays with the engine when the FADEC is replaced.
+14.1-54|C|L2|FADEC outputs include EPR and N1/N2.
+14.1-55|B|L1|A supervisory EEC trims the HMU/fuel flow governor.
+14.1-56|B|L1|The EEC changes power by changing fuel flow.
+14.1-57|B|L2|The EEC controls thrust by varying fuel flow.
+14.1-58|C|L1|FMU inputs come from the EEC, fire handle and engine master switch.
+14.1-59|B|L1|The FMV in the HMU is moved by fuel servo pressure.
+14.1-60|C|L2|The HMU increases fuel flow via servo fuel pressure.
+14.1-61|A|L2|The power lever resolver is an electromechanical sensor of lever angle.
+14.1-62|C|L1|The LP pump keeps the HP pump from cavitating.
+14.1-63|A|L2|The programming (rating) plug stays with the engine.
+14.1-64|A|L1|Per the bank, active channel switchover occurs on shutdown (alternate channel next start).
+14.1-65|B|L1|Compressor and turbine shafts run in ball bearings (thrust) and roller bearings (radial load).
+14.1-66|C|L2|The three main sections are compressor, combustion section and turbine.
+14.1-67|A|L2|A centrifugal compressor gives a high pressure rise per stage (about 4:1 or more).
+14.1-68|B|L1|An annular chamber is a single annular flame tube (inner and outer flame skins) inside an outer casing.
+14.1-69|C|L2|Each axial stage can only give a small pressure rise, so many stages are needed for a high overall ratio.
+14.1-70|A|L2|Impulse-reaction blades are impulse at the root and reaction at the tip to give even work along the blade.
+14.1-71|C|L2|Highest pressure in the engine is at the compressor outlet (diffuser), just before the combustor.
+14.1-72|C|L1|A twin-spool engine has two turbines on two concentric shafts, each driving its own compressor.
+14.1-73|A|L2|The recall answer is forged aluminium alloy for the fan/LP compressor module (cool section).
+14.1-74|D|L2|Axial compressors achieve high overall pressure ratio with high efficiency.
+14.1-75|C|L2|A bypass engine has two exhaust streams: the hot core stream and the cold bypass stream.
+14.1-76|A|L2|The centrifugal compressor sits between the air inlet and the combustion chamber.
+14.1-77|B|L2|In a centrifugal compressor the pressure rise is shared roughly equally between impeller and diffuser.
+14.1-78|C|L2|A centrifugal compressor consists of an impeller and a diffuser (plus manifold).
+14.1-79|A|L1|Compression ratio = compressor outlet pressure / inlet pressure.
+14.1-80|B|L2|Combustor design is so empirical it is often called a "black art".
+14.1-81|C|L2|Anti-surge bleed valves and variable stator vanes both keep the compressor operating efficiently and away from surge.
+14.1-82|B|L1|An engine with two independent rotating assemblies is a twin-spool engine.
+14.1-83|A|L2|Turbine blades extract energy from the gas to drive the compressor and accessories.
+14.1-84|B|L1|Combustion chambers are cooled by HP compressor delivery air.
+14.1-85|C|L2|In the recall, about 40 percent of the air (primary plus secondary) takes part in combustion; the rest is for cooling and dilution.
+14.1-86|D|L2|An ideal intake gives minimum energy and pressure loss and adds little drag.
+14.1-87|A|L2|In a subsonic divergent duct velocity drops and pressure rises.
+14.1-88|B|L1|The fan is driven by the (LP) turbine.
+14.1-89|C|L1|On a single spool the compressor and turbine are on one shaft, so they turn at the same speed.
+14.1-90|B|L1|In a twin spool, LP turbine drives LP compressor and HP turbine drives HP compressor.
+14.1-91|B|L2|Anti-icing hot air is bled from the compressor.
+14.1-92|B|L2|A subsonic intake is divergent, slowing the air and raising pressure before the compressor.
+14.1-93|C|L2|The jet nozzle is part of the exhaust section.
+14.1-94|D|L1|Centrifugal compressors give a high pressure rise per stage; axial compressors are heavier for the same ratio.
+14.1-95|C|L2|Axial compressors are heavier than centrifugal and have low tolerance to off-design conditions.
+14.1-96|D|L2|A combustion chamber must mix air and fuel, burn it completely and cool its components.
+14.1-97|B|L1|The HP compressor is driven by the HP turbine, the first (early) turbine stages behind the combustor.
+14.1-98|A|L1|A turbine stage is a row of nozzle guide vanes followed by a row of turbine blades.
+14.1-99|D|L2|Centrifugal compressors give high flow, high pressure ratio per stage and are light and simple.
+14.1-100|C|L1|A choked propelling nozzle gives both pressure thrust and velocity (momentum) thrust.
+14.1-101|C|L1|Reverse thrust can only be selected with the throttle at the idle stop.
+14.1-102|A|L1|Induction, compression, combustion, expansion and exhaust.
+14.1-103|A|L2|Stator vanes act as diffusers, slowing the flow and raising pressure.
+14.1-104|B|L1|The fan is driven by the turbine section (LP turbine).
+14.1-105|D|L2|Inlet guide vanes straighten the air and direct it at the correct angle onto the first rotor stage.
+14.1-106|C|L1|The high bypass duct improves propulsive efficiency by moving a large air mass slowly.
+14.1-107|A|L1|The HP compressor is driven by the first set of turbine stages (HP turbine).
+14.1-108|A|L1|A subsonic turbofan inlet is divergent.
+14.1-109|B|L1|Per the source bank, most of the energy in a free turbine engine is absorbed by the free (power) turbine.
+14.1-110|C|L2|The inlet recovers ram pressure with little turbulence and delivers subsonic air to the compressor.
+14.1-111|A|L1|High bypass ratio improves propulsive efficiency.
+14.1-112|A|L2|Subsonic flow speeds up in a convergent duct.
+14.1-113|C|L2|Thrust reversers typically give 35 to 50 percent of full forward thrust in reverse.
+14.1-114|A|L2|A turbojet takes a small air mass and gives it a high exhaust velocity, so its TSFC is high.
+14.1-115|A|L1|A compressor stage is one rotor followed by one stator.
+14.1-116|A|L2|Inlet guide vanes direct the air into the first-stage rotor at the right angle.
+14.1-117|A|L1|A single centrifugal stage gives about 4:1 to 5:1 pressure ratio.
+14.1-118|C|L2|Axial compressors give a much greater overall pressure ratio.
+14.1-119|B|L2|Turbine blade "profile" is a cut-out reducing blade tip thickness.
+14.1-120|B|L2|Variable guide vanes and bleed valves stabilize compressor airflow at low thrust.
+14.1-121|A|L1|Per the source bank, about 40 percent of the air through the combustor takes part in burning.
+14.1-122|C|L1|Jet engines use centrifugal and axial flow compressors.
+14.1-123|D|L2|Turbine blade shrouds reduce vibration, improve efficiency and allow lighter blades.
+14.1-124|B|L2|At constant rpm compressor pressure ratio and temperature rise stay constant with height.
+14.1-125|B|L2|Bleed air is taken from the compressor.
+14.1-126|D|L2|Inlet shock waves cause buzz, compressor stall and high EGT.
+14.1-127|A|L1|Bleeding HP air lowers EPR and raises EGT.
+14.1-128|C|L2|Combustion in a gas turbine takes place at constant pressure.
+14.1-129|B|L2|The first (HP) turbine stage drives the HP (N2) compressor.
+14.1-130|B|L2|N1 is the LP spool shaft, driving the LP compressor (fan).
+14.1-131|C|L1|Gas turbine power is changed by changing fuel flow.
+14.1-132|C|L2|Hot (sulphidation) corrosion occurs at high temperature when sodium or sulphur is present.
+14.1-133|C|L2|Pt7 is total pressure at station 7.
+14.1-134|B|L2|The FMV finally controls burner fuel.
+14.1-135|D|L2|In a gas turbine induction, compression, combustion/expansion and exhaust happen continuously.
+14.1-136|B|L2|Split-spool axial compressors give easier starting and better high-altitude performance.
+14.1-137|D|L2|A turbofan's weight falls between turbojet and turboprop, it needs less ground clearance than a propeller and performs better than a turbojet on hot days.
+14.1-138|C|L1|Free (power) turbines are typical of helicopter turboshaft engines, where rotor speed must stay constant.
+14.1-139|A|L1|Thrust is the reaction to the mass of gas accelerated rearward (Newton's third law).
+14.1-140|A|L1|Modular construction lets major assemblies (modules) be removed and replaced separately.
+14.1-141|A|L1|At about 800 mph a turbojet is the most efficient choice; fans and props suit lower speeds.
+14.1-142|C|L2|At low speeds a turbojet is less efficient than a turboprop, whose propeller moves a large air mass slowly.
+14.1-143|A|L2|Afterburning (reheat) is used on turbojets (mainly military) to augment thrust.
+14.1-144|B|L2|The fan is the first LP compressor stage, driven by the LP turbine.
+14.1-145|D|L2|Turboprops have high propulsive efficiency, high thrust at low speed and lowest TSFC but are limited to about 500 mph.
+14.1-146|B|L1|Gas turbines work on the Brayton (constant pressure) cycle.
+14.1-147|B|L2|In a turboprop most power drives the propeller, with only a small residual jet thrust.
+14.1-148|B|L2|Fine (low) pitch is used for take-off to allow full rpm and power.
+14.1-149|B|L2|Low pitch with high rpm is used during approach and landing so power is available quickly.
+14.1-150|A|L2|Turboprops are most efficient at low speed and low altitude.
+14.1-151|B|L2|Propeller efficiency falls off as airspeed increases, so turboprop efficiency decreases with speed.
+14.1-152|B|L1|The fan is driven by the LP turbine.
+14.1-153|B|L2|A turbojet accelerates a small mass of air to a very high velocity.
+14.1-154|C|L1|In a gas turbine the cycle is continuous.
+14.1-155|A|L2|How a propulsive engine produces force depends on the type of engine.
+14.1-156|D|L2|Flat rating guarantees take-off, maximum continuous and cruise thrust up to a stated ambient temperature.
+14.1-157|B|L2|In a propeller engine the propulsive fluid (outside air) differs from the working fluid in the engine.
+14.1-158|A|L1|Optimum turbine speed is the speed of best turbine efficiency.
+14.1-159|C|L2|Action and reaction is Newton's third law.
+14.1-160|A|L2|Mass flow is the mass of air passing per unit time.
+14.1-161|B|L1|Total turboprop power is equivalent shaft horsepower (SHP plus jet thrust allowance).
+14.1-162|C|L1|A turboprop moves a large mass of air relatively slowly.
+14.1-163|C|L2|Jet thrust is explained by Newton's third law.
+14.1-164|B|L2|A turbojet gives relatively low thrust at low speed.
+14.1-165|D|L2|Turbojets suit high speed, high altitude, long range flight.
+14.1-166|A|L2|Pure jets give a small mass of air a large change in velocity.
+14.1-167|B|L2|Turboprop (propeller) efficiency drops as airspeed increases.
+14.1-168|D|L2|Turboprops have high propulsive efficiency, short take-off, heavier complex design and lift heavy loads from short runways.
+14.1-169|D|L2|Turbines are impulse, reaction or impulse-reaction.
+14.1-170|B|L2|Escaping air drives the balloon the opposite way (reaction).
+14.1-171|C|L2|Helicopters use turboshaft engines.
+14.1-172|A|L2|The gas turbine Brayton cycle is an open cycle.
+14.1-173|A|L1|Charles's law: at constant pressure volume is directly proportional to absolute temperature.
+14.1-174|A|L2|At constant pressure volume varies directly with temperature (Charles's law).
+14.1-175|B|L2|Feathering uses an electric feathering pump (motor).
+14.1-176|B|L1|Turboprop power is set by fuel flow while the propeller governor holds rpm.
+14.1-177|B|L2|A turboprop produces torque to drive the propeller.
+14.2-1|C|L2|The range between the ice point and the steam point is the fundamental interval.
+14.2-2|A|L2|Conversion of heat into electrical energy at a junction of dissimilar metals is the Seebeck effect.
+14.2-3|D|L2|Heat is the energy of molecular motion.
+14.2-4|A|L2|For an iron-constantan CHT system the series resistor is eureka.
+14.2-5|D|L2|All four conversions are correct (0 K = -273 C, 0 C = 273 K, 0 R = -459 F, 32 F = 491 R).
+14.2-6|D|L2|Heat transfers by conduction, convection and radiation.
+14.2-7|D|L2|All three conversions are correct.
+14.2-8|B|L1|Thermocouple EMF is sensed at the cold (reference) junction by the indicator.
+14.2-9|B|L1|An open circuit bulb makes the ratiometer go to full scale (high).
+14.2-10|C|L1|A short circuit in a ratiometer bulb gives a minimum (low) scale reading.
+14.2-11|A|L1|In a resistance bulb indicator pointer movement is proportional to bulb resistance.
+14.2-12|B|L1|The thermocouple reading is taken at the cold (reference) junction in the indicator.
+14.2-13|A|L1|A thermocouple indicator is basically a millivoltmeter.
+14.2-14|A|L1|Two dissimilar metals joined (welded) at the hot junction.
+14.2-15|A|L1|Thermocouple test sets need a serviceable battery.
+14.2-16|B|L1|Ratiometer calibration depends on the material of the sensing element.
+14.2-17|C|L2|Chromel-alumel thermocouples are used up to about 1100 C.
+14.2-18|D|L2|Bi-metal strips, thermo-magnetic shunts and thermistors all compensate for ambient temperature.
+14.2-19|A|L2|100 Celsius divisions equal 180 Fahrenheit divisions.
+14.2-20|D|L2|EGT external resistance includes thermocouple, extension lead and manganin resistor.
+14.2-21|B|L2|In a K-type EGT thermocouple chromel is positive and alumel negative.
+14.2-22|C|L1|EGT thermocouples are chromel-alumel.
+14.2-23|D|L2|Electrical thermometers are variable resistance or thermoelectric types.
+14.2-24|C|L2|EGT gauges work with a fixed external resistance of 8 or 25 ohms.
+14.2-25|C|L2|Actual turbine blade temperature is measured by radiation pyrometer.
+14.2-26|C|L2|CHT uses a surface contact (washer) thermocouple.
+14.2-27|B|L2|The two fixed points are the melting (ice) point and boiling (steam) point of water.
+14.2-28|C|L2|Knowing emissivity, temperature is found by radiation pyrometry.
+14.2-29|D|L2|Immersion probes are used on all gas turbine types.
+14.2-30|B|L2|Immersion thermocouples are stagnation or rapid response types.
+14.2-31|A|L1|Probes are in parallel, so one failure has no noticeable effect.
+14.2-32|B|L2|The power-off flag appears if the 115 V AC supply falls below about 100 V.
+14.2-33|A|L1|The sensor material determines the temperature reading.
+14.2-34|A|L1|With many probes in parallel, one open circuit gives no noticeable error.
+14.2-35|B|L1|The compensating resistor corrects for ambient temperature changes at the cold junction.
+14.2-36|B|L2|Shorted pins in a DC ratiometer give a zero (low) reading.
+14.2-37|A|L2|The EGT adjustable series resistor is manganin.
+14.2-38|A|L2|Adjustable series resistors are eureka or manganin.
+14.2-39|B|L2|Alumel is the negative lead.
+14.2-40|C|L2|A silicon photocell converts the radiation signal to electrical output.
+14.2-41|B|L2|The hairspring returns the pointer to zero (off scale) when power is off.
+14.2-42|C|L2|A higher cold junction temperature reduces the EMF, so the gauge under-reads unless compensated.
+14.2-43|D|L2|Temperature is the measure of hotness or coldness.
+14.2-44|A|L1|Thermocouple leads are calibrated for the circuit and must not be shortened.
+14.2-45|A|L2|The manganin series resistor is in the chromel (positive) lead.
+14.2-46|D|L2|Chromel (+) white, alumel (-) green, copper (+) red per the source.
+14.2-47|A|L2|Thermocouple indicators generate their own EMF and need no external power.
+14.2-48|B|L2|Thermocouples work by the Seebeck effect; resistance thermometers do need a supply.
+14.2-49|D|L2|Temperature is measured by expansion, electrical or radiation methods.
+14.2-50|A|L1|A power-off flag (yellow) appears when the EGT indicator loses power.
+14.2-51|B|L1|The ballast resistor standardises EGT readings between engines.
+14.2-52|C|L2|One Celsius degree is 1/100 of the fundamental interval.
+14.2-53|A|L1|Pure jets use stagnation thermocouples.
+14.2-54|D|L2|The hairspring provides controlling force, zero adjustment and supply connection.
+14.2-55|B|L2|A thermo-magnetic shunt prevents errors from rising temperature.
+14.2-56|C|L2|Rapid response thermocouples are used on turboprops.
+14.2-57|C|L1|Two opposing coils turn in a permanent (non-uniform) magnetic field.
+14.2-58|D|L2|Ratiometers measure oil and fuel temperatures.
+14.2-59|A|L2|Stagnation thermocouples respond in about 1 to 2 seconds.
+14.2-60|A|L2|Stagnation thermocouples are used on pure jet engines.
+14.2-61|A|L2|Thermocouple calibration depends on the sensing element materials.
+14.2-62|C|L1|A DC ratiometer has two coils moving in a non-uniform magnetic field.
+14.2-63|D|L2|Heat content depends on temperature, mass and material.
+14.2-64|C|L2|Emitted radiation depends on temperature and emissivity.
+14.2-65|B|L2|Thermocouple probes are connected in parallel.
+14.2-66|C|L2|Solid and liquid coexist at the melting point.
+14.2-67|A|L1|A decade box replaces the sensing element to test the indicator.
+14.2-68|A|L1|Oil temperature is measured by resistance bulbs.
+14.2-69|A|L1|Turboprops use rapid response thermocouples.
+14.2-70|A|L1|A thermocouple's EMF depends on the temperature difference between hot and cold junctions.
+14.2-71|D|L2|-40 is the same on both Celsius and Fahrenheit scales.
+14.2-72|C|L1|A thermocouple needs no power supply.
+14.2-73|A|L2|Pins and sockets through a disconnect must be of the same material as the thermocouple leads.
+14.2-74|C|L1|With probes in parallel, one failure leaves the reading essentially unchanged.
+14.2-75|C|L1|Pins and sockets must be the same material as the thermocouple leads.
+14.2-76|A|L1|Per the bank, the test set needs no ambient temperature compensation.
+14.2-77|B|L1|EGT is measured downstream of the combustion chamber (turbine exit).
+14.2-78|C|L1|The hot junction is in the gas stream downstream of the combustor.
+14.2-79|B|L2|Reciprocating engine speed is crankshaft rpm.
+14.2-80|C|L2|A tacho probe has no moving parts and gives separate electrical outputs for indication and other systems.
+14.2-81|C|L2|A synchroscope only shows whether engines are in sync and which is faster, a qualitative display.
+14.2-82|D|L2|Tachometers are used on piston, turbojet and turboprop engines.
+14.2-83|A|L1|A tachogenerator system develops its own power.
+14.2-84|A|L1|The tacho pointer is moved through a drag cup (eddy current) coupling.
+14.2-85|A|L1|A tachogenerator stator is wound three-phase star.
+14.2-86|C|L2|An electrically operated tachometer indicator uses a synchronous motor.
+14.2-87|A|L1|Fan speed is sensed by a speed probe and phonic wheel.
+14.2-88|A|L2|Percentage rpm tachogenerator drive gives 4200 rpm at 100 percent.
+14.2-89|C|L2|Servo operated tachogenerators are 12-pole type.
+14.2-90|A|L1|With a fixed pitch propeller, power is shown by the rpm gauge.
+14.2-91|C|L2|With a fixed pitch propeller engine speed (rpm) indicates power.
+14.2-92|A|L1|N1 and N2 are measured by pulse type speed probes.
+14.2-93|B|L1|Reversed indication means two phases are cross connected.
+14.2-94|C|L2|A synchroscope helps the pilot match engine speeds.
+14.2-95|B|L2|The synchroscope stator is fed by the slave engine tachogenerator.
+14.2-96|D|L2|Angled poles give a good waveform, even driving torque and maximum voltage.
+14.2-97|C|L2|The drag cup carries the pointer and is restrained by the hairspring.
+14.2-98|B|L2|The pointer is attached to the drag cup.
+14.2-99|A|L2|The indicator motor directly drives the magnet.
+14.2-100|B|L2|Engine speed indicates power on a fixed pitch propeller aircraft.
+14.2-101|A|L1|Propeller speed is measured by a pulse probe (slip ring arrangement per source).
+14.2-102|C|L2|A four-engine synchroscope has three induction motors.
+14.2-103|D|L2|Tachogenerator rotors may be 2, 4 or 12 pole.
+14.2-104|B|L2|Gas turbine speed is shown as percent rpm.
+14.2-105|B|L2|Tachogenerators are used where a convenient location is available near the accessory gearbox.
+14.2-106|B|L2|A tachometer is an AC generator and 3-phase synchronous motor indicator.
+14.2-107|B|L1|Tachogenerator output frequency varies with engine speed.
+14.2-108|C|L1|A tachogenerator needs no supply; it generates its own output.
+14.2-109|C|L1|With a fixed pitch propeller rpm indicates power output.
+14.2-110|B|L2|A synchroscope works on the induction motor principle.
+14.2-111|C|L1|Per the source bank, boost is read from the absolute pressure in the induction manifold.
+14.2-112|A|L1|Boost and manifold pressure are measured in inches of mercury (in Hg).
+14.2-113|B|L1|A gas turbine oil system has three sub-systems: pressure, scavenge and breather (vent).
+14.2-114|C|L1|A piezoelectric transducer turns a force (vibration) into a voltage.
+14.2-115|C|L1|Relative permittivity of fuel is its dielectric constant, used in capacitance fuel gauging.
+14.2-116|A|L1|A boost gauge measures absolute pressure at the inlet manifold.
+14.2-117|B|L1|A synchronous motor in a fuel flow transmitter needs a constant supply frequency.
+14.2-118|C|L1|In a full flow system oil pressure varies with engine speed (throttle setting).
+14.2-119|C|L1|With engine shut down inlet and exhaust pressures are equal, so EPR reads 1.
+14.2-120|B|L1|A reading slightly over 1 when shut down is normal and needs no action.
+14.2-121|B|L1|Per the source bank, higher fuel flow makes the impeller lag the turbine further.
+14.2-122|A|L1|Synchro (Desynn/Autosyn) pressure systems need AC.
+14.2-123|C|L1|In a synchro pressure system the pressure change moves the transmitter rotor, changing the magnetic flux pattern.
+14.2-124|A|L1|A torque pressure indicator is fed by direct (torquemeter) oil pressure.
+14.2-125|B|L2|Oil quantity is sensed by reed switches operated by a magnetic float.
+14.2-126|A|L1|Boost pressure is a measure of manifold pressure.
+14.2-127|C|L2|Per the recall papers, damping in the integrated flow meter is by counterweight.
+14.2-128|A|L1|EPR is exhaust (turbine discharge) pressure divided by compressor inlet pressure.
+14.2-129|C|L1|EPR compares exhaust pressure with inlet pressure; in this numbering, P1 to P6.
+14.2-130|A|L1|EPR is measured between the engine inlet and the jet pipe.
+14.2-131|C|L1|Per the bank, manifold pressure is taken between carburettor (supercharger output) and induction ports.
+14.2-132|B|L2|The integrated fuel flow meter uses a two-phase motor.
+14.2-133|A|L1|A boost gauge uses an evacuated (sealed) capsule/bellows so it reads absolute pressure.
+14.2-134|C|L1|Per the bank, in a dive with throttles fixed EPR does not change.
+14.2-135|D|L2|EPR transmitters use an LVDT.
+14.2-136|C|L2|Integrating fuel flow over time gives total fuel used.
+14.2-137|A|L1|In the fuel flow system the 115 V 400 Hz supply is converted to a 2-phase low frequency output to drive the impeller motor.
+14.2-138|C|L2|The fuel flow impeller is driven by a 2-phase AC motor.
+14.2-139|A|L2|The bourdon tube free end moves the rotor of the torque synchro transmitter (CX).
+14.2-140|C|L2|Manifold pressure gauges are used on supercharged piston engines.
+14.2-141|C|L2|Manifold pressure gauges read absolute pressure.
+14.2-142|A|L1|Manifold pressure is measured at the inlet port and can be above or below ambient.
+14.2-143|C|L1|Manifold pressure is read as absolute pressure in inches of mercury.
+14.2-144|A|L1|Oil pressure transmitters sense differential pressure (oil pressure relative to sump/vent).
+14.2-145|A|L1|No adjustments can be made on an engine-mounted fuel flow device.
+14.2-146|B|L1|Propeller torque relates directly to shaft horsepower.
+14.2-147|A|L2|Counterbalance stops vane oscillation.
+14.2-148|B|L1|Strain gauges can measure torque.
+14.2-149|A|L1|Synchro oil pressure systems use torque synchro transmitter and receiver.
+14.2-150|A|L1|EPR is jet pipe pressure over compressor inlet pressure.
+14.2-151|C|L1|Per the bank, the fuel flow transmitter is downstream of the LP pump.
+14.2-152|A|L2|An impeller gives swirl to the fuel in a mass flow transmitter.
+14.2-153|C|L1|A differential pressure bypass valve passes fuel if the vane sticks.
+14.2-154|C|L1|Per the bank, thrust is not directly indicated in flight.
+14.2-155|A|L1|High bypass thrust is indicated by N1 or EPR.
+14.2-156|B|L2|Thrust is measured by EPR (compressor outlet to inlet ratio per source).
+14.2-157|A|L1|Torque is useful where power is taken as shaft torque.
+14.2-158|B|L1|Torque is measured on free turbine (turboprop/turboshaft) engines.
+14.2-159|B|L1|Torque is measured in the reduction gearbox.
+14.2-160|C|L2|Turboprops need torque indication.
+14.2-161|C|L1|Torque indication is used only where engine output drives a shaft.
+14.2-162|C|L1|Torque systems typically sense direct oil pressure.
+14.2-163|C|L1|Manifold pressure is in inches of mercury.
+14.2-164|C|L2|Reverser deployment is shown by a sequence of indicator lights (unlock, in transit, deployed).
+14.2-165|B|L2|With the engine shut down inlet and exhaust pressures are equal, so EPR is 1.
+14.2-166|B|L1|Oil quantity uses a reed switch ladder actuated by a magnetic float.
+14.2-167|B|L1|Fuel quantity indication uses capacitance probes.
+14.2-168|C|L2|The event record switch lets the crew record data for a suspected equipment malfunction.
+14.2-169|A|L2|Gas-type (pneumatic) fire detectors work on the rise of gas pressure in the sensing tube.
+14.2-170|A|L2|EICAS Level A (warning, red) needs immediate crew awareness and action.
+14.2-171|C|L2|The event record switch lets the crew record data for a suspected malfunction.
+14.2-172|A|L1|The test switch on a continuous loop detector checks loop continuity.
+14.2-173|A|L1|Continuous fire detection loops are capacitive or resistive types.
+14.2-174|B|L1|A broadband reading shows overall (average) vibration, not a single spool.
+14.2-175|B|L2|If the lower EICAS display fails, alerts show on the upper part of the upper display.
+14.2-176|A|L2|Vibration is sensed by accelerometers (piezoelectric).
+14.2-177|B|L2|Level B (caution, amber) requires crew awareness and future action.
+14.2-178|A|L2|Level A warnings need immediate awareness and action.
+14.2-179|C|L2|Maximum limit is shown in red.
+14.2-180|C|L2|Limits are marked in red.
+14.2-181|A|L2|The loop monitor detects any failure of the servo loop to back off the error.
+14.2-182|A|L1|Frequency identifies which component is vibrating.
+14.2-183|A|L2|The engine switch (on the display select panel) cancels the compact format.
+14.2-184|A|L2|The upper EICAS compact format is cancelled with the engine switch.
+14.3-1|B|L1|Starters rotate the HP spool (HP compressor) first.
+14.3-2|B|L2|As the starter speeds up its current falls, which de-energises the relay and disconnects the starter.
+14.3-3|D|L2|A starter generator saves weight and space and combines starter and generator in one unit.
+14.3-4|D|L1|An air starter is a quarter to half the weight of an electric starter and gives high torque.
+14.3-5|B|L2|The starter assists until self-sustaining speed.
+14.3-6|D|L2|ATS air comes from engine bleed (cross bleed), ground cart or APU.
+14.3-7|C|L2|The ATS turbine drives the output shaft through a reduction gear train and clutch.
+14.3-8|D|L2|ATS air can come from a ground unit, APU/cross bleed or a cartridge.
+14.3-9|D|L2|Start air comes from APU, cross bleed, ground cart or cartridge.
+14.3-10|B|L2|In a twin spool engine the starter drives the HP compressor.
+14.3-11|D|L2|Start air may come from APU, ground or cross bleed via the air starter.
+14.3-12|A|L2|The starter rotates the HP spool.
+14.3-13|C|L1|An ATS gives more torque than an electric starter, so "less torque" is the incorrect statement.
+14.3-14|A|L2|An ATS weighs about 1/2 to 1/4 of an equivalent electric starter.
+14.3-15|D|L1|A starter generator is a shunt generator with an extra heavy series winding.
+14.3-16|D|L1|Air starters use APU, ground cart or cross bleed air.
+14.3-17|A|L2|The series (C) winding is used when starting.
+14.3-18|B|L2|Starting uses the series field with compensating and commutating windings.
+14.3-19|B|L2|The shunt winding is used when generating.
+14.3-20|B|L2|The shunt winding is used as generator.
+14.3-21|A|L2|As a generator it uses shunt, compensating and commutating fields.
+14.3-22|A|L2|Starter generator: shunt generator with heavy series winding.
+14.3-23|A|L2|Basically a shunt generator with an additional heavy series winding.
+14.3-24|A|L2|For starting it uses the series (C) winding plus compensating and commutating windings.
+14.3-25|B|L2|The starter assists to self-sustaining speed.
+14.3-26|C|L1|One unit does both starting and generating, avoiding separate units.
+14.3-27|A|L1|Bleed valves are open at start to unload the compressor.
+14.3-28|B|L2|If the starter light stays on after 30 seconds, action is needed.
+14.3-29|A|L2|The starter drives the HP compressor.
+14.3-30|A|L2|The air turbine starter is light and gives high starting torque.
+14.3-31|B|L2|Ignition leads are secured as required with clamps and grommets so they cannot chafe, short or arc.
+14.3-32|A|L2|Disconnect the igniter lead at the exciter end first so stored energy is discharged.
+14.3-33|A|L2|A typical HE system has an exciter with transformers and capacitors, plus two leads and two igniters.
+14.3-34|A|L2|The storage and discharge capacitors are in the exciter box.
+14.3-35|A|L2|Exciter capacitors are air cooled.
+14.3-36|B|L2|Capacitor discharge ignition lights even abnormal mixtures and burns deposits off the plug.
+14.3-37|C|L1|Once lit, gas turbine combustion is self-sustaining; ignition is off.
+14.3-38|B|L2|Capacitor discharge ignition stores energy in capacitors.
+14.3-39|A|L2|Igniter electrodes must withstand much higher energy than spark plug electrodes.
+14.3-40|D|L2|All three are correct maintenance practices.
+14.3-41|B|L1|The capacitors are in the exciter unit.
+14.3-42|C|L1|Discharge resistors bleed stored charge when the unit is switched off.
+14.3-43|D|L2|All three are standard igniter maintenance practice.
+14.3-44|A|L2|Igniter electrodes carry much higher energy than spark plug electrodes.
+14.3-45|B|L2|Disconnect at the exciter end first.
+14.3-46|A|L1|First disconnect the exciter connections so stored energy is discharged.
+14.3-47|A|L2|Exciter capacitors are air cooled.
+14.3-48|A|L2|Disconnect at the exciter end first.
+14.3-49|C|L2|Remove the lead at the exciter end first.
+14.3-50|B|L2|Leads are secured as required to prevent shorting and chafing.

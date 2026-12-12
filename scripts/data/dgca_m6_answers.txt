@@ -1,0 +1,822 @@
+6.1-1|C|L1|Tempering reheats hardened steel to relieve internal stress and reduce brittleness, at some loss of hardness.
+6.1-2|C|L1|Chromium raises the hardness and hardenability of steel and, in larger amounts, its corrosion resistance.
+6.1-3|B|L1|In the Brinell test the diameter of the ball impression is measured to find the hardness number.
+6.1-4|A|L1|Impact tests (Izod, Charpy) measure toughness, the energy a material absorbs before breaking.
+6.1-5|B|L1|For steel the fatigue (endurance) limit is roughly 0.5 times the ultimate tensile strength.
+6.1-6|B|L1|In a tensile test the drop of the testing machine beam marks the yield point.
+6.1-7|B|L1|Nickel increases hardness and tensile strength of steel without reducing its ductility.
+6.1-8|B|L1|The fatigue limit of steel is roughly 0.5 times its ultimate tensile strength.
+6.1-9|B|L1|Charpy and Izod tests are impact tests.
+6.1-10|A|L1|Rockwell uses a 120° diamond cone (brale) for hard metals and a 1/16 inch steel ball for soft metals.
+6.1-11|C|L1|Nickel adds both hardness and tensile strength to steel without reducing ductility.
+6.1-12|B|L1|Hardness is the ability to resist abrasion, penetration, cutting and wear.
+6.1-13|A|L1|Izod and Charpy tests are impact tests that measure toughness.
+6.1-14|A|L1|The divider method marks the specimen and watches for sudden stretch, giving the yield point.
+6.1-15|B|L1|The drop of beam method in tensile testing gives the yield point.
+6.1-16|B|L1|The fatigue limit of steel is roughly 0.5 x UTS.
+6.1-17|A|L1|The file test gives a quick indication of the hardness of steel.
+6.1-18|B|L1|The drop of the beam in a tensile test marks the yield point.
+6.1-19|C|L1|Rockwell uses a 120° diamond cone for hard metals and a 1/16 inch steel ball for soft metals.
+6.1-20|C|L1|The Vickers test uses a 136° square-based diamond pyramid.
+6.1-21|A|L1|A file test judges hardness by trying to cut into the material with the edge or corner of a file.
+6.1-22|C|L1|The rotating beam (rotating cantilever) test is the common fatigue test.
+6.1-23|A|L1|Cast iron (about 2 to 4 % carbon) is heavy and brittle.
+6.1-24|B|L1|Normalising (air cooling from above the critical range) refines grain and relieves internal stresses.
+6.1-25|C|L1|Heating steel above its critical temperature and quenching increases both hardness and brittleness.
+6.1-26|B|L1|Below the fatigue (endurance) limit a steel part can in theory withstand an infinite number of cycles.
+6.1-27|A|L1|A malleable metal can be hammered, rolled or forged into shape without cracking.
+6.1-28|D|L1|Spark test identifies steels, Izod tests impact and bending tests ductility; hardness is found with Brinell, Rockwell or Vickers testers.
+6.1-29|B|L1|Fatigue strength is found with rotating beam or rotating cantilever machines.
+6.1-30|B|L1|Izod and Charpy are notched bar impact tests.
+6.1-31|C|L1|These machines apply reversed bending to find fatigue limit.
+6.1-32|C|L1|The Barcol tester is a portable tester for aluminium alloys and other soft materials.
+6.1-33|C|L1|Vickers is a hardness test; Izod is impact and rotating beam is fatigue.
+6.1-34|A|L1|The Rockwell B scale uses a 1/16 inch steel ball.
+6.1-35|C|L1|The Vickers diamond pyramid has a 136 degree included angle.
+6.1-36|D|L1|Annealing softens steel, increases ductility and removes internal stresses and strain hardening.
+6.1-37|B|L1|The spark test identifies ferrous metals by the spark pattern on a grinding wheel.
+6.1-38|C|L1|Hardening raises hardness and strength but reduces ductility.
+6.1-39|C|L1|Heat treatment can harden and strengthen, or soften (anneal) a metal.
+6.1-40|C|L1|Hardness testing checks heat treatment results.
+6.1-41|D|L1|The times are reversed: 3,000 kg for ferrous metals for at least 10 seconds, and 500 kg for non-ferrous metals for at least 30 seconds.
+6.1-42|A|L1|A larger impression means a softer metal and a lower Brinell number.
+6.1-43|C|L1|Both are true.
+6.1-44|B|L1|Rockwell uses a diamond cone (C scale) or a 1/16 inch steel ball (B scale).
+6.1-45|B|L1|A calibrated (Brinell) microscope measures the impression.
+6.1-46|A|L1|Case hardening gives a hard, wear-resistant outer case over a tough, ductile core.
+6.1-47|C|L1|High carbon steel is harder mainly because of its higher carbon content.
+6.1-48|A|L1|Nitriding is a case-hardening process that diffuses nitrogen into the surface of alloy steel.
+6.1-49|B|L1|Shaping metal by hammering or pressing is forging.
+6.1-50|B|L1|Chrome vanadium steel is strengthened by heat treatment.
+6.1-51|A|L1|The critical range of steel, where its structure changes to austenite, is about 1,300 to 1,600 °F.
+6.1-52|B|L1|Steel fuses at about 2,500 °F and aluminium at about 1,100 to 1,200 °F.
+6.1-53|A|L1|Forging shapes metal by pressing or hammering.
+6.1-54|B|L1|Forming metal by pressing or hammering is forging.
+6.1-55|C|L1|Case hardening gives a wear-resisting surface over a strong, tough core.
+6.1-56|C|L1|Martensite is the hardest structure produced in steel by quenching.
+6.1-57|A|L1|Steel is tempered after hardening to relieve stress and reduce brittleness.
+6.1-58|C|L1|Case hardening (carburising, nitriding and so on) is applied to ferrous metals, mainly low carbon and alloy steels.
+6.1-59|C|L1|Heat treatment depends on the temperature, the method (rate and time) of heating and the rate of cooling.
+6.1-60|B|L1|Stress remaining in a finished part with no external load is residual stress.
+6.1-61|C|L1|Brine cools fastest, then water, then oil, then air.
+6.1-62|A|L1|Forging shapes metal by hammering or pressing.
+6.1-63|A|L1|Machining removes material with machine tools.
+6.1-64|C|L1|Brine is usually a 5 to 10 percent salt solution.
+6.1-65|B|L1|Above the critical range, carbon dissolves in iron to form austenite.
+6.1-66|C|L1|Hardenability increases with carbon only up to about 0.85 percent.
+6.1-67|B|L1|Steel is heated just above the upper critical point and then quenched.
+6.1-68|B|L1|Plain carbon steel must be cooled below about 1,000 degrees F in less than 1 second to harden fully.
+6.1-69|B|L1|Tempering is done after hardening to relieve brittleness.
+6.1-70|C|L1|Tempering is done below the lower critical point.
+6.1-71|B|L1|Tempered aircraft steels have about 125,000 to 200,000 psi tensile strength.
+6.1-72|C|L1|Both are the standard tempering soak rules.
+6.1-73|B|L1|Annealed steel is in its softest, lowest strength condition.
+6.1-74|C|L1|Normalising relieves internal stresses and refines the grain; it is air cooled.
+6.1-75|B|L1|That is the definition of heat treatment.
+6.1-76|C|L1|All five are common heat treatments of steel.
+6.1-77|B|L1|Pure metals cannot be hardened by heat treatment because their structure does not change; alloys can.
+6.1-78|B|L1|Sintered carbide resistor furnaces operate up to about 2,500 degrees F.
+6.1-79|C|L1|A pyrometer (using a thermocouple) measures furnace temperature.
+6.1-80|B|L1|Salt baths operate from about 325 to 2,450 degrees F.
+6.1-81|A|L1|Lead baths operate from about 650 to 1,700 degrees F.
+6.1-82|C|L1|All three are case hardening processes.
+6.1-83|C|L1|Nitriding uses ammonia gas, which breaks down to give nitrogen.
+6.1-84|A|L1|Nitriding is slow and may need about 72 hours.
+6.1-85|A|L1|About 0.062 inch (1/16 inch) of case is obtained after 8 hours.
+6.1-86|C|L1|They are all carburising (case hardening) methods.
+6.1-87|A|L1|Liquid carburising uses a molten salt bath.
+6.1-88|D|L1|Case hardening gives wear resistant surfaces on gears, cylinder barrels and camshafts.
+6.1-89|B|L1|Annealing softens steel; hardening makes it hard.
+6.1-90|B|L1|Carburising adds carbon to the surface, leaving a low carbon tough core.
+6.1-91|C|L1|Chromium added to steel increases its corrosion resistance (and hardness); above about 12 % it becomes stainless.
+6.1-92|A|L1|Medium carbon steel has about 0.3 to 0.5 % carbon (low below 0.3 %, high above 0.5 %).
+6.1-93|B|L1|In a tensile test the specimen is pulled until it breaks, giving yield, UTS and elongation.
+6.1-94|A|L1|Ferrous metals are those whose main constituent is iron.
+6.1-95|A|L1|SAE 2330 nickel steel is used for bolts, terminals, keys, clevises and pins.
+6.1-96|C|L1|Chrome molybdenum steel (such as 4130) is readily welded and is widely used for welded tube structures.
+6.1-97|A|L1|Steel melts at about 2,600 °F (about 1,430 to 1,500 °C).
+6.1-98|C|L1|Chrome vanadium steel is made with about 18 % vanadium and about 1 % chromium (FAA handbook figures).
+6.1-99|A|L1|Chromium steel (such as SAE 52100) is very hard and wear resistant and is used for ball and roller bearings.
+6.1-100|A|L1|18-8 stainless steel has 18 % chromium and 8 % nickel.
+6.1-101|C|L1|Steel with 0.30 to 0.50 % carbon is medium carbon steel.
+6.1-102|A|L1|Low carbon steel sheet is used for secondary structural parts and clamps.
+6.1-103|B|L1|SAE 2330 nickel steel is used for bolts, terminals, keys, clevises and pins.
+6.1-104|B|L1|The SAE/AISI four-numeral series designates plain carbon and alloy steels.
+6.1-105|A|L1|Cementite is iron carbide, Fe3C.
+6.1-106|B|L1|Chrome-molybdenum (4130) steel welds easily and is used for welded tube structures.
+6.1-107|A|L1|Low carbon steel has about 0.10 to 0.30 percent carbon.
+6.1-108|B|L1|Chrome-molybdenum (4130) steel is used for these parts because it is strong and weldable.
+6.1-109|A|L1|The SAE-AISI four-digit numerical index identifies steel composition.
+6.1-110|A|L1|The first digit gives the type of steel (1 = carbon steel); the last two give carbon in hundredths of a percent.
+6.1-111|B|L1|Low carbon steel is used for safety wire, some nuts, cable bushings and threaded rod ends.
+6.1-112|C|L1|Both are properties of corrosion-resistant steel given in the FAA handbook.
+6.1-113|B|L1|SAE 1095 high carbon steel is used in sheet form for flat springs and in wire form for coil springs.
+6.1-114|A|L1|In the SAE system 3xxx is nickel-chromium steel; 2xxx nickel and 5xxx chromium steel.
+6.1-115|B|L1|SAE 5xxx is chromium steel.
+6.1-116|C|L1|Ferrous metals are those whose principal constituent is iron.
+6.1-117|B|L1|Medium carbon steel contains about 0.30 to 0.50 percent carbon.
+6.1-118|C|L1|High carbon steel contains about 0.50 to 1.05 percent carbon.
+6.1-119|C|L1|The first digit 2 in the SAE number means nickel steel (about 3 percent nickel here).
+6.1-120|B|L1|18-8 stainless steel (18 percent chromium, 8 percent nickel) is the most common CRES in aircraft.
+6.1-121|B|L1|SAE 6xxx is chromium-vanadium steel.
+6.1-122|B|L1|18-8 stainless steel has 18 percent chromium and 8 percent nickel.
+6.1-123|B|L1|In a mechanical mixture the constituents remain separately visible under a microscope.
+6.1-124|C|L1|A pyrometer has a thermocouple, extension leads and an indicating meter.
+6.2-1|B|L1|2024-T3 is notch sensitive: scratches and nicks start fatigue cracks and corrosion.
+6.2-2|A|L1|British aluminium alloys are identified by letter and number specifications such as L, DTD and BS numbers.
+6.2-3|A|L1|The 5xxx series of aluminium alloys has magnesium as the main alloying element.
+6.2-4|C|L1|Temper is shown by a letter and number code after the alloy number, such as T3, T6 or H14.
+6.2-5|C|L1|The 7xxx series aluminium alloys have zinc as the main alloying element.
+6.2-6|B|L1|The 4xxx series aluminium alloys have silicon as the main alloying element.
+6.2-7|A|L1|Wrought aluminium alloys are identified by a four-digit index system.
+6.2-8|C|L1|The 4xxx series (such as 4032) has silicon as the main alloying element.
+6.2-9|B|L1|Alloy 4032 is a 4xxx series alloy whose main alloying element is silicon.
+6.2-10|B|L1|In the four-digit aluminium index the second digit shows modifications of the alloy or impurity limits.
+6.2-11|A|L1|The 4xxx series aluminium alloys are alloyed mainly with silicon.
+6.2-12|A|L1|The 7xxx series has zinc as its major alloying element.
+6.2-13|C|L1|In the aluminium four-digit system the second digit indicates alloy modifications.
+6.2-14|C|L1|2xxx copper, 3xxx manganese, 4xxx silicon, 5xxx magnesium, 6xxx magnesium and silicon, 7xxx zinc.
+6.2-15|B|L1|Monel is hardened only by cold working; K-Monel can be heat treated.
+6.2-16|A|L1|Heat treatable aluminium alloys are solution treated, then aged (precipitation heat treated).
+6.2-17|A|L1|6xxx alloys (such as 6061) are alloyed with magnesium and silicon.
+6.2-18|A|L1|7xxx alloys (such as 7075) are zinc alloys.
+6.2-19|A|L1|The second digit shows modifications of the original alloy; 0 means the original.
+6.2-20|B|L1|2xxx copper-bearing alloys are the most corrosion prone, so they are usually clad.
+6.2-21|A|L1|Precipitation (artificial) ageing heats the alloy to speed up the age hardening that would happen slowly at room temperature.
+6.2-22|B|L1|If aluminium alloy is not quenched quickly after solution treatment it loses corrosion resistance and becomes prone to intergranular corrosion.
+6.2-23|B|L1|Precipitation hardening raises hardness and strength but reduces ductility.
+6.2-24|B|L1|Non-heat-treatable aluminium alloys are hardened only by cold working (strain hardening).
+6.2-25|C|L1|Beryllium copper gains its high strength by heat treatment (solution treatment and ageing).
+6.2-26|D|L1|Titanium is heat treated for stress relief, for annealing after working, and for thermal hardening to raise strength.
+6.2-27|C|L1|Heat-treatable aluminium alloys are given solution heat treatment and then precipitation heat treatment (ageing).
+6.2-28|C|L1|Aluminium alloys are solution heat treated and then precipitation (age) hardened.
+6.2-29|C|L1|Age hardening is the gradual increase in strength of a solution-treated alloy over time.
+6.2-30|B|L1|Magnesium alloys must not be heat treated in nitrate salt baths: they can ignite or explode.
+6.2-31|A|L1|Beryllium copper is precipitation hardened by heat treatment.
+6.2-32|D|L1|Titanium is stress relieved, annealed and, for some alloys, thermally hardened.
+6.2-33|B|L1|Annealing needs slow cooling, in still air or in the furnace; quenching is for solution treatment.
+6.2-34|A|L1|A drop of caustic soda (sodium hydroxide) blackens aluminium alloys containing copper but leaves pure aluminium and Alclad white.
+6.2-35|B|L1|Compressor discs, spacer rings, blades and vanes are often titanium alloy for its strength-to-weight ratio at moderate temperature.
+6.2-36|A|L1|K-Monel is non-magnetic and is used near the compass.
+6.2-37|B|L1|K-Monel is non-magnetic, so it is used for structural parts near the compass.
+6.2-38|B|L1|K-Monel is non-magnetic, so it is used near the compass.
+6.2-39|B|L1|Magnesium is the lightest structural metal used in aircraft.
+6.2-40|B|L1|Monel is a nickel-copper alloy, mostly nickel.
+6.2-41|A|L1|The Barcol tester is used on copper, brass, aluminium and other soft metals, not steel.
+6.2-42|A|L1|Titanium is used for compressor discs, spacer rings, blades and vanes, through bolts and some housings.
+6.2-43|C|L1|Cast aluminium bronze is useful in salt water and corrosive areas; Muntz metal is 60 % copper / 40 % zinc and beryllium copper has high fatigue and wear resistance.
+6.2-44|C|L1|K-Monel contains mainly nickel, copper and aluminium and is age hardenable and non-magnetic.
+6.2-45|C|L1|Alclad is a strong aluminium alloy (duralumin) sheet coated on each side with a thin layer of pure aluminium.
+6.2-46|A|L1|On a grinding wheel titanium gives brilliant white sparks.
+6.2-47|B|L1|Titanium alloys are stronger than aluminium alloys, though not denser than magnesium.
+6.2-48|B|L1|Titanium is used for these parts for its strength to weight ratio and heat resistance.
+6.2-49|B|L1|Muntz metal is a brass of about 60 percent copper and 40 percent zinc.
+6.2-50|C|L1|Monel is about 67 percent nickel and 30 percent copper.
+6.2-51|C|L1|Inconel looks very like stainless steel; it is a nickel-chromium-iron alloy.
+6.2-52|B|L1|Inconel is a nickel-chromium-iron alloy with more than 50 percent nickel.
+6.2-53|A|L1|Clad sheet may be re-solution-treated only a limited number of times (usually 3) because the alloying elements diffuse into the pure cladding.
+6.2-54|C|L1|Aluminium forms a thin oxide film in air; it protects the metal but is electrically insulating.
+6.2-55|C|L1|Caustic soda blackens copper-bearing aluminium alloy but leaves pure aluminium and Alclad surfaces white.
+6.2-56|A|L1|Pure aluminium has very good corrosion resistance thanks to its natural oxide film.
+6.2-57|B|L1|Alumina is aluminium oxide (Al2O3), a ceramic used as the base for aluminium production and as a fibre or abrasive.
+6.2-58|C|L1|The Barcol tester is a portable hardness tester for aluminium alloys and other soft non-ferrous materials.
+6.2-59|A|L1|The Barcol tester is used on aluminium alloys and other soft non-ferrous metals.
+6.2-60|A|L1|The portable Barcol tester is designed for relatively soft materials such as aluminium alloys.
+6.2-61|A|L1|On the Barcol tester a harder material gives a larger Barcol number; no special skill is needed.
+6.2-62|D|L1|The Barcol tester needs no special skill; it is for soft metals such as aluminium alloys and is not used on steel.
+6.2-63|B|L1|The harder the material, the higher the Barcol number.
+6.2-64|C|L1|The Barcol tester is for non-ferrous and other soft metals.
+6.2-65|B|L1|Sand castings and permanent-mould castings are made by pouring metal in under gravity alone; die casting uses pressure.
+6.2-66|B|L1|Magnesium alloys are used where low weight is of primary importance.
+6.2-67|A|L1|Pure aluminium rolled onto both faces of alloy sheet is called cladding (Alclad).
+6.2-68|B|L1|The natural oxide film on aluminium is thin, dense and non-porous, so it protects the metal.
+6.2-69|B|L1|Alclad is aluminium alloy sheet with a pure aluminium layer rolled onto each side.
+6.2-70|B|L1|The Barcol portable tester is used on aluminium alloys, soft metals, plastics and composites.
+6.2-71|D|L1|All three properties make aluminium the main airframe metal.
+6.3-1|C|L1|Aircraft wood should be seasoned to a moisture content of about 8 to 12 %.
+6.3-2|C|L1|Solid wood is a single piece; plywood and laminated wood are built from layers.
+6.3-3|C|L1|Resorcinol formaldehyde glue is the standard glue for aircraft wood construction.
+6.3-4|B|L1|Phenolic (and resorcinol) resin glues resist heat and moisture; casein and blood albumin glues do not.
+6.3-5|B|L1|Thin sheets of wood are veneers; plywood is made of glued veneers.
+6.3-6|A|L1|The vacuum connection sits on the breather mat so air can be drawn from the whole bagged area.
+6.3-7|A|L1|In woven cloth the warp threads run along the length and give the greatest strength.
+6.3-8|A|L1|Aircraft fabric is airworthy until its strength falls below 70 % of the new fabric strength.
+6.3-9|A|L1|Reinforcing tape is used over the ribs under the lacing to strengthen the fabric attachment.
+6.3-10|A|L1|Rib lacing cord is used to lace the fabric to the wing ribs.
+6.3-11|B|L1|The weft (fill) threads run across the width of the fabric; warp runs along the length.
+6.3-12|B|L1|Reinforcing tape goes over the fabric on the ribs, under the stitching, to stop the lacing cutting the fabric.
+6.3-13|A|L1|Rib lacing cord is used to sew (lace) the fabric to the ribs.
+6.3-14|A|L1|Warp threads run along the length of the fabric.
+6.3-15|A|L1|Calendering (pressing between hot rollers) gives fabric a smooth surface with no nap.
+6.3-16|A|L1|Warp threads run along the length; weft (fill) threads run across.
+6.3-17|B|L1|Reinforcing tape protects the fabric at rib stitching.
+6.3-18|B|L1|Rib lacing cord ties the fabric to the ribs and carries the air loads into the structure.
+6.3-19|A|L1|Surface (finishing) tape is doped over rib stitching and seams.
+6.3-20|A|L1|Reinforcing tape is also used for cross-bracing ribs and binding.
+6.3-21|B|L1|Vulcanising (heating with sulphur) makes rubber stronger, more elastic and less sticky.
+6.3-22|C|L1|Aluminium-pigmented dope coats block ultraviolet light, which rots fabric.
+6.3-23|C|L1|Thermoplastic composite surfaces are prepared for bonding by corona (or plasma) treatment.
+6.3-24|B|L1|Butyl rubber has low water absorption, low gas permeability and good temperature resistance.
+6.3-25|B|L1|Butyl rubber seals are used with phosphate ester (Skydrol) hydraulic fluid.
+6.3-26|B|L1|Thermosetting plastics cannot be softened again once hardened.
+6.3-27|A|L1|Aliphatic naphtha is the safe cleaner for acrylics and rubber; aromatic naphtha can craze or attack them.
+6.3-28|B|L1|Butyl rubber is compatible with phosphate ester (Skydrol) hydraulic fluid.
+6.3-29|B|L1|Thermosetting plastics harden permanently and do not soften when reheated.
+6.3-30|C|L1|Plastics are of two types: thermosetting and thermoplastic.
+6.3-31|A|L1|Plastics are classed by how they behave when heat is applied: thermoplastic or thermosetting.
+6.3-32|A|L1|Thermosetting plastic hardens on heating and does not soften when reheated.
+6.3-33|B|L1|Thermoplastic softens when heated and hardens again when cooled, repeatedly.
+6.3-34|B|L1|Thermosetting resins cure by an irreversible chemical reaction.
+6.3-35|A|L1|Natural rubber has better processing and physical properties than synthetic rubber but is less resistant to deterioration.
+6.3-36|C|L1|Butyl rubber resists phosphate ester (Skydrol) fluid.
+6.3-37|B|L1|Buna-N has good abrasion resistance and good breakaway (friction) properties against metal.
+6.3-38|A|L1|Thiokol has the highest resistance to deterioration but the lowest physical properties.
+6.3-39|B|L1|Buna-N has excellent resistance to petroleum fuels and oils.
+6.3-40|B|L1|Butyl seals have excellent resistance to Skydrol.
+6.3-41|C|L1|A thermosetting plastic cannot be reshaped once it has been cured by heat.
+6.3-42|A|L1|Transparent plastics are classed by their reaction to heat: thermoplastic or thermosetting.
+6.3-43|B|L1|The colour code on an O-ring shows its fluid compatibility (and manufacturer).
+6.3-44|B|L1|O-ring colour codes (dots or stripes) show fluid compatibility; they do not show size.
+6.3-45|B|L1|The maximum time an item may be held in stores before use is its shelf life.
+6.3-46|A|L1|Thermosetting plastics cure permanently and cannot be softened again.
+6.3-47|B|L1|Butyl is compatible with Skydrol, ketones and acetones but not petroleum products.
+6.3-48|B|L1|A static O-ring is not made for the wear and movement of a dynamic seal.
+6.3-49|B|L1|Cork gaskets are used as oil seals between crankcase and accessories.
+6.3-50|A|L1|An adhesive must first wet the surfaces (flow and make contact) and then set (cure or harden).
+6.3-51|B|L1|Adhesion is explained as mechanical (keying into the surface) and specific (molecular attraction) adhesion.
+6.3-52|C|L1|Bonded joints are tested in peel and in shear, the two loads that adhesive joints are designed around.
+6.3-53|B|L1|Heat speeds up the chemical reaction of a cold-cure resin, so its pot life becomes shorter.
+6.3-54|A|L1|Accelerator and catalyst must never be mixed directly: they react violently. Each is mixed into the resin separately.
+6.3-55|B|L1|Too much hardener upsets the mix ratio and gives a brittle, weaker laminate.
+6.3-56|A|L1|Resin without hardener will never cure, so all of it must be removed and the repair started again.
+6.3-57|C|L1|Microballoons (hollow glass or phenolic spheres) are used because they make the lightest filler.
+6.3-58|A|L1|The backing former is covered with release film such as cellophane so the resin does not stick to it.
+6.3-59|C|L1|Heater blankets should overlap the repair area by about 2 inches so the edges cure fully.
+6.3-60|B|L1|The vacuum gauge is placed on the far side of the bag from the vacuum port to prove vacuum across the whole repair.
+6.3-61|A|L1|Autoclave repairs are bagged in high-temperature nylon film, which withstands the cure temperature.
+6.3-62|A|L1|Accelerator and catalyst react violently if mixed together; each must be mixed into the resin separately.
+6.3-63|B|L1|In an autoclave the part is vacuum bagged; gas pressure in the vessel then presses on the bag.
+6.3-64|B|L1|Flat sandwich panels normally use hexagonal honeycomb core.
+6.3-65|B|L1|A sandwich structure has a lightweight core between two face skins.
+6.3-66|B|L1|A good laminate is about 60 % fibre to 40 % resin by weight.
+6.3-67|B|L1|Titanium is galvanically compatible with carbon fibre; aluminium and cadmium plated steel corrode in contact with it.
+6.3-68|D|L1|S-glass and S2-glass are the high-strength glass fibres; E-glass is the general electrical grade.
+6.3-69|A|L1|Aramid (Kevlar) fibre is very tough and highly resistant to impact damage.
+6.3-70|B|L1|Carbon (graphite) fibre is very strong, very stiff and corrosion resistant.
+6.3-71|A|L1|Polystyrene (Styrofoam) foam resists water penetration.
+6.3-72|B|L1|Epoxy resins most commonly cure at 250 to 350 °F (the 250 °F and 350 °F systems).
+6.3-73|B|L1|A sandwich structure has a core in the centre between two face sheets.
+6.3-74|A|L1|Glass fibre composites are strongest along the direction of the fibres.
+6.3-75|C|L1|Delamination and disbond in composite panels are commonly found by the coin tap test.
+6.3-76|C|L1|Soft, porous materials absorb sound best, which is why foams and felts are used for insulation.
+6.3-77|A|L1|Composites have high strength-to-weight ratio and high corrosion and fatigue resistance.
+6.4-1|B|L1|Dark streaks trailing from rivet holes ("smoking rivets") show fretting between loose parts.
+6.4-2|C|L1|Jointing compound is applied between dissimilar metal surfaces to keep out moisture and stop galvanic corrosion.
+6.4-3|A|L1|Intergranular corrosion is mainly caused by improper heat treatment that leaves grain boundaries anodic.
+6.4-4|A|L1|A non-porous dielectric layer between the dissimilar metals breaks the electrical path and prevents galvanic action.
+6.4-5|B|L1|Electrolytic (galvanic) corrosion comes from contact between dissimilar metals with an electrolyte present.
+6.4-6|A|L1|Corrosion is the destruction of metal by chemical or electrochemical action with its surroundings.
+6.4-7|C|L1|Anodizing is an electrolytic process that builds up an aluminium oxide film on the surface.
+6.4-8|C|L1|In a galvanic couple the anode (the more active metal) corrodes; the cathode is protected.
+6.4-9|A|L1|Anodizing gives an oxide coating of aluminium oxide that protects the surface.
+6.4-10|B|L1|In a corrosion cell the anode loses electrons (is oxidised) and corrodes.
+6.4-11|C|L1|Galvanic action is the cause of dissimilar metal corrosion.
+6.4-12|D|L1|Surface, filiform, stress, intergranular and dissimilar metal corrosion are all found in airframes.
+6.4-13|C|L1|Intergranular corrosion comes from lack of uniformity in the alloy structure at grain boundaries.
+6.4-14|C|L1|Fretting corrosion of bearings is also called false brinelling.
+6.4-15|C|L1|An inherently stable metal (for example gold) strongly resists corrosion.
+6.4-16|A|L1|A well-sealed anodic film does not absorb dye, so the dye mark rubs off.
+6.4-17|A|L1|A corrosion cell needs an anode, a cathode, an electrolyte and a conducting path; removing any one stops it.
+6.4-18|A|L1|Fretting corrosion shows as dark powdery debris, often a reddish-brown "cocoa" stain around joints.
+6.4-19|A|L1|Intergranular corrosion runs along grain boundaries and may show no surface sign at all.
+6.4-20|A|L1|Welding heat can precipitate chromium carbides at grain boundaries of stainless steel, causing intergranular attack called weld decay.
+6.4-21|C|L1|Exfoliation is a severe intergranular corrosion that lifts and flakes metal layers along elongated grain boundaries.
+6.4-22|A|L1|Fretting on aluminium alloy produces black powdery oxide, often seen as dark streaks around fasteners.
+6.4-23|A|L1|Exfoliation is also called layer corrosion because the metal splits into layers.
+6.4-24|B|L1|Improper heat treatment leaves anodic zones at grain boundaries, causing intergranular corrosion.
+6.4-25|C|L1|Intergranular corrosion can be well advanced inside the metal with little or no sign at the surface.
+6.4-26|A|L1|Black streaks trailing aft from rivets (smoking rivets) are the sign of fretting corrosion.
+6.4-27|B|L1|Corrosion that attacks the grain boundaries is intergranular corrosion.
+6.4-28|B|L1|Intergranular corrosion attacks along grain boundaries into the material.
+6.4-29|B|L1|Intergranular corrosion penetrates deep into the material along the grain boundaries.
+6.4-30|D|L1|Intergranular corrosion runs along grain boundaries, may show nothing on the surface and is found by eddy current or ultrasonic inspection.
+6.4-31|D|L1|Complete corrosion treatment: remove the corrosion, neutralise residues in pits and crevices, restore the protective surface film, then apply temporary or permanent coatings.
+6.4-32|C|L1|Sharp internal corners and inaccessible pockets trap moisture and dirt, which leads to crevice corrosion.
+6.4-33|B|L1|Stainless steel exhaust parts can suffer intergranular corrosion (weld decay) after heating.
+6.4-34|B|L1|Stress corrosion cracks start where stress concentrates, radiating from corners and sharp edges of the repair.
+6.4-35|C|L1|Pits act as notches that concentrate stress and can start fatigue cracks.
+6.4-36|B|L1|Fine hairline cracks along grain lines are typical of intergranular corrosion.
+6.4-37|A|L1|Intergranular corrosion attacks the grain boundaries of an alloy.
+6.4-38|D|L1|Intergranular corrosion runs along grain boundaries, may not show on the surface, can lead to exfoliation and is detected by ultrasonic or eddy current methods.
+6.4-39|A|L1|Steel corrodes to reddish-brown iron oxide (rust), often with pitting.
+6.4-40|B|L1|False brinelling is fretting from small relative movement under load.
+6.4-41|C|L1|Stress corrosion cracking needs sustained tensile stress and a corrosive environment.
+6.4-42|C|L1|Ultrasonic and eddy current methods detect hidden intergranular corrosion.
+6.4-43|A|L1|An anodic film resists corrosion and also gives a good key for paint to adhere to.
+6.4-44|A|L1|Microbial growth in integral fuel tanks is controlled with a biocide fuel additive and by draining water.
+6.4-45|C|L1|Anodizing artificially produces a film of hydrated aluminium oxide on aluminium and its alloys.
+6.4-46|A|L1|Corrosion is a chemical reaction, so it speeds up at higher temperature and humidity.
+6.4-47|C|L1|Rust on steel in situ is removed with phosphoric-acid based compounds that also leave a protective phosphate film.
+6.4-48|C|L1|Magnesium alloys are protected by chromate conversion (chromating, e.g. Dow 7 or 19).
+6.4-49|C|L1|Clad aluminium must not be abraded mechanically through its cladding, so heavy deposits are removed chemically with phosphoric acid based remover.
+6.4-50|B|L1|MSDS stands for Material Safety Data Sheet, which gives handling hazards and precautions for a chemical.
+6.4-51|C|L1|In electroplating the deposit thickness depends on the plating time and the current density.
+6.4-52|C|L1|5052 (group A) and 2124 (group B) are in different dissimilar-metal groups, so contact with moisture causes corrosion.
+6.4-53|D|L1|6053 is in the group A alloys and 7075 in group B, so these two form a corroding pair; the other pairs are each within one group.
+6.4-54|D|L1|Exhaust trail areas, bilges, battery compartments and vents, and wheel wells are all corrosion-prone areas.
+6.4-55|A|L1|Hard chromium plating gives cylinder barrels a wear-resisting surface.
+6.4-56|A|L1|Parco-lubrizing is a phosphate coating process for steel.
+6.4-57|D|L1|Climate, dust and oil, and foreign material all affect corrosion.
+6.4-58|D|L1|Battery compartments, water traps and wheel wells are all corrosion-prone areas.
+6.4-59|B|L1|Fretting oxide on steel parts forms a reddish-brown dust called cocoa.
+6.4-60|C|L1|3003 (group A) and 2017 (group B) are in different groups, so they corrode in contact; the other pairs are in the same group.
+6.4-61|C|L1|6053 is group A and 7075 group B, so they corrode in contact; the other pairs are each within one group.
+6.4-62|B|L1|Hard chrome plating is used on piston and cylinder barrels for wear resistance.
+6.4-63|D|L1|Exhaust trail areas, battery compartments, bilges and unprotected bare surfaces are all corrosion-prone.
+6.4-64|A|L1|Anodising is an artificial (applied) protective film, not a sacrificial or metallic coating.
+6.4-65|A|L1|Blue indicating silica gel turns pink when it has absorbed moisture and needs drying.
+6.4-66|C|L1|Lead-acid battery electrolyte is acidic, so it is neutralised with sodium bicarbonate solution.
+6.4-67|B|L1|Aluminium alloy corrosion appears as a white or grey powdery deposit.
+6.4-68|B|L1|Copper corrosion shows as a green or blue-green deposit (verdigris).
+6.4-69|A|L1|Corrosion control starts at the design stage: material choice, drainage, sealing and avoiding dissimilar metals.
+6.4-70|A|L1|Aluminium alloy parts are often protected by Alocrom 1200 chromate conversion treatment.
+6.4-71|B|L1|All corrosion must be removed so the true extent of damage can be assessed against limits.
+6.4-72|D|L1|Moisture, salt air, dirt, oil and foreign matter all promote corrosion.
+6.4-73|C|L1|Plating thickness depends on current density and time in the bath.
+6.4-74|A|L1|Eddy current coating-thickness meters measure non-conductive coatings on conductive bases and conductive coatings on other bases.
+6.5-1|A|L1|Icebox (D/DD) rivets that have age-hardened must be re-heat treated before they can be driven.
+6.5-2|A|L1|A joggled (stepped) shank on a removed rivet shows the rivet has been loaded in shear.
+6.5-3|C|L1|British rivet part numbers code the head shape, the material and the finish.
+6.5-4|B|L1|Alloy steel parts are riveted with mild steel rivets.
+6.5-5|A|L1|Rivet allowance (the part that forms the shop head) is 1.5 times the rivet diameter.
+6.5-6|A|L1|D and DD icebox rivets are kept refrigerated to delay age hardening so they stay soft enough to drive.
+6.5-7|A|L1|Solution treated 2017 and 2024 rivets must be driven immediately or kept refrigerated to delay age hardening.
+6.5-8|B|L1|A raised cross on an AN/MS rivet head marks 5056 aluminium alloy.
+6.5-9|C|L1|The British rivet code gives the head type and the material (plus finish).
+6.5-10|B|L1|Minimum rivet pitch and edge distance are set as multiples of the rivet diameter.
+6.5-11|C|L1|Joggles in a removed rivet shank show partial shear failure.
+6.5-12|C|L1|Aluminium alloy rivets are hardened by solution heat treatment (followed by ageing).
+6.5-13|C|L1|Some heat-treated rivets reach full strength only after age hardening at room temperature for about four days.
+6.5-14|A|L1|An AN/MS rivet with a plain head (no marking) is 1100 (code A) pure aluminium.
+6.5-15|C|L1|MS20426 is the 100° countersunk head rivet; MS20470 is universal head.
+6.5-16|B|L1|AN441 is the (old standard) flat head rivet.
+6.5-17|B|L1|A screw has no clearly defined grip length; a bolt has.
+6.5-18|D|L1|Rivet finishes: zinc chromate is yellow, metal sprayed is silver grey and anodized is pearl grey.
+6.5-19|B|L1|Jo-bolts are used in permanent structure not often removed for servicing; they are three-piece fasteners, so C is wrong.
+6.5-20|A|L1|Rivet material and characteristics are shown by markings on the head.
+6.5-21|A|L1|Pull-type lockbolts are the type mainly used in primary and secondary aircraft structure.
+6.5-22|B|L1|Round head rivets are used inside the aircraft, except where clearance for adjacent members is needed.
+6.5-23|A|L1|AN441 is the old-standard flat head rivet.
+6.5-24|A|L1|The brazier head has a large, low head that spreads the load over thin sheet and resists slipstream.
+6.5-25|B|L1|The deep round head of a round head rivet strengthens the sheet round the hole and resists tension loads.
+6.5-26|B|L1|Jo-bolts are used where parts are seldom removed and they take shear and tension, but they are three-piece fasteners, so C and D are wrong.
+6.5-27|A|L1|Rivet material and temper are shown by markings on the rivet head.
+6.5-28|C|L1|2024 (DD) icebox rivets must be driven within 10 to 20 minutes of removal; 2017 (D) within about an hour.
+6.5-29|B|L1|Rivet material code D is 2017 aluminium alloy (AD is 2117, DD is 2024).
+6.5-30|B|L1|A triangle on the head marks a close tolerance bolt.
+6.5-31|A|L1|2117-T (AD) is the field rivet, driven as received with no heat treatment.
+6.5-32|C|L1|2024-T (DD) icebox rivets must be driven within about 10 to 20 minutes after removal from refrigeration.
+6.5-33|B|L1|Rivet code D is 2017-T aluminium alloy.
+6.5-34|C|L1|A mechanical-lock blind rivet is like a friction-lock rivet except for how the stem is retained, and is used where only one side is accessible.
+6.5-35|A|L1|1100 pure aluminium rivets are used for riveting soft, non-structural materials.
+6.5-36|B|L1|Screws are used where strength is not the deciding factor.
+6.5-37|C|L1|Copper rivets are used with copper alloys; magnesium is riveted with 5056, not 2117.
+6.5-38|A|L1|The round head rivet head strengthens the sheet round the hole and resists tension.
+6.5-39|C|L1|Jo-bolts have high shear and tensile strength; clevis bolts take shear and eyebolts tension.
+6.5-40|D|L1|Zinc chromate coated rivets are yellow, anodized pearl grey and metal sprayed silvery grey.
+6.5-41|C|L1|Metal-sprayed rivets are silver grey; zinc chromate is yellow and anodized is pearl grey, so A and B are wrong.
+6.5-42|A|L1|Round head rivets are used inside the aircraft except where clearance is needed.
+6.5-43|B|L1|Pull-type lockbolts are mainly used in primary and secondary aircraft structure.
+6.5-44|B|L1|In a Jo-bolt the nut is held stationary while the threaded bolt is turned to draw up the sleeve.
+6.5-45|D|L1|Countersunk (flush) rivets give the least resistance to airflow.
+6.5-46|A|L1|Flat head rivets are used on interior structure where clearance is needed for adjacent members.
+6.5-47|B|L1|Round head rivets are used inside the aircraft except where clearance is needed for adjacent members.
+6.5-48|A|L1|Hi-Lok fasteners come pre-lubricated (a dry film on the pin and collar), so no lubricant is added.
+6.5-49|A|L1|Solid shank rivets are the standard structural rivet; blind rivets are used only where the back cannot be reached.
+6.5-50|A|L1|Screws usually have no clearly defined grip, unlike bolts.
+6.5-51|D|L1|All three colour codes are correct.
+6.5-52|D|L1|Metal parts are joined by riveting, bolting, brazing and welding.
+6.5-53|C|L1|The head formed during riveting is the shop (bucktail) head; the original head is the manufactured head.
+6.5-54|B|L1|Blind rivets are set from one side only, where a bucking bar cannot reach.
+6.5-55|D|L1|Solid rivets are identified by material, head type, shank size and temper condition.
+6.5-56|C|L1|Most solid rivets are aluminium alloy (2117, 2017, 2024, 5056 and so on).
+6.5-57|C|L1|2017-T and 2024-T rivets are used where more strength than 2117-T is needed.
+6.5-58|A|L1|5056 (B) rivets are used on magnesium because they are galvanically close to it.
+6.5-59|C|L1|Brazier head rivets have low drag and a large head, so they are used on thin exterior skins aft.
+6.5-60|A|L1|Clevis bolts, eyebolts, Jo-bolts and lockbolts are special purpose bolts.
+6.5-61|C|L1|A dowel locates two parts accurately relative to each other.
+6.5-62|C|L1|Rivets give a permanent joint; bolts and screws are removable.
+6.5-63|A|L1|2117-T (AD) rivets are driven as received.
+6.5-64|C|L1|The 2117-T rivet is called the field rivet because it needs no heat treatment.
+6.5-65|D|L1|Corrosion resistant steel rivets are used for these parts; mild steel rivets are used for plain steel parts. (Source key said mild steel; corrected.)
+6.5-66|A|L1|The universal head (MS20470) combines the features of round, flat and brazier heads.
+6.5-67|C|L1|Universal head rivets are used inside and outside the aircraft.
+6.5-68|A|L1|Monel rivets are used for nickel-steel alloys and can sometimes replace CRES rivets.
+6.5-69|B|L1|Rivet length allows 1.5D protruding; the finished bucktail is 1.5D wide and 0.5D high.
+6.5-70|C|L1|Zinc chromate primer gives a yellow colour.
+6.5-71|A|L1|Metal sprayed rivets are silvery grey; anodised rivets are pearl grey.
+6.5-72|C|L1|Hi-Shear rivets are not blind; both sides must be reached to fit the collar.
+6.5-73|B|L1|Hi-Shear pin rivets weigh about 40 percent of an equivalent bolt.
+6.5-74|C|L1|NAS177 and NAS178 are Hi-Shear (pin) rivets.
+6.5-75|A|L1|Internally threaded rivets are blind fasteners for attaching parts such as fairings and de-icer boots.
+6.5-76|B|L1|A Jo-bolt is a three-piece blind fastener: a threaded bolt, a nut and a sleeve.
+6.5-77|C|L1|Jo-bolts are internally threaded blind rivets that are part of the permanent structure.
+6.5-78|D|L1|Lock bolts are used in wing splices, landing gear fittings, fuel cell fittings, longerons and beams.
+6.5-79|B|L1|The three types are pull type, stump type and blind type.
+6.5-80|A|L1|Lock bolts are used in both primary and secondary structure.
+6.5-81|D|L1|The stump type is swaged with a riveting hammer and a collar swaging set, backed by a bucking bar.
+6.5-82|A|L1|Blind fasteners are installed from one side only.
+6.5-83|A|L1|ALPP is the head type and pin material, H is the class fit, T the collar material, then diameter and grip.
+6.5-84|B|L1|ALSF is the head type and E is the pin material (75S-T6 aluminium alloy).
+6.5-85|C|L1|AN470 (MS20470) is the universal head rivet.
+6.5-86|A|L1|AD is the code for 2117-T rivets.
+6.5-87|B|L1|Rivet diameter is given in 32nds of an inch, so 3 is 3/32 inch.
+6.5-88|B|L1|Self-plugging (blind) rivets are installed by one person from one side.
+6.5-89|C|L1|Blind rivets are used where the back of the work cannot be reached or seen.
+6.5-90|B|L1|Friction lock rivets have two parts: a hollow rivet head with shank, and a stem.
+6.5-91|A|L1|Self-plugging rivets should protrude about 3/64 to 1/8 inch beyond the material.
+6.5-92|C|L1|Pull-thru rivets are made of 2117-T, 5056 and Monel.
+6.5-93|C|L1|Mechanical lock self-plugging rivets keep their stem locked and can replace solid rivets in most cases.
+6.5-94|D|L1|2117-T needs no refrigeration; the icebox rivets are 2017-T (within about 1 hour) and 2024-T (within 10 to 20 minutes).
+6.5-95|A|L1|A recessed dot identifies 2117-T (AD) rivets.
+6.5-96|C|L1|A raised cross identifies 5056 (B) rivets.
+6.5-97|B|L1|Two raised dashes identify 2024-T (DD) rivets.
+6.5-98|C|L1|0.500 + 0.125 = 0.625 inch.
+6.5-99|A|L1|2017-T (D) is an icebox rivet driven within about an hour; 2024-T within 10 to 20 minutes.
+6.5-100|A|L1|DD is 2024-T; D is 2017-T; AD is 2117-T; A is 1100.
+6.5-101|D|L1|D is the code for 2017-T rivets.
+6.5-102|C|L1|Lock bolt pins are heat treated alloy steel or high strength aluminium alloy.
+6.5-103|A|L1|100 degree countersunk (flush) rivets (MS20426) are used where a smooth surface is needed.
+6.5-104|C|L1|AN456 is the brazier head rivet.
+6.5-105|A|L1|1100 (A) rivets are pure aluminium, used for soft alloys such as 1100, 3003 and 5052 and non-structural parts.
+6.5-106|D|L1|All are true: Rivnuts are internally threaded blind rivets installed from one side, often used for de-icer boot attachment.
+6.5-107|C|L1|Standard taper pins have a taper of 1 in 48 (1/4 inch per foot).
+6.5-108|B|L1|Nylon-insert self-locking nuts must not be used above about 250 °F (120 °C); use all-metal nuts there.
+6.5-109|C|L1|Where a spring washer is used, a plain washer goes between the spring washer and the part to protect the surface.
+6.5-110|A|L1|A locking plate may be reused as long as it stays serviceable; tab washers are used once only.
+6.5-111|C|L1|A spring washer would dig into soft aluminium, so a plain washer is fitted under it.
+6.5-112|B|L1|Split pins are used once only: spreading and bending the legs work-hardens them.
+6.5-113|B|L1|Standard taper pins taper 1 in 48 (1/4 inch per foot).
+6.5-114|B|L1|A preload indicating (PLI) washer is correctly loaded when its inner ring is compressed enough that the outer ring is gripped and cannot be turned.
+6.5-115|B|L1|Buttress threads take heavy loads in one direction only, for example in vices and gun breeches.
+6.5-116|A|L1|Dowels locate parts and take shear loads.
+6.5-117|D|L1|Boots, stainless steel and elastic stop nuts are all self-locking nut types.
+6.5-118|B|L1|Shakeproof (toothed) lock washers are used where there is vibration.
+6.5-119|D|L1|Taper pins take shear, flat head (clevis) pins are used with rod terminals and secondary controls, and roll pins are tubular and seat over their full length.
+6.5-120|A|L1|Bolts are used where high strength is needed; screws are of lower strength.
+6.5-121|B|L1|AN320 is the castellated shear nut; AN310 is the castle nut and AN350 the wing nut.
+6.5-122|B|L1|Taper pins are used in joints that carry shear loads and where there must be no play.
+6.5-123|C|L1|A wing nut can be tightened to the required tightness by the fingers.
+6.5-124|B|L1|The elastic stop nut (nylon insert) is a self-locking nut; castle and check nuts are not.
+6.5-125|D|L1|Boots, stainless steel and elastic stop nuts are all self-locking nuts.
+6.5-126|C|L1|The AN350 wing nut is tightened by the fingers.
+6.5-127|C|L1|AN320 is the castellated shear nut; the castle nut is AN310.
+6.5-128|B|L1|AN350 is the wing nut, tightened by the fingers.
+6.5-129|A|L1|AN970 large-area washers give a wide bearing surface and are used on wooden structure.
+6.5-130|C|L1|Taper pins are used in joints carrying shear loads where no play is allowed.
+6.5-131|D|L1|Lock washers are never used on primary or secondary structure, where screws are often removed, or where exposed to corrosive conditions.
+6.5-132|C|L1|The AN350 wing nut is used where tightness by fingers is enough and the assembly is often removed.
+6.5-133|C|L1|The self-locking nuts in current use are the Boots type and the elastic stop nut.
+6.5-134|B|L1|Safety wire is always installed so its pull tends to tighten the nut, bolt or screw.
+6.5-135|A|L1|The Boots self-locking nut has two sections connected by a spring that locks the threads.
+6.5-136|B|L1|A plain washer is fitted under a lock washer to stop it damaging the surface.
+6.5-137|D|L1|Taper pins take shear only, flat head pins are used in secondary controls, and roll pins are tubular and slotted along their full length: all are correct.
+6.5-138|A|L1|Capped (dome) nuts seal the end of the bolt thread, for example to stop fuel or pressure leaks.
+6.5-139|A|L1|The wire must pull in the tightening direction so it resists loosening.
+6.5-140|D|L1|All three are self-locking nuts.
+6.5-141|D|L1|Aircraft threaded hardware uses the NC/NF (American National) and UNC/UNF (Unified) series.
+6.5-142|C|L1|Both are FAA rules for bolt selection.
+6.5-143|C|L1|Washers protect the surface from damage and, of the right material, prevent corrosion between dissimilar metals; they also spread load and adjust grip length.
+6.5-144|B|L1|Plain nuts are not self-locking, so they need a check nut or lock washer (or safety wire if drilled).
+6.5-145|B|L1|Wing nuts (AN350) are finger tightened and used where assemblies are often removed, such as battery connections.
+6.5-146|B|L1|Taper pins give a tight, play-free fit in joints carrying shear loads.
+6.5-147|C|L1|The flathead pin (MS20392) is commonly called a clevis pin.
+6.5-148|A|L1|The MS20392 flathead (clevis) pin is used in tie rod terminals and secondary controls, secured with a cotter pin.
+6.5-149|A|L1|Cotter pins safety castellated nuts, bolts and pins.
+6.5-150|B|L1|A roll pin is a press-fit spring pin, used where it does not need to be removed often.
+6.5-151|A|L1|The single wire method is used for small screws in closely spaced patterns, electrical parts and hard to reach places.
+6.5-152|C|L1|These parts are secured with safety wire.
+6.5-153|B|L1|When widely spaced fasteners are wired in series, the maximum is three in a group.
+6.5-154|C|L1|The pigtail is 1/4 to 1/2 inch long (three to six twists), bent back to avoid snagging.
+6.5-155|A|L1|Turn-lock fasteners such as Dzus, Camloc and Airloc allow quick removal of access panels.
+6.5-156|B|L1|A cotter pin is also known as a split pin.
+6.5-157|B|L1|Snap rings are also called circlips.
+6.5-158|D|L1|Aircraft nuts come in cadmium plated carbon steel, stainless steel, anodised 2024 aluminium alloy and brass.
+6.5-159|B|L1|Both are true: nuts carry no markings and are identified by colour, lustre or construction.
+6.5-160|C|L1|Aircraft nuts are either non-self-locking or self-locking.
+6.5-161|D|L1|Non-self-locking nuts need an external locking device: cotter pin, safety wire, check nut or lock washer.
+6.5-162|A|L1|A castle nut is secured with a cotter pin or safety wire through a drilled shank.
+6.5-163|B|L1|The AN316 check nut is tightened against a plain nut to lock it.
+6.5-164|A|L1|The fibre collar is unthreaded and undersize; the bolt cuts into it to produce the locking grip.
+6.5-165|C|L1|Fibre or nylon insert nuts are limited to about 250 degrees F.
+6.5-166|B|L1|In AN310D5R, D is 2017-T aluminium alloy, 5 is a 5/16 inch bolt size and R is a right hand thread.
+6.5-167|B|L1|Plain washers are used under hex nuts to give a smooth bearing surface and adjust grip length.
+6.5-168|A|L1|The AN970 washer has a larger bearing area for use on wood.
+6.5-169|D|L1|Lock washers (AN935, AN936) are used with machine screws or bolts where a self-locking or castellated nut is not suitable.
+6.5-170|B|L1|Ball and socket washers align a bolt with an angled surface.
+6.5-171|C|L1|Shakeproof tab washers are used once, because the tabs tend to break when bent a second time.
+6.5-172|A|L1|Plain washers are also used to align castellated nut slots with the cotter pin hole, so (ii) is false.
+6.5-173|C|L1|A Dzus fastener has a stud, a grommet and a receptacle.
+6.5-174|B|L1|The Boots aircraft nut is a one-piece all-metal self-locking nut that holds tight under severe vibration.
+6.5-175|C|L1|Shakeproof washers withstand higher heat than other locking methods and are safe under high vibration.
+6.5-176|C|L1|Self-locking nuts are acceptable for all of A to C but must not be used where the nut or bolt is subject to rotation.
+6.5-177|D|L1|FAA rules forbid lock washers in all three cases.
+6.5-178|A|L1|On British (UNF) bolts the nominal length is the plain shank length measured from under the head.
+6.5-179|B|L1|Countersunk screws are measured over their full length, bolts by the length of the plain shank.
+6.5-180|B|L1|Thread pitch is the distance from one crest to the next.
+6.5-181|B|L1|For a single-start thread the lead (advance per turn) equals the pitch.
+6.5-182|A|L1|Unified bolts are identified by joined circles (rings) on the head or a notch on a hexagon corner.
+6.5-183|A|L1|Multi-start threads increase the lead (advance per turn) while keeping the same pitch.
+6.5-184|A|L1|A stepped stud has a larger thread at one end for use in a repaired (oversize) tapped hole.
+6.5-185|B|L1|For a single-start thread the lead equals one pitch.
+6.5-186|B|L1|For a wire thread insert the hole is tapped with the special oversize tap supplied with the insert kit.
+6.5-187|C|L1|The V-thread (Unified, metric) is by far the most common thread form on aircraft fasteners.
+6.5-188|A|L1|Pitch is the distance from a point on one thread to the same point on the next, e.g. crest to crest.
+6.5-189|C|L1|The crest is the surface joining the two flanks at the top of the thread.
+6.5-190|A|L1|AN500 fillister head screws have coarse threads; AN501 have fine threads.
+6.5-191|B|L1|Class 2 is a free fit, used for most aircraft bolts and nuts; class 1 is loose and class 3 medium.
+6.5-192|B|L1|Drive screws are driven in and cut their own threads; they attach name plates to castings.
+6.5-193|A|L1|AN500 and AN501 are fillister head screws; AN500 is coarse thread and AN501 fine, so B and C are wrong.
+6.5-194|C|L1|The flank is the thread surface between the crest and the root.
+6.5-195|B|L1|Close tolerance bolts are installed with a light (tight) drive fit.
+6.5-196|A|L1|A damaged wire thread insert is removed with a blade-type extracting tool.
+6.5-197|A|L1|UNF means Unified National Fine thread.
+6.5-198|B|L1|1 inch UNF is 1-12; 1 inch NF is 1-14; UNC and NC are 1-8.
+6.5-199|C|L1|Lead is the axial advance in one full turn; for a single-start thread it equals the pitch.
+6.5-200|A|L1|The major diameter is the largest diameter, over the crests of an external thread.
+6.5-201|B|L1|The minor (root) diameter is the smallest diameter of the thread.
+6.5-202|B|L1|Most aircraft screws have a class 2 (free) fit; bolts are made with a class 3 (medium) fit.
+6.5-203|C|L1|Aircraft bolts are almost always made with a class 3 (medium) fit.
+6.5-204|C|L1|A bolt has a short thread and a long plain grip; a screw is threaded most of its length.
+6.5-205|B|L1|Screws are tightened by turning the head; bolts are tightened by turning the nut.
+6.5-206|D|L1|The AN3-AN20 hex bolt is used for tension or shear loads where a light drive fit is permissible.
+6.5-207|B|L1|Close tolerance bolts are driven with a 12 to 14 ounce hammer.
+6.5-208|C|L1|A screw pitch gauge checks thread profile and threads per inch.
+6.5-209|B|L1|The square thread is the most efficient for transmitting power in both directions.
+6.5-210|B|L1|Both Acme and B&S worm threads have a 29 degree angle, but the B&S worm thread is cut deeper.
+6.5-211|B|L1|The buttress thread has one near-vertical flank to carry heavy loads in one direction.
+6.5-212|C|L1|Damaged internal threads can be repaired with Heli-Coil inserts or by replacing bushings.
+6.5-213|A|L1|General purpose hex head bolts may have a light drive fit; close tolerance bolts need a tight drive fit.
+6.5-214|A|L1|The general purpose hex bolt is used for tension or shear where a light drive fit is permissible; close tolerance bolts need a tight drive fit.
+6.5-215|B|L1|AN standard steel bolts have a cross (X) or asterisk on the head; a dash marks an aluminium alloy bolt.
+6.5-216|B|L1|A single raised dash on an AN bolt head marks corrosion-resistant (stainless) steel.
+6.5-217|C|L1|Internal wrenching bolts are high-strength bolts used where both high tension and shear loads act.
+6.5-218|B|L1|A raised or recessed triangle on an AN bolt head marks a close tolerance bolt.
+6.5-219|B|L1|A triangle on the bolt head marks a close tolerance bolt.
+6.5-220|C|L1|Internal wrenching bolts carry both high tension and shear loads.
+6.5-221|B|L1|Camloc fasteners are made to carry heavy loads and are used on stressed panels and cowlings.
+6.5-222|A|L1|Drive screws are really nails with a spiral; self-tapping screws must not replace standard screws, so only A is true.
+6.5-223|B|L1|AN73 drilled-head bolts are interchangeable with the AN3 series.
+6.5-224|A|L1|In AN501C the letter C means corrosion-resistant steel.
+6.5-225|A|L1|A single raised dash on the bolt head marks corrosion-resistant steel.
+6.5-226|B|L1|In AN3DD5 the last number gives the length in eighths of an inch: 5/8 inch.
+6.5-227|C|L1|Clevis bolts, eyebolts, Jo-bolts and lockbolts are the special purpose bolts.
+6.5-228|A|L1|In AN501C the suffix C means corrosion-resistant steel.
+6.5-229|A|L1|A triangle on the head marks a close tolerance bolt.
+6.5-230|A|L1|AN73 drilled head bolts are interchangeable with AN3 series bolts.
+6.5-231|C|L1|Internal wrenching bolts are suitable for both shear and tension loads.
+6.5-232|A|L1|NAS stands for National Aircraft Standard (now National Aerospace Standard).
+6.5-233|A|L1|A single raised dash marks AN corrosion resistant steel bolts.
+6.5-234|B|L1|Replacement fasteners must be the same type, material and size as the original.
+6.5-235|B|L1|Aircraft hardware means the bolts, nuts, screws, rivets, washers and other small items used to build and repair aircraft.
+6.5-236|B|L1|DD means 2024 aluminium alloy material; 3 is the diameter, 5 the length and A an undrilled shank.
+6.5-237|C|L1|NAS close tolerance bolts carry a raised or recessed triangle on the head.
+6.5-238|C|L1|The clevis bolt head is round and either slotted or recessed for a screwdriver.
+6.5-239|C|L1|Both are true: each snap ring type has its own pliers, and rings may be reused while they keep shape and springiness.
+6.5-240|A|L1|Internal wrenching bolts (MS20004 to MS20024, NAS) are made of high strength steel for high tension loads.
+6.5-241|D|L1|Bolts are identified by head shape, method of securing, material and intended use.
+6.5-242|C|L1|AN standard steel bolts carry either a raised dash or an asterisk.
+6.5-243|C|L1|Aluminium alloy (2024) bolts are marked with two raised dashes.
+6.5-244|B|L1|In AN350B1032 (a wing nut), B means brass.
+6.5-245|B|L1|Bolt heads face upward or forward, so a bolt is less likely to fall out if the nut is lost.
+6.5-246|B|L1|Eyebolts take external tension loads from cables, clevises or turnbuckles.
+6.5-247|D|L1|Eyebolts attach turnbuckle forks, clevises and cable shackles.
+6.5-248|C|L1|The dash number after the material code is the length in eighths of an inch.
+6.5-249|B|L1|A means an undrilled shank; no letter means the shank is drilled for a cotter pin.
+6.5-250|D|L1|Turn-lock fasteners are also called quick opening, quick action and stressed panel fasteners.
+6.5-251|A|L1|A quarter turn clockwise locks both Dzus and Camloc fasteners, so (ii) is false.
+6.5-252|B|L1|A Camloc fastener has a stud assembly, a grommet and a receptacle.
+6.5-253|A|L1|AN500 to AN503 are fillister head screws.
+6.5-254|B|L1|Special bolts are marked with the letter S.
+6.6-1|B|L1|Flexible hoses are classed by their pressure rating: low, medium and high pressure.
+6.6-2|A|L1|A banjo union needs a sealing washer on each side of the banjo, between bolt head, banjo and body.
+6.6-3|C|L1|Low pressure lines such as vacuum and coolant use beaded tube ends with hose clamps or swaged fittings.
+6.6-4|A|L1|A flexible hose is installed with 5 to 8 % slack because it shortens under pressure.
+6.6-5|C|L1|Bead and clamp joints are used only in low and medium pressure systems such as vacuum and coolant.
+6.6-6|A|L1|Flexible hose shortens under pressure, so 5 to 8 percent slack of its total length is allowed.
+6.6-7|B|L1|Hose size is given in sixteenths of an inch of inside diameter.
+6.6-8|C|L1|Flexible hoses use Buna-N, Neoprene, Butyl and Teflon.
+6.6-9|B|L1|Teflon is compatible with nearly every fluid used in aircraft.
+6.6-10|B|L1|Hose size is given by its inside diameter, in 1/16 inch steps.
+6.6-11|D|L1|Teflon hose has low volumetric expansion and practically unlimited shelf and service life.
+6.6-12|C|L1|Rubber hose has an inner tube, cotton and wire braid reinforcement and an outer rubber impregnated cotton braid.
+6.6-13|A|L1|Low pressure hose is used below 250 psi and has fabric braid reinforcement.
+6.6-14|C|L1|High pressure hose is rated up to 3,000 psi in all sizes.
+6.6-15|B|L1|In medium pressure hose, smaller sizes carry up to 3,000 psi and larger sizes up to 1,500 psi.
+6.6-16|C|L1|Plumbing lines are made of metal tubing and fittings or of flexible hose.
+6.6-17|A|L1|Metal tubing is used for most fluid lines; hose is used where there is movement or vibration.
+6.6-18|B|L1|Flexible hose is used between moving parts and where there is considerable vibration.
+6.6-19|C|L1|Proof test pressure is held for at least 30 seconds.
+6.6-20|B|L1|AN fitting dash numbers give tube diameter in sixteenths of an inch: -8 is 8/16 = 1/2 inch.
+6.6-21|C|L1|Seals are protected from sharp threads with a protective sleeve or thimble when fitted over a threaded part.
+6.6-22|A|L1|Flareless fittings are tightened until a sharp rise in torque is felt, then a further 1/6 to 1/3 turn (one to two flats).
+6.6-23|B|L1|Aircraft (AN) flared tube fittings use a 37° flare angle.
+6.6-24|A|L1|Aircraft flaring tools produce a 37° flare.
+6.6-25|A|L1|Rigid tubing is joined with flared, flareless or swaged fittings.
+6.6-26|A|L1|Swaged fittings form a permanent, maintenance-free joint in hydraulic lines.
+6.6-27|D|L1|A Cryofit sleeve is made about 3 % undersize, frozen in liquid nitrogen and expanded to about 5 % oversize, then slipped onto the tube where it shrinks as it warms.
+6.6-28|B|L1|A double flare is smoother and more concentric, seals better and resists torque shearing better than a single flare.
+6.6-29|D|L1|If a flareless fitting still leaks after a total of 1/3 turn, it is removed and checked for scores, cracks and other damage.
+6.6-30|C|L1|In AN fitting part numbers the letter D means aluminium alloy (2024); B is brass and C corrosion-resistant steel.
+6.6-31|A|L1|Low and medium pressure lines often use beaded tube ends with hose clamps.
+6.6-32|A|L1|A flareless nut is tightened 1/6 turn beyond finger tight, and never more than 1/3 turn in total.
+6.6-33|B|L1|Flareless nuts are finger tightened, then a wrench turns them 1/6 turn more, never exceeding 1/3 turn.
+6.6-34|C|L1|Cryofit fittings are permanent and are used where routine disconnection is not required.
+6.6-35|D|L1|After bottoming, turn 1/6 turn (one flat); an extra 1/6 turn is allowed if it leaks, but no more.
+6.6-36|A|L1|In MS flareless fitting codes, D means aluminium alloy.
+6.6-37|A|L1|The shape memory sleeve is machined 3 percent undersize, expanded to 5 percent oversize while cold, and shrinks onto the tube as it warms.
+6.6-38|B|L1|These fittings are acceptable in all systems regardless of pressure.
+6.6-39|B|L1|A double flare is smoother, more concentric and resists torque shearing better.
+6.6-40|C|L1|Flared, flareless and swaged connectors can be used in all systems regardless of pressure.
+6.6-41|A|L1|AN steel fittings are black; AN aluminium alloy fittings are blue.
+6.6-42|B|L1|AN aluminium alloy fittings are anodized blue.
+6.6-43|D|L1|A flareless fitting has three parts: body, sleeve and nut.
+6.6-44|C|L1|Quick-disconnect couplings have self-sealing valves that close when the halves are separated.
+6.6-45|B|L1|Aircraft tubing uses single and double flares.
+6.6-46|C|L1|Aircraft flares are made to an angle of 35 to 37 degrees, matching AN fittings (37 degrees).
+6.6-47|D|L1|AN fittings are made of aluminium alloy, steel or copper base alloys.
+6.6-48|A|L1|AN fittings have a shoulder between the end of the threads and the flare cone; AC fittings do not (and have finer threads).
+6.6-49|C|L1|Rigid pipes on gas turbine engines are usually stainless steel because of the heat and vibration.
+6.6-50|B|L1|Under the British colour code a breathing oxygen cylinder is black with a white shoulder (collar).
+6.6-51|C|L1|Lubrication lines are identified by yellow colour code bands.
+6.6-52|A|L1|1100 aluminium is used for low pressure lines such as instrument lines and conduit.
+6.6-53|C|L1|Minor scratches and corrosion on the outside of fluid lines may be smoothed with a burnishing tool or aluminium wool.
+6.6-54|D|L1|Coolant lines are colour coded brown, not white; fuel is red, lubrication yellow and oxygen green.
+6.6-55|A|L1|1100 aluminium is used for low pressure instrument lines and ventilating ducts.
+6.6-56|C|L1|1100 aluminium tubing is used for low pressure and instrument lines.
+6.6-57|B|L1|Minor scratches or corrosion on fluid lines may be smoothed with a burnishing tool or aluminium wool.
+6.6-58|A|L1|High pressure lines are made of corrosion-resistant steel (or titanium) tubing.
+6.6-59|A|L1|Small smooth dents are acceptable on straight pipe (typically up to 20 % of diameter) but not on a bend.
+6.6-60|A|L1|Soft 1100 (or 3003) tubing is used for low pressure lines such as vents and instrument lines.
+6.6-61|B|L1|Oxygen, air and instrument lines are tested with dry, oil-free air or nitrogen.
+6.6-62|B|L1|The flattened part of a bend must stay at least 75 % of the original outside diameter.
+6.6-63|B|L1|Scratches or nicks up to 10 % of wall thickness, not in the heel of a bend, may be burnished out.
+6.6-64|A|L1|Dents under 20 % of the tube diameter are acceptable if not in the heel of a bend.
+6.6-65|B|L1|Replacement tubing is cut about 10 % longer to allow for bends and flares.
+6.6-66|B|L1|Plain clamps are used where there is no vibration; cushioned clamps are used where vibration is present and bonded clamps for metal lines needing electrical bonding.
+6.6-67|D|L1|Unbonded clamps are used only for wiring; bonded clamps secure metal fluid lines.
+6.6-68|B|L1|Teflon cushioned clamps resist Skydrol, hydraulic fluid and fuel.
+6.6-69|C|L1|Fluid line markings use colour bands, words and geometric symbols.
+6.6-70|C|L1|Tube forming has four processes: cutting, bending, flaring and beading.
+6.6-71|C|L1|Bonded clamps secure metal fluid lines and bond them electrically to the structure.
+6.6-72|C|L1|Tube dash numbers are in sixteenths of an inch, so -6 is 6/16 = 3/8 inch OD.
+6.6-73|A|L1|OD = 10/16 = 0.625 inch; ID = 0.625 - 2 x 0.055 = 0.515 inch.
+6.6-74|C|L1|Steel tags are used where tape or decals would not stay on.
+6.6-75|A|L1|Paint is used to mark lines where loose markers could enter the engine.
+6.6-76|C|L1|Fuel lines are marked FLAM (flammable).
+6.6-77|C|L1|The system pressure decides which connector is used.
+6.6-78|C|L1|Aluminium alloy tubing is easy to work, resists corrosion and is light.
+6.6-79|C|L1|2024 is red and 6053 is black; 1100 is white (3003 is green).
+6.6-80|A|L1|1100 and 3003 half hard tubing is used for low or negligible pressure lines such as instrument and vent lines.
+6.6-81|A|L1|2024-T and 5052-O tubing is used for low and medium pressure hydraulic and pneumatic systems.
+6.6-82|C|L1|Annealed or quarter hard CRES tubing is used for high pressure hydraulic lines.
+6.6-83|B|L1|Rigid tubing is sized by outside diameter in sixteenths of an inch; hose is sized by inside diameter.
+6.7-1|B|L1|Coil springs are made of carbon or alloy spring steel heat treated to work at high stress.
+6.7-2|A|L1|A leaf spring is made of layers of flat spring steel.
+6.7-3|A|L1|Blue or straw colouring on a spring shows it has been overheated, which ruins its temper.
+6.7-4|B|L1|The helical (coil) spring is the most common spring type.
+6.7-5|B|L1|A spring stores energy when deflected and releases it when it returns.
+6.7-6|A|L1|Helical springs are made as compression and tension (extension) springs.
+6.7-7|B|L1|A spring is checked for free length, load (strength) and squareness of its ends.
+6.7-8|B|L1|Helical (coil) springs are made for tension or compression loads.
+6.7-9|A|L1|Stainless steel springs resist corrosion.
+6.7-10|C|L1|Stainless steel springs resist corrosion and have low creep (relaxation) at elevated temperature.
+6.7-11|B|L1|Belleville washers have a non-linear load-deflection curve that depends on their cone height.
+6.8-1|A|L1|Spherical roller bearings take heavy radial loads plus moderate thrust in either direction, and allow misalignment.
+6.8-2|A|L1|Needle roller bearings carry high radial load in a small space.
+6.8-3|C|L1|Tapered roller bearings carry radial and thrust loads together.
+6.8-4|C|L1|Hardy Spicer universal joints run on needle roller bearings in the cross trunnions.
+6.8-5|B|L1|Needle rollers are long and thin: their length is several times their diameter.
+6.8-6|A|L1|Reciprocating engine crankshafts run in plain (sleeve) bearings.
+6.8-7|B|L1|Needle rollers are long compared with their diameter.
+6.8-8|A|L1|Piston engine crankshafts run in plain bearings.
+6.8-9|A|L1|Antifriction bearings are made of chromium steel such as SAE 52100.
+6.8-10|B|L1|A thrust bearing carries axial loads and so limits axial movement of the shaft.
+6.8-11|C|L1|Tapered roller bearings have conical (cone-shaped) races so they carry radial and thrust loads.
+6.8-12|C|L1|A radial load acts at right angles to the shaft; an axial (thrust) load acts parallel to it.
+6.8-13|D|L1|Bearing lubricant reduces friction between rolling elements, cage and races, protects against corrosion and carries away heat.
+6.8-14|D|L1|Bearing lubricant reduces friction and wear, prevents corrosion and dissipates heat.
+6.8-15|D|L1|Lubricant serves the rolling elements, races and cage, protects against corrosion and dissipates heat.
+6.8-16|D|L1|Bearing lubricant reduces friction at rubbing contacts, protects from corrosion and carries away heat.
+6.8-17|B|L1|False brinelling is fretting wear from vibration while the bearing is not rotating.
+6.9-1|A|L1|Epicyclic (planetary) gear trains have input and output shafts on the same axis, as in a propeller reduction gearbox.
+6.9-2|A|L1|Propeller reduction gearboxes commonly use epicyclic gearing: compact, with input and output on one axis.
+6.9-3|B|L1|A feather key gives a positive drive but lets the gear slide along the shaft.
+6.9-4|C|L1|A worm drive transmits motion between shafts at 90° (two planes) and normally drives one way only, worm to wheel.
+6.9-5|A|L1|Bevel gear teeth are case hardened all over for wear resistance.
+6.9-6|A|L1|Bevel gear teeth are cut on a cone and radiate from its apex.
+6.9-7|B|L1|Bevel gears transmit motion between intersecting shafts.
+6.9-8|A|L1|In a compound gear train two gears are fixed on one intermediate shaft and turn at the same speed.
+6.9-9|A|L1|In a compound gear train two gears share one intermediate shaft and turn at the same speed.
+6.9-10|D|L1|In a simple train each gear is on its own shaft; with an even number of gears the first and last turn in opposite directions.
+6.9-11|D|L1|In a simple gear train an even number of gears makes the first and last rotate in opposite directions.
+6.9-12|B|L1|A rack meshed with a gear (pinion) converts rotary motion to straight-line (reciprocating) motion.
+6.9-13|C|L1|Helical gear teeth are cut on a cylinder at an angle to the axis of rotation.
+6.9-14|C|L1|A pinion turning on a rack produces straight-line motion.
+6.9-15|C|L1|In a simple train each gear is on its own shaft.
+6.9-16|C|L1|Each mesh reverses direction, so both statements are true.
+6.9-17|A|L1|Bevel gears have conical faces and transmit drive between intersecting shafts.
+6.9-18|A|L1|Bevel gears connect shafts at an angle, usually 90 degrees.
+6.9-19|C|L1|Mitre gears are equal bevel gears with 45 degree pitch cones, joining shafts at 90 degrees.
+6.9-20|B|L1|The tooth contact pattern is the mark left on the mating gear teeth, shown with marking compound.
+6.9-21|C|L1|Under light load the bevel gear contact pattern should lie towards the toe; under full load it moves towards the heel.
+6.9-22|A|L1|Gears that mesh correctly must have the right backlash (lash) and the right tooth contact pattern.
+6.9-23|B|L1|Correctly meshed gear teeth make contact around the middle of the tooth flank.
+6.9-24|B|L1|Gear teeth are normally case hardened for wear resistance on a tough core.
+6.9-25|C|L1|A correctly running gear shows even wear across the tooth face.
+6.9-26|B|L1|The dedendum is the part of the tooth below the pitch circle; it equals the addendum plus the clearance.
+6.9-27|B|L1|Diametral pitch is the number of teeth per inch of pitch diameter; a higher number means smaller teeth.
+6.9-28|C|L1|The larger gear is the gear and the smaller the pinion; either one can be the driver.
+6.9-29|A|L1|The addendum is the part of the tooth that projects above the pitch circle.
+6.9-30|A|L1|The addendum is the part of the tooth above (outside) the pitch circle.
+6.9-31|A|L1|The addendum lies above (outside) the pitch circle.
+6.9-32|B|L1|The dedendum equals the addendum plus the clearance.
+6.9-33|A|L1|A higher diametral pitch number means smaller teeth.
+6.9-34|C|L1|The larger is the gear and the smaller the pinion; either may be driver or driven.
+6.9-35|A|L1|The most common gear tooth curve is the involute.
+6.9-36|A|L1|Dedendum = addendum + clearance, so the root of one gear clears the tip of the other.
+6.9-37|B|L1|Diametral pitch is teeth per inch of pitch diameter, so higher values mean smaller teeth.
+6.9-38|C|L1|Gear and pinion name size only; either can drive.
+6.9-39|A|L1|The addendum is above the pitch circle; the dedendum is below it.
+6.9-40|B|L1|Clearance = whole depth - working depth (also dedendum - addendum).
+6.9-41|A|L1|A chain is checked for elongation under a light load; it is rejected if the measured length exceeds the nominal by 2 %.
+6.9-42|C|L1|Spare chains are cleaned, oiled, coiled and wrapped in greaseproof paper so they stay free of corrosion and kinks.
+6.9-43|B|L1|Inspection intervals for chains are laid down in the maintenance schedule.
+6.9-44|A|L1|Stiff links are found by bending the chain through 180° over the finger and watching each link.
+6.9-45|A|L1|A chain is rejected when its elongation exceeds 2 % of its nominal length.
+6.10-1|A|L1|A turnbuckle is in safety when no more than 3 threads show outside the barrel, or a pin will not pass through the inspection hole.
+6.10-2|A|L1|A cable tension regulator keeps control cable tension constant as the airframe expands and contracts with temperature.
+6.10-3|A|L1|A turnbuckle has a barrel with right- and left-hand internal threads and two threaded terminals.
+6.10-4|A|L1|Nicopress sleeves are swaged onto control cables to form end terminals.
+6.10-5|A|L1|Wear on one side of a pulley means the cable is running out of alignment with the pulley.
+6.10-6|B|L1|The pin through a fork-end fitting is loaded in shear.
+6.10-7|B|L1|Swaged terminals are the most common and develop full cable strength.
+6.10-8|C|L1|Fairleads may deflect a cable no more than 3 degrees.
+6.10-9|A|L1|No more than three threads should be exposed at each end of the barrel.
+6.10-10|A|L1|A turnbuckle adjusts cable tension.
+6.10-11|B|L1|One end has a right hand and the other a left hand thread, so turning the barrel draws both ends together.
+6.10-12|B|L1|Turnbuckles make small adjustments to cable length to set the tension.
+6.10-13|B|L1|British control cables are classified by their breaking load in hundredweights (cwt).
+6.10-14|A|L1|Control cables are strong, light and flexible in routing, so they are widely used.
+6.10-15|B|L1|Cables stretch and change length with temperature, so tension must be checked and adjusted frequently.
+6.10-16|A|L1|The most common aircraft control cables are 7x7 (flexible) and 7x19 (extra flexible).
+6.10-17|B|L1|Control cables stretch and are affected by temperature, so they need frequent tension adjustment.
+6.10-18|D|L1|7x7 flexible cable is used for trim tab controls, engine controls and indicator controls.
+6.10-19|B|L1|The most common control cables are 7x7 and 7x19.
+6.10-20|B|L1|A 7x7 cable has 7 strands, each of 7 wires (49 wires).
+6.10-21|A|L1|7x7 and 7x19 are the standard flexible control cables.
+6.10-22|C|L1|Control cables are galvanised carbon steel or corrosion resistant (stainless) steel.
+6.10-23|C|L1|7x7 and 7x19 are the common aircraft control cables.
+6.10-24|B|L1|7x19 cable is extra flexible and used in primary controls and around pulleys.
+6.10-25|A|L1|Control cables range from 1/16 to 3/8 inch diameter.
+6.10-26|A|L1|7x7 cable has medium flexibility and is used for trim tabs, engine controls and indicating systems.
+6.10-27|B|L1|A cable tensiometer measures cable tension.
+6.10-28|B|L1|Cable drums are mainly used in trim tab systems.
+6.10-29|B|L1|A Bowden cable is an inner cable in a housing that transmits force or movement.
+6.10-30|A|L1|Push rods (push-pull tubes) transmit push-pull motion.
+6.10-31|C|L1|Both are true.
+6.10-32|B|L1|Cable linkage is strong, light, easy to route, efficient and free of backlash; frequent tension adjustment is a disadvantage.
+6.10-33|B|L1|The wire is the basic component; wires form strands and strands form the cable.
+6.10-34|C|L1|7x19 means 7 strands of 19 wires each.
+6.10-35|B|L1|Stretch and temperature changes mean tension must be checked often, a disadvantage.
+6.10-36|C|L1|A push-pull rod is a tube with an adjustable rod end and a check nut.
+6.10-37|B|L1|Cables are the most widely used primary flight control linkage.
+6.11-1|C|L1|A coaxial cable has a single inner conductor surrounded by insulation and an outer braided screen.
+6.11-2|A|L1|Silver-plated contacts in contact with glycol de-icing fluid can react and start a fire.
+6.11-3|A|L1|The outer jacket is cut back first to expose the braided outer conductor before the end fitting is assembled.
+6.11-4|A|L1|Silver-plated copper exposed to moisture can suffer "red plague", a cuprous oxide corrosion of the copper.
+6.11-5|A|L1|Red is 22-18 AWG, blue is 16-14 AWG and yellow is 12-10 AWG.
+6.11-6|A|L1|An ignition HT lead is a single heavy-insulated conductor with a braided metal screen to stop radio interference.
+6.11-7|B|L1|AWG numbers run backwards: a 14 gauge wire is thicker than 18 gauge, so it carries more current.
+6.11-8|A|L1|Interconnect (equipment) wire runs inside protected equipment, so its insulation is thinner than airframe wire.
+6.11-9|A|L1|Tin-coated copper conductors are limited to about 105 °C; silver-plated go to 200 °C and nickel-plated to 260 °C.
+6.11-10|A|L1|Equipment (hook-up) wire is flexible and easy to solder; it is not meant for airframe interconnect runs.
+6.11-11|B|L1|In this wire code the digit after the circuit-function letters is the wire (cable) number; the following letter is the segment and 22 the size.
+6.11-12|A|L1|Oxidation speeds up with temperature, so the oxide film on an aluminium conductor grows thicker when it is hot.
+6.11-13|C|L1|In the wire identification code the letter X marks AC power circuits.
+6.11-14|A|L1|Hot-stamp marking can damage thin insulation, which may lead to wet arc tracking.
+6.11-15|C|L1|Aluminium oxide is an insulator, which is why aluminium cable terminations need special preparation.
+6.11-16|B|L1|Tersil is a high-temperature silicone-insulated cable with nickel-plated copper conductors.
+6.11-17|C|L1|In a Nyvin cable code the number gives the conductor size, which sets its cross-sectional area.
+6.11-18|A|L1|Weight for weight aluminium carries more current than copper, though copper is better size for size.
+6.11-19|A|L1|Silver-plated copper wire is rated to about 200 °C (tin 105 °C, nickel 260 °C).
+6.11-20|B|L1|A fireproof cable must withstand a 1,100 °C flame for 15 minutes; fire resistant is 5 minutes.
+6.11-21|C|L1|Wire size is chosen for both current carrying capacity and allowable voltage drop.
+6.11-22|A|L1|Shielded wire is used to reduce magnetic and electrical interference around a wire.
+6.11-23|A|L1|Square and rectangular conductors are sized in square mils; round wire uses circular mils.
+6.11-24|B|L1|A bonding jumper connection should not exceed 0.003 ohm resistance.
+6.11-25|B|L1|Aluminium wire replacing copper must be about two gauge sizes larger to carry the same current.
+6.11-26|A|L1|In the AWG system the larger the diameter, the smaller the gauge number.
+6.11-27|B|L1|In the AWG system wire diameter decreases as the gauge number increases.
+6.11-28|B|L1|A fire resistant cable keeps working in a fire for 5 minutes; a fireproof cable for 15 minutes.
+6.11-29|D|L1|The definitions are swapped: insulation resistance is resistance to leakage current; dielectric strength is the ability to withstand voltage without breakdown.

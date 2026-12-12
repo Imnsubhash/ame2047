@@ -1,0 +1,369 @@
+14.1-1|A|L2|Effective pitch is the distance the aircraft actually moves forward in one revolution.
+14.1-2|A|L2|Blade angle of attack is the angle between the blade chord/face and the relative airflow.
+14.1-3|B|L2|At constant rpm the advance per revolution depends on the aircraft's forward speed.
+14.1-4|B|L2|Blade angle is an angle, so it is measured in degrees.
+14.1-5|C|L2|Blade angle is the angle between the blade chord and the plane of rotation.
+14.1-6|A|L2|Centrifugal twisting moment tends to turn the blades towards low pitch (fine).
+14.1-7|A|L2|Centrifugal twisting moment acts to turn the blades towards low pitch.
+14.1-8|B|L2|Coarse (high) pitch suits high forward speed, so it is used for economical cruise; fine pitch is for take-off, climb and power checks.
+14.1-9|A|L2|Slip is the difference between geometric pitch and effective pitch.
+14.1-10|C|L2|Geometric pitch is the distance an element would advance in one revolution along a helix at its blade angle.
+14.1-11|B|L2|Take-off needs maximum rpm and power, so the propeller is in low (fine) pitch.
+14.1-12|A|L2|Geometric pitch is the distance the propeller should advance in one revolution with no slip.
+14.1-13|A|L2|Geometric pitch is the theoretical advance in one revolution without slip.
+14.1-14|B|L2|The gradual change of blade angle from root to tip is called pitch distribution.
+14.1-15|B|L2|Increasing blade angle makes the pitch coarser.
+14.1-16|D|L2|In low pitch the blades take a small bite of air per revolution, so the engine can reach high rpm.
+14.1-17|A|L2|Centrifugal twisting moment turns the blades towards low pitch.
+14.1-18|A|L1|Aerodynamic twisting moment tends to turn the blades towards high pitch (centrifugal twisting moment towards low pitch).
+14.1-19|A|L2|Pitch ratio is the ratio of pitch to propeller diameter.
+14.1-20|A|L1|Propeller efficiency is useful work (thrust power) divided by the work done by the engine on the propeller.
+14.1-21|C|L2|Slip is geometric pitch minus effective pitch, i.e. the difference between them.
+14.1-22|C|L2|Solidity is total blade area against disc area, so increasing blade chord increases it.
+14.1-23|B|L2|The angle between the resultant airflow and the plane of rotation is the helix angle (angle of advance).
+14.1-24|C|L2|The theoretical advance in one revolution is the geometric pitch.
+14.1-25|A|L2|Blades work best at a small angle of attack of about 2 to 4 degrees.
+14.1-26|A|L2|The plane of rotation is the plane in which the propeller blades rotate, perpendicular to the crankshaft.
+14.1-27|B|L2|The propeller accelerates the air, so slipstream velocity is greater than ambient.
+14.1-28|B|L2|Blade angle decreases from root to tip to keep angle of attack even along the blade.
+14.1-29|B|L2|Blade angle is highest at the root and lowest at the tip.
+14.1-30|C|L2|Blade angles decrease toward the tip, i.e. increase toward the shank.
+14.1-31|A|L2|Centrifugal twisting moment turns the blades towards low blade angle.
+14.1-32|B|L2|Effective pitch is the distance actually moved forward in one revolution.
+14.1-33|B|L2|Blade angle decreases from root to tip.
+14.1-34|A|L1|Blade angle at the root is greater than at the tip.
+14.1-35|B|L2|The chord line joins the leading and trailing edges of the blade section.
+14.1-36|B|L2|Twist keeps the angle of attack nearly even along the blade so thrust is spread evenly.
+14.1-37|A|L2|Twist keeps the angle of attack roughly the same along the blade as section speed rises toward the tip.
+14.1-38|A|L2|Aerodynamic twisting moment turns the blades towards high pitch.
+14.1-39|A|L2|Blade angle is the angle between the blade chord/face and the plane of rotation.
+14.1-40|A|L2|CTM twists the blade about its pitch change (twisting) axis.
+14.1-41|B|L2|Aerodynamic twisting force acts towards high pitch.
+14.1-42|B|L2|Propeller torque is the resistance the propeller offers to rotation.
+14.1-43|A|L2|Propeller torque reaction acts opposite to the direction of rotation.
+14.1-44|C|L2|Centrifugal twisting moment turns the blades to fine pitch.
+14.1-45|A|L2|A bigger blade angle takes a bigger bite, so more air is handled per revolution.
+14.1-46|A|L2|A left-hand propeller turns anticlockwise seen from the cockpit (rear), which is clockwise seen from the front.
+14.1-47|B|L2|A propeller gives thrust by accelerating a large mass of air rearwards at relatively low velocity.
+14.1-48|B|L2|Centrifugal twisting moment grows with rotational speed (proportional to rpm squared).
+14.1-49|B|L2|Turboprop reduction gearboxes are usually epicyclic (planetary) to handle the high speed reduction compactly.
+14.1-50|B|L2|Contra-rotating propellers are two propellers on coaxial shafts of one engine turning in opposite directions.
+14.1-51|A|L2|CTM twists the blade about its pitch-change axis, trying to align it with the plane of rotation (low pitch).
+14.1-52|B|L2|Each blade section travels a different circle per revolution, so sections nearer the tip move faster.
+14.1-53|D|L2|A rotating propeller is subject to centrifugal, bending (thrust and torque) and twisting (CTM and ATM) forces.
+14.1-54|C|L2|The propeller converts engine shaft power into propulsive force (thrust).
+14.1-55|B|L2|The propeller converts brake horsepower from the engine into thrust horsepower.
+14.1-56|A|L2|The propeller converts engine brake horsepower into thrust horsepower.
+14.1-57|A|L2|Propeller efficiency is thrust horsepower divided by brake horsepower.
+14.1-58|A|L2|A propeller transforms rotary (shaft) power into thrust.
+14.1-59|B|L2|The blade face carries tension from centrifugal force plus extra tension from thrust bending.
+14.1-60|B|L2|Propeller-turbine engines have the better propulsive efficiency below about 450 mph.
+14.1-61|A|L2|Most thrust is produced at around 70 to 80 percent of the blade radius, where speed and blade area combine best.
+14.1-62|C|L2|Turboprop total power is ESHP: shaft horsepower plus the jet thrust converted to horsepower.
+14.1-63|A|L2|Centrifugal force is far greater than the aerodynamic twisting force acting on the blades.
+14.1-64|A|L2|Blade element theory treats the blade as many airfoil sections joined side by side.
+14.1-65|A|L2|Tip speed limits high performance propellers: near Mach 1 the tips lose efficiency.
+14.1-66|C|L2|Reduction gearing lets the engine run fast while keeping the propeller tips below the speed of sound.
+14.1-67|B|L2|Centrifugal force tries to throw the blades out of the hub.
+14.1-68|A|L2|A propeller is a rotating wing: each blade is an airfoil producing lift (thrust).
+14.1-69|B|L2|Reduction gearing lets the propeller turn slower than the engine, keeping tip speed down.
+14.1-70|C|L2|A blade produces thrust and torque as it moves through the air.
+14.1-71|C|L2|Flutter comes from the blade tips, especially when they approach the speed of sound.
+14.1-72|A|L2|A propeller carries centrifugal, twisting and bending forces.
+14.1-73|D|L2|CTM, ATM and torque bending forces all act on a propeller.
+14.1-74|A|L2|Thrust bending force bends the blades forward.
+14.1-75|D|L2|Long blades mean high tip speed, which cuts efficiency and causes vibration and flutter.
+14.1-76|B|L2|Engine power pulses excite propeller vibration, which can be worse than aerodynamic vibration.
+14.1-77|B|L2|Bending, centrifugal force, CTM and ATM all act on the blade.
+14.2-1|A|L2|The blade face is the flat (thrust) side of the blade; the cambered side is the back.
+14.2-2|A|L2|Pusher propellers sit on the downstream end of the drive shaft behind the supporting structure.
+14.2-3|C|L2|The pressure (thrust) face is the flat face of the blade.
+14.2-4|B|L2|A propeller blade is a twisted airfoil of irregular planform.
+14.2-5|A|L2|Centrifugal and thrust stresses build up towards the root, so they are greatest near the hub.
+14.2-6|C|L2|A ground-adjustable blade is set on the ground with the engine stopped.
+14.2-7|C|L2|Blade cuffs give an airfoil shape at the root to increase cooling airflow into the engine nacelle.
+14.2-8|C|L2|The shank is the thick, rounded section of the blade near the hub that carries no airfoil.
+14.2-9|A|L2|Blade stations are measured outwards from the centreline of the hub.
+14.2-10|C|L2|Blade stations are measured in inches along the blade from the centre of the hub.
+14.2-11|B|L2|The flat side of the blade is its face (thrust face).
+14.2-12|A|L2|Blade angle is greatest near the hub and decreases toward the tip.
+14.2-13|A|L2|The tips move fastest, so thin high speed airfoil sections are used there.
+14.2-14|B|L2|Blade stations are measured in inches from the centre of the hub.
+14.2-15|B|L2|Station numbers start at the hub, so the stations nearest the hub are the lowest.
+14.2-16|A|L2|Metal tipping screws are soldered over their heads so they cannot loosen.
+14.2-17|B|L2|Blade station numbers are measured from the centre of the hub.
+14.2-18|A|L2|Station numbers are measured from the centre of the hub.
+14.2-19|A|L2|Blade stations are marked in inches from the hub centre.
+14.2-20|A|L2|Blade cuffs carry an airfoil shape down over the round shank to the hub.
+14.2-21|A|L2|The blade root (butt) has machined ridges that fit grooves inside the hub.
+14.2-22|A|L2|The shank is the portion of the blade near the butt.
+14.2-23|A|L2|The blade tip is the part farthest from the hub, usually the last 6 inches.
+14.2-24|B|L2|A spinner is the streamlined fairing over the propeller hub.
+14.2-25|A|L2|The thrust face is the flat (rear) face of the blade.
+14.2-26|A|L2|Centrifugal and bending stresses are greatest at the blade root.
+14.2-27|A|L2|The metal tipping protects the wooden leading edge and tip from erosion and stone damage.
+14.2-28|C|L2|Tipping screw heads are soldered to stop them loosening.
+14.2-29|A|L2|The front and rear cones centre the propeller hub on the splined shaft.
+14.2-30|A|L2|Small drain holes in the tipping let moisture escape, thrown out by centrifugal force.
+14.2-31|A|L2|Metal tipping protects the wooden leading edge and tip from erosion and stone damage.
+14.2-32|C|L2|Small holes in the tip of a wooden propeller's metal tipping are for drainage.
+14.2-33|A|L1|A pusher propeller sits on the downstream (rear) end of the drive shaft, behind the supporting structure.
+14.2-34|B|L2|A fixed pitch propeller's blade angle is set at manufacture and cannot be changed.
+14.2-35|D|L2|A fixed pitch propeller is most efficient only at one combination of rotational and forward speed chosen for the airplane and engine.
+14.2-36|D|L2|Fixed pitch propellers suit small aircraft with low power engines where peak efficiency at all conditions is not needed.
+14.2-37|A|L2|The blade angle of a fixed pitch propeller cannot be changed after it is built.
+14.2-38|B|L2|A fixed pitch propeller's blade angle is chosen for the main flight condition, usually cruise (level flight).
+14.2-39|B|L2|Tractor propellers are mounted on the upstream end of the drive shaft, in front of the supporting structure.
+14.2-40|C|L2|When fitting to a shaft, the master spline and blade alignment must be set as the maintenance manual says.
+14.2-41|C|L2|A duct reduces tip losses, so a ducted propeller gives more thrust for a given disc diameter.
+14.2-42|A|L2|Fixed pitch propellers are one-piece wood or aluminium alloy.
+14.2-43|B|L2|Wooden propellers are made of several separate laminated layers glued together.
+14.2-44|B|L2|A propeller mounted forward of the engine pulls the aircraft and is a tractor propeller.
+14.2-45|A|L2|A ground adjustable propeller's blade angle can only be set on the ground.
+14.2-46|C|L2|The front and rear cones centre the propeller on the shaft.
+14.2-47|C|L2|Propeller thrust is taken by the front (thrust) bearing in the reduction gear.
+14.3-1|B|L2|As TAS rises the blade angle of attack falls, so the CSU increases blade angle to hold rpm constant.
+14.3-2|C|L2|On speed, the pilot valve covers the ports and oil is trapped in the pitch change lines.
+14.3-3|C|L2|In the on-speed condition the pilot valve blocks both lines, so no oil flows through either.
+14.3-4|A|L2|The CSU flyweights are driven from the engine, so they sense engine rpm.
+14.3-5|A|L2|The governor holds rpm constant by changing blade angle.
+14.3-6|C|L2|A constant speed propeller adjusts blade angle, so rpm stays constant whatever the wind.
+14.3-7|C|L2|The hydraulic pitch lock traps oil to lock the fine pitch line, preventing overspeeding if oil supply fails.
+14.3-8|A|L2|In overspeed the flyweights' centrifugal force exceeds speeder spring pressure.
+14.3-9|B|L2|A constant speed propeller keeps the propeller (and engine) rpm constant.
+14.3-10|C|L2|The governor has its own gear pump that boosts engine oil pressure for pitch change.
+14.3-11|A|L2|Counterweights give a fixed force; governor oil pressure is the variable one.
+14.3-12|B|L2|More speeder spring force means the governor calls for higher rpm, so the blades go finer.
+14.3-13|A|L2|Flyweights overcoming the speeder spring means overspeed.
+14.3-14|A|L2|Less spring pressure lets the weights fly out, raising the pilot valve so the blades go to coarser pitch.
+14.3-15|B|L2|To raise rpm the blade angle is decreased.
+14.3-16|A|L2|Increasing speeder spring pressure selects higher rpm, so the blades fine off.
+14.3-17|A|L2|With no governor oil pressure the counterweights turn the blades to coarse pitch.
+14.3-18|A|L2|The pilot valve directs oil to or from the pitch change mechanism to hold propeller rpm.
+14.3-19|A|L2|In the alpha (flight) range the flyball governor controls blade angle.
+14.3-20|A|L2|With a free turbine the PCU (condition) lever sets propeller rpm independently of the gas generator.
+14.3-21|C|L2|In underspeed the governor turns the blades to finer pitch to restore rpm.
+14.3-22|A|L2|Large aircraft propellers use an engine-driven governor to control pitch.
+14.3-23|C|L2|Less governor spring tension selects lower rpm: blades coarsen, rpm drops and manifold pressure rises.
+14.3-24|C|L2|A CSU balances speeder spring pressure against the centrifugal force of the flyweights.
+14.3-25|C|L2|The governor pump boosts engine oil pressure to drive the blades towards fine (decrease pitch).
+14.3-26|B|L2|The accumulator stores pressure to speed up unfeathering.
+14.3-27|B|L2|Governor oil pressure is the variable force; counterweights and springs give fixed forces.
+14.3-28|B|L2|Auto coarsening prevents overspeed if the flight fine pitch stop fails.
+14.3-29|B|L2|In a dive the governor increases blade angle to stop the propeller overspeeding.
+14.3-30|C|L2|A failed engine has no oil pressure, so an electric feathering pump supplies oil to feather.
+14.3-31|A|L2|In underspeed the governor fines off the blades so rpm can recover.
+14.3-32|A|L2|Less speeder spring force selects lower rpm, so the governor increases blade angle.
+14.3-33|C|L2|Flyweights flying outward signals overspeed.
+14.3-34|A|L2|Flyweights overcoming speeder spring pressure means overspeed.
+14.3-35|A|L2|Unfeathering with the governor at coarse (minimum rpm) prevents overspeed.
+14.3-36|B|L2|Torque sensing (NTS) reduces drag after an engine shuts down by driving the blades toward feather.
+14.3-37|A|L2|A conventional turboprop torque meter uses engine oil pressure as the medium.
+14.3-38|C|L2|The PCU takes its oil from the engine lubrication oil tank.
+14.3-39|C|L2|Electronic torque systems use strain gauges in the reduction gear.
+14.3-40|A|L2|When rpm goes above selected rpm the flyweights move outward (overspeed).
+14.3-41|C|L2|Low torque sensing triggers auto-feather after an engine failure.
+14.3-42|B|L2|Torque measurement detects engine failure and drives the blades toward feather to cut drag.
+14.3-43|C|L2|In a hydromatic propeller the blade root gear segments mesh with the bevel gear of the rotating (moving) cam.
+14.3-44|B|L2|The CSU/PCU gear pump boosts engine oil pressure for pitch change.
+14.3-45|C|L2|The torquemeter uses engine oil boosted by a pump driven from the reduction gear.
+14.3-46|C|L2|Variable pitch propellers keep peak efficiency over a wider speed range.
+14.3-47|A|L2|A turboprop torque meter measures torque reaction at the reduction gear.
+14.3-48|C|L2|Superfine pitch lowers propeller torque loading on the starter during engine starting.
+14.3-49|B|L2|An accumulator stores oil pressure to unfeather the propeller for an air restart.
+14.3-50|C|L2|An aerodynamic braking propeller moves through fine pitch to a braking (reverse) angle.
+14.3-51|C|L2|The beta range runs from flight idle pitch down to maximum reverse pitch.
+14.3-52|A|L2|Autofeathering feathers the propeller automatically when an engine fails.
+14.3-53|C|L2|A windmilling propeller is driven by the airflow, so its blades meet the air at a negative angle of attack.
+14.3-54|A|L2|A windmilling propeller makes most drag in fine pitch and least when feathered.
+14.3-55|C|L2|Reverse pitch takes the blade angle to a negative value to give reverse thrust.
+14.3-56|B|L2|Feathering is used on multi-engine aircraft to cut drag of a failed engine.
+14.3-57|A|L2|Feathering stops the dead engine's propeller windmilling and reduces drag.
+14.3-58|B|L2|On counterweight propellers, counterweights and a feathering spring drive the blades to feather.
+14.3-59|B|L2|Feathering pumps use engine oil from the oil tank reserve.
+14.3-60|A|L2|From reverse, the blades come back through fine pitch to normal positive pitch.
+14.3-61|C|L2|Going from fine to feather the blades pass through coarse pitch.
+14.3-62|C|L2|In a single acting counterweight propeller, counterweights and feathering spring increase blade angle.
+14.3-63|A|L2|In beta the power lever sets blade angle; more load means more fuel, so rpm and EGT also rise.
+14.3-64|B|L2|The beta range includes reverse pitch to give negative thrust.
+14.3-65|A|L2|Into reverse the blades go from fine through the plane of rotation to fine reverse, then coarse reverse.
+14.3-66|B|L2|Beta allows low power with blade angles set directly for ground handling and taxi.
+14.3-67|B|L2|The turboprop condition lever is usually cut-off, low (ground) idle and high idle.
+14.3-68|C|L2|Reverse pitch can cause debris and exhaust gas ingestion and high gas temperature.
+14.3-69|A|L2|Feathered blades are turned edge-on to the airflow, near 90 degrees to the plane of rotation.
+14.3-70|A|L2|Reverse pitch takes the blades to a negative angle to give negative thrust on landing.
+14.3-71|A|L2|Hydromatic cams turn the linear movement of the piston into rotation of the blades.
+14.3-72|A|L2|Reverse pitch gives aerodynamic braking to shorten the landing run.
+14.3-73|C|L2|Unfeathering is done at minimum rpm so the propeller does not overspeed.
+14.3-74|B|L2|CTM always turns the blades towards the plane of rotation, so from reverse it moves them toward positive pitch.
+14.3-75|C|L2|In beta the power lever controls blade angle directly.
+14.3-76|A|L2|When windmilling, ATM acts toward low pitch and assists CTM.
+14.3-77|B|L2|A windmilling propeller produces maximum drag.
+14.3-78|A|L2|Feathering oil comes from a reserve in the engine oil tank.
+14.3-79|C|L2|After auto-feathering, the crew completes the manual feather drill, which switches off the pump.
+14.3-80|C|L2|An automatic pitch control propeller is an automatic pitch changing (constant speed) propeller.
+14.3-81|D|L2|Pitch change mechanisms can be mechanical, hydraulic or electrical.
+14.3-82|B|L2|After take-off the governor increases blade angle as power and rpm are reduced for climb.
+14.3-83|A|L2|Moving the power lever from ground idle to flight fine increases fuel flow and moves the blades to a higher angle.
+14.3-84|B|L2|A compound twin spool turboprop has a twin spool compressor with the propeller driven through the LP spool.
+14.3-85|B|L2|A double-acting propeller has governor oil pressure on both sides of the piston.
+14.3-86|A|L2|A two-position propeller uses low pitch for take-off and climb and high pitch for cruise.
+14.3-87|B|L2|Centrifugal force moves the counterweights away from the axis of rotation, turning the blades to high pitch.
+14.3-88|B|L2|Hydromatic propellers use a mechanical-hydraulic pitch change system.
+14.3-89|A|L2|The Hamilton hydromatic pitch change piston and cams are in the dome assembly.
+14.3-90|C|L2|Governor-boosted engine oil drives the blades to fine; counterweights drive them to coarse.
+14.3-91|A|L2|In a counterweight two-position propeller, oil pressure drives the blades to fine and counterweights to coarse.
+14.3-92|B|L1|A free turbine propeller is not held by the gas generator, so it needs a brake to stop it turning on the ground.
+14.3-93|A|L2|A pitch lock stops the blades fining off (and overspeeding) if the pitch change system fails.
+14.3-94|A|L2|A hydromatic propeller uses oil pressure moving a piston to change pitch.
+14.3-95|B|L2|The superfine (ground fine) stop sets the minimum pitch.
+14.3-96|C|L2|Turboprop oil must also lubricate the reduction gear and operate the pitch change mechanism.
+14.3-97|C|L2|A twin spool free turbine engine only turns the gas generator to start, so it needs little starting power and is surge tolerant.
+14.3-98|D|L2|A hydromatic propeller has a hub assembly, dome assembly and distributor valve (with anti-icing assembly).
+14.3-99|C|L2|Counterweights counteract the centrifugal twisting moment, turning the blades toward high pitch.
+14.4-1|B|L2|Synchronizing controls engine rpm to match the master engine and reduce vibration.
+14.4-2|C|L2|The synchrophaser's electric actuator turns the flexible shaft to the governor trimmer.
+14.4-3|A|L2|The master motor system uses an AC generator on each engine feeding the master unit.
+14.4-4|B|L2|The one-engine master system uses magnetic pickups to sense propeller speed and phase.
+14.4-5|C|L2|Synchronization matches propeller rpm to reduce vibration and noise.
+14.4-6|A|L2|Synchronizers remove rpm differences between engines to reduce vibration and noise.
+14.4-7|B|L2|Synchronizers are used in flight but not during take-off and landing.
+14.4-8|B|L2|Synchronization reduces vibration and noise.
+14.4-9|B|L2|The synchronizer has a limited range, so the slave must be within about 100 rpm of the master.
+14.4-10|A|L2|Synchronizing matches engine (propeller) rpm.
+14.4-11|C|L2|Synchronization systems are for multi-engine aircraft.
+14.4-12|A|L2|Each engine drives an AC generator from an accessory drive; its frequency gives engine speed.
+14.4-13|A|L2|A synchronizer controls and synchronizes engine rpm.
+14.4-14|A|L2|The master unit has a master motor that mechanically drives four contactor units.
+14.4-15|A|L1|Synchrophasing uses pulse probes on each propeller and a single synchrophaser unit.
+14.4-16|D|L1|Synchrophasing uses pulse detectors, an electronic synchrophaser and a servo bias correction mechanism.
+14.4-17|B|L2|Set engine and propeller rpm close to the required value first, then switch the synchronizer on.
+14.4-18|C|L2|The synchronizing governor monitors rpm.
+14.4-19|B|L2|The master unit has a master motor driving four contactor units that are electrically linked to each engine's alternator.
+14.4-20|A|L2|Synchrophasing also sets the blade phase angle between propellers, not just equal rpm.
+14.4-21|B|L2|The one-engine master system uses slave governors on the other engines.
+14.4-22|B|L2|Master engine synchronizing systems are used on multi-engine aircraft.
+14.5-1|C|L2|The cyclic timer is an electric motor driven contactor that controls power to separate sections of the circuit.
+14.5-2|D|L2|The cyclic timer is a motor driven contactor that controls power contactors in separate sections of the circuit.
+14.5-3|C|L2|The cyclic timer energizes the heating element circuits in sequence.
+14.5-4|A|L2|One person feels the boots heat in sequence while another watches the loadmeter.
+14.5-5|C|L2|Fluid is pumped from the tank to the slinger ring by an electric pump.
+14.5-6|B|L2|Electrical de-icing is monitored by an ammeter (loadmeter) on the flight deck.
+14.5-7|B|L2|Electrical de-icing heats the boots intermittently to shed ice after it forms.
+14.5-8|B|L2|Power is applied intermittently by a timer, not continuously.
+14.5-9|A|L2|Resistance checks find open circuit heating elements.
+14.5-10|C|L2|Electrical de-icing can use either AC or DC power.
+14.5-11|A|L2|The heating element converts electrical energy into heat.
+14.5-12|B|L2|A pump feeds fluid to the slinger ring, which spreads it to each blade by centrifugal force.
+14.5-13|A|L2|The timer heats inboard and outboard boot sections in sequence so ice is shed in stages.
+14.5-14|B|L2|Fluid is usually delivered by an independent electrically driven pump.
+14.5-15|A|L2|Slip rings and brushes carry power from the aircraft to the rotating propeller.
+14.5-16|A|L2|The cycling unit sets the sequence of blade sections de-iced and the heating time.
+14.5-17|C|L2|Power reaches the rotating blades through brushes running on slip rings.
+14.5-18|C|L2|Wear of slip rings and brushes leaves conductive deposits, so insulation checks are needed often.
+14.5-19|B|L2|Slip ring and brush wear deposits can break down insulation, so it is tested periodically.
+14.5-20|B|L2|The cycling timer energizes the heating elements in turn.
+14.5-21|B|L2|Fast (short) cycling suits warmer temperatures and light icing; slow cycling suits very low temperatures.
+14.5-22|D|L2|Check the brush block and slip rings through a full revolution; some turboprop brush blocks are individually adjusted.
+14.5-23|B|L2|Heating elements are bonded in rubber overshoes on the blade leading edges.
+14.5-24|C|L2|Slip rings are kept clean and dry; grease would cause arcing and wear.
+14.5-25|A|L2|Feel the boots heat in sequence and watch the loadmeter.
+14.5-26|B|L2|The timer applies power intermittently in cycles.
+14.5-27|B|L2|A rheostat controls the anti-icing pump output.
+14.5-28|B|L2|Changing the cycle times makes de-icing more effective for the icing conditions.
+14.5-29|A|L2|De-icing boots cover the inboard (root) part of the leading edge where centrifugal force cannot shed ice.
+14.5-30|B|L2|Anti-icing fluid flows laterally along the leading edge of the blade.
+14.5-31|D|L2|Ice on the blades causes vibration and reduces thrust.
+14.5-32|D|L2|Ice on the blades reduces thrust and, shed unevenly, causes heavy vibration.
+14.5-33|B|L2|A doubtful de-icing system is given a functional test during an engine ground run.
+14.5-34|C|L2|Fluid anti-icing sprays isopropyl alcohol onto the blades.
+14.5-35|B|L2|The pumping rate is varied to match the severity of icing.
+14.5-36|D|L2|Feed shoes spread fluid outward by centrifugal force and laterally along the leading edge, and the mixture stops ice forming.
+14.6-1|A|L2|The aerodynamic correction factor is given in degrees and minutes of pitch.
+14.6-2|C|L2|Both static and dynamic unbalance of the propeller cause vibration.
+14.6-3|C|L2|Metal propellers are statically balanced by adding or removing lead wool in the hollow blade roots.
+14.6-4|C|L2|Tracking may be corrected by fitting shims between the hub and shaft flange.
+14.6-5|A|L2|Tracking checks that each blade tip follows the same path relative to the others.
+14.6-6|A|L2|If the hub swings in a slight orbit the vibration is from the propeller, not the engine.
+14.6-7|C|L2|Dynamic balance is checked with a vibration analyser while running.
+14.6-8|B|L2|If the hub does not orbit, the vibration is coming from the engine.
+14.6-9|A|L2|A hub swinging in a slight orbit points to propeller vibration.
+14.6-10|A|L2|A hub swinging in a slight orbit means the propeller is causing the vibration.
+14.6-11|A|L2|Blade preload prevents blade flutter (shake) in the hub.
+14.6-12|C|L2|Tracking shows only the relative positions of the blade tips.
+14.6-13|A|L2|Static unbalance means the CG of the propeller is not on the axis of rotation.
+14.6-14|B|L2|Turboprop power is checked against a reference torque.
+14.6-15|C|L2|Thrust and camber face damage is blended out to 30 times its depth.
+14.6-16|A|L2|Aircraft vibration may come from static or dynamic propeller unbalance.
+14.6-17|A|L2|Hub cone seats and shaft are examined for undue wear, galling and corrosion.
+14.6-18|A|L2|Unequal thrust between blades points to blade contour or blade angle errors, which need adjustment.
+14.6-19|B|L2|After salt water contact, blades are washed with fresh water to remove salt and prevent corrosion.
+14.6-20|A|L2|Aluminium propellers are cleaned by washing with a suitable solvent, never with wire brushes.
+14.6-21|A|L2|A line of indentations at one blade section makes the blade unserviceable.
+14.6-22|A|L2|Propeller repairs follow the propeller manufacturer's instructions.
+14.6-23|A|L2|Elongated bolt holes are a reason to reject a wooden propeller.
+14.6-24|C|L2|Blades are inspected for nicks, scratches and other flaws.
+14.6-25|C|L2|Blending turns sharp nicks into smooth shallow depressions to remove stress raisers.
+14.6-26|C|L2|Composite propeller repairs must be done by an approved composite repair facility.
+14.6-27|C|L2|Cropping is limited to a maximum of 1 inch, applied equally to all blades.
+14.6-28|C|L2|Leading edge damage is blended at a steeper angle (10:1) than face damage (30:1).
+14.6-29|A|L2|Blend with a fine (needle) file and finish with emery cloth.
+14.6-30|C|L2|If the engine keeps running normally with zero torque shown, the gauge has failed.
+14.6-31|C|L2|After blending, the area is crack checked (e.g. dye penetrant) before protecting it.
+14.6-32|A|L2|Aluminium blades are anodized against corrosion.
+14.6-33|C|L2|Shortening the blades to reduce diameter is called cropping.
+14.6-34|A|L2|Stone chips act as stress raisers, so their main effect is on structural integrity.
+14.6-35|B|L2|No repairs are allowed on the blade shank.
+14.6-36|D|L2|Visual inspection looks for scratches, cracks, dents, bruises and erosion.
+14.6-37|B|L2|What must be done after an overspeed depends on how far and how long it overspeeded.
+14.6-38|D|L2|Deformed hub or bolt holes, missing solder on screw heads or missing protective coating all reject a wooden propeller.
+14.6-39|C|L2|Engineer's (Prussian) blue bearing transfer shows whether the cones and hub seats make full contact.
+14.6-40|B|L2|Blade angle is measured with a (universal) propeller protractor.
+14.6-41|C|L2|Shaft run-out (concentricity) is checked with a dial test indicator.
+14.6-42|A|L2|Circlips on propeller securing plates are used once only and replaced on reassembly.
+14.6-43|C|L2|Power checks are done in fine pitch, advancing the throttle to the specified target rpm.
+14.6-44|C|L2|A propeller turns much slower than a turbine, so propeller vibration has a lower frequency.
+14.6-45|B|L2|First find the reference blade station given in the manual, where the blade angle is measured.
+14.6-46|B|L2|Warm up is done with mixture rich and the blades at fine (superfine) pitch.
+14.6-47|B|L2|Static rpm is checked against zero boost and actual air pressure.
+14.6-48|B|L2|With the engine stopped, aligned blade and spinner marks confirm ground fine pitch.
+14.6-49|C|L2|A propeller needs a type certificate or equivalent.
+14.6-50|A|L2|If the front cone bottoms on the spline ends, the nut feels tight but the hub is loose.
+14.6-51|A|L2|Propeller overhaul details were given in Airworthiness Notice 75.
+14.6-52|A|L2|Greasing specifications come from the propeller manufacturer.
+14.6-53|B|L2|Tricycle gear aircraft need a minimum of 7 inches propeller tip ground clearance.
+14.6-54|B|L2|With the tail into wind, the wind reduces inflow through the propeller, so a fixed pitch propeller loads up and rpm falls.
+14.6-55|B|L2|Turboprop performance is checked by comparing torque meter pressure with a reference figure.
+14.6-56|A|L2|A loose retaining nut allows movement that galls and wears the cone seats.
+14.6-57|A|L2|How much metal may be removed is set by the propeller manufacturer.
+14.6-58|C|L2|The rear cone must show at least 70 percent seating (blue transfer).
+14.6-59|B|L2|On multi-engine aircraft tip clearance is measured between the propeller and the fuselage.
+14.6-60|C|L2|Seaplanes need at least 18 inches propeller tip clearance from the water.
+14.6-61|B|L2|Tail wheel aircraft tip clearance is measured with the tail raised to the take-off position.
+14.6-62|C|L2|A new front cone is cut in half and both halves are etched with the same serial number so they stay paired.
+14.6-63|A|L2|Tricycle gear aircraft need at least 7 inches of propeller ground clearance.
+14.6-64|A|L2|Securing parts stay with the propeller when it is removed.
+14.6-65|A|L2|The hydromatic hub runs in engine oil, so it needs no periodic greasing.
+14.7-1|B|L2|A variable pitch propeller stored over 3 months is flushed with inhibiting oil.
+14.7-2|A|L2|Overshoes are covered first so inhibiting fluids do not attack the rubber.
+14.7-3|A|L2|Store a 3-bladed propeller on a suitable propeller stand.
+14.7-4|B|L2|For long storage the mechanism is filled with inhibiting oil to stop condensation and corrosion.
+14.7-5|C|L2|After 12 months the bearings are removed and checked for brinelling and corrosion, then refitted if satisfactory.
+14.7-6|B|L2|The storage label records the original date of storage.
+14.7-7|B|L2|Hygroscopic materials absorb moisture, which would corrode the propeller.
+14.7-8|A|L2|If out of use over three months, the propeller mechanism is flushed with inhibiting oil.
+14.7-9|A|L2|If the engine cannot be run, the propeller is feathered and unfeathered using the feathering pump.
+14.7-10|B|L2|Out of its original packing, a stored propeller is re-inhibited every twelve months.
+14.7-11|A|L2|After 12 months in storage the bearings are examined for brinelling.
+14.7-12|C|L2|A stored propeller is re-lubricated (re-inhibited) every 12 months.
+14.7-13|C|L2|After twelve months, bearings are checked for brinelling and corrosion and reassembled if satisfactory.
+14.7-14|D|L2|Propellers are stored in dry, warm conditions.
+14.7-15|A|L2|Stored blades are wrapped in non-hygroscopic material.
+14.7-16|A|L2|Propellers out of use up to 3 months are inspected regularly for corrosion.
+14.7-17|B|L2|If the engine cannot be run, feather and unfeather using the feathering pump.
+14.7-18|A|L2|Temporary storage generally means non-use for up to 90 days.
+14.7-19|A|L2|An uninstalled variable pitch propeller is re-inhibited annually.
+14.7-20|B|L2|The label shows the date of storage.
+14.7-21|B|L2|Wooden propellers are stored horizontally so moisture does not settle in one blade.
+14.7-22|D|L2|The storage label shows part number, original date of storage and modification standard.
+14.7-23|A|L2|Wooden propellers are stored horizontally.

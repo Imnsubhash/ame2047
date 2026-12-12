@@ -1,0 +1,1079 @@
+3.1-1|A|L1|A neutral atom has equal protons and electrons. Losing an electron leaves more positive protons than negative electrons, so the atom becomes a positive ion.
+3.1-2|C|L1|An atom is made of a nucleus (protons and neutrons) surrounded by orbiting electrons. Molecules are made of atoms, not the other way round.
+3.1-3|A|L1|Losing an electron leaves the atom with a net positive charge, so it is a positive ion. Gaining an electron would make it a negative ion.
+3.1-4|A|L1|An atom that is short of electrons holds its remaining electrons tightly and has few free electrons to carry current, so the material shows high resistance.
+3.1-5|A|L1|Each electron drifts only slowly from atom to atom (drift velocity is a few mm per second). It is the electrical effect (the energy) that travels at nearly the speed of light.
+3.1-6|B|L1|Electrons carry negative charge. Adding electrons gives the atom more negative than positive charge, making it a negative ion.
+3.1-7|A|L1|The atomic number is the number of protons in the nucleus. It identifies the element; electrons can be gained or lost and neutron numbers vary between isotopes.
+3.1-8|B|L1|Protons and neutrons are each about 1,840 times heavier than an electron, and both are in the nucleus, so almost all the mass of an atom is in the nucleus.
+3.1-9|A|L1|Each electron (-1 charge) is balanced by a proton (+1 charge). A neutral atom has equal numbers of protons and electrons.
+3.1-10|A|L1|The nucleus holds positively charged protons and uncharged neutrons, so its overall charge is positive.
+3.1-11|A|L1|All electrons carry a negative charge, and like charges repel, so electrons of one atom repel the electrons of another.
+3.1-12|B|L1|The maximum number of electrons in a shell is 2n². For the N shell (n = 4) this is 2 × 16 = 32.
+3.1-13|C|L1|Using 2n², the M shell (n = 3) can hold 2 × 9 = 18 electrons. K holds 2 and L holds 8.
+3.1-14|C|L1|Using 2n², the N shell (n = 4) can hold 2 × 16 = 32 electrons.
+3.1-15|B|L1|An atom that has lost or gained one or more electrons is no longer neutral and is called an ion.
+3.1-16|A|L1|In an insulator the electrons are tightly bound to their own atoms and stay in their orbits, so there are almost no free electrons to carry current.
+3.1-17|A|L1|Neutrons are found in the nucleus of most atoms, but not all: ordinary hydrogen has one proton and no neutron.
+3.1-18|A|L1|Atoms with fewer than 4 valence electrons give them up easily, providing free electrons, so these elements are good conductors (e.g. copper with 1).
+3.1-19|A|L1|An oxygen molecule (O₂) is two oxygen atoms joined by a covalent bond, which means they share electrons.
+3.1-20|B|L1|The electron carries a negative charge (-1.6 × 10⁻¹⁹ C).
+3.1-21|B|L1|The proton carries a positive charge equal in size to the electron's negative charge.
+3.1-22|C|L1|Good conductors have loosely held outer (valence) electrons that are easily removed, giving many free electrons to carry current.
+3.1-23|A|L1|A proton has the same size of charge as an electron but opposite (positive) polarity. Its mass is about 1,840 times greater.
+3.1-24|B|L1|In liquids (electrolytes) and gases, current is carried by positive and negative ions moving in opposite directions, not just by free electrons.
+3.1-25|A|L1|With fewer than 4 outer electrons the atom releases electrons easily, giving many free electrons and therefore low resistance.
+3.1-26|A|L1|Valence electrons are those in the outermost shell. They take part in chemical bonding and electrical conduction.
+3.1-27|A|L1|Phosphorus has 5 valence electrons. Four bond with silicon and the fifth becomes a free electron, so phosphorus is a donor impurity, making N-type material.
+3.1-28|A|L1|Silicon and germanium are tetravalent: they have 4 electrons in their outer shell, which is why they are semiconductors.
+3.1-29|A|L1|Conductors normally have 1 to 3 valence electrons, which are easily freed. Semiconductors have 4 and insulators 5 to 8.
+3.1-30|B|L1|Valency is the number of electrons an atom must gain or lose to complete its outer shell of 8. With 5 valence electrons the atom needs 3 more, so its valency is 3.
+3.1-31|C|L1|An element with 4 outer electrons (like silicon) can share all 4 in covalent bonds, so its valence is 4.
+3.1-32|A|L1|An atom is the smallest part of an element that still has the chemical properties of that element.
+3.1-33|C|L1|A molecule is the smallest particle of a compound that still shows the properties of the compound. Splitting it further gives separate atoms of different elements.
+3.1-34|B|L1|The smallest particle of an element that can exist freely on its own is a molecule (for example O₂ for oxygen). A single atom may not exist freely.
+3.1-35|A|L1|A molecule is the smallest part of a compound (or element) that can exist on its own and keep its properties.
+3.1-36|B|L1|A molecule made of two or more different types of atoms is a molecule of a compound (for example H₂O).
+3.1-37|C|L1|A conductor has a small number (1 to 3) of electrons in its outer orbit. These are loosely held and become free electrons.
+3.1-38|B|L1|An ion is an atom (or group of atoms) that has gained or lost electrons, so its charges are no longer balanced.
+3.1-39|B|L1|An ion is a charged atom: it has gained electrons (negative ion) or lost electrons (positive ion).
+3.1-40|B|L1|The atom that receives the extra electron gains negative charge, so it becomes a negative ion.
+3.1-41|B|L1|Ion current, the movement of positive and negative ions, occurs in liquids (electrolytes) and gases. In solid conductors current is carried by free electrons.
+3.1-42|B|L1|An insulator has its electrons tightly bound to their parent atoms, so there are very few free electrons to carry current.
+3.1-43|A|L1|Glass has tightly bound electrons and very high resistance, so it is a good insulator. Aluminium and mercury are metals and conduct well.
+3.1-44|B|L1|An insulator has a full (or nearly full) outer shell of 8 electrons, so its electrons are stable and not easily freed.
+3.1-45|A|L1|Ferrite is used in magnetic core memory. Ferrite cores can be magnetised in one of two directions, storing a 1 or a 0.
+3.1-46|B|L1|Semiconductors such as silicon and germanium have four electrons in their outer (valence) shell.
+3.2-1|A|L1|Unlike charges attract and like charges repel, so two oppositely charged bodies close together attract each other.
+3.2-2|A|L1|Electrons are about 1,840 times lighter than protons and are free to move, so the force of attraction moves electrons towards the protons (positive charge).
+3.2-3|A|L1|A body becomes charged by gaining electrons (negative charge) or losing electrons (positive charge). Protons stay fixed in the nucleus.
+3.2-4|B|L1|Opposite charges create a potential difference. If they are joined by a conductor, electrons flow from the negative to the positive body until the charges are equal.
+3.2-5|C|L1|By electrostatic induction the negative conductor repels electrons to the far side of the rod, so the near side of the rod becomes positively charged.
+3.2-6|B|L1|The negative rod repels the free electrons of the conductor to its far end, leaving the nearest end positively charged (charging by induction).
+3.2-7|B|L1|Friction (triboelectric effect) can build up very high voltages on insulated surfaces, because the charge cannot leak away through an insulator.
+3.2-8|B|L1|Bonding connects metal parts electrically so they stay at the same potential. This prevents sparking between parts at different potentials, which could cause a fire.
+3.2-9|B|L1|Bonding all metal components together keeps them at the same potential, so static charge cannot build up between parts and spark. Static wicks then discharge the airframe to the air.
+3.2-10|C|L1|Bonding straps and leads connect all parts of the airframe electrically, keeping them at the same potential. Static wicks only discharge static to the atmosphere.
+3.2-11|C|L1|In a liquid (an electrolyte) current is carried by positive and negative ions moving in opposite directions.
+3.2-12|B|L1|Of the options given, electricity conducts through solids (by free electrons) and liquids (by ions). It can also conduct through gases and a vacuum under the right conditions, but "solids only" and "vacuum" alone are incomplete.
+3.3-1|B|L1|Fleming's left-hand rule (conventional current) is the motor rule: thumb = motion, first finger = field, second finger = current.
+3.3-2|B|L1|Charge Q = I × t, so one coulomb is the charge moved by one ampere flowing for one second (ampere × second).
+3.3-3|B|L1|The coulomb is the unit of quantity of electricity (charge), equal to about 6.25 × 10¹⁸ electrons.
+3.3-4|A|L2|Q = I × t = 20 A × 20 s = 400 C.
+3.3-5|A|L2|I = Q / t = 10 C ÷ 2 s = 5 A.
+3.3-6|A|L2|I = Q / t = 12 C ÷ 3 s = 4 A.
+3.3-7|A|L2|I = Q / t = 12 C ÷ 2 s = 6 A.
+3.3-8|C|L2|I = Q / t = 36 C ÷ 3 s = 12 A.
+3.3-9|C|L2|I = Q / t = 2 C ÷ 2 s = 1 A.
+3.3-10|C|L2|One coulomb is 6.25 × 10¹⁸ electrons, so 25 × 10¹⁸ ÷ 6.25 × 10¹⁸ = 4 coulombs.
+3.3-11|C|L2|Q = I × t = 6 A × 25 s = 150 C.
+3.3-12|C|L1|Conventional current is taken to flow from positive to negative in the external circuit. Electron flow is in the opposite direction.
+3.3-13|C|L1|Fleming's left-hand rule is the motor rule: with conventional current it gives the direction of force, and so the direction of rotation of a motor.
+3.3-14|A|L1|Capacitive reactance XC = 1/(2πfC) falls as frequency rises, so the current in a purely capacitive circuit increases with frequency.
+3.3-15|B|L1|The volt measures the electrical "pressure" (potential difference or EMF) that forces charge to move around a circuit.
+3.3-16|B|L1|One volt is the potential difference when one joule of work is done moving one coulomb of charge between two points (V = W/Q).
+3.3-17|C|L1|EMF, like potential difference, is measured in volts.
+3.3-18|C|L2|V = I × R = 0.04 A × 1,000 Ω = 40 V.
+3.3-19|B|L1|Electric current is defined as charge in motion (the rate of flow of charge, I = Q/t).
+3.3-20|A|L1|With no load there is no current, so no voltage is lost across the source's internal resistance and the PD at the terminals equals the EMF.
+3.3-21|X|L1|
+3.3-22|X|L1|
+3.3-23|X|L1|
+3.3-24|C|L1|EMF is the total voltage generated by the source; PD is the terminal voltage. Off load no current flows through the internal resistance, so they are the same.
+3.3-25|C|L1|An ammeter measures the current through a circuit, so all of the current must pass through it: it is connected in series.
+3.3-26|C|L1|A galvanometer is a very sensitive moving-coil meter that detects and measures small currents, in the microamp to milliamp range.
+3.3-27|B|L2|1 V = 1,000 mV, so 3.25 V × 1,000 = 3,250 mV.
+3.3-28|C|L2|12.56 × 10¹⁸ electrons ÷ 6.25 × 10¹⁸ per coulomb ≈ 2 C of negative charge. +2 C - 2 C = 0, so the charge becomes zero.
+3.3-29|B|L2|12.56 × 10¹⁸ electrons is about 2 C of negative charge. +4 C - 2 C = +2 C.
+3.3-30|X|L2|
+3.3-31|B|L1|A voltmeter measures the potential difference across a component, so it is connected in parallel with it.
+3.3-32|A|L2|1 A = 1,000 mA (milliamps). 1,000 µA is only 1 mA and 1,000 kA is a million amps.
+3.3-33|B|L2|R = 1 / G = 1 / 0.002 S = 500 Ω.
+3.3-34|A|L1|High conductance means low resistance, so a large potential applied across it drives a large current (I = V × G).
+3.3-35|C|L2|G = 1 / R = 1 / 10 Ω = 0.1 siemens.
+3.3-36|A|L1|Conductance (G) is the reciprocal of resistance: G = 1/R, measured in siemens.
+3.3-37|A|L1|Resistance and conductance are reciprocals: R = 1/G.
+3.3-38|B|L1|The siemens (S), symbol G for the quantity, is the unit of conductance, the reciprocal of the ohm.
+3.3-39|A|L1|Conductance is the reciprocal of resistance: G = 1/R.
+3.3-40|A|L1|The SI unit of conductance is the siemens (formerly the mho).
+3.3-41|C|L1|The siemens is the unit of conductance (conductivity in these questions), and the quantity uses the symbol G.
+3.3-42|C|L1|The siemens is the unit of conductance (conductivity in these questions), and the quantity uses the symbol G.
+3.3-43|A|L1|Magnetic flux (Φ) is measured in webers. Ampere-turns is the unit of MMF and ampere-turns per metre is the unit of magnetising force (H).
+3.4-1|B|L1|Heating the junction of two dissimilar metals produces an EMF (the Seebeck effect). A current flows only if the circuit is complete. This is the principle of the thermocouple.
+3.4-2|C|L1|A battery cell uses a chemical reaction to produce opposite charges on two dissimilar metal plates (electrodes).
+3.4-3|B|L1|A thermocouple produces a few millivolts proportional to the temperature difference, so its indicator is basically a millivoltmeter calibrated in degrees.
+3.4-4|C|L1|A thermocouple is self-generating: the EMF comes from the temperature difference between its hot and cold junctions. It needs no external power.
+3.4-5|B|L1|The thermocouple voltage is measured at the cold (reference) junction, where the leads connect to the indicator.
+3.4-6|A|L1|The Seebeck effect is the EMF produced when two junctions of dissimilar metals are at different temperatures. This is how a thermocouple works.
+3.4-7|A|L1|The Seebeck effect is the EMF produced when two junctions of dissimilar metals are at different temperatures. This is how a thermocouple works.
+3.4-8|B|L1|Using the same metals in the harness as in the thermocouple stops extra junctions of dissimilar metals forming at the connections, which would add unwanted EMFs and give false readings.
+3.4-9|B|L1|Photovoltaic (photoelectric) cells release electrons when light strikes them, producing an EMF.
+3.4-10|A|L1|Changing pressure on opposite faces of a piezoelectric crystal produces a voltage across it, which drives a current in a connected circuit (the piezoelectric effect).
+3.4-11|A|L1|The piezoelectric effect: mechanical pressure on opposite faces of the crystal generates an electrical potential across them.
+3.4-12|B|L1|Certain crystals (quartz, Rochelle salt) generate an EMF when pressure is applied. This is the piezoelectric effect.
+3.4-13|A|L1|A piezoelectric device converts mechanical pressure (stress) into electricity.
+3.4-14|B|L1|Light striking a photodiode frees extra charge carriers in the junction, so its resistance decreases and more (reverse) current flows.
+3.5-1|C|L1|During discharge the sulphuric acid combines with the plates to form lead sulphate and water is produced, so the electrolyte becomes weaker and its specific gravity falls.
+3.5-2|C|L1|A lead-acid cell has one more negative plate than positive plates, so every positive plate has a negative plate on both sides.
+3.5-3|A|L1|The zinc-carbon (Leclanché) dry cell is the most common primary cell: carbon rod positive, zinc case negative, about 1.5 V.
+3.5-4|C|L1|In a nickel-cadmium cell the electrolyte (potassium hydroxide) takes no part in the chemical reaction, so its specific gravity does not change with state of charge.
+3.5-5|A|L1|With a negative plate on each side, chemical action happens equally on both faces of every positive plate, which stops the positive plates buckling (warping).
+3.5-6|A|L1|Fully charged: the positive plate is lead peroxide (PbO₂), the negative plate is spongy lead (Pb) and the sulphuric acid electrolyte is at its strongest.
+3.5-7|A|L1|Cells can differ in condition, so the specific gravity of every cell should be checked.
+3.5-8|C|L1|Always add acid slowly to water. Adding water to acid can make it boil violently and spit concentrated acid.
+3.5-9|C|L1|In a fully charged lead-acid cell the negative plate is spongy lead (Pb) and the positive plate is lead peroxide (PbO₂).
+3.5-10|B|L1|An open-circuit reading can look normal even on a weak battery. The battery voltage is checked with its rated load switched on, which shows whether it can hold its voltage.
+3.5-11|A|L1|The specific gravity of a lead-acid battery's electrolyte changes directly with state of charge (about 1.275 to 1.300 fully charged), so a hydrometer reading shows the state of charge.
+3.5-12|B|L1|The potassium hydroxide electrolyte of an alkaline (nickel-cadmium) cell has very high conductivity, which keeps the internal resistance very low.
+3.5-13|C|L1|The Leclanché cell uses a zinc negative electrode and a carbon positive electrode with ammonium chloride electrolyte.
+3.5-14|B|L1|Nickel-cadmium (alkaline) cells use potassium hydroxide (KOH) electrolyte. Lead-acid cells use sulphuric acid.
+3.5-15|A|L1|Alkaline batteries use potassium hydroxide as the electrolyte.
+3.5-16|A|L1|In a mercury cell the steel case is in contact with the mercuric oxide cathode, so the case is the positive terminal.
+3.5-17|B|L1|The metal cover of a mercury cell is connected to the cathode and acts as the positive terminal.
+3.5-18|B|L1|A ni-cad battery that is below normal capacity should first be recharged (a freshening charge) and then capacity-tested before being returned to service.
+3.5-19|B|L1|Nickel-cadmium batteries are normally stored discharged (often with the cells shorted out). They suffer no damage in this state, unlike lead-acid batteries, which must be stored charged.
+3.5-20|C|L1|The electrolyte in a ni-cad battery is potassium hydroxide (KOH) diluted with distilled water.
+3.5-21|B|L1|During charging the plates release electrolyte, so the level rises. During discharge the plates absorb electrolyte and the level falls. Only top up when fully charged.
+3.5-22|C|L1|As a ni-cad cell discharges, the cadmium negative plate changes to cadmium hydroxide.
+3.5-23|B|L1|High-current overcharging heats the cells, lowering their internal resistance so they draw even more current and heat further. This self-feeding cycle is thermal runaway.
+3.5-24|C|L1|Alkaline (ni-cad) batteries hold an almost constant terminal voltage until nearly fully discharged, then the voltage drops quickly.
+3.5-25|B|L1|Cells in parallel keep the voltage of one cell but add their capacities, so the current capacity increases.
+3.5-26|B|L1|Cells in parallel keep the voltage of one cell but add their capacities, so the current capacity increases.
+3.5-27|B|L2|In series the voltages add (2 + 2 = 4 V) but the capacity stays that of one cell (10 Ah).
+3.5-28|B|L1|Parallel cells give the voltage of one cell but can supply a much higher current (greater capacity).
+3.5-29|A|L2|In series the voltages add (12 + 12 = 24 V) and the capacity stays 40 Ah.
+3.5-30|C|L2|In series: 4 × 2.2 V = 8.8 V, and the capacity stays that of one cell, 15 Ah.
+3.5-31|B|L2|In parallel the voltage stays 2 V and the capacities add: 10 + 5 = 15 Ah.
+3.5-32|C|L1|Cells in series raise the voltage and parallel strings raise the current, so a series-parallel arrangement gives both.
+3.5-33|A|L2|Time = capacity ÷ current = 40 Ah ÷ 0.2 A = 200 hours.
+3.5-34|C|L2|In parallel the capacity is 20 + 20 = 40 Ah. The load current is 10 V ÷ 10 Ω = 1 A, so 40 Ah ÷ 1 A = 40 hours.
+3.5-35|B|L2|In parallel the voltage stays 12 V and the capacities add to 80 Ah.
+3.5-36|C|L2|In series the voltages add to 24 V and the capacity stays 40 Ah.
+3.5-37|B|L2|Capacity = current × time = 45 A × 2.5 h = 112.5 Ah.
+3.5-38|C|L1|Battery capacity is the current it can deliver for a given time, measured in ampere-hours (Ah).
+3.5-39|A|L1|Capacity depends on the total plate area in contact with the electrolyte, so adding more plates increases capacity. Voltage depends only on the plate materials.
+3.5-40|C|L1|In parallel the EMF stays 12 V and the capacity is doubled.
+3.5-41|B|L2|Internal volt drop = I × r = 5 A × 0.2 Ω = 1 V, so terminal PD = 12 - 1 = 11 V.
+3.5-42|B|L2|Total resistance = 24 V ÷ 12 A = 2 Ω. Subtract the 1 Ω internal resistance: the load is 1 Ω.
+3.5-43|B|L2|Internal volt drop = 10 - 5 = 5 V at 50 mA, so r = 5 V ÷ 0.05 A = 100 Ω.
+3.5-44|B|L1|When load current flows, some voltage is dropped across the battery's internal resistance, so the terminal voltage falls below the open-circuit EMF.
+3.5-45|C|L2|Parallel: 1/R = 1/6 + 1/12 + 1/12 = 1/3, so R = 3 Ω. Add the internal resistance: 3 + 1.5 = 4.5 Ω.
+3.5-46|A|L2|Internal resistance = (open-circuit voltage - closed-circuit voltage) ÷ load current, r = (OCV - CCV) / I.
+3.5-47|B|L1|As the battery charges its voltage rises towards the generator voltage, so the voltage difference and therefore the charging current decrease.
+3.5-48|B|L1|Even a small internal resistance causes some volt drop on load, so the no-load voltage is (slightly) higher than the on-load voltage.
+3.5-49|A|L2|Total resistance = 24 V ÷ 12 A = 2 Ω. Subtract the 1 Ω internal resistance: the load is 1 Ω.
+3.5-50|A|L1|Internal resistance is a property of the cell (plates, electrolyte, separators), so it is the same on or off load. It only causes a voltage drop when current flows.
+3.5-51|C|L1|On open circuit no current flows, so there is no voltage drop across the internal resistance and the terminal PD equals the EMF.
+3.5-52|A|L2|R = (60 × 30) ÷ (60 + 30) = 1,800 ÷ 90 = 20 Ω.
+3.5-53|B|L1|A Leclanché cell has a fairly low internal resistance, typically from a fraction of an ohm up to a few ohms as the cell ages, so 0.02 to 4 Ω is the best answer.
+3.5-54|A|L1|By the maximum power transfer theorem, the load receives maximum power when its resistance equals the source's internal resistance.
+3.5-55|C|L2|In parallel the voltage stays 28 V and the capacities add: 60 + 60 = 120 Ah.
+3.5-56|C|L2|In parallel the capacity is 40 Ah. The load current is 10 V ÷ 10 Ω = 1 A, so 40 Ah ÷ 1 A = 40 hours.
+3.5-57|C|L2|Total R = 10 kΩ + 30 kΩ = 40 kΩ. I = 20 V ÷ 40,000 Ω = 0.5 mA.
+3.5-58|C|L2|P = V²/R = 100/10 = 10 W. Work = P × t = 10 W × 60 s = 600 J.
+3.5-59|B|L2|Total R = 3 + 5 + 2 = 10 Ω, so I = 10 V ÷ 10 Ω = 1 A. V across 2 Ω = 1 A × 2 Ω = 2 V.
+3.5-60|B|L1|In a zinc-carbon cell the zinc case is consumed as the cell discharges, so the cell's life depends on the amount of zinc.
+3.5-61|B|L1|Hydrogen bubbles collecting on the positive electrode insulate it and raise internal resistance. This is called polarization.
+3.5-62|A|L1|Inside a discharging battery, conventional current flows from the anode (negative electrode) to the cathode (positive electrode). In the external circuit it flows from + to -.
+3.5-63|C|L1|In a dry (primary) cell, manganese dioxide is the depolariser: it combines with the hydrogen formed at the carbon rod and so prevents polarization.
+3.5-64|A|L1|A discharged lead-acid battery has weak electrolyte (mostly water) that can freeze in cold weather and crack the case, so it must be kept fully charged.
+3.5-65|A|L1|Hydrogen collecting on the positive electrode causes polarization, which increases internal resistance and reduces the output voltage.
+3.5-66|A|L1|During polarization hydrogen bubbles collect on the positive electrode (the cathode of the discharging cell).
+3.5-67|X|L1|
+3.5-68|B|L2|Total R = 4 + 2 = 6 Ω, so I = 6 V ÷ 6 Ω = 1 A. In a series circuit the same current flows through both resistors.
+3.5-69|C|L1|A solar (photovoltaic) cell converts incident light directly into an output voltage.
+3.5-70|A|L1|A transducer converts one form of energy into another, so a cell that turns light or heat into an electrical signal is a transducer.
+3.5-71|B|L1|In a photovoltaic (photoelectric) cell, light striking the surface releases electrons, which produces an EMF.
+3.5-72|A|L1|A photo cell (photovoltaic cell) produces electricity when light falls on it.
+3.5-73|C|L1|Hydrogen bubbles build up on the cathode (the positive copper plate), insulating it and raising internal resistance, so the output voltage falls.
+3.5-74|C|L1|Hydrogen ions collecting as gas on the cathode of a simple cell cause polarisation, which reduces the cell's output.
+3.5-75|A|L1|The build-up of hydrogen on the cathode of a voltaic cell is called polarization.
+3.5-76|A|L1|Inside a cell, charge is carried through the electrolyte by ions. Electrons flow only in the external circuit.
+3.5-77|A|L1|The Daniell cell uses a copper electrode in copper sulphate and a zinc electrode in zinc sulphate, giving about 1.1 V.
+3.5-78|C|L1|Cell voltage depends only on the active materials of the plates and the electrolyte. The number or area of the plates affects capacity, not voltage.
+3.5-79|A|L1|A fuel cell combines hydrogen and oxygen chemically to produce electricity, with water as the by-product. It needs a constant supply of both.
+3.5-80|A|L1|The zinc case is used up as the dry cell discharges, so more zinc gives a longer life.
+3.5-81|B|L1|Light striking the surface of a photoelectric cell causes it to emit electrons (the photoelectric effect).
+3.6-1|C|L1|An electric current is an ordered (directed) flow of free electrons through a conductor, driven by a potential difference.
+3.6-2|C|L1|Electrons are negative, so they are pushed away from the negatively charged area and attracted towards the positively charged area.
+3.6-3|B|L1|Conventional current is taken as the direction positive charges would move: from positive to negative, opposite to electron flow.
+3.6-4|A|L2|I = P / V = 600 W ÷ 120 V = 5 A.
+3.6-5|B|L2|I = Q / t = 35 C ÷ 5 s = 7 A.
+3.6-6|C|L2|I = V / R = 10 V ÷ 5,000 Ω = 0.002 A = 2 mA.
+3.6-7|X|L2|
+3.6-8|X|L2|
+3.6-9|C|L1|I = Q/t: current is the rate at which charge (electrons) flows past a point.
+3.6-10|C|L1|By Ohm's law, I = V/R. With the voltage unchanged, increasing R reduces the current.
+3.6-11|C|L1|Ohm's law: current = EMF ÷ resistance (I = V/R).
+3.6-12|B|L1|Ohm's law: at constant temperature, current is directly proportional to voltage and inversely proportional to resistance.
+3.6-13|A|L2|I = V/R. Doubling R with the same voltage halves the current: 6 A ÷ 2 = 3 A.
+3.6-14|A|L2|I = V/R. Trebling V multiplies the current by 3 and doubling R divides it by 2: 6 × 3 ÷ 2 = 9 A.
+3.6-15|B|L2|Current is proportional to voltage, so trebling the voltage trebles the current: 6 × 3 = 18 A.
+3.6-16|A|L2|I = Q / t = 24 C ÷ 6 s = 4 A.
+3.6-17|B|L2|I = V / R = 100 V ÷ 25 Ω = 4 A.
+3.6-18|B|L2|Kirchhoff's current law: current in = current out. In = 5 + 3 + 4 = 12 A, out = 10 A, so the fifth wire carries 2 A out.
+3.6-19|A|L1|Kirchhoff's voltage law: the algebraic sum of the voltages (EMFs and voltage drops) around any closed loop is zero.
+3.6-20|C|L1|This is Kirchhoff's voltage law (his second law).
+3.6-21|A|L1|By Kirchhoff's voltage law the applied EMF equals the sum of the voltage drops: V = V1 + V2.
+3.6-22|B|L2|Current in = 3 + 4 + 5 = 12 A, current out = 10 A. To balance, the fifth branch must carry 2 A leaving.
+3.6-23|C|L1|Services on a busbar are in parallel. Isolating one removes its branch current, so the total current drawn from the supply falls. The busbar voltage stays the same.
+3.6-24|A|L2|The internal volt drop is 100 - 80 = 20 V at 2 A, so r = 20 V ÷ 2 A = 10 Ω.
+3.6-25|A|L2|I = V/R. Doubling V doubles I, and halving R doubles it again: 2 × 2 = 4 times.
+3.6-26|A|L1|Each service draws its own branch current from the busbar. Switching some off removes those currents, so the total current consumption falls.
+3.6-27|A|L2|Each lamp draws 100 V ÷ 400 Ω = 0.25 A. Total = 200 × 0.25 A = 50 A.
+3.6-28|C|L2|Q = I × t = 5 A × 120 s = 600 C.
+3.6-29|X|L2|
+3.6-30|X|L2|
+3.6-31|X|L2|
+3.6-32|A|L1|I = V/R: even a small voltage drives a very large current when the resistance is very low (as in a short circuit).
+3.6-33|X|L2|
+3.6-35|A|L1|When insulation fails, the live conductor can touch the airframe (earth), giving a short circuit between the supply and earth.
+3.6-36|A|L1|An open circuit breaks continuity, so no current flows and the component stops working. A fuse or breaker reacts to excess current, which an open circuit does not cause.
+3.6-37|B|L1|In a parallel circuit every branch is connected directly across the supply, so each branch voltage equals the EMF (ignoring internal resistance).
+3.6-38|C|L1|In series the same current flows through every resistor, so V = IR is smallest across the lowest resistance.
+3.6-39|A|L1|In a series circuit the current is the same everywhere, but the voltage drop across each component (V = IR) is different unless the resistances are equal.
+3.6-40|B|L1|In a series circuit the applied voltage equals the sum of the individual voltage drops (Kirchhoff's voltage law).
+3.6-41|B|L1|A short to earth gives a very low-resistance path, so a very large current flows. This can overheat cables and cause a fire unless the circuit protection trips.
+3.6-42|X|L2|
+3.6-43|X|L2|
+3.7-1|A|L1|Carbon has a negative temperature coefficient: its resistance falls as temperature rises. Copper and aluminium have positive coefficients.
+3.7-2|A|L1|Aluminium is lighter, so weight for weight it conducts better than copper. For the same cross-sectional area, copper is the better conductor.
+3.7-3|A|L1|R = ρL/A: resistance depends on the material (resistivity), length, cross-sectional area (diameter) and temperature.
+3.7-4|C|L2|R = ρL/A. Four times the length multiplies R by 4 and twice the area divides it by 2, so R doubles.
+3.7-5|A|L1|A larger cross-sectional area lowers resistance and heating, so the cable can carry more current safely.
+3.7-6|B|L2|Doubling the area halves the resistance (R = ρL/A), so with the same voltage the current doubles.
+3.7-7|B|L1|R = ρL/A: resistance falls if the length is reduced or the cross-sectional area is increased.
+3.7-8|C|L2|Each half has resistance R/2. Two R/2 in parallel give (R/2) ÷ 2 = R/4, a quarter of the original.
+3.7-9|B|L1|A rectangular wave switches between positive and negative levels (stepped edges), with the two parts lasting different lengths of time. A square wave has equal halves.
+3.7-10|A|L1|Copper has a positive temperature coefficient: as it heats, atomic vibration increases and obstructs electron flow, so resistance rises.
+3.7-11|C|L1|High resistivity means high resistance for a given size, so the material would make a poor conductor (it may be useful for resistors or insulators).
+3.7-12|B|L1|R = ρL/A, so resistance is directly proportional to length and resistivity and inversely proportional to cross-sectional area.
+3.7-13|C|L1|R = ρL/A, with length in metres, area in square metres and resistivity in ohm-metres (the option's "ohm/meter" is meant as ohm-metre).
+3.7-14|A|L1|From R = ρL/A, ρ = RA/L, so the unit of resistivity is Ω × m² ÷ m = ohm-metre (Ω·m).
+3.7-15|A|L2|R = ρL/A = 0.5 × 10 ÷ 1 = 5 Ω (using the units given).
+3.7-16|C|L2|R = ρL/A = 5 × 10 ÷ 0.1 = 500 Ω, taking the 10 cm area as 0.1 in the units of the question.
+3.7-17|C|L1|Metals such as copper have a positive temperature coefficient: resistance rises with temperature. Carbon and silicon have negative coefficients.
+3.7-18|A|L1|Carbon has a negative temperature coefficient: its resistance decreases as temperature rises.
+3.7-19|C|L1|On six-band (or some five-band) resistors the extra band after the tolerance shows reliability or the temperature coefficient.
+3.7-20|B|L1|Pure metals such as copper and iron have positive temperature coefficients. Carbon has a negative one; manganin is almost zero.
+3.7-21|B|L1|As temperature falls, atomic vibration falls and resistance drops. Near absolute zero a pure metal's resistance is practically zero (some become superconductors).
+3.7-22|A|L1|47 kΩ = 47 × 1,000: yellow (4), violet (7), orange (× 1,000).
+3.7-23|C|L1|300 Ω = 30 × 10: orange (3), black (0), brown (× 10).
+3.7-24|B|L1|Five-band code: yellow (4), violet (7), black (0) gives 470, red multiplier (× 100) gives 47 kΩ, and brown tolerance is ±1%.
+3.7-25|B|L1|Brown (1), red (2), red (× 100) = 1,200 Ω = 1.2 kΩ, with silver tolerance ±10%.
+3.7-26|B|L1|Small or awkward resistors use a printed letter code (BS 1852), for example 4K7 for 4.7 kΩ, where the letter shows the multiplier and decimal point.
+3.7-27|B|L1|Yellow (4), violet (7), brown (× 10) = 470 Ω, and gold tolerance is ±5%.
+3.7-28|B|L1|Yellow (4), violet (7), brown (× 10) = 470 Ω. With no fourth band the tolerance is ±20%.
+3.7-29|B|L1|Yellow (4), violet (7), brown (× 10) = 470 Ω, and the fourth brown band is ±1% tolerance.
+3.7-30|B|L1|Phasing (polarity) dots on a transformer show winding ends that have the same polarity at the same instant.
+3.7-31|C|L1|Five-band code: blue (6), grey (8), black (0) gives 680, red multiplier (× 100) gives 68 kΩ, and brown tolerance is ±1%.
+3.7-32|B|L1|In the BS 1852 code the letter M (mega) marks the decimal point and the last letter is the tolerance (F = ±1%), so 2M0F = 2.0 MΩ ±1%.
+3.7-33|B|L1|The E6 (20%) preferred values are 10, 15, 22, 33, 47 and 68 (times powers of 10), so 47 Ω is a preferred value.
+3.7-34|A|L2|Red, yellow, black = 24 Ω and violet, blue, black = 76 Ω. In series 24 + 76 = 100 Ω, which is brown (1), black (0), brown (× 10).
+3.7-35|B|L2|R = (4 × 6) ÷ (4 + 6) = 24 ÷ 10 = 2.4 Ω.
+3.7-36|C|L2|In series the current is 10 A everywhere and R = 3 + 5 + 12 = 20 Ω, so V = 10 × 20 = 200 V.
+3.7-37|C|L2|n equal resistors in parallel give R/n = 6 ÷ 6 = 1 Ω. In series they would give 36 Ω.
+3.7-38|A|L1|Each parallel branch is connected across the same two points, so the voltage is the same across every branch.
+3.7-39|C|L1|Every branch has the same voltage, so by I = V/R the lowest resistance takes the highest current.
+3.7-40|A|L1|Resistances in series add: RT = R1 + R2 + R3 + ... + Rn.
+3.7-41|A|L2|Total R = 4 + 2 = 6 Ω, I = 6 V ÷ 6 Ω = 1 A, and the same current flows through both series resistors.
+3.7-42|C|L2|Each path has 10 Ω. Two equal paths in parallel give 10 ÷ 2 = 5 Ω.
+3.7-43|C|L1|Doubling one series resistance reduces the total current only a little, but that resistor now takes a larger share of the supply voltage, so its volt drop increases.
+3.7-44|B|L1|Adding parallel paths always gives the current more routes, so the total resistance is less than the smallest individual resistor.
+3.7-45|B|L2|Total R = 20 V ÷ 5 A = 4 Ω. Two equal resistors in parallel give R/2, so each is 8 Ω.
+3.7-46|C|L1|In series there is only one path, so the same current flows through each resistor.
+3.7-47|B|L1|By Kirchhoff's current law the total current equals the sum of the branch currents.
+3.7-48|A|L1|The total resistance of parallel resistors is always smaller than the smallest resistor.
+3.7-49|C|L1|Both have the same voltage across them, so by I = V/R the lower resistance takes the larger current.
+3.7-50|B|L2|Total R = 30 + 10 + 8 = 48 Ω, so I = 24 V ÷ 48 Ω = 0.5 A.
+3.7-51|B|L2|Total R = V ÷ I = 120 V ÷ 2 A = 60 Ω.
+3.7-52|A|L2|Series resistances add: 60 + 20 + 10 = 90 Ω.
+3.7-53|C|L1|In a series circuit the same current flows through every component, so the 10 Ω resistor also carries 1 A.
+3.7-54|C|L1|Each parallel branch is connected straight across the supply, so the remaining resistors keep the same voltage and the same current. Only the total current falls.
+3.7-55|B|L1|Losing one parallel branch increases the total resistance, so the total circuit current decreases (by one third).
+3.7-56|A|L1|A short-circuited resistor reduces the total resistance from 3R to 2R, so the current through the other two increases.
+3.7-57|B|L2|n equal resistances in parallel give R/n, so four in parallel give one quarter of one wire's resistance.
+3.7-58|X|L2|
+3.7-59|X|L2|
+3.7-60|C|L1|For resistors in parallel the reciprocals add: 1/RT = 1/R1 + 1/R2 (or RT = R1R2 ÷ (R1 + R2) for two).
+3.7-61|X|L2|
+3.7-62|B|L1|A potentiometer has three terminals: the two ends of the track go across the voltage source and the wiper gives a variable output voltage.
+3.7-63|A|L1|A potentiometer is a three-terminal device: two fixed ends and a moving wiper.
+3.7-64|A|L1|A potentiometer is a three-terminal voltage divider used to vary voltage. A rheostat uses two terminals to vary current.
+3.7-65|A|L1|Connected as a voltage divider, a potentiometer varies the output voltage taken from its wiper.
+3.7-66|A|L1|A potentiometer acts as a variable voltage source (adjustable voltage divider).
+3.7-67|X|L1|
+3.7-68|X|L2|
+3.7-69|B|L1|A Wheatstone bridge has two pairs of terminals: one pair for the supply and one pair across which the detector (galvanometer) is connected.
+3.7-70|X|L2|
+3.7-71|A|L1|At balance both ends of the centre (galvanometer) branch are at the same potential, so no current flows through it.
+3.7-72|X|L2|
+3.7-73|X|L2|
+3.7-74|X|L2|
+3.7-75|B|L2|R = V ÷ I = 24 V ÷ 0.006 A = 4,000 Ω = 4 kΩ.
+3.7-76|B|L2|Current is proportional to voltage, so doubling the voltage doubles the current: 4 × 2 = 8 A.
+3.7-77|A|L1|The resistance stays the same, so by Ohm's law doubling the voltage doubles the current.
+3.7-78|X|L1|
+3.7-79|X|L2|
+3.7-80|X|L2|
+3.7-81|X|L2|
+3.7-82|X|L2|
+3.7-83|X|L2|
+3.7-84|B|L1|Components in parallel all have the same voltage across them, whatever their values.
+3.7-85|X|L2|
+3.7-86|A|L1|Most conductors have a positive temperature coefficient, so heating increases resistance and, for the same voltage, reduces current.
+3.8-1|A|L1|Conductive (static-dissipating) nose wheel tyres let static charge left on the aircraft leak to the ground once it lands.
+3.8-2|A|L2|P = I²R = 5² × 4 = 100 W.
+3.8-3|B|L2|RMS voltage = 0.707 × 14.14 = 10 V, so P = V²/R = 100 ÷ 10 = 10 W.
+3.8-4|C|L2|P = V²/R = 10² ÷ 10 = 10 W. The 1 minute only matters for energy (600 J), not power.
+3.8-5|C|L2|P = V²/R = 100 ÷ 10 = 10 W. In a DC resistive circuit power is in watts, not VA.
+3.8-6|B|L2|P = V²/R = 200² ÷ 40 = 40,000 ÷ 40 = 1,000 W.
+3.8-7|B|L2|P = I²R = 3² × 500 = 4,500 W = 4.5 kW.
+3.8-8|B|L2|P = I²R = 0.25² × 100 = 0.0625 × 100 = 6.25 W.
+3.8-9|C|L2|P = I²R = 0.012² × 1,000 = 0.144 W = 144 mW.
+3.8-10|A|L1|The volt is the unit of potential difference, the electrical "pressure" that drives current.
+3.8-12|C|L2|Series total R = 5 + 3 + 12 = 20 Ω. P = V²/R = 24² ÷ 20 = 576 ÷ 20 = 28.8 W.
+3.8-14|A|L2|Apparent power = 100 V × 1 A = 100 VA. Power factor = 50 ÷ 100 = 0.5 = cos φ, so φ = 60°.
+3.8-15|X|L2|
+3.8-16|A|L1|A big advantage of AC is that transformers can easily step the voltage up or down.
+3.8-17|A|L1|AC can be transmitted at high voltage and low current (low I²R loss) and then changed to any required AC voltage with transformers. Transformers do not work on DC.
+3.8-18|C|L1|For DC, P = VI = I²R = V²/R, so power is the resistance multiplied by the current squared.
+3.8-19|A|L1|Power is the rate of doing work, so its unit is joules per second (the watt).
+3.8-20|C|L1|In aircraft three-phase systems phase A is coded red, B yellow and C blue.
+3.8-21|C|L1|AC generators give more power for a given weight: they have no commutator, can run faster, and can generate higher voltages (lower current, lighter cables).
+3.8-22|A|L2|P = I²R = 80² × 0.5 = 6,400 × 0.5 = 3,200 W = 3.2 kW.
+3.8-23|C|L1|In a resistive AC circuit p = v × i, and v and i are always the same sign, so power pulses twice per cycle: twice the supply frequency.
+3.8-24|B|L2|P = I²R = 0.05² × 10,000 = 0.0025 × 10,000 = 25 W.
+3.8-25|B|L1|P = VI and I = V/R, so P = V × V ÷ R = V²/R.
+3.8-26|C|L1|For the same size and weight, a three-phase generator delivers more power than a single-phase one because it uses its windings more efficiently.
+3.8-27|B|L1|In a paralleled AC system the real load (kW) and reactive load (kVAR) are shared and monitored separately, so output is measured in kW and kVAR.
+3.8-28|B|L1|The watt equals one joule per second.
+3.8-29|C|L2|In series the total is 2R, so P = V²/2R. In parallel it is R/2, so P = 2V²/R. The power is four times greater.
+3.8-30|C|L1|Pure capacitors and inductors store energy and return it to the supply every cycle, consuming no real power. Their reactive power is called wattless power.
+3.8-31|B|L2|P = I²R = 3² × 500 = 4,500 W = 4.5 kW.
+3.8-32|C|L1|In a three-phase system the three phases are 120° apart (360° ÷ 3).
+3.8-33|C|L1|Wire-wound resistors are usually low in resistance value but can dissipate high power (high wattage rating).
+3.8-34|A|L1|One watt equals one joule of energy per second.
+3.8-35|B|L1|Each parallel branch is connected across the supply, so each resistor drops the full 24 V.
+3.8-36|A|L2|P = I²R, so I² = 27 ÷ 3 = 9 and I = 3 A.
+3.8-37|C|L2|Total R = V²/P = 48² ÷ 192 = 2,304 ÷ 192 = 12 Ω. Three equal resistors in parallel give R/3, so each is 36 Ω.
+3.8-38|B|L2|Normal current = P ÷ V = 750 ÷ 30 = 25 A. The fuse must be rated above the normal current, so 30 A is chosen.
+3.8-39|A|L2|Energy = P × t = 80 W × (4.25 × 3,600 s) = 80 × 15,300 = 1,224,000 J = 1.224 MJ.
+3.8-40|A|L1|Energy (joules) = power × time, so doubling the running time doubles the energy used. Power and current are unchanged.
+3.8-41|B|L2|Hot resistance R = V²/P = 120² ÷ 60 = 14,400 ÷ 60 = 240 Ω. The cold value is much lower because tungsten's resistance rises with temperature.
+3.8-42|C|L2|Apparent power = 100 V × 0.5 A = 50 VA, which equals the true power of 50 W. Power factor = 1, so the phase angle is 0°.
+3.8-43|A|L2|800 J/s = 0.8 kW. Energy = 0.8 kW × 4.25 h = 3.4 kWh.
+3.8-44|X|L1|
+3.8-45|B|L1|Maximum power is transferred when the source's internal resistance equals the load resistance, so it must be 10 Ω.
+3.9-1|C|L1|C = εA/d. Doubling the area doubles C and doubling the thickness halves it, so the capacitance is unchanged.
+3.9-2|B|L1|Charge is stored in the electric field of a dielectric (insulator) between conducting plates. A plastic dielectric suits this; conductors and semiconductors would let the charge leak away.
+3.9-3|B|L1|Charge is stored in the electric field of a dielectric (insulator) such as plastic. Germanium is a semiconductor and silicon is not a dielectric.
+3.9-4|A|L1|The dielectric constant (relative permittivity) measures how well the dielectric stores electrostatic energy compared with a vacuum.
+3.9-5|B|L1|The dielectric is the insulator between the plates. It lets an electric field form but blocks current flow.
+3.9-6|A|L1|Relative permittivity εr is the permittivity of the dielectric compared with that of a vacuum (εr = ε/ε₀).
+3.9-7|B|L1|The voltage rating is the highest voltage the dielectric can withstand. Above it the dielectric breaks down and the capacitor fails.
+3.9-8|A|L1|C = KA/d (more fully C = ε₀εrA/d): capacitance rises with plate area and dielectric constant and falls as the plates move apart.
+3.9-9|B|L1|The very thin oxide dielectric of an electrolytic capacitor gives a large capacitance in a small physical size.
+3.9-10|B|L1|Electrolytic capacitors are polarised: they must be used where the applied voltage has a fixed polarity (DC), such as power supply smoothing.
+3.9-11|X|L1|
+3.9-12|B|L1|Electrolytic capacitors are used when a large capacitance is needed in a small physical size.
+3.9-13|C|L1|C = εA/d, so moving the plates closer increases capacitance and, with V constant, Q = CV increases.
+3.9-14|A|L1|Only the overlapping area of the plates is effective, so misaligned plates reduce the capacitance.
+3.9-15|C|L1|C = εA/d: capacitance (and charge for a given voltage) is proportional to plate area and inversely proportional to plate separation.
+3.9-16|X|L2|
+3.9-17|C|L2|Parallel capacitances add: 0.02 + 0.02 = 0.04 µF. Each capacitor has the full supply across it, so the working voltage stays 500 V.
+3.9-18|X|L2|
+3.9-19|B|L2|In series 1/C = 1/4 + 1/6 + 1/12 = (3 + 2 + 1)/12 = 1/2, so C = 2 F.
+3.9-20|C|L2|Parallel capacitances add: 4 + 6 + 12 = 22 µF.
+3.9-21|A|L2|Parallel capacitances add: 3 × 12 = 36 mF.
+3.9-22|C|L1|In parallel the effective plate area adds, so the total capacitance is the sum of all the capacitances.
+3.9-23|C|L2|Q = CV = 10 µF × 10 V = 100 µC.
+3.9-24|C|L2|τ = RC = 1 MΩ × 20 pF = 20 µs. Full charge takes about 5τ = 100 µs.
+3.9-25|B|L2|τ = RC = 1 × 10⁶ Ω × 8 × 10⁻⁶ F = 8 s. (40 s is 5τ, the time to fully charge.)
+3.9-26|C|L1|Pico means 10⁻¹², so 1 pF = 1 × 10⁻¹² F.
+3.9-27|X|L2|
+3.9-28|C|L2|Parallel capacitances add: 3 × 12 = 36 µF.
+3.9-29|C|L2|Parallel capacitances add: 0.25 + 0.03 + 0.12 = 0.40 µF.
+3.9-30|A|L1|Micro means 10⁻⁶, so 1 µF = 0.000001 F.
+3.9-31|B|L2|τ = RC = 1 × 10⁶ × 8 × 10⁻⁶ = 8 s.
+3.9-32|A|L2|With constant current, t = CV/I = (50 × 10⁻⁶ × 100) ÷ 0.025 = 0.005 ÷ 0.025 = 0.2 s = 200 ms.
+3.9-33|B|L2|Q = It = 40 µA × 4 s = 160 µC. V = Q/C = 160 µC ÷ 25 µF = 6.4 V.
+3.9-34|C|L1|Capacitor colour codes give the value in picofarads.
+3.9-35|A|L2|Convert to mF: 10 mF + 10 µF (0.01 mF) + 10 nF (0.00001 mF) = 10.01001 mF.
+3.9-36|B|L2|In series 1/C = 1/4 + 1/6 + 1/12 = 6/12 = 1/2, so C = 2 F.
+3.9-37|A|L1|C = εA/d: a larger overlapping plate area and a smaller gap both increase capacitance.
+3.9-38|A|L1|Capacitance depends on plate area, plate spacing and the dielectric material (its permittivity). It does not depend on the charge or current.
+3.9-39|C|L2|Q = CV = 10 µF × 10 V = 100 µC.
+3.9-40|C|L2|Q = CV = 2 × 10⁻⁶ × 50 = 100 × 10⁻⁶ C.
+3.9-41|B|L2|Q = CV: 10 µF × 10 V = 100 µC.
+3.9-42|X|L2|
+3.9-43|B|L2|n equal capacitors in series give C/n = 12 ÷ 3 = 4 µF.
+3.9-44|A|L1|Once the capacitor is fully charged its voltage equals the supply, so no more current flows. A capacitor blocks steady DC.
+3.9-45|B|L1|The capacitor voltage rises exponentially: quickly at first, then more slowly, reaching 63.2% after one time constant.
+3.9-46|B|L2|t = CV/I = (50 × 10⁻⁶ × 100) ÷ 0.025 = 0.2 s.
+3.9-47|A|L2|C = Q/V = 100 C ÷ 200 V = 0.5 F.
+3.9-48|C|L1|Charge Q = C × V.
+3.9-49|B|L2|τ = RC = 5 kΩ × 3 µF = 15 ms. Full charge takes 5τ = 75 ms.
+3.9-50|A|L1|A capacitor charges until its voltage equals the supply (circuit) voltage, then current stops.
+3.9-51|C|L1|With the switch open there is no discharge path, so an ideal capacitor holds its charge at the supply voltage.
+3.9-52|B|L1|A good capacitor shows a charging kick and then a very high resistance. If the final reading is lower than normal, current is leaking through the dielectric.
+3.9-53|C|L1|A capacitor discharges exponentially: the voltage falls to 36.8% of its starting value after each time constant.
+3.9-54|B|L1|High-voltage capacitors can hold a dangerous charge long after the power is off, so always make sure they are fully discharged before handling.
+3.9-55|X|L1|
+3.9-56|B|L2|When discharging, after one time constant the voltage falls to 36.8% of its starting value: 0.368 × 20 = 7.36 V.
+3.9-57|B|L2|When discharging, after one time constant the voltage falls to 36.8% of its starting value: 0.368 × 20 = 7.36 V.
+3.9-58|B|L2|A capacitor is considered fully charged after 5 time constants: 5 × 10 µs = 50 µs.
+3.9-59|A|L1|One time constant (τ = RC) is the time for a charging capacitor to reach 63.2% of full voltage, or for a discharging one to fall to 36.8% of maximum.
+3.9-60|C|L1|After one time constant a charging capacitor reaches 63.2% of the supply voltage.
+3.9-61|B|L1|In series the same charging current flows through every capacitor for the same time, so each stores the same charge (Q = It).
+3.9-62|C|L2|f = 1 ÷ (2π√(LC)) = 1 ÷ (2π√(0.01 × 0.000001)) = 1 ÷ (2π × 0.0001) ≈ 1,590 Hz ≈ 1.6 kHz.
+3.9-63|A|L1|In an R-C series circuit the current leads the supply voltage by an angle between 0° and 90°.
+3.9-64|B|L1|A series capacitor blocks low frequencies, and a parallel (shunt) inductor shorts low frequencies to earth, so the combination is a high-pass filter.
+3.9-65|C|L2|In series 1/C = 1/3 + 1/6 = 1/2, so adding a 6 F capacitor in series gives 2 F.
+3.9-66|C|L2|True power is dissipated only in the resistor: P = V × I = 10 V × 1 A = 10 W. The L and C voltages cancel (resonance).
+3.9-67|C|L2|Series total C = 2 µF, so Q = CV = 2 µF × 100 V = 200 µC. Every capacitor holds this charge, so V(4 µF) = 200 ÷ 4 = 50 V.
+3.9-68|A|L1|Increasing C lowers XC, so the capacitor branch draws more current and the overall impedance of the parallel circuit reduces.
+3.9-69|C|L1|A capacitor blocks DC (once charged, no current flows) but passes AC, because it charges and discharges as the voltage reverses.
+3.9-70|A|L1|A capacitor's voltage rating is the maximum voltage that can be applied continuously without the dielectric breaking down.
+3.9-71|B|L2|Energy W = ½CV² = 0.5 × 0.001 × 5² = 0.0125 J = 12.5 mJ.
+3.9-72|B|L1|XC = 1/(2πfC) falls as frequency rises, so the current through the capacitor increases.
+3.9-73|X|L1|
+3.9-74|A|L1|The code 103 means 10 followed by 3 zeros, in picofarads: 10,000 pF (10 nF).
+3.9-75|A|L1|The voltage rating is the maximum voltage that can be applied continuously without breaking down the dielectric.
+3.6-34|C|L2|Internal resistance = voltage drop/load current = (15 − 10)/5 = 1 Ω.
+3.8-11|A|L2|Real power is dissipated only in the resistance: P = I²R = 2² × 100 = 400 W.
+3.8-13|C|L1|p = v × i; in a resistor v and i always have the same sign, so power is always positive. Multiplying two in-phase sine waves gives a curve at twice the supply frequency.
+3.10-61|A|L1|Laminating the pole pieces breaks the eddy current paths, which reduces eddy current losses.
+3.10-65|B|L1|The air gap has very high reluctance compared with iron, so keeping it small greatly reduces the total reluctance.
+3.11-44|C|L1|XL = 2πfL rises with frequency, and a larger reactance reduces the current (I = V/XL).
+3.11-51|C|L1|In an R–L circuit the current lags the voltage by an angle between 0° and 90°, which means the voltage leads the current by less than 90°.
+3.12-3|C|L1|Compensating windings sit in slots cut into the pole faces and carry armature current to cancel armature reaction under the poles.
+3.12-19|B|L1|The commutator reverses the loop connections to the brushes every half cycle, so the brushes always get current in one direction.
+3.12-27|C|L1|Generated EMF is proportional to flux × speed (E ∝ ΦN). Electromagnets give a stronger field than permanent magnets, so the voltage is higher.
+3.12-29|B|L1|In a generator, armature reaction moves the magnetic neutral axis in the direction of rotation, so the brushes are moved forward to the new axis.
+3.12-30|A|L1|EMF is produced only by cutting flux; the velocity component parallel to the flux cuts no lines, so it contributes nothing.
+3.12-31|B|L1|Interpoles create a flux that cancels the reactance voltage in the coil being commutated, which reduces reactive sparking at the brushes.
+3.12-37|A|L1|The interpole must carry the armature (load) current so its correcting flux matches the load, so it is connected in series with the armature.
+3.12-38|A|L1|A lap winding has many parallel paths, which gives high current at low voltage.
+3.12-43|C|L1|Extra load slows the motor slightly, back EMF falls, and more armature current flows to produce the extra torque.
+3.12-71|B|L1|Lower field resistance gives more field current and flux, so the generated (output) voltage increases.
+3.12-90|A|L1|The net EMF driving armature current is the applied EMF minus the back EMF: I = (V − Eb)/R.
+3.12-108|A|L1|Terminal voltage = E − IR. If the internal resistance is low, the voltage drop with load is small, so the output stays nearly constant.
+3.13-6|A|L2|v = Vpeak sin θ; v = ½ Vpeak when sin θ = 0.5, i.e. at θ = 30°.
+3.13-8|A|L1|Because the full-cycle average is zero, the average is quoted over half a cycle: Vavg = (2/π) × Vpeak = 0.637 × Vpeak.
+3.13-9|C|L1|Over a full cycle the positive and negative half-cycles have equal areas and cancel, so the average value is zero.
+3.13-24|B|L2|Vpeak = Vrms/0.707 = 70.7/0.707 = 100 V.
+3.13-31|A|L2|f = (P × N)/120 = (8 × 6000)/120 = 400 Hz.
+3.13-38|B|L2|T = 1/f = 1/5000 = 0.0002 s = 200 µs.
+3.13-42|B|L2|VL leads the current by 90° and VC lags it by 90°, so VL and VC are 180° apart.
+3.13-43|C|L2|π radians = 180°, so π/2 radians = 90°.
+3.13-44|A|L2|180° = π radians, so 90° = π/2 radians.
+3.13-50|B|L1|A square wave is made of the fundamental plus an infinite series of odd harmonics (3rd, 5th, 7th…) of decreasing amplitude.
+3.13-52|B|L2|When one wave is at its peak (90°) while the other is at zero (0°), they are separated by a quarter cycle, i.e. 90° out of phase.
+3.13-56|A|L1|The slope of a sine wave is proportional to cos θ, which is greatest at 0° and 180°, so the rate of change is greatest as the wave passes through zero.
+3.13-58|A|L1|Even harmonics make the positive and negative halves differ, so a non-symmetrical waveform contains the fundamental plus even harmonics.
+3.13-60|B|L1|In a symmetrical waveform the positive and negative halves are identical; this is only possible when it contains the fundamental plus odd harmonics.
+3.13-64|A|L2|By convention the red phase is the reference (0°); yellow lags it by 120° and blue by 240°.
+3.13-69|C|L1|The normal (positive) phase sequence is red–yellow–blue; the reversed order red–blue–yellow is a negative phase sequence.
+3.14-2|A|L2|Z = √(R² + XL²) = √(4² + 3²) = √25 = 5 Ω.
+3.14-5|B|L2|XL and XC are equal and cancel (100 − 100 = 0), so Z = R = 100 Ω.
+3.14-10|A|L1|In a capacitive circuit, raising the frequency lowers XC = 1/(2πfC), so the current increases.
+3.14-37|A|L1|Power factor = cos φ, where φ is the phase angle between voltage and current.
+3.14-39|C|L1|An inductive load draws lagging current. A capacitor in parallel draws leading current that cancels it, bringing the power factor closer to unity.
+3.14-47|A|L1|Below resonance XC > XL, so the circuit is net capacitive and the current leads the voltage.
+3.14-49|A|L1|fr = 1/(2π√(LC)); reducing C makes √(LC) smaller, so the resonant frequency rises.
+3.14-51|B|L1|At resonance XL = XC and the two reactances cancel, leaving the circuit purely resistive.
+3.14-52|B|L1|At resonance XL = XC and the two reactances cancel, leaving the circuit purely resistive.
+3.15-7|A|L1|A higher frequency increases the primary reactance (XL = 2πfL), so the magnetising current falls.
+3.15-14|C|L2|In a 1:3 step-up transformer, current is stepped down 3 times, so Ip = 3 × Is = 3 × 6 = 18 A.
+3.15-27|C|L2|Is = 720/7200 = 0.1 A. Stepping up 1:6 means Ip = 6 × 0.1 = 0.6 A = 600 mA.
+3.15-30|C|L2|In a 1:10 step-up transformer the input current is 10 times the output: Ip = 10 × 10 = 100 A.
+3.15-31|A|L2|Turns ratio = Vp : Vs = 200 : 10 = 20 : 1.
+3.15-32|C|L2|Vs = I × R = 1 × 10 = 10 V, so the turns ratio = 200/10 = 20 : 1 step-down.
+3.15-43|B|L1|Laminations break up the eddy current paths. Hysteresis is a property of the core material, so it is not changed by laminating.
+3.15-44|A|L1|Hysteresis loss occurs once every cycle, so it is proportional to frequency; a higher frequency increases it.
+3.15-57|C|L1|The magnetising current flows in an almost purely inductive circuit, so it lags the supply voltage by nearly 90°.
+3.16-3|C|L1|Only a changing primary current produces a changing flux, which induces a secondary voltage. Steady DC gives no output, so the transformer passes only the varying (AC) part.
+3.16-5|A|L1|A series capacitor passes high frequencies but blocks low ones, and a shunt L (or R) diverts low frequencies, which gives a high-pass action.
+3.16-8|A|L1|A high-pass filter passes the frequencies above a certain level (its cut-off frequency).
+3.16-9|B|L1|An L-type high-pass filter has a series capacitor (passes high frequencies) and a shunt inductor (bypasses low frequencies).
+3.16-22|B|L1|A series L opposes high frequencies and a shunt C bypasses high frequencies, so only low frequencies reach the load.
+3.16-36|C|L1|A filter tuned to a centre frequency passes a band around that frequency, which makes it a band-pass filter.
+3.16-39|B|L1|By definition, an ideal filter passes its pass band with no attenuation (and fully blocks its stop band).
+3.16-48|C|L1|A filter tuned to a centre frequency passes a band around that frequency, which makes it a band-pass filter.
+3.17-3|A|L1|f = (P × N)/120, so at the same speed increasing the number of poles increases the frequency.
+3.17-6|A|L2|In delta, line current = √3 × phase current, so the current capacity is increased by a factor of 1.73.
+3.17-8|B|L1|In delta, line current = √3 × phase current.
+3.17-10|A|L1|In delta each phase winding is connected directly across two lines, so line voltage equals phase voltage.
+3.17-19|A|L1|In a star connection VL = √3 × Vph, so Vph = VL/1.73.
+3.17-22|C|L1|In star, Vph = VL/√3, so the phase voltage is less than the line voltage.
+3.17-23|B|L1|A star connection gives three phase lines plus a neutral from the star point, i.e. a 4-wire system.
+3.17-28|C|L1|The PMG gives initial excitation for the exciter field and powers the GCU protection circuits independently of the aircraft bus.
+3.17-33|B|L1|In a rotating-armature alternator the output is generated in the rotor, so the load current must pass through slip rings.
+3.17-35|C|L1|In a rotating-field alternator the output winding is on the stator, so the output is taken directly from the stator.
+3.17-43|B|L1|Aircraft alternators rotate the field (low-power DC) and keep the armature stationary, so the heavy output needs no slip rings.
+3.17-55|A|L2|Real power = apparent power × PF = 50 kVA × 0.8 = 40 kW.
+3.18-2|C|L1|The rotor has no external connections; its currents are induced by the rotating stator field, which it follows.
+3.18-3|B|L1|Reversing the supply reverses the flux in both the shaded and unshaded parts, so the sweep is unchanged and the motor keeps its direction.
+3.18-6|A|L1|At start-up the rotor is stationary, so slip = (Ns − 0)/Ns = 100%, which is the maximum.
+3.18-10|C|L1|Ns = 120f/P, so synchronous speed is set by the number of field poles and the supply frequency.
+3.18-12|C|L1|A shaded-pole motor has a single winding on a single-phase supply and works on induction, so it is a single-phase induction motor.
+3.18-15|A|L1|The split-phase motor's windings give only a small phase shift, so its starting torque is low, which is its main disadvantage.
+3.18-22|C|L1|Ns = 120f/P, so changing the number of pole pairs changes the motor speed.
+3.18-24|B|L2|Whether the control phase is in phase or anti-phase (180°) sets the direction of rotation, so the motor is phase conscious.
+3.18-27|B|L1|Three windings fed with 3-phase currents 120° apart produce a rotating magnetic field in the stator.
+3.18-32|B|L2|The control winding is fed by an amplifier with AC of variable amplitude (and phase), which controls the speed and direction.
+3.18-39|C|L1|With one phase open the motor runs single-phased at nearly the same speed, drawing more current, but it would not start from rest.
+3.18-40|C|L1|With one phase open the motor runs single-phased at nearly the same speed, drawing more current, but it would not start from rest.
+3.18-41|A|L1|A synchronous motor runs at constant speed whatever the load (up to pull-out), which suits constant-speed drives such as fans.
+3.18-43|A|L1|A two-phase motor has two windings, each forming a pair of poles, placed 90° apart, giving four poles at 90°.
+3.10-1|A|L1|Diamagnetic materials (copper, silver, glass) are weakly repelled by a magnetic field, so their relative permeability is slightly less than 1.
+3.10-2|A|L1|A magnet induces the opposite pole in the nearby end of a magnetic material, which is why the material is attracted. A shorter air gap gives a stronger field, and steel is ferromagnetic.
+3.10-3|A|L1|Permeability is a material's ability to concentrate (conduct) magnetic flux.
+3.10-4|B|L1|Ferromagnetic materials such as iron, nickel and cobalt become strongly magnetised in the same direction as the magnetising field.
+3.10-5|C|L1|Copper is diamagnetic: it is very weakly magnetised in the opposite direction to the applied field (μr slightly below 1).
+3.10-6|C|L1|Ferromagnetic materials can only be magnetised below their Curie temperature. Above it they lose their ferromagnetism and become paramagnetic.
+3.10-7|A|L1|A relative permeability of thousands (4,800) is typical of a ferromagnetic material. Paramagnetic and diamagnetic materials have μr very close to 1.
+3.10-8|C|L1|Manganese is paramagnetic: it is only weakly attracted (μr slightly above 1) and is treated as non-magnetic in practice.
+3.10-9|C|L1|Nickel is one of the ferromagnetic metals (with iron and cobalt) and has a high permeability.
+3.10-10|B|L1|In ferromagnetic materials the atomic magnetic moments line up by themselves within domains, so they are spontaneously magnetised.
+3.10-11|B|L1|Paramagnetic materials are weakly attracted to a field, so their relative permeability is slightly greater than unity (1).
+3.10-12|A|L1|Paramagnetic materials have a relative permeability slightly greater than unity.
+3.10-13|X|L1|
+3.10-14|B|L1|Glass is diamagnetic: it is very weakly repelled by a magnetic field (μr slightly less than 1).
+3.10-15|B|L1|An electromagnet needs high permeability (to give strong flux) and low coercivity (so it loses its magnetism when the current is switched off). Soft iron has both.
+3.10-16|A|L1|Soft iron magnetises strongly but loses its magnetism easily when the current stops, so the electromagnet can be switched on and off.
+3.10-17|A|L1|Soft iron has the highest permeability and lowest coercivity of these, so it is the easiest to magnetise.
+3.10-18|C|L1|Permanent magnet materials (hard steel, alnico) have low permeability, so high reluctance, and high coercive force, so they keep their magnetism.
+3.10-19|B|L1|The coercive point is where the reverse magnetising force has reduced the flux density (B) to zero, even though a magnetising force (H) is still applied.
+3.10-20|B|L1|The coercive point is where the reverse magnetising force has reduced the flux density (B) to zero, even though a magnetising force (H) is still applied.
+3.10-21|X|L1|
+3.10-22|C|L1|Flux density does not rise linearly with magnetising force: the B-H curve rises steeply, then levels off as the material approaches saturation.
+3.10-23|B|L1|A narrow hysteresis loop means low remanence and low coercivity, so the material has low retentivity (a "soft" magnetic material).
+3.10-24|B|L1|Hysteresis loss happens once per magnetising cycle, so it rises with frequency. It is lower in soft materials such as iron.
+3.10-25|B|L1|Hysteresis loss happens once per magnetising cycle, so it rises with frequency. It is lower in soft materials such as iron.
+3.10-26|B|L1|Hysteresis loss is proportional to the number of cycles per second, so a lower frequency reduces it. Laminations reduce eddy-current loss, not hysteresis loss.
+3.10-27|X|L1|
+3.10-28|X|L1|
+3.10-29|A|L1|The area inside the hysteresis loop represents the energy lost as heat in taking the material through one complete cycle of magnetisation.
+3.10-30|C|L1|A hysteresis loop plots flux density (B) on the vertical axis against magnetising force (H) on the horizontal axis.
+3.10-31|C|L1|Remanence is the flux density left in the material after the magnetising force is removed.
+3.10-32|X|L1|
+3.10-33|C|L1|A motor's field is supplied from the external supply, so it does not rely on residual magnetism and will run normally. A self-excited generator would fail to build up voltage.
+3.10-34|A|L1|"Flashing the field" means briefly connecting a DC source (such as a battery) to the field winding to restore its residual magnetism.
+3.10-35|B|L1|A narrow hysteresis loop means low remanence and low coercivity, so the material has low retentivity.
+3.10-36|X|L1|
+3.10-37|C|L1|Flux density (B, in tesla) is the amount of flux per unit area and describes the strength of a magnetic field.
+3.10-38|A|L1|Remanence is the magnetic flux left in a material after the magnetising force has been removed.
+3.10-39|A|L1|Ampere-turns (MMF) = number of turns × current.
+3.10-40|A|L2|N = MMF ÷ I = 600 ÷ 4 = 150 turns.
+3.10-41|B|L1|Flux density is measured in tesla (Wb/m²) and has the symbol B. Flux is in webers (Φ).
+3.10-42|B|L1|B = Φ/A, so for a given area flux density increases in direct proportion to the magnetic flux.
+3.10-43|A|L2|F = BIl = 1.5 T × 5 A × 2 m = 15 N.
+3.10-44|B|L2|E = Blv = 1.5 T × 2 m × 10 m/s = 30 V.
+3.10-45|C|L1|The SI unit of magnetic flux density is the tesla (T), equal to one weber per square metre.
+3.10-46|B|L1|Flux density uses the symbol B. H is magnetising force and Φ is flux.
+3.10-47|A|L1|Iron has a much higher permeability than air, so inserting an iron core greatly increases the flux density produced by the coil.
+3.10-48|A|L1|Air has high reluctance, so a smaller air gap means lower total reluctance and a stronger field for the same magnetising force.
+3.10-49|C|L2|H = NI ÷ l = (20 × 6) ÷ 5 = 120 ÷ 5 = 24 At/m.
+3.10-50|B|L2|MMF = N × I. With the same turns, doubling the current doubles the MMF: 244 × 2 = 488 At.
+3.10-51|C|L1|Magnetomotive force is measured in ampere-turns (At).
+3.10-52|B|L2|MMF = N × I = 2,000 × 0.005 A = 10 ampere-turns.
+3.10-53|A|L1|Cobalt is ferromagnetic, so its relative permeability is much greater than unity.
+3.10-54|A|L1|Permeability μ = B/H: flux density divided by magnetising force (MMF per metre).
+3.10-55|B|L1|Permeability is the ability of a medium to allow flux to build up. Relative permeability is a ratio, so it has no unit.
+3.10-56|B|L1|A high-permeability shield (such as soft iron or mu-metal) gives the flux an easy path around the protected item, diverting it away.
+3.10-57|A|L1|A high-permeability magnetic material carries the steady field around the component, shielding it.
+3.10-58|A|L1|Absolute permeability μ = μ₀ × μr. μ₀ is the permeability of free space and μr is relative permeability.
+3.10-59|A|L1|In the magnetic circuit analogy, MMF corresponds to EMF, flux to current and reluctance to resistance.
+3.10-60|B|L1|The air gap has very high reluctance, so keeping the gap between armature and field poles as small as possible reduces the circuit's reluctance.
+3.10-62|A|L1|Ferrite cores have high remanence (a square hysteresis loop), so they stay magnetised in one direction or the other and can store a binary 1 or 0.
+3.10-63|A|L1|Permeability is the property of a material that allows it to accept (conduct) lines of flux.
+3.10-64|B|L1|Flux = MMF ÷ reluctance. A core of higher permeability has lower reluctance, so the same ampere-turns produce more flux.
+3.10-66|B|L1|Air has a much higher reluctance than soft iron. More reluctance gives less flux, and a longer coil gives lower H for the same MMF.
+3.10-67|B|L1|Air has a much higher reluctance than soft iron. More reluctance gives less flux, and H = MMF ÷ length, so a longer coil gives lower H.
+3.10-68|B|L1|When an armature conductor moves in a magnetic field, the induced current direction is found with Fleming's right-hand (generator) rule.
+3.10-69|A|L1|The direction of the magnetic field around a current-carrying conductor is found with Maxwell's corkscrew rule.
+3.10-70|A|L1|Maxwell's corkscrew rule: if a corkscrew is driven in the direction of current, its rotation shows the direction of the magnetic field.
+3.10-71|A|L1|Maxwell's corkscrew rule gives the direction of the field around a conductor. Fleming's rules are for motors and generators.
+3.10-72|B|L1|A generator produces voltage by electromagnetic induction: conductors cutting magnetic flux.
+3.10-73|C|L2|V = I × R = 1.5 A × 16 Ω = 24 V.
+3.10-74|C|L1|A generator uses electromagnetism (induction) to produce electricity. A battery uses chemical action and a thermocouple uses heat.
+3.10-75|C|L1|A generator uses electromagnetism (induction) to produce electricity.
+3.10-76|B|L1|Right-hand grasp rule: grip the coil with the fingers in the direction of conventional current and the thumb points to the north pole.
+3.10-77|X|L1|
+3.10-78|C|L1|The force between two charges (Coulomb's law) is inversely proportional to the square of the distance between them.
+3.10-79|B|L1|The right-hand grip (clasp) rule: fingers along the conventional current, thumb points to the north pole.
+3.10-80|B|L1|Ferrite cores keep their magnetic direction (high remanence), so a group of them can store binary code, as in core memory.
+3.10-81|A|L1|The right-hand grasp rule gives the polarity of the magnetic field of a coil: the thumb points to the north pole.
+3.10-82|B|L1|The right-hand grasp rule shows which end of a solenoid is the north pole.
+3.10-83|X|L1|
+3.10-84|C|L2|Field strength depends on ampere-turns: 10 × 5 = 50 At. At 2.5 A you need 50 ÷ 2.5 = 20 turns.
+3.10-85|C|L1|The armature is the movable iron part of a relay that is attracted by the solenoid and operates the contacts.
+3.10-86|B|L1|Magnetic dip (inclination) is zero at the magnetic equator, where the field lines are horizontal, and 90° at the magnetic poles.
+3.10-87|A|L1|The flux lines converge at the magnetic poles, so the earth's field is strongest there.
+3.10-88|B|L1|Magnetic inclination (dip) is least (zero) at the magnetic equator.
+3.10-89|C|L1|Magnets are stored in pairs with keepers (soft iron bars) across the poles. This gives the flux a closed path and stops the magnets weakening.
+3.10-90|B|L1|Magnetic lines of force never cross, act like stretched elastic bands contracting to the shortest path, and repel each other sideways.
+3.10-91|B|L1|Iron has a very high permeability, so flux passes through it far more easily than through aluminium or copper.
+3.10-92|B|L1|Faraday's law: when a conductor cuts (or is cut by) magnetic flux, an EMF is induced in proportion to the rate of cutting.
+3.10-93|B|L1|Each piece of a magnet is made of aligned domains, so cutting it in half gives two complete magnets, each with a north and south pole.
+3.10-94|B|L1|Vibration disturbs the alignment of the magnetic domains, so the magnet's flux decreases.
+3.10-95|A|L1|A commutator reverses the coil connections every half turn, so the output stays in one direction (DC). Slip rings give AC.
+3.10-96|A|L1|An EMF is induced only when there is relative motion (changing flux): a closed loop passed through a field. A loop at rest in a steady field has no induced EMF.
+3.10-97|A|L1|An EMF is induced only when the flux through the loop changes, for example when the loop is moved through the field.
+3.10-98|A|L1|Outside a magnet, lines of flux are taken to run from the north pole to the south pole.
+3.10-99|A|L1|Fleming's right-hand (generator) rule gives the direction of induced current in a conductor moving in a magnetic field.
+3.10-100|A|L1|Magnetic lines of force running in the same direction repel each other sideways, so they never cross.
+3.10-101|C|L1|The field follows the current. A sine-wave current passes through zero twice per cycle, so the field collapses to a minimum twice every cycle.
+3.10-102|A|L1|Heat increases atomic vibration and disturbs domain alignment, so a hot material is harder to magnetise. Above the Curie point it cannot be magnetised.
+3.10-103|B|L1|Like poles repel, and the force increases as they get closer, so the repulsion increases.
+3.10-104|C|L2|Force is inversely proportional to the square of the distance. Quartering the distance multiplies the force by 4² = 16.
+3.10-105|B|L1|The force between two poles is proportional to their strengths and inversely proportional to the square of the distance between them.
+3.10-106|B|L1|A conductor in a steady field has no EMF induced unless it moves (or the field changes), and no force acts on it unless it carries a current.
+3.10-107|B|L1|MMF = I × N (ampere-turns).
+3.10-108|C|L1|Iron and steel are ferromagnetic and magnetise readily. Copper and bronze are not magnetic.
+3.11-1|A|L1|Faraday's law: the induced EMF is directly proportional to the rate of change of flux linkage (e = -N dΦ/dt).
+3.11-2|C|L1|The generated EMF e = Blv depends on the flux density (B), the conductor length in the field (l) and its velocity (v).
+3.11-3|C|L1|This is Kirchhoff's voltage law: around any closed loop the voltage drops add up to the applied voltage.
+3.11-4|C|L1|Induced voltage depends on the rate of change of flux. A sine-wave current changes fastest as it passes through zero, so that is when the induced voltage is greatest.
+3.11-5|A|L1|By Lenz's law the induced current flows so as to oppose the change that produced it.
+3.11-6|B|L2|e = L × ΔI/Δt = 0.25 H × (15 - 5) A ÷ 1 s = 2.5 V.
+3.11-7|X|L1|
+3.11-8|C|L1|Self-induced EMF e = -L dI/dt: inductance times the rate of change of current, with the minus sign showing it opposes the change.
+3.11-9|A|L1|A changing current in one coil inducing a voltage in another coil linked by the same flux is mutual induction.
+3.11-10|B|L1|An iron core has high permeability, so it concentrates the flux and links more of it between the coils, increasing mutual induction.
+3.11-11|A|L1|Laminating the core breaks up the paths for eddy currents, greatly reducing eddy-current losses and heating.
+3.11-12|C|L1|Lenz's law gives the direction of the induced EMF: it always opposes the change producing it. Faraday's law gives its size.
+3.11-13|A|L1|By Lenz's law the self-induced voltage opposes the increase in current.
+3.11-14|B|L1|Mutual inductance depends only on the coils and their coupling (turns, core, position), not on the rate of change of current.
+3.11-15|C|L1|Mutual inductance is a property of the coils and core. A faster rate of change increases the induced EMF, not the inductance.
+3.11-16|A|L1|At 90° the flux of one coil runs parallel to the turns of the other and does not pass through them, so there is (ideally) no flux linkage.
+3.11-17|A|L1|By Lenz's law the secondary current sets up flux that opposes the increase of flux caused by the rising primary current.
+3.11-18|C|L2|Uncoupled inductors in series add: 500 + 500 = 1,000 µH = 1 mH.
+3.11-19|C|L2|M = k√(L1 × L2) = 0.9 × √(10 × 500) = 0.9 × 70.7 ≈ 63 mH.
+3.11-20|B|L1|An EMF induced in one coil by a changing current in a neighbouring coil shows mutual inductance.
+3.11-21|B|L2|Uncoupled inductors in parallel: 1/L = 1/10 + 1/5 + 1/20 = 0.35, so L = 2.86 mH.
+3.11-22|B|L2|XL = 2πfL = 2 × 3.142 × 50 × 0.2 = 62.84 Ω.
+3.11-23|B|L2|L = e ÷ (ΔI/Δt) = 10 ÷ (0.25 ÷ 0.5) = 10 ÷ 0.5 = 20 H.
+3.11-25|A|L2|τ = L/R = 0.002 H ÷ 5,000 Ω = 0.4 µs = 400 ns.
+3.11-26|B|L1|An open-circuit coil has a break, so its resistance is infinite and no current can flow to set up a field, so it shows no inductance.
+3.11-27|B|L1|VL (50 V) is larger than VC (20 V), so the net reactance is inductive and the current lags the voltage.
+3.11-28|A|L1|On a phasor diagram XL is drawn at +90° and XC at -90° to the resistance, so XL and XC oppose each other and are both at 90° to R.
+3.11-29|A|L1|L = μN²A/l. Spreading the same turns over a longer coil increases l, so the inductance falls.
+3.11-30|C|L1|When the relay coil is switched off its collapsing field induces a large back EMF, which causes sparking across the control switch contacts.
+3.11-31|A|L1|In a pure inductance the current lags the voltage by 90°, so the voltage leads the current by 90°.
+3.11-32|B|L1|With resistance and inductance together the current lags the voltage by an angle between 0° and 90°.
+3.11-33|B|L1|Like resistors in parallel, uncoupled inductors in parallel give a total smaller than the smallest one.
+3.11-34|A|L2|Inductance is proportional to the square of the turns. Doubling the turns gives 2² = 4 times: 4 × 8 = 32 mH.
+3.11-35|B|L2|L = e ÷ (dI/dt) = 0.2 V ÷ 1 A/s = 0.2 H = 200 mH.
+3.11-36|C|L2|XL = 2πfL = 2 × 3.142 × 1,000 × 0.01 ≈ 63 Ω.
+3.11-37|A|L2|L = μN²A/l = 0.000001 × 1,000² × 0.001 ÷ 0.1 = 0.01 H = 10 mH.
+3.11-38|B|L2|MMF = I × N = 2 A × 10 turns = 20 ampere-turns.
+3.11-39|B|L1|Switching off makes the field collapse very quickly. The rate of change is huge, so the back EMF can be many times the supply voltage.
+3.11-40|B|L1|A differentiator uses a short time constant compared with the input pulse, so the output is short spikes at the pulse edges.
+3.11-41|A|L1|The time constant of an R-L circuit is τ = L/R seconds.
+3.11-42|A|L1|In one time constant (L/R) the current rises to 63.2% of its final value.
+3.11-43|B|L1|The time constant of an inductive circuit is τ = L/R.
+3.11-45|A|L2|τ = L/R = 0.05 H ÷ 10,000 Ω = 5 µs.
+3.11-46|A|L2|Maximum current is reached after 5 time constants, so τ = 15 ÷ 5 = 3 s. After one time constant the current is 63.2% of 2 A = 1.26 A.
+3.11-47|B|L1|An inductor opposes changes in current, so in a power circuit it damps (smooths) current surges.
+3.11-48|D|L1|A capacitor opposes changes in voltage across it, and an inductor opposes changes in current through it, so statements 1 and 3 are both correct.
+3.11-49|C|L1|At saturation the core cannot take more flux, so increasing the field intensity (H) gives little further increase in flux density (B).
+3.11-50|A|L1|In a two-phase servo motor the reference phase is fed with a constant-amplitude supply, while the control phase varies in size and phase.
+3.11-52|C|L1|At low frequencies an inductor needs a very large inductance (many turns and a big core) to have useful reactance, which increases losses and degrades its performance.
+3.11-53|A|L1|To have useful reactance at audio frequencies an inductor needs a large inductance, which makes it large and heavy. This is why active RC filters are preferred.
+3.12-1|B|L2|Back EMF = V - IaRa = 200 - (10 × 0.1) = 199 V.
+3.12-2|A|L1|Armature reaction is the effect of the armature's own magnetic field on the main field, which distorts and weakens it.
+3.12-4|C|L1|Starter motors are series wound because the series motor gives very high starting torque.
+3.12-5|X|L1|
+3.12-6|C|L1|Armature current = (applied voltage - back EMF) ÷ armature resistance.
+3.12-7|A|L1|Generated voltage depends on field strength and speed. Speed varies with the engine, so the voltage regulator controls the field current (field strength).
+3.12-8|C|L1|The thermal breaker is in series with the armature, so it carries the motor current and opens if the motor overheats or stalls.
+3.12-9|C|L1|Generated EMF depends on the number of conductors, the field strength (flux) and the speed. For a given machine you need the speed and field strength.
+3.12-10|A|L1|A wave-wound armature has only two parallel paths, so it needs only two brushes whatever the number of poles.
+3.12-11|A|L1|Brushes are made of carbon (or carbon-graphite): it conducts, lubricates itself and wears instead of the commutator.
+3.12-12|A|L1|Weak (loose) brush springs give poor contact pressure, so the brushes bounce and spark.
+3.12-13|B|L1|A wave winding has two parallel paths, so two brushes are the minimum.
+3.12-14|A|L1|Brushes rely on moisture in the air to form a lubricating film. At high altitude the air is very dry, so ordinary brushes wear quickly.
+3.12-15|X|L1|
+3.12-16|A|L1|Commutator ripple on a DC output is reduced with a ripple filter (smoothing circuit). More commutator segments also help.
+3.12-17|A|L1|Reversing the current through either the field or the armature (but not both) reverses a DC motor.
+3.12-18|A|L1|A growler induces current in the armature coils. A hacksaw blade held over a shorted coil vibrates, showing a shorted armature.
+3.12-20|C|L1|Commutator segments are insulated from each other with mica, which stands up well to heat.
+3.12-21|A|L1|The voltage induced in the rotating armature coils is AC. The commutator turns it into DC at the brushes.
+3.12-22|B|L1|The commutator collects the AC generated in the armature coils and rectifies it to DC at the brushes.
+3.12-23|C|L1|A quill drive is a slender shaft that twists slightly, damping torsional vibrations and shock loads between the engine and generator.
+3.12-24|B|L1|A quill drive is a slender shaft that twists slightly, damping torsional vibrations and shock loads between the engine and generator.
+3.12-25|A|L1|A lap winding has as many parallel paths as poles, so a 6-pole lap-wound machine needs 6 brushes.
+3.12-26|A|L1|In a generator armature reaction distorts the field so that the magnetic neutral axis moves forward, in the direction of rotation.
+3.12-28|B|L1|In a generator the MNA moves in the direction of rotation, so the brushes are moved forward, with rotation, to the new MNA.
+3.12-32|B|L1|Interpoles carry armature current, so they are in series with the armature and their strength automatically follows the load.
+3.12-33|B|L1|A level (flat) compound generator gives the same voltage at no load and full load, which suits short feeders. Long feeders need over-compounding.
+3.12-34|C|L1|The armature consists of the shaft, laminated core, windings and commutator. The core is laminated to reduce eddy-current losses.
+3.12-35|C|L1|Compensating windings are set into slots in the main pole faces and carry armature current to cancel armature reaction.
+3.12-36|A|L1|The commutator acts as a mechanical rectifier, turning the AC induced in the armature loops into DC at the brushes.
+3.12-39|B|L1|A wave winding has two paths in series and gives high voltage. A lap winding has many parallel paths and gives high current.
+3.12-40|C|L2|Back EMF = V - IR = 28 - (1 × 2) = 26 V.
+3.12-41|X|L1|
+3.12-42|C|L1|Load slows the motor slightly, reducing back EMF, so more armature current flows to produce the extra torque.
+3.12-44|B|L1|With the load removed a series motor speeds up (it can run away), back EMF rises and the armature current falls.
+3.12-45|C|L1|Reversing both field and armature current leaves the direction of force the same, so the motor keeps running the same way.
+3.12-46|C|L1|Interpoles always carry armature current, so they are connected in series with the armature.
+3.12-47|C|L1|A resistance in series with the shunt field reduces the field current and flux, so the motor speeds up to generate the same back EMF.
+3.12-48|A|L1|Reversing the current through the field only (or the armature only) reverses a series motor. Reversing both has no effect.
+3.12-49|A|L1|Reverse the current in either the field or the armature, not both.
+3.12-50|B|L1|Reversing both field and armature current leaves the direction of force the same, so it keeps turning the same way.
+3.12-51|A|L1|A series motor gives very high torque at low speed, and its speed rises as the load falls.
+3.12-52|C|L1|Aircraft AC generators are normally star (wye) wound, which gives a neutral point and two voltages (115 V phase, 200 V line).
+3.12-53|A|L1|A series field carries the full load current, so it has a few turns of thick wire with very low resistance.
+3.12-54|B|L1|In a series generator the field is excited by the load current. With no load there is no field current, so the output is minimum (only residual voltage).
+3.12-55|A|L1|An ammeter shunt is a low resistance in parallel with the meter that carries most of the current, extending the meter's range.
+3.12-56|B|L1|The series field (used for starting) carries heavy current, so it has low resistance. The shunt field (used for generating) has high resistance.
+3.12-57|A|L1|After the start cycle the series field is cut out and the machine runs as a shunt generator, with the voltage regulator controlling the shunt field.
+3.12-58|X|L2|
+3.12-59|X|L2|
+3.12-60|B|L1|A shunt motor runs at almost constant speed whatever the load, because its field strength stays constant.
+3.12-61|A|L1|Less field current means less flux. The motor speeds up to make enough back EMF, and the torque produced per ampere falls.
+3.12-62|C|L1|Reversing the supply reverses both the field and armature currents, so the direction of rotation does not change.
+3.12-63|B|L1|A weaker field reduces the back EMF (E is proportional to flux × speed). The armature current rises and the motor then speeds up.
+3.12-64|B|L1|With weaker field flux the motor speeds up. On a constant load the torque settles at the value the load needs, so it stays the same.
+3.12-65|B|L1|With weaker field flux the motor speeds up. On a constant load the torque settles at the value the load needs, so it stays the same.
+3.12-66|B|L1|Less field current means less flux, so the motor must run faster to produce the back EMF it needs. Speed increases.
+3.12-67|A|L1|A starter-generator is permanently coupled to the engine through its drive, so no separate engaging mechanism is needed for starting.
+3.12-68|A|L1|A starter-generator is permanently connected to the engine through its drive and works as a motor for starting and a generator afterwards.
+3.12-69|A|L1|Aircraft linear actuators use split-field series-wound motors. Two opposite field windings let the motor run in either direction.
+3.12-70|X|L1|
+3.12-72|A|L1|Starter motors are series wound to give the high starting torque needed to turn the engine.
+3.12-73|X|L1|
+3.12-74|A|L1|In a motor armature reaction weakens the trailing pole tips and strengthens the leading tips, and the neutral axis shifts against rotation.
+3.12-75|B|L1|In a motor the magnetic neutral axis moves against the direction of rotation (in a generator it moves with rotation).
+3.12-76|A|L1|Reactive sparking comes from the self-induced EMF in coils being commutated. Interpoles in series with the armature cancel it.
+3.12-77|B|L1|Interpoles, small poles between the main poles carrying armature current, are the usual way to overcome armature reaction at the brushes.
+3.12-78|A|L1|The interpole winding carries armature current, so it is connected in series with the armature and load (a few turns of heavy wire).
+3.12-79|A|L1|Interpoles overcome armature reaction and reduce arcing at the brushes. They do not reduce the main field strength.
+3.12-80|C|L1|Interpoles are fixed to the yoke between the main poles, so they are part of the stator (field) assembly.
+3.12-81|B|L1|In a generator each interpole has the same polarity as the next main pole ahead in the direction of rotation.
+3.12-82|A|L1|Interpoles neutralise the reactance voltage in the coils under commutation, reducing reactive sparking.
+3.12-83|A|L1|In a motor each interpole has the same polarity as the main pole behind it in the direction of rotation (the opposite of a generator).
+3.12-84|A|L1|Slip (in an induction motor) is the difference between the speed of the rotating stator field and the rotor speed, as a percentage of synchronous speed.
+3.12-85|C|L1|As the motor speeds up the counter (back) EMF builds up and opposes the applied voltage, so the armature current falls.
+3.12-86|B|L1|At start there is no back EMF, so only the low winding resistance limits the current. As speed rises the back EMF builds up and the current falls.
+3.12-87|C|L1|In a series motor the large starting current flows through both field and armature, so torque (proportional to I²) is very high.
+3.12-88|B|L1|Reversing both field and armature leaves the direction of force the same, so the motor continues in the same direction.
+3.12-89|B|L1|The effective voltage driving armature current is the applied EMF minus the back EMF.
+3.12-91|A|L1|Back EMF is proportional to speed, so it is greatest at operating speed and zero at the moment of starting.
+3.12-92|A|L1|The field poles are part of the stator: pole pieces with the field coils wound on them. The armature turns between them.
+3.12-93|B|L1|Reversing the armature together with its interpoles reverses the armature current relative to the field, so the motor reverses while the interpoles still suit the new direction.
+3.12-94|B|L1|The field poles are part of the stator. The armature is the rotor.
+3.12-95|A|L1|Back EMF is proportional to speed (and flux), so it rises as speed rises.
+3.12-96|B|L1|The back EMF is always a little less than the applied EMF. The difference drives the armature current.
+3.12-97|X|L1|
+3.12-98|A|L1|At the start a series starter motor gives very high torque at low speed to overcome engine inertia and compression.
+3.12-99|B|L2|Power = torque × angular speed = (5 N × 0.2 m) × (2π × 100) = 1 × 628.3 ≈ 628 W.
+3.12-100|C|L1|The series motor's great advantage is its very high starting torque.
+3.12-101|A|L1|A series DC motor gives high torque at low speed.
+3.12-102|C|L1|Generated EMF is proportional to flux × speed. Half the speed with twice the field leaves the output unchanged.
+3.12-103|A|L1|EMF is proportional to flux × speed. Doubling both gives 2 × 2 = 4 times the EMF.
+3.12-104|A|L1|A stabilising winding in a generator control system damps the regulating loop and prevents voltage oscillation (hunting).
+3.12-105|C|L1|Generator voltage is controlled by varying the field current, which changes the field strength.
+3.12-106|B|L1|A split-field motor has two field windings wound in opposite directions. Energising one or the other lets the motor run in either direction.
+3.12-107|B|L1|Fleming's right-hand rule is the generator rule: thumb = motion, first finger = field, second finger = induced current.
+3.12-109|A|L1|Generated voltage is proportional to flux and speed, so it depends on the speed of rotation.
+3.12-110|B|L1|In a two-phase generator the two windings are 90 electrical degrees apart.
+3.12-111|A|L1|The two phases of a two-phase generator are 90° apart.
+3.12-112|C|L1|The airframe can be used as the current return (earth return) only if the structure is properly bonded, so its resistance is negligible.
+3.12-113|A|L1|Generated EMF is proportional to speed (and flux), so increasing speed increases output voltage.
+3.12-114|C|L1|Fleming's right-hand rule gives the direction of induced current in a generator.
+3.12-115|B|L1|An actuator brake is held off by its coil. If the coil goes open circuit the spring brake stays applied, so the actuator stops.
+3.12-116|C|L1|As the engine speeds up the starter's back EMF rises, so the current it draws decreases.
+3.12-117|A|L1|A starter-generator is a DC machine driven directly by the engine, so it cannot give useful output at low engine rpm.
+3.12-118|B|L1|One machine does both jobs, saving weight, and its drive stays permanently engaged, so no engaging mechanism is needed.
+3.13-1|C|L1|Over a full cycle the positive and negative halves are equal and cancel, so the average is zero. The half-cycle average is 0.637 × peak.
+3.13-2|C|L1|Form factor = RMS ÷ average = 0.707 ÷ 0.637 ≈ 1.11.
+3.13-3|B|L2|v = Vpeak × sin θ = 180 × sin 30° = 180 × 0.5 = 90 V.
+3.13-4|A|L2|In a high-pass RC filter the capacitor is in series. Zero reactance means it acts as a short, so the full 18 V peak-to-peak reaches the output.
+3.13-5|D|L2|In a low-pass RC filter the capacitor is across the output. Zero reactance shorts the output, so the output voltage is zero.
+3.13-7|C|L2|Average (half-cycle) = 0.637 × peak = 0.637 × 100 = 63.7 V.
+3.13-10|B|L1|Peak factor (crest factor) = peak ÷ RMS = 1 ÷ 0.707 = 1.414.
+3.13-11|C|L2|Taking 150 V as the RMS value: peak = 150 × 1.414 = 212.1 V, so peak-to-peak = 2 × 212.1 ≈ 424.4 V.
+3.13-12|B|L1|The average value over a half cycle is 2/π × peak ≈ 0.637 (0.63) × peak.
+3.13-13|C|L2|Peak = 115 × 1.414 = 162.6 V, so peak-to-peak = 2 × 162.6 ≈ 325.2 V.
+3.13-14|B|L2|True power = V × I × cos φ = 115 × 2.5 × cos 60° = 287.5 × 0.5 ≈ 143 W.
+3.13-15|B|L2|Peak = RMS × 1.414 = 5 × 1.414 = 7.07 A.
+3.13-16|C|L2|Peak = 7.07 × 1.414 = 10 V, so peak-to-peak = 20 V.
+3.13-17|C|L2|Peak = RMS × 1.414 = 5 × 1.414 = 7.07 V.
+3.13-18|B|L2|Peak = RMS × 1.414 = 115 × 1.414 ≈ 163 V.
+3.13-19|A|L1|Form factor = RMS value ÷ average value (1.11 for a sine wave).
+3.13-20|B|L2|200 V peak-to-peak is 100 V peak. RMS = 0.707 × 100 = 70.7 V.
+3.13-21|X|L1|
+3.13-22|B|L1|The RMS (effective) value is the AC value that produces the same heating effect as the same DC value in a resistor.
+3.13-23|B|L2|RMS = 0.707 × peak = 0.707 × 100 = 70.7 V.
+3.13-25|B|L1|RMS means root of the mean of the squares: square the instantaneous values, take their mean, then the square root. For a sine wave this gives 0.707 × peak.
+3.13-26|A|L1|The root mean square (RMS) value gives the same heating effect as the equivalent DC value.
+3.13-27|A|L2|Period T = 1/f = 1 ÷ 50 = 0.02 s.
+3.13-28|A|L1|At low frequency an inductive component's reactance (XL = 2πfL) falls, so it draws more current and can overheat or be damaged.
+3.13-29|B|L2|f = 1/T = 1 ÷ 0.0005 s = 2,000 Hz = 2 kHz.
+3.13-30|B|L2|f = 1/T = 1 ÷ 0.0005 s = 2,000 Hz = 2 kHz.
+3.13-32|C|L1|One hertz is one cycle per second.
+3.13-33|C|L1|Pure resistance does not depend on frequency, so changing the frequency has no effect.
+3.13-34|B|L1|Lower frequency reduces inductive reactance, so inductive components (transformers, motors) draw more current and may overheat.
+3.13-35|C|L2|T = 1/f = 1 ÷ 400 = 0.0025 s.
+3.13-36|X|L1|
+3.13-37|A|L2|N = 120f ÷ P = 120 × 400 ÷ 4 = 12,000 rpm.
+3.13-39|A|L1|Frequency-wild AC (frequency varying with engine speed) is fine for resistive loads such as windscreen and de-icing heaters, which do not depend on frequency.
+3.13-40|B|L2|N = 120f ÷ P = 120 × 400 ÷ 6 = 8,000 rpm.
+3.13-41|B|L1|The period is the time for one complete cycle: from any point on the waveform to the same point, moving in the same direction, on the next cycle.
+3.13-45|A|L1|Phase angle is the difference, in degrees, between two alternating quantities of the same frequency, such as two voltages or a voltage and a current.
+3.13-46|B|L1|90° is a quarter cycle: when one wave is at its peak the other is passing through zero.
+3.13-47|X|L2|
+3.13-48|B|L1|A sine wave is at maximum 90° after its zero, so one wave at maximum while the other is at zero means a 90° phase difference.
+3.13-49|C|L1|In a pure inductance the current lags the voltage by 90°, which is π/2 radians.
+3.13-51|A|L1|One wave at maximum while the other is at zero means they are a quarter cycle (90°) apart.
+3.13-53|A|L1|A sawtooth rises at a constant rate and then drops quickly, so it is used as a time base (for example the sweep of an oscilloscope).
+3.13-54|B|L1|A pulse wave whose high and low times are unequal is a rectangular wave. If they were equal it would be a square wave.
+3.13-55|A|L1|A square wave has equal high and low times (and is drawn with equal sides).
+3.13-57|A|L1|The oscilloscope sweep (time base) uses a sawtooth wave: a steady rise moves the beam across the screen and the quick fall returns it.
+3.13-59|C|L1|The X (horizontal) deflection uses a ramp (sawtooth or triangular) wave so the trace moves steadily across the screen. Of these options, triangular is the one that fits.
+3.13-61|C|L1|The effective (RMS) voltage is 0.707 of the maximum, so it is less than the peak instantaneous voltage.
+3.13-62|A|L1|Impedance (Z) is the total opposition in an AC circuit, combining resistance and reactance.
+3.13-63|B|L1|AC voltages and currents are given as effective (RMS) values unless stated otherwise.
+3.13-65|B|L1|In a pure resistance current follows voltage exactly, so they are in phase.
+3.13-66|C|L1|In a delta connection each line current is the vector (phasor) combination of phase currents, so it is √3 times the phase current and not in phase with it.
+3.13-67|A|L1|In a purely resistive circuit the current and voltage vectors are in phase.
+3.13-68|A|L1|The RMS (effective) value is the AC value that produces the same heating as DC.
+3.13-70|C|L1|Single-phase loads can be connected between any phase and neutral (115 V) or between any two phases (200 V).
+3.13-71|C|L1|In a balanced three-phase system the three EMFs are equal and 120° apart, so their instantaneous sum is always zero.
+3.14-1|X|L1|
+3.14-3|A|L2|Z = √(R² + X²) = √(4² + 3²) = √25 = 5 Ω.
+3.14-4|C|L1|With only resistance there is no reactance to shift the current, so the phase angle is zero.
+3.14-6|C|L1|XL = 2πfL, so inductive reactance increases with inductance and with frequency.
+3.14-7|C|L1|Conductance is the opposite (reciprocal) of resistance, G = 1/R, measured in siemens.
+3.14-8|A|L1|Equal XL and XC in series cancel, leaving no net reactance, so the current is in phase with the voltage (series resonance).
+3.14-9|B|L1|If XL and XC are not equal there is net reactance, so a phase angle exists and the power factor is less than unity.
+3.14-11|C|L1|The opposition of a coil to AC, ignoring its resistance, is its inductive reactance XL = 2πfL.
+3.14-12|A|L1|At parallel resonance the line current is minimum, so the impedance is maximum.
+3.14-13|A|L1|At resonance XL and XC (10 Ω each) cancel, so Z = R = 100 Ω.
+3.14-14|X|L1|
+3.14-15|X|L2|
+3.14-16|C|L1|Impedance is volts divided by amps, so it is measured in ohms.
+3.14-17|X|L2|
+3.14-18|C|L1|Current lagging voltage by 90° means a purely inductive circuit.
+3.14-19|C|L1|At resonance XL = XC and they cancel, so the circuit behaves as a pure resistance.
+3.14-20|B|L1|In an inductive circuit the current lags the voltage.
+3.14-21|C|L1|In a pure capacitance the current leads the voltage by 90°, which is π/2 radians.
+3.14-22|X|L1|
+3.14-23|A|L1|For a series circuit Z = √(R² + (XL - XC)²). Since the difference is squared, writing (XC - XL) gives the same result.
+3.14-24|B|L2|Apparent power per phase = V × I = 115 V × 20 A = 2,300 VA = 2.3 kVA.
+3.14-25|A|L1|Apparent power = V × I (in VA), ignoring the phase angle. V × I × cos φ is true power.
+3.14-26|B|L2|True power = kVA × power factor = 30 × 0.8 = 24 kW.
+3.14-27|B|L2|True power = kVA × power factor = 30 × 0.8 = 24 kW.
+3.14-28|C|L2|Apparent power = V × I = 4 × 25 = 100 VA. Power factor = 50 W ÷ 100 VA = 0.5.
+3.14-29|C|L2|True power = V × I × PF = 100 × 10 × 0.5 = 500 W.
+3.14-30|B|L2|True power = V × I × PF = 500 × 1 × 0.8 = 400 W.
+3.14-31|A|L1|True power = V × I × power factor (cos φ).
+3.14-32|B|L1|Power factor = cos θ, where θ is the phase angle between voltage and current.
+3.14-33|B|L1|Power factor = cos φ.
+3.14-34|A|L1|Power factor is the ratio of true power (W) to apparent power (VA).
+3.14-35|A|L1|Power factor is the cosine of the phase angle between voltage and current.
+3.14-36|B|L1|Power factor is the cosine of the phase angle.
+3.14-38|C|L1|The ratio of true power to apparent power is the power factor.
+3.14-40|B|L1|When reactance puts current and voltage out of phase, V × I is apparent power, measured in volt-amperes (VA).
+3.14-41|X|L2|
+3.14-42|C|L1|True power = volts × amps × power factor.
+3.14-43|A|L1|A parallel resonant circuit has maximum impedance (minimum line current).
+3.14-44|X|L1|
+3.14-45|C|L1|At series resonance XL and XC cancel, so the impedance is minimum and equal to R.
+3.14-46|B|L1|At series resonance the reactances cancel, so the circuit is resistive and the voltage is in phase with the current.
+3.14-48|A|L1|At resonance the reactances cancel, so voltage and current are in phase (0°).
+3.14-50|B|L1|At parallel resonance the impedance is maximum, so the line current is minimum.
+3.14-53|X|L1|
+3.14-54|A|L1|At series resonance the impedance is minimum (just R), so the current is maximum.
+3.14-55|B|L1|Good selectivity means the circuit responds to a narrow range of frequencies, so it has a narrow bandwidth (high Q).
+3.15-1|C|L2|Reflected impedance Zp = Zs × (Np/Ns)². Here (1,200/4,800)² = 1/16, so Zs = 1,000 × 16 = 16 kΩ.
+3.15-2|B|L2|Turns ratio 10:1, so each secondary phase gets 2,000 ÷ 10 = 200 V. A star secondary gives line voltage = √3 × 200 ≈ 346 V.
+3.15-3|B|L2|Vs = Vp × Ns/Np = 100 × 100/500 = 20 V.
+3.15-4|A|L1|At a lower frequency the primary's inductive reactance (XL = 2πfL) is lower, so it draws more current (and the core may saturate).
+3.15-5|A|L1|A voltage transformer is safe with its secondary open or on load. Shorting the secondary would draw a huge current.
+3.15-6|B|L1|Flux leakage is reduced by winding the coils closely together, for example one on top of the other, so almost all the flux links both.
+3.15-8|C|L1|A star-wound primary can feed a secondary wound either star or delta, depending on the output voltages needed.
+3.15-9|X|L2|
+3.15-10|C|L1|A three-phase transformer primary can be wound either delta or star.
+3.15-11|A|L2|Impedance ratio = turns ratio squared: Np/Ns = √(1,000/10) = 10, so Np = 10 × 1,500 = 15,000 turns.
+3.15-12|A|L2|Impedance ratio = turns ratio squared: Np/Ns = √(1,000/10) = 10, so Np = 10 × 1,500 = 15,000 turns.
+3.15-13|C|L1|With twice the turns the secondary voltage doubles. Power in equals power out, so the secondary current is halved.
+3.15-15|X|L2|
+3.15-16|B|L2|Power in = power out, so Ip = Is × (Vs/Vp) = 45 × 1/5 = 9 A.
+3.15-17|C|L2|A 5:1 step-down with 24 V out needs 24 × 5 = 120 V in. Transformers only work on AC.
+3.15-18|X|L1|
+3.15-19|C|L1|To triple the voltage the secondary needs three times the turns, so the primary has one-third as many turns as the secondary.
+3.15-20|A|L2|4:1 step-down: Vs = 115 ÷ 4 = 28.75 V and Is = 1 × 4 = 4 A (power in = power out).
+3.15-21|C|L2|Vs = 120 × 4 = 480 V. Is = 480 ÷ 1,600 = 0.3 A. Ip = 0.3 × 4 = 1.2 A.
+3.15-22|B|L1|A conventional step-up transformer has two windings: a primary and a secondary with more turns.
+3.15-23|B|L1|Power transformers at aircraft frequencies use a laminated iron core: high permeability for good coupling, and laminations to cut eddy currents.
+3.15-24|C|L2|In a 4:1 step-up the load reflected into the primary is Zs ÷ 16. For 1 kΩ in the primary the load must be 16 kΩ.
+3.15-25|B|L2|Vs = 120 × 4 = 480 V. Is = 480 ÷ 1,600 = 0.3 A. Ip = 0.3 × 4 = 1.2 A.
+3.15-26|X|L2|
+3.15-28|A|L1|Turns ratio primary : secondary = 750 : 4,500 = 1 : 6 (a step-up transformer).
+3.15-29|A|L2|Power in ≈ power out: Ip = (24 V × 5 A) ÷ 115 V ≈ 1 A.
+3.15-33|A|L2|A 5:1 step-down with 24 V out needs 24 × 5 = 120 V (AC) in.
+3.15-34|B|L1|Turns ratio = primary turns ÷ secondary turns (Np : Ns).
+3.15-35|B|L1|Copper loss is the I²R heating caused by the resistance of the windings.
+3.15-36|X|L1|
+3.15-37|C|L2|Copper loss is proportional to current squared. At half load: 25 × (½)² = 6.25 W.
+3.15-38|C|L2|Copper loss is proportional to current squared. At half load: 220 × ¼ = 55 W.
+3.15-39|B|L1|A current transformer uses a laminated (often toroidal) iron core to give good flux coupling with low eddy-current loss.
+3.15-40|X|L1|
+3.15-41|B|L1|Eddy currents are circulating currents induced in the iron core itself by the changing flux. They waste energy as heat.
+3.15-42|A|L1|Thinner laminations give higher resistance to the circulating currents, so eddy currents are reduced.
+3.15-45|C|L1|Hysteresis loss is the energy wasted each cycle in reversing the magnetisation of the core.
+3.15-46|C|L1|Building the core from thin insulated laminations breaks up the eddy-current paths.
+3.15-47|B|L1|Laminations reduce eddy-current losses in the core.
+3.15-48|A|L1|Thinner laminations increase the resistance to eddy currents, reducing them.
+3.15-49|B|L1|An autotransformer has a single winding that serves as both primary and secondary, so its windings are connected (tapped).
+3.15-50|B|L1|A current transformer must never be left open-circuit: with no secondary current to oppose the primary flux, a dangerously high voltage is induced. Its secondary is shorted.
+3.15-51|C|L2|With a delta primary each winding gets 400 V. A 2:1 ratio gives 200 V per secondary phase, and a star secondary gives line voltage = √3 × 200 ≈ 346 V.
+3.15-52|C|L1|A star-delta (or delta-star) transformer introduces a 30° phase shift between primary and secondary line voltages.
+3.15-53|B|L1|In a balanced star system the phase currents cancel at the star point, so the neutral is ideally at zero volts.
+3.15-54|A|L1|Transformer cores use soft magnetic material with a narrow hysteresis loop, keeping hysteresis losses low.
+3.15-55|B|L1|Below its rated frequency a transformer's reactance falls, so it draws excessive current and can saturate and overheat. It can be used at or above the rated frequency.
+3.15-56|B|L1|Shorted turns form a closed loop that carries a large circulating current, so the transformer runs hot in normal operation.
+3.15-58|B|L1|A transformer works by mutual inductance: the changing primary flux induces a voltage in the secondary.
+3.15-59|C|L1|In a star (wye) connection the line voltage is √3 times the phase voltage (for example 115 V × 1.732 ≈ 200 V).
+3.16-1|A|L1|A high-pass filter offers high impedance to low frequencies (blocking them) and low impedance to high frequencies (passing them).
+3.16-2|A|L1|A high-pass filter passes frequencies above its cut-off frequency.
+3.16-4|D|L1|A high-pass filter attenuates frequencies below the cut-off (statement 1) and passes high frequencies (statement 3).
+3.16-6|B|L1|A high-pass filter blocks low frequencies, so its stop band runs from zero frequency up to the cut-off.
+3.16-7|C|L1|A high-pass filter uses a capacitor in the series arm (blocks low frequencies) and an inductor in the shunt arm (shorts low frequencies away). So 1 and 4.
+3.16-10|B|L1|A low-pass L-section has a series inductor (blocks high frequencies) and a shunt capacitor (shorts high frequencies).
+3.16-11|A|L1|A band-pass filter combines a high-cut (low-pass) and a low-cut (high-pass) filter, passing only the band in between.
+3.16-12|A|L1|The series inductor's reactance rises with frequency, so it blocks the unwanted high frequencies from the load.
+3.16-13|A|L1|An inductive low-pass filter has the inductor in series with the load, blocking high frequencies.
+3.16-14|A|L1|In a low-pass filter the inductor is in series (blocks high frequencies) and the capacitor is in parallel with the load (shorts high frequencies).
+3.16-15|B|L1|A low-pass filter passes low frequencies (including DC) to the output and attenuates high frequencies.
+3.16-16|D|L1|A low-cut filter attenuates low frequencies, so it is the same as a high-pass filter. Statements 1 and 3 are both correct.
+3.16-17|C|L1|In a band-pass filter the bandwidth is the difference between its two critical (cut-off) frequencies.
+3.16-18|X|L1|
+3.16-19|X|L1|
+3.16-20|X|L1|
+3.16-21|X|L1|
+3.16-23|B|L1|A low-pass filter passes from 0 Hz up to its cut-off frequency, so the pass band is 0 to 3.5 kHz.
+3.16-24|C|L2|At the critical (cut-off) frequency the output is 70.7% of maximum: 0.707 × 15 ≈ 10.6 V.
+3.16-25|A|L1|A band-stop filter attenuates frequencies within a specified (usually narrow) band and passes all others.
+3.16-26|C|L1|A band-stop filter is also called a band-reject filter or, when the band is narrow, a notch filter.
+3.16-27|C|L2|The pass band is centred on resonance, so the lower frequency is about 14 - 4/2 = 12 kHz (and the upper about 16 kHz).
+3.16-28|D|L1|Bandwidth = fr ÷ Q, so a lower Q gives a larger bandwidth.
+3.16-29|A|L1|The resonant frequency of each arm is the geometric mean of the two cut-off frequencies: f0 = √(f1 × f2).
+3.16-30|X|L1|
+3.16-31|C|L1|A notch filter rejects a narrow band and passes all frequencies above and below it.
+3.16-32|D|L1|A notch filter is a band-reject filter with a narrow stop band. Statements 1 and 2 are correct.
+3.16-33|A|L1|Ideally a filter should not attenuate signals in its pass band at all, so the ideal attenuation there is zero.
+3.16-34|A|L1|A band-pass filter passes a particular band of frequencies.
+3.16-35|A|L1|A band-stop filter stops (attenuates) a narrow range of frequencies and passes those either side.
+3.16-37|A|L1|Bandwidth = fr ÷ Q, so a small bandwidth means a high Q.
+3.16-38|B|L1|A filter is a frequency-selective circuit: it passes some frequencies and blocks others.
+3.16-40|D|L2|Voltage ratio in dB = 20 log(Vout/Vin) = 20 log(6/12) = 20 × (-0.301) = -6.02 dB.
+3.16-41|B|L1|A larger filter capacitor or load resistance gives a longer discharge time constant, so the ripple factor is lowered.
+3.16-42|A|L1|An ideal filter has a perfectly flat response in the pass band and complete rejection in the stop band, so the ideal response covers both.
+3.16-43|A|L1|For smooth DC the inductor is in series (opposes ripple current) and the capacitor is in parallel with the load (bypasses ripple).
+3.16-44|D|L1|Filters can be classified as analog or digital, passive or active, and audio or radio frequency, so all of these.
+3.16-45|X|L1|
+3.16-46|B|L1|Passive filters are not cheaper: they need inductors, which are bulky and expensive, so active RC filters are usually less expensive. The other statements are true.
+3.16-47|B|L1|Active filters (op-amp with R and C) avoid bulky inductors, give gain and do not load the source, overcoming the problems of passive filters.
+3.16-49|A|L1|Load regulation means the output voltage stays constant over the range of load current.
+3.16-50|D|L1|A band-stop filter rejects frequencies inside a band and passes those outside it.
+3.16-51|B|L1|A high-pass filter attenuates frequencies below fc and passes those above it.
+3.16-52|X|L1|
+3.16-53|B|L1|Low-pass and high-pass are the most commonly used active filters.
+3.16-54|B|L1|A low-pass filter passes low frequencies and attenuates high ones.
+3.16-55|D|L1|When a capacitor is connected straight across the rectifier output to ground, it is a capacitor-input filter.
+3.16-56|A|L1|This is the light-dependent resistor (LDR), whose resistance falls as light increases.
+3.16-57|X|L1|
+3.16-58|B|L1|A rectifier converts alternating current into direct current.
+3.17-1|B|L2|N = 120f ÷ P = 120 × 400 ÷ 6 = 8,000 rpm.
+3.17-2|A|L2|f = (P × N) ÷ 120 = (8 × 6,000) ÷ 120 = 400 Hz.
+3.17-4|C|L2|N = 120f ÷ P = 120 × 400 ÷ 4 = 12,000 rpm.
+3.17-5|B|L1|In a delta connection the line current is √3 (1.732) times the phase current, while line and phase voltages are equal.
+3.17-7|A|L1|Delta: line voltage = phase voltage, and line current = √3 × phase current.
+3.17-9|A|L1|In delta the line current is 1.73 times the phase current, so the current capacity is increased by 1.73.
+3.17-11|C|L1|In a delta connection each phase winding is connected directly between two lines, so line voltage equals phase voltage.
+3.17-12|B|L1|In delta, line current = √3 × phase current.
+3.17-13|C|L1|A balanced polyphase system has equal line voltages, equally spaced in phase, so their phasor sum is zero.
+3.17-14|C|L2|Star: line voltage = √3 × phase voltage = 1.732 × 115 ≈ 200 V.
+3.17-15|B|L2|Star: line voltage = 1.732 × 115 ≈ 199 V.
+3.17-16|B|L1|A star connection gives two voltages: phase-to-neutral (115 V) and line-to-line (200 V).
+3.17-17|C|L2|Star: line voltage = 1.732 × 200 ≈ 346 V.
+3.17-18|A|L2|Star: line voltage = 1.732 × 115 ≈ 200 V.
+3.17-20|A|L2|Star: line voltage = 1.732 × 115 ≈ 200 V.
+3.17-21|C|L1|In star the line voltage is the phase voltage times √3 ≈ 1.73.
+3.17-24|C|L1|In star the line voltage is √3 times the phase voltage.
+3.17-25|A|L1|Line voltage equal to phase voltage means a delta connection. In star the line voltage would be 1.73 times higher.
+3.17-26|X|L1|
+3.17-27|C|L1|One cycle is produced for each pair of poles passing a conductor, so a six-pole (three pole-pair) machine gives three cycles per revolution.
+3.17-29|B|L1|In a brushless generator the AC from the rotating exciter armature is rectified by diodes on the rotor and fed as DC to the main rotating field.
+3.17-30|B|L1|The permanent magnet generator (PMG) produces AC. It is rectified in the control unit to power the exciter field.
+3.17-31|X|L1|
+3.17-32|C|L1|In a rotating-field AC generator the output is taken directly from the stationary stator windings, with no brushes in the output path.
+3.17-34|A|L1|In a rotating-armature generator the output is generated in the rotor and must be taken off through slip rings.
+3.17-36|A|L1|Aircraft AC generators use a rotating field, so the output (armature) windings are on the stator.
+3.17-37|B|L1|The stator armature of an aircraft brushless alternator is star wound, giving 115/200 V with an earthed neutral.
+3.17-38|C|L1|The stator (output) winding is usually star wound to give a neutral and two voltages.
+3.17-39|B|L1|In a rotating-field generator the rotating magnetic field of the rotor sweeps across the stator conductors and induces the voltage.
+3.17-40|B|L1|Frequency-wild AC is used for resistive loads such as de-icing and anti-icing heaters, which are not affected by frequency changes.
+3.17-41|B|L1|A frequency-wild generator's voltage is regulated, but its frequency varies with engine speed.
+3.17-42|C|L1|AC generators are rated in kVA (apparent power), because the current they can supply is limited by heating, whatever the load's power factor.
+3.17-44|C|L1|Reducing speed lowers the frequency, but it also lowers the generated voltage, so the field strength must then be increased to restore the voltage.
+3.17-45|C|L1|Frequency f = PN/120, so for a given machine the frequency is directly proportional to the speed at which it is driven.
+3.17-46|A|L1|With an inductive load the current lags the voltage, which means the voltage leads the current.
+3.17-47|B|L1|0.637 × peak is the average value of a sine wave over a half cycle.
+3.17-48|A|L1|The permanent magnet generator provides the initial (and continuing) excitation power for the exciter field through the control unit, without relying on residual magnetism.
+3.17-49|A|L1|The permanent magnets of the PMG rotor induce AC in its stator, which is rectified to excite the exciter generator.
+3.17-50|A|L1|A rotating-coil (or rotating-field) generator produces a sine-wave output.
+3.17-51|X|L1|
+3.17-52|A|L1|Variable-frequency output suits non-inductive (resistive) loads such as heaters, because their performance does not depend on frequency.
+3.17-53|B|L1|AC rises to a maximum in one direction, falls to zero, rises to a maximum in the opposite direction, then falls to zero again.
+3.17-54|C|L1|Most aircraft generators are cooled by ram air (blast air ducted through the machine). Some modern units use oil spray cooling.
+3.17-56|A|L2|Each 6 Ω lamp takes 28/6 = 4.67 A (× 3 = 14 A) and each 5 Ω lamp takes 5.6 A (× 2 = 11.2 A). Total ≈ 25.2 A.
+3.17-57|A|L1|f = (pole pairs × rpm) ÷ 60, so frequency depends on the number of pole pairs and the rotor speed.
+3.17-58|C|L1|Frequency depends only on the number of pole pairs and the rotor speed. Field strength affects voltage, not frequency.
+3.17-59|A|L2|I = P ÷ V = 400 ÷ 50 = 8 A.
+3.17-60|C|L1|Integrating a step input gives a steadily rising ramp. With an unequal time base the output becomes a sawtooth wave.
+3.17-61|C|L1|Within its rating the regulator holds the voltage constant, so as the load increases the current output increases.
+3.17-62|B|L1|Generators are rated by the current (amperes) they can deliver continuously at their rated voltage.
+3.17-63|B|L1|AC generator frequency depends on the number of pole pairs and the rpm.
+3.17-64|X|L1|
+3.17-65|C|L1|Load equalising works on both generators: the lower one is raised and the higher one lowered until they share the load equally.
+3.17-66|B|L1|In a three-phase generator the phases are 120° apart.
+3.17-67|C|L1|With a balanced load the phase currents cancel at the star point, so the neutral is at zero volts relative to earth.
+3.17-68|X|L1|
+3.17-69|X|L1|
+3.18-1|A|L1|A simple induction motor has poor starting torque (a single-phase one has none), but runs well once up to speed.
+3.18-4|A|L1|Slip speed is the synchronous (stator field) speed minus the rotor speed.
+3.18-5|B|L1|Induction motor speed is set by the supply frequency and the number of pole pairs (synchronous speed = 120f/P, less a little slip).
+3.18-7|C|L1|A synchronous motor runs exactly at synchronous speed, so its slip is zero.
+3.18-8|C|L1|At the instant of starting the rotor is stationary, so slip = (Ns - 0)/Ns = 100%.
+3.18-9|A|L1|A synchronous motor rotates exactly in step with the frequency of the AC supply.
+3.18-11|X|L1|
+3.18-13|B|L1|The shading rings delay the flux in part of each pole, producing a weak rotating (sweeping) field that starts the motor.
+3.18-14|A|L1|The capacitor puts the start-winding current out of phase with the main winding, creating the rotating field needed to start.
+3.18-16|A|L1|The two phases supplying a two-phase motor are 90° apart.
+3.18-17|A|L1|If one phase is lost while running, a three-phase motor keeps running at about the same speed (single-phasing), though it draws more current and overheats. It cannot restart.
+3.18-18|C|L1|A running three-phase motor keeps running at about the same speed on two phases (single-phasing), but will overheat and cannot start again.
+3.18-19|B|L1|A running three-phase motor that loses one connection continues to run on the remaining phases, though it overheats.
+3.18-20|X|L1|
+3.18-21|B|L1|AC motor speed depends on the supply frequency and the number of pole pairs.
+3.18-23|B|L1|A fuel pump runs continuously, so it needs a continuously rated motor. Flap and cargo door actuators only run for short periods (intermittent rating).
+3.18-25|C|L1|Swapping any two of the three supply phases reverses the direction of the rotating field, reversing the motor.
+3.18-26|A|L1|Swapping any two phases reverses the rotating field and the motor.
+3.18-28|A|L1|In a two-phase servo motor the reference phase is fed with a constant-amplitude, fixed-phase supply.
+3.18-29|C|L1|A synchronous motor runs at a speed locked to the supply frequency.
+3.18-30|C|L1|A synchronous motor runs at a speed locked to the supply frequency.
+3.18-31|X|L1|
+3.18-33|X|L1|
+3.18-34|A|L1|Swapping any two stator supply connections reverses the rotating field and so the motor.
+3.18-35|A|L1|In a split-field actuator the field cut-off (brake) coil is energised while the actuator is running, releasing the brake. It de-energises to apply the brake when power is removed.
+3.18-36|A|L1|End-of-travel microswitches stay closed during normal travel and open at the end of travel to cut power to the motor.
+3.18-37|C|L1|The capacitor shifts the phase of the start-winding current to create a rotating field.
+3.18-38|B|L1|AC motor speed depends on the supply frequency and the number of pole pairs.
+3.18-42|A|L1|The three windings of a three-phase motor are spaced 120° apart.
+3.11-24|X|L1|

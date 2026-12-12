@@ -1,0 +1,7433 @@
+{
+ "sources": {
+  "BANK": "Module 14 sample question bank with marked answers (EASA-style Module 14 Propulsion bank, World of AME previous questions)",
+  "REC": "Recall papers from DGCA AME Module 14 exams (July 2017, Feb and Apr 2018, Dec 2018, Jun 2019, Feb 2020 sessions, handwritten recalls), answers checked",
+  "NOTES": "Power plant instrument and gas turbine practice question sets (handwritten class notes), answers checked"
+ },
+ "submodules": [
+  {
+   "id": "14.1",
+   "title": "Turbine Engines",
+   "slug": "aircraft-dgca-m14-01-turbine-engines",
+   "count": 177,
+   "topics": [
+    {
+     "name": "FADEC, EEC and fuel metering",
+     "questions": [
+      {
+       "q": "Advantage of flow type over pressure type is",
+       "o": [
+        "It has lower pressure so greater reliability",
+        "It can take into account RPM, pressure (ambient) and e.g.t",
+        "Has no need for fly weights and governors"
+       ],
+       "kw": [
+        "advantage",
+        "flow",
+        "over"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-1"
+      },
+      {
+       "q": "A FADEC has",
+       "o": [
+        "One channel",
+        "Only two channels",
+        "Three channels"
+       ],
+       "kw": [
+        "fadec"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-2"
+      },
+      {
+       "q": "A FADEC system consists of",
+       "o": [
+        "HMU, sensors and an EEC",
+        "HMU, ADC and sensors",
+        "EEC, ADC and sensors"
+       ],
+       "kw": [
+        "fadec",
+        "system",
+        "consists"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-3"
+      },
+      {
+       "q": "Channels of EEC",
+       "o": [
+        "1",
+        "2",
+        "3"
+       ],
+       "kw": [
+        "channels",
+        "eec"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-4"
+      },
+      {
+       "q": "EEC",
+       "o": [
+        "Channels can only be manually selected",
+        "Contains only channel A and B",
+        "Contains 3 or more channels"
+       ],
+       "kw": [
+        "eec"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-5"
+      },
+      {
+       "q": "EEC has how many connectors",
+       "o": [
+        "5",
+        "6",
+        "7"
+       ],
+       "kw": [
+        "eec",
+        "how",
+        "many"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-6"
+      },
+      {
+       "q": "EEC power is coming from",
+       "o": [
+        "Alternator",
+        "A/C AC bus and DC bus"
+       ],
+       "kw": [
+        "eec",
+        "power",
+        "coming"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-7"
+      },
+      {
+       "q": "Engine maintenance is helped by",
+       "o": [
+        "Engine monitoring",
+        "Fault isolation",
+        "Both",
+        "None"
+       ],
+       "kw": [
+        "maintenance",
+        "helped"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-8"
+      },
+      {
+       "q": "FADEC",
+       "o": [
+        "Has 2-3 channels",
+        "Channel manually selected",
+        "EEC has 2 channels A and B",
+        "Both b and c"
+       ],
+       "kw": [
+        "fadec"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-9"
+      },
+      {
+       "q": "FADEC channel A and B",
+       "o": [
+        "Work alternatively",
+        "Crosstalk and decide best channel for the supply",
+        "As in a and change channel when one channel fails"
+       ],
+       "kw": [
+        "fadec",
+        "channel"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-10"
+      },
+      {
+       "q": "FADEC gets power from",
+       "o": [
+        "Aircraft electrical system",
+        "As in (a) and PMA",
+        "CSD/IDG"
+       ],
+       "kw": [
+        "fadec",
+        "gets",
+        "power"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-11"
+      },
+      {
+       "q": "FADEC has",
+       "o": [
+        "No backup of hydromechanical system",
+        "Hydromechanical backup",
+        "Supervisory control only"
+       ],
+       "kw": [
+        "fadec"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-12"
+      },
+      {
+       "q": "FADEC output is taken in form of",
+       "o": [
+        "Electric",
+        "Mechanical",
+        "Electronic"
+       ],
+       "kw": [
+        "fadec",
+        "output",
+        "taken"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-13"
+      },
+      {
+       "q": "FADEC power when engine is running comes from",
+       "o": [
+        "PMA",
+        "A/C electrical system"
+       ],
+       "kw": [
+        "fadec",
+        "power",
+        "running"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-14"
+      },
+      {
+       "q": "Fadecs operate by",
+       "o": [
+        "2 controlling 1 operating",
+        "1 controlling 1 operating",
+        "2 units each capable of independent control"
+       ],
+       "kw": [
+        "fadecs",
+        "operate"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-15"
+      },
+      {
+       "q": "Fuel control system is mounted on",
+       "o": [
+        "Fuel booster pump",
+        "AGB",
+        "As in b, connected to coordinating lever"
+       ],
+       "kw": [
+        "fuel",
+        "control",
+        "system"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-16"
+      },
+      {
+       "q": "Fuel used by FMU / EEC is",
+       "o": [
+        "Measured",
+        "Compared",
+        "Computed"
+       ],
+       "kw": [
+        "fuel",
+        "fmu",
+        "eec"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-17"
+      },
+      {
+       "q": "HMU is installed on the",
+       "o": [
+        "AGB",
+        "Booster pump",
+        "Fuel tank"
+       ],
+       "kw": [
+        "hmu",
+        "installed"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-18"
+      },
+      {
+       "q": "If a FADEC loses its ADC input, in the short term it will",
+       "o": [
+        "Go into soft redundancy",
+        "Go into hard redundancy",
+        "Go to limit protection mode"
+       ],
+       "kw": [
+        "fadec",
+        "loses",
+        "adc"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-19"
+      },
+      {
+       "q": "If an engines FADEC system loses air data permanently the pilot will",
+       "o": [
+        "Select alternate pitot static",
+        "Switch to alt on the relevant EEC",
+        "Turn that EEC off"
+       ],
+       "kw": [
+        "fadec",
+        "system",
+        "loses"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-20"
+      },
+      {
+       "q": "If EEC is reset then what occurs",
+       "o": [
+        "Standby goes to active",
+        "Channel A is preferred over channel B",
+        "Random channel is selected"
+       ],
+       "kw": [
+        "eec",
+        "reset",
+        "then"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-21"
+      },
+      {
+       "q": "In a FADEC what is the result of Channel A failing to receive information from a sensor",
+       "o": [
+        "Channel B will assume control",
+        "Channel A will take the information from channel B",
+        "Channel A will take the information from the backup sensor"
+       ],
+       "kw": [
+        "fadec",
+        "result",
+        "channel"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-22"
+      },
+      {
+       "q": "In engine running condition EEC is operated by",
+       "o": [
+        "Electrical power bus",
+        "PMA",
+        "Battery",
+        "None"
+       ],
+       "kw": [
+        "running",
+        "condition",
+        "eec"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-23"
+      },
+      {
+       "q": "Jet fuel control senses",
+       "o": [
+        "RPM",
+        "Surging",
+        "Rich blowout lean flameout",
+        "All"
+       ],
+       "kw": [
+        "jet",
+        "fuel",
+        "control"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-24"
+      },
+      {
+       "q": "No of channels in EEC",
+       "o": [
+        "Two",
+        "Three",
+        "Four"
+       ],
+       "kw": [
+        "channels",
+        "eec"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-25"
+      },
+      {
+       "q": "On a FADEC engine the EEC",
+       "o": [
+        "Has electronic control of the hydro-mechanical fuel control unit in all modes",
+        "Has electronic control of the hydro-mechanical fuel control in some modes",
+        "Has mechanical control of the hydro-mechanical fuel control system"
+       ],
+       "kw": [
+        "fadec",
+        "eec"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-26"
+      },
+      {
+       "q": "Operational reliability can be increased by",
+       "o": [
+        "Redundancy in input and output",
+        "Fault monitoring",
+        "Both"
+       ],
+       "kw": [
+        "operational",
+        "reliability",
+        "increased"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-27"
+      },
+      {
+       "q": "Primary power for electronic engine control",
+       "o": [
+        "115V AC essential bus",
+        "On side 115V AC bus bar supply",
+        "Permanent Magnet Alternator"
+       ],
+       "kw": [
+        "primary",
+        "power",
+        "electronic"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-28"
+      },
+      {
+       "q": "Related to EEC channels",
+       "o": [
+        "Work separately and in fail condition the other can control the engine",
+        "Both channels control the engine together all the time",
+        "Channel is selected manually by the crew"
+       ],
+       "kw": [
+        "related",
+        "eec",
+        "channels"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-29"
+      },
+      {
+       "q": "The air data input to the FADEC fails. The result will be",
+       "o": [
+        "A lack of flight data",
+        "Uncorrected data from hard wired analogue sensors is utilized",
+        "The FADEC reverts to the failsafe mode"
+       ],
+       "kw": [
+        "air",
+        "data",
+        "input"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-30"
+      },
+      {
+       "q": "The EEC is powered and able to operate via",
+       "o": [
+        "Only a dedicated alternator",
+        "The aircraft electrical system",
+        "The EEC is capable of being powered by both independently depending on conditions"
+       ],
+       "kw": [
+        "eec",
+        "powered",
+        "able"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-31"
+      },
+      {
+       "q": "The EEC uses",
+       "o": [
+        "ARINC 429 formatted data",
+        "ARINC 629 formatted data",
+        "Uses neither ARINC 429 or 629 formatted data"
+       ],
+       "kw": [
+        "eec",
+        "uses"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-32"
+      },
+      {
+       "q": "The primary purpose of an EEC is",
+       "o": [
+        "To change analogue inputs into digital format to provide glass cockpit information and reduce flight crew workload",
+        "To change analogue inputs into digital format to reduce flight crew workload and provide maintenance information",
+        "To save fuel, reduce crew workload and reduce maintenance costs"
+       ],
+       "kw": [
+        "primary",
+        "purpose",
+        "eec"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-33"
+      },
+      {
+       "q": "When FADEC unit is changed on an Aircraft, what else may be required to change",
+       "o": [
+        "EEC plug should remain with engine",
+        "EEC plug should change",
+        "None"
+       ],
+       "kw": [
+        "fadec",
+        "unit",
+        "changed"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-34"
+      },
+      {
+       "q": "When ice crystals are formed on fuel filter then",
+       "o": [
+        "Fuel heater is on",
+        "Bypass line light illuminates in cockpit"
+       ],
+       "kw": [
+        "ice",
+        "crystals",
+        "formed"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-35"
+      },
+      {
+       "q": "When the full authority fuel control unit is changed, the rating plug",
+       "o": [
+        "Stays with the engine",
+        "Stays with the FAFC",
+        "Is replaced every time"
+       ],
+       "kw": [
+        "full",
+        "authority",
+        "fuel"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-36"
+      },
+      {
+       "q": "With the EEC in control the throttle levers are always",
+       "o": [
+        "In the fully forward position",
+        "In the fully aft position",
+        "Anywhere between the fully fwd and fully aft positions"
+       ],
+       "kw": [
+        "eec",
+        "control",
+        "throttle"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-37"
+      },
+      {
+       "q": "ADC provides what to FADEC",
+       "o": [
+        "Pressure altitude",
+        "Total pressure",
+        "Total air temp",
+        "All"
+       ],
+       "kw": [
+        "adc",
+        "provides",
+        "fadec"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-38"
+      },
+      {
+       "q": "ADC sends signal to EEC of",
+       "o": [
+        "Air inlet temp",
+        "Air inlet pressure",
+        "Pressure altitude",
+        "All the above"
+       ],
+       "kw": [
+        "adc",
+        "sends",
+        "signal"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-39"
+      },
+      {
+       "q": "A FADEC takes measurements of engine speed,",
+       "o": [
+        "Temperature and pressure",
+        "Temperature",
+        "Pressure"
+       ],
+       "kw": [
+        "fadec",
+        "takes",
+        "measurements"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-40"
+      },
+      {
+       "q": "Air data computer gives which data to FADEC",
+       "o": [
+        "Inlet temp",
+        "Inlet pressure",
+        "Pressure altitude",
+        "All"
+       ],
+       "kw": [
+        "air",
+        "data",
+        "computer"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-41"
+      },
+      {
+       "q": "EEC gathers the fuel flow and transmits it through the",
+       "o": [
+        "FMV (fuel metering valve)",
+        "HP fuel pump",
+        "Fuel nozzles"
+       ],
+       "kw": [
+        "eec",
+        "gathers",
+        "fuel"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-42"
+      },
+      {
+       "q": "FADEC input from ADC",
+       "o": [
+        "Inlet pressure",
+        "Inlet temp",
+        "Pressure altitude",
+        "All of the above"
+       ],
+       "kw": [
+        "fadec",
+        "input",
+        "adc"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-43"
+      },
+      {
+       "q": "FADEC output includes",
+       "o": [
+        "EPR",
+        "N1 and N2 low and high turbine speeds",
+        "Total air temp",
+        "Both a and b"
+       ],
+       "kw": [
+        "fadec",
+        "output",
+        "includes"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-44"
+      },
+      {
+       "q": "Fuel flows from ____ output of FMU via shut-off valve to atomizer",
+       "o": [
+        "Differential pressure valve",
+        "Metering valve"
+       ],
+       "kw": [
+        "fuel",
+        "flows",
+        "output"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-45"
+      },
+      {
+       "q": "Function of fuel heater",
+       "o": [
+        "Prevent ice crystals in fuel and optimise fuel/air mixture for combustion",
+        "Increase fuel pressure",
+        "Reduce fuel flow"
+       ],
+       "kw": [
+        "function",
+        "fuel",
+        "heater"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-46"
+      },
+      {
+       "q": "How is fuel flow varied in a variable displacement pressure type pump",
+       "o": [
+        "Alter the camplate angle",
+        "Remote servo pressure",
+        "Direct cable to camplate"
+       ],
+       "kw": [
+        "how",
+        "fuel",
+        "flow"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-47"
+      },
+      {
+       "q": "If fuel metering unit is replaced, what would be carried out",
+       "o": [
+        "Engine trim",
+        "Leak check after carrying out high power run",
+        "Nozzle calibration"
+       ],
+       "kw": [
+        "fuel",
+        "metering",
+        "unit"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-48"
+      },
+      {
+       "q": "In a FADEC engine with a hydromechanical fuel system, how is fuel flow controlled",
+       "o": [
+        "By fuel pressure",
+        "By electro-hydraulic servo valves (EHSVs)",
+        "By oil hydraulics"
+       ],
+       "kw": [
+        "fadec",
+        "hydromechanical",
+        "fuel"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-49"
+      },
+      {
+       "q": "In a flow type fuel system, fuel shutoff is done by",
+       "o": [
+        "Mechanical ball valve",
+        "FCU torque motor",
+        "L.p fuel cock"
+       ],
+       "kw": [
+        "flow",
+        "fuel",
+        "system"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-50"
+      },
+      {
+       "q": "In constant pressure condition across the metering valve, the metered flow is",
+       "o": [
+        "Proportional to the metering valve area, excess fuel bypassed",
+        "Inversely proportional to the metering valve area",
+        "Independent of the metering valve area"
+       ],
+       "kw": [
+        "constant",
+        "pressure",
+        "condition"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-51"
+      },
+      {
+       "q": "In EEC to control the position of the metering valve, Fuel Metering Valve is ____ operated by",
+       "o": [
+        "Servo",
+        "Solenoid driver",
+        "Torque motor driver"
+       ],
+       "kw": [
+        "eec",
+        "control",
+        "position"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-52"
+      },
+      {
+       "q": "Mark the true statement",
+       "o": [
+        "If FADEC is replaced, EEC plug is also replaced",
+        "If FADEC is replaced, EEC plug is not replaced",
+        "If FADEC is replaced and EEC plug also, then it will take output from N1",
+        "Both b and c"
+       ],
+       "kw": [],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-53"
+      },
+      {
+       "q": "Output from FADEC",
+       "o": [
+        "EPR",
+        "N1 and N2",
+        "Both"
+       ],
+       "kw": [
+        "output",
+        "fadec"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-54"
+      },
+      {
+       "q": "Supervisory EEC sends its output to the",
+       "o": [
+        "Fuel valve",
+        "HMU/FFG",
+        "EGT thermocouple circuit"
+       ],
+       "kw": [
+        "supervisory",
+        "eec",
+        "sends"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-55"
+      },
+      {
+       "q": "The EEC changes power settings by",
+       "o": [
+        "Changing the throttle lever angle",
+        "Changing the fuel flow input",
+        "Changing the airflow input"
+       ],
+       "kw": [
+        "eec",
+        "changes",
+        "power"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-56"
+      },
+      {
+       "q": "The EEC controls thrust by",
+       "o": [
+        "Moving the throttles",
+        "Increasing fuel flow",
+        "Controlling the bleed valves"
+       ],
+       "kw": [
+        "eec",
+        "controls",
+        "thrust"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-57"
+      },
+      {
+       "q": "The fuel metering unit has direct inputs via",
+       "o": [
+        "Only the EEC",
+        "The EEC and the fire control handle",
+        "The EEC, fire control handle and the engine master switch"
+       ],
+       "kw": [
+        "fuel",
+        "metering",
+        "unit"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-58"
+      },
+      {
+       "q": "The fuel metering valve in the hydro mechanical unit of a FADEC system is operated by",
+       "o": [
+        "Hydraulic servo pressure",
+        "Fuel servo pressure",
+        "Electrical servo"
+       ],
+       "kw": [
+        "fuel",
+        "metering",
+        "valve"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-59"
+      },
+      {
+       "q": "The HMU of a FADEC engine increases fuel flow by increasing",
+       "o": [
+        "Air flow through the compressor",
+        "Hydraulic servo pressure",
+        "Servo fuel pressure"
+       ],
+       "kw": [
+        "hmu",
+        "fadec",
+        "increases"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-60"
+      },
+      {
+       "q": "The power lever resolver of FADEC is",
+       "o": [
+        "An electromechanical device to measure angular movement",
+        "A hydromechanical fuel metering device",
+        "A pressure transducer"
+       ],
+       "kw": [
+        "power",
+        "lever",
+        "resolver"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-61"
+      },
+      {
+       "q": "The purpose of the LP fuel pump is to",
+       "o": [
+        "Ensure the fuel flow governor gets enough fuel",
+        "Pump fuel from the aircraft fuel tanks to the engine",
+        "Ensure the HP fuel pump does not cavitate"
+       ],
+       "kw": [
+        "purpose",
+        "fuel",
+        "pump"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-62"
+      },
+      {
+       "q": "During replacement of FADEC",
+       "o": [
+        "Programming plug stays with engine",
+        "Programming plug goes with FADEC (removed)",
+        "As in b, if programming plug not connected and FADEC started on ground, it shifts to N2"
+       ],
+       "kw": [
+        "during",
+        "replacement",
+        "fadec"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-63"
+      },
+      {
+       "q": "In a FADEC system, active control switchover occurs",
+       "o": [
+        "On shutdown",
+        "When channels A and B are healthy",
+        "On engine startup only"
+       ],
+       "kw": [
+        "fadec",
+        "system",
+        "active"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-64"
+      }
+     ]
+    },
+    {
+     "name": "Compressors, combustion, turbines and exhaust",
+     "questions": [
+      {
+       "q": "A compressor shaft rotates on",
+       "o": [
+        "Sintered bearings",
+        "Ball and roller bearings",
+        "Plain bearings"
+       ],
+       "kw": [
+        "compressor",
+        "shaft",
+        "rotates"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-65"
+      },
+      {
+       "q": "A gas turbine engine comprises which three main sections",
+       "o": [
+        "Compressor, diffuser and stator",
+        "Turbine, combustion and stator",
+        "Compressor, combustion and turbine"
+       ],
+       "kw": [
+        "comprises",
+        "main",
+        "sections"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-66"
+      },
+      {
+       "q": "An advantage of the centrifugal-flow compressor is its high",
+       "o": [
+        "Pressure rise per stage",
+        "Ram efficiency",
+        "Peak efficiency"
+       ],
+       "kw": [
+        "advantage",
+        "centrifugal-flow",
+        "compressor"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-67"
+      },
+      {
+       "q": "An annular combustion chamber consists of",
+       "o": [
+        "An air tube and a flame tube",
+        "An outer skin and an inner and outer flame skin",
+        "A series of flame tube in an air annulus"
+       ],
+       "kw": [
+        "annular",
+        "combustion",
+        "chamber"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-68"
+      },
+      {
+       "q": "An axial flow compressor is built of many stages because",
+       "o": [
+        "The velocity increases and pressure rises in the rotors and stators",
+        "The velocity increases in stator",
+        "Work done by each stage is less",
+        "For design consideration the blades are made smaller"
+       ],
+       "kw": [
+        "axial",
+        "flow",
+        "compressor"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-69"
+      },
+      {
+       "q": "An impulse-reaction turbine blade is",
+       "o": [
+        "Impulse at the root and reaction at the tip",
+        "Reaction at the root and impulse at the tip",
+        "Impulse and reaction all the way along the blade"
+       ],
+       "kw": [
+        "impulse-reaction",
+        "blade"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-70"
+      },
+      {
+       "q": "At what point in an axial-flow turbojet engine will the highest gas pressure occur",
+       "o": [
+        "At the turbine entrance",
+        "Within the burner section",
+        "At the compressor outlet"
+       ],
+       "kw": [
+        "point",
+        "axial-flow",
+        "turbojet"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-71"
+      },
+      {
+       "q": "A twin spool engine has",
+       "o": [
+        "One turbine on one shaft",
+        "Two turbines on one shaft",
+        "Two turbines on two shafts"
+       ],
+       "kw": [
+        "twin",
+        "spool"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-72"
+      },
+      {
+       "q": "Axial flow compressor fan module material",
+       "o": [
+        "Forged Al alloy",
+        "Stainless steel",
+        "Cast iron"
+       ],
+       "kw": [
+        "axial",
+        "flow",
+        "compressor"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-73"
+      },
+      {
+       "q": "Axial flow compressor has",
+       "o": [
+        "Low compression ratio, low efficiency",
+        "High compression ratio, low efficiency",
+        "Low compression ratio, high efficiency",
+        "High compression ratio, high efficiency"
+       ],
+       "kw": [
+        "axial",
+        "flow",
+        "compressor"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-74"
+      },
+      {
+       "q": "Bypass engine has how many exhaust streams",
+       "o": [
+        "3",
+        "4",
+        "2",
+        "1"
+       ],
+       "kw": [
+        "bypass",
+        "how",
+        "many"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-75"
+      },
+      {
+       "q": "Centrifugal compressor position",
+       "o": [
+        "B/w inlet and combustion chamber",
+        "B/w AGB and combustion chamber",
+        "B/w combustion chamber and turbine"
+       ],
+       "kw": [
+        "centrifugal",
+        "compressor",
+        "position"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-76"
+      },
+      {
+       "q": "Centrifugal flow compressor",
+       "o": [
+        "Conversion of static pressure energy to kinetic energy",
+        "Total compression is shared between rotor and diffuser",
+        "Diffuser works on air",
+        "All"
+       ],
+       "kw": [
+        "centrifugal",
+        "flow",
+        "compressor"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-77"
+      },
+      {
+       "q": "Centrifugal flow compressor consists of",
+       "o": [
+        "Impeller",
+        "Diffuser",
+        "Both a and b",
+        "None of the above"
+       ],
+       "kw": [
+        "centrifugal",
+        "flow",
+        "compressor"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-78"
+      },
+      {
+       "q": "Compression ratio of compressor of gas turbine Engine is",
+       "o": [
+        "Outlet pressure to Inlet pressure",
+        "Measured across all rotor stages of compressor",
+        "Mass of airflow to combustion"
+       ],
+       "kw": [
+        "compression",
+        "ratio",
+        "compressor"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-79"
+      },
+      {
+       "q": "Designing of combustor is also known as",
+       "o": [
+        "White art",
+        "Black art",
+        "Burning art",
+        "Flame art"
+       ],
+       "kw": [
+        "designing",
+        "combustor",
+        "also"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-80"
+      },
+      {
+       "q": "Engine efficiency can be increased by",
+       "o": [
+        "Antisurge bleed valve",
+        "Variable stator vane",
+        "Both"
+       ],
+       "kw": [
+        "efficiency",
+        "increased"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-81"
+      },
+      {
+       "q": "Engines having two independent moving systems are",
+       "o": [
+        "Compound engines",
+        "Twin spool engines",
+        "Complex engines"
+       ],
+       "kw": [
+        "having",
+        "independent",
+        "moving"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-82"
+      },
+      {
+       "q": "Function performed by turbine blade is to",
+       "o": [
+        "Convert pressure energy to kinetic energy to rotate compressor, AGB and other accessories",
+        "Convert kinetic energy to pressure energy",
+        "Increase the pressure of gas"
+       ],
+       "kw": [
+        "function",
+        "performed",
+        "blade"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-83"
+      },
+      {
+       "q": "How are the combustion chambers cooled",
+       "o": [
+        "By l.p compressor air",
+        "By h.p compressor air",
+        "By fan pressure air"
+       ],
+       "kw": [
+        "how",
+        "combustion",
+        "chambers"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-84"
+      },
+      {
+       "q": "How much % of air is used for combustion",
+       "o": [
+        "10%",
+        "20%",
+        "40%"
+       ],
+       "kw": [
+        "how",
+        "much",
+        "air"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-85"
+      },
+      {
+       "q": "Ideal air intake",
+       "o": [
+        "Should provide minimum loss of energy",
+        "Should not create drag on aircraft on which it is fitted",
+        "There is little loss of pressure at intake",
+        "All of the above"
+       ],
+       "kw": [
+        "ideal",
+        "air",
+        "intake"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-86"
+      },
+      {
+       "q": "In a divergent duct",
+       "o": [
+        "Pressure increases and velocity decreases",
+        "Velocity increases and pressure decreases",
+        "Pressure and velocity no change"
+       ],
+       "kw": [
+        "divergent",
+        "duct"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-87"
+      },
+      {
+       "q": "In a ducted fan engine, the fan is driven by the",
+       "o": [
+        "Accessory gearbox",
+        "Turbine",
+        "Air passing over the compressor"
+       ],
+       "kw": [
+        "ducted",
+        "fan",
+        "driven"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-88"
+      },
+      {
+       "q": "In a single spool gas turbine engine the compressor rev/min is",
+       "o": [
+        "More than the turbine speed",
+        "Less than the turbine speed",
+        "Equal to the turbine speed"
+       ],
+       "kw": [
+        "single",
+        "spool",
+        "compressor"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-89"
+      },
+      {
+       "q": "In a twin spool engine",
+       "o": [
+        "The HP turbine drives both LP and HP compressors",
+        "The LP turbine drives the LP compressor and the HP turbine drives the HP compressor",
+        "The HP turbine drives the LP compressor and the LP turbine drives the HP compressor"
+       ],
+       "kw": [
+        "twin",
+        "spool"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-90"
+      },
+      {
+       "q": "In de-icing and anti-icing system the warm air is taken from",
+       "o": [
+        "Combustion chamber",
+        "Compressor",
+        "Exhaust"
+       ],
+       "kw": [
+        "de-icing",
+        "anti-icing",
+        "system"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-91"
+      },
+      {
+       "q": "Inlet shape of a subsonic engine is",
+       "o": [
+        "Convergent",
+        "Divergent"
+       ],
+       "kw": [
+        "inlet",
+        "shape",
+        "subsonic"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-92"
+      },
+      {
+       "q": "In what section of a turbojet engine is the jet nozzle located",
+       "o": [
+        "Combustion",
+        "Turbine",
+        "Exhaust"
+       ],
+       "kw": [
+        "section",
+        "turbojet",
+        "jet"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-93"
+      },
+      {
+       "q": "Mark the true statement",
+       "o": [
+        "Centrifugal compressor has high pressure rise per stage",
+        "Axial flow compressor is heavier than centrifugal of same compression ratio",
+        "Axial flow compressor is lighter than centrifugal of same compression ratio",
+        "Both a and b"
+       ],
+       "kw": [],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-94"
+      },
+      {
+       "q": "Mark the true statement",
+       "o": [
+        "Axial flow compressor is heavier than centrifugal",
+        "Low tolerance to off design condition",
+        "Both"
+       ],
+       "kw": [],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-95"
+      },
+      {
+       "q": "Mark the true statement about combustion chamber",
+       "o": [
+        "Proper mixing of air and fuel",
+        "Complete burning of mixture",
+        "Cooling of components",
+        "All"
+       ],
+       "kw": [
+        "about",
+        "combustion",
+        "chamber"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-96"
+      },
+      {
+       "q": "On a twin spool engine, the HP compressor is driven by",
+       "o": [
+        "Ram air over the compressor",
+        "Early stages of the turbine",
+        "Later stages of the turbine"
+       ],
+       "kw": [
+        "twin",
+        "spool",
+        "compressor"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-97"
+      },
+      {
+       "q": "One stage of a turbine is",
+       "o": [
+        "N.g.v then turbine blade",
+        "Turbine blade then n.g.v",
+        "I.g.v then turbine blade"
+       ],
+       "kw": [
+        "stage"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-98"
+      },
+      {
+       "q": "Principal advantages of centrifugal compressor are",
+       "o": [
+        "High flow rate than the positive displacement compressor",
+        "Generate high pressure ratio per stage",
+        "Lighter than axial flow",
+        "All"
+       ],
+       "kw": [
+        "principal",
+        "advantages",
+        "centrifugal"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-99"
+      },
+      {
+       "q": "Propelling nozzle provide",
+       "o": [
+        "Pressure thrust",
+        "Velocity thrust",
+        "Pressure and velocity thrust"
+       ],
+       "kw": [
+        "propelling",
+        "nozzle",
+        "provide"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-100"
+      },
+      {
+       "q": "Reverse thrust can only be selected when the throttle is",
+       "o": [
+        "75% power position",
+        "Open",
+        "At the idle stop"
+       ],
+       "kw": [
+        "reverse",
+        "thrust",
+        "selected"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-101"
+      },
+      {
+       "q": "The basic gas turbine engine cycle is",
+       "o": [
+        "Induction, compression, combustion, expansion, exhaust",
+        "Induction, compression, expansion, combustion, exhaust",
+        "Compression, combustion, induction, expansion, exhaust"
+       ],
+       "kw": [
+        "basic",
+        "cycle"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-102"
+      },
+      {
+       "q": "The compressor stators in a gas turbine act as diffusers to",
+       "o": [
+        "Decrease the velocity of the gas flow",
+        "Increase the velocity of the gas flow",
+        "Increase the velocity and decrease the pressure of the gas"
+       ],
+       "kw": [
+        "compressor",
+        "stators",
+        "act"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-103"
+      },
+      {
+       "q": "The fan on a turbofan engine is turned by",
+       "o": [
+        "Induction of the air across the fan into the compressor",
+        "The turbine section",
+        "The combustion chamber gases"
+       ],
+       "kw": [
+        "fan",
+        "turbofan",
+        "turned"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-104"
+      },
+      {
+       "q": "The function of an air inlet guide vane is",
+       "o": [
+        "To straighten incoming air",
+        "Direct the incoming air at proper angle to first stage of rotating blades",
+        "Increase the density of incoming air",
+        "As in a or b both are correct"
+       ],
+       "kw": [
+        "function",
+        "air",
+        "inlet"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-105"
+      },
+      {
+       "q": "The high bypass duct",
+       "o": [
+        "Drives a cabin air compressor",
+        "Provides engine cooling",
+        "Improves propulsive efficiency"
+       ],
+       "kw": [
+        "high",
+        "bypass",
+        "duct"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-106"
+      },
+      {
+       "q": "The HP compressor is powered by",
+       "o": [
+        "The first set of turbines",
+        "The last set of turbines",
+        "The intermediate compressor"
+       ],
+       "kw": [
+        "compressor",
+        "powered"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-107"
+      },
+      {
+       "q": "The inlet of a turbo fan is",
+       "o": [
+        "Divergent",
+        "Convergent",
+        "Convergent-divergent"
+       ],
+       "kw": [
+        "inlet",
+        "turbo",
+        "fan"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-108"
+      },
+      {
+       "q": "The majority of power in a free turbine engine is used to",
+       "o": [
+        "Drive the gas generator",
+        "Drive the free turbine",
+        "Expel gases through the exhaust"
+       ],
+       "kw": [
+        "majority",
+        "power",
+        "free"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-109"
+      },
+      {
+       "q": "The primary purpose of a turbine engine inlet is",
+       "o": [
+        "Minimize turbulence in air",
+        "Maximum recovery of ram pressure",
+        "As in a and b and to maintain subsonic air flow velocity at inlet of compressor",
+        "To increase velocity of air to supersonic condition"
+       ],
+       "kw": [
+        "primary",
+        "purpose",
+        "inlet"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-110"
+      },
+      {
+       "q": "The purpose of a high bypass ducted fan engine is to",
+       "o": [
+        "Improve efficiency",
+        "Improve thrust",
+        "Reduce size"
+       ],
+       "kw": [
+        "purpose",
+        "high",
+        "bypass"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-111"
+      },
+      {
+       "q": "The velocity of subsonic air as it flows through a convergent nozzle",
+       "o": [
+        "Increases",
+        "Decreases",
+        "Remains constant"
+       ],
+       "kw": [
+        "velocity",
+        "subsonic",
+        "air"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-112"
+      },
+      {
+       "q": "Thrust reverser produces how much % of thrust",
+       "o": [
+        "20%",
+        "30%",
+        "35-50%",
+        "50%"
+       ],
+       "kw": [
+        "thrust",
+        "reverser",
+        "produces"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-113"
+      },
+      {
+       "q": "Turbojet",
+       "o": [
+        "Small intake air into high emerging exhaust, high TSFC",
+        "High intake into high exhaust than intake air",
+        "Both",
+        "None"
+       ],
+       "kw": [
+        "turbojet"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-114"
+      },
+      {
+       "q": "What is an engine stage",
+       "o": [
+        "One rotor plus one stator",
+        "One IGV and one rotor",
+        "One compressor rotor and one nozzle guide vane"
+       ],
+       "kw": [
+        "stage"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-115"
+      },
+      {
+       "q": "What is the function of the inlet guide vane assembly on an axial-flow compressor",
+       "o": [
+        "Directs the air into the first stage rotor blades at the proper angle",
+        "Converts velocity energy into pressure energy",
+        "Converts pressure energy into velocity energy"
+       ],
+       "kw": [
+        "function",
+        "inlet",
+        "guide"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-116"
+      },
+      {
+       "q": "What is the pressure increase over one stage of a centrifugal compressor",
+       "o": [
+        "5:1",
+        "1.2:1",
+        "8:1"
+       ],
+       "kw": [
+        "pressure",
+        "increase",
+        "over"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-117"
+      },
+      {
+       "q": "What is the primary advantage of an axial-flow compressor over a centrifugal compressor",
+       "o": [
+        "High frontal area",
+        "Less expensive",
+        "Greater pressure ratio"
+       ],
+       "kw": [
+        "primary",
+        "advantage",
+        "axial-flow"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-118"
+      },
+      {
+       "q": "What is the profile of turbine engine turbine blades",
+       "o": [
+        "The leading edge of the blade",
+        "A cutout that reduces blade tip thickness",
+        "The curvature of the blade root"
+       ],
+       "kw": [
+        "profile",
+        "blades"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-119"
+      },
+      {
+       "q": "What is used in turbine engines to aid in stabilization of compressor airflow during low thrust engine operation",
+       "o": [
+        "Stator vanes and rotor vanes",
+        "Variable guide vanes and/or compressor bleed valves",
+        "Pressurization and dump valves"
+       ],
+       "kw": [
+        "aid",
+        "stabilization",
+        "compressor"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-120"
+      },
+      {
+       "q": "What percentage of air passing through the combustion section is burned",
+       "o": [
+        "40%",
+        "50%",
+        "75%"
+       ],
+       "kw": [
+        "percentage",
+        "air",
+        "passing"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-121"
+      },
+      {
+       "q": "Which Type of compressors used in Jet Engines",
+       "o": [
+        "Centrifugal Type Turbines and Axial Flow Compressors",
+        "Axial flow compressors and centrifugal flow turbines",
+        "Centrifugal and Axial flow Compressors"
+       ],
+       "kw": [
+        "compressors",
+        "jet"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-122"
+      },
+      {
+       "q": "A purpose of the shrouds on the turbine blades of an axial-flow engine is to",
+       "o": [
+        "Reduce vibration and increase efficiency",
+        "Increase tip speed",
+        "Reduce air entrance",
+        "Permit lighter stage weights, and a and b are correct"
+       ],
+       "kw": [
+        "purpose",
+        "shrouds",
+        "blades"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-123"
+      },
+      {
+       "q": "At constant RPM, the pressure ratio of the compressor and the temp rise across the compressor",
+       "o": [
+        "Increase with height",
+        "Remain constant irrespective of height",
+        "Decrease with height"
+       ],
+       "kw": [
+        "constant",
+        "rpm",
+        "pressure"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-124"
+      },
+      {
+       "q": "Bleed flow is taken from",
+       "o": [
+        "Fan air discharge",
+        "Compressor discharge",
+        "EGT"
+       ],
+       "kw": [
+        "bleed",
+        "flow",
+        "taken"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-125"
+      },
+      {
+       "q": "If shock wave develops at inlet of engine",
+       "o": [
+        "Inlet air flow will have instability and high duct loss, this pressure and vibration condition is called buzz",
+        "Gives stall condition",
+        "Gives EGT high",
+        "All of the above are correct"
+       ],
+       "kw": [
+        "shock",
+        "wave",
+        "develops"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-126"
+      },
+      {
+       "q": "In a gas turbine if air is tapped from the H.P bleed",
+       "o": [
+        "EPR decreases and EGT increases",
+        "EPR stays constant and EGT decreases",
+        "EPR increases and EGT decreases"
+       ],
+       "kw": [
+        "air",
+        "tapped",
+        "bleed"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-127"
+      },
+      {
+       "q": "In a turbojet engine the combustion occurs at",
+       "o": [
+        "Constant velocity",
+        "Constant volume",
+        "Constant pressure",
+        "Constant temperature"
+       ],
+       "kw": [
+        "turbojet",
+        "combustion",
+        "occurs"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-128"
+      },
+      {
+       "q": "In the dual axial flow or twin spool compressor system, the first stage turbine drives the",
+       "o": [
+        "N1 and N2 compressor",
+        "N2 compressor",
+        "N1 compressor"
+       ],
+       "kw": [
+        "dual",
+        "axial",
+        "flow"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-129"
+      },
+      {
+       "q": "N1 is the shaft that drives the",
+       "o": [
+        "HP compressor",
+        "LP compressor",
+        "AGB"
+       ],
+       "kw": [
+        "shaft",
+        "drives"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-130"
+      },
+      {
+       "q": "Power is adjusted in a gas turbine engine by",
+       "o": [
+        "Increasing airflow to the combustion chamber",
+        "Increasing air and fuel flow",
+        "Increasing fuel flow"
+       ],
+       "kw": [
+        "power",
+        "adjusted"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-131"
+      },
+      {
+       "q": "Scaling corrosion is caused by",
+       "o": [
+        "Sodium in air",
+        "Sulphur in fuel",
+        "Occurs at high temp when any one above present",
+        "Occurs at low temp when any one above present"
+       ],
+       "kw": [
+        "scaling",
+        "corrosion",
+        "caused"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-132"
+      },
+      {
+       "q": "The abbreviation Pt7 used in turbine engine terminology means",
+       "o": [
+        "The inlet pressure",
+        "Pressure and temp at station 7",
+        "Total pressure at station No 7"
+       ],
+       "kw": [
+        "abbreviation",
+        "pt7",
+        "terminology"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-133"
+      },
+      {
+       "q": "The amount of fuel to the burners is finally controlled by the",
+       "o": [
+        "FCU pump",
+        "FMV (fuel metering valve)",
+        "Fuel nozzle"
+       ],
+       "kw": [
+        "amount",
+        "fuel",
+        "burners"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-134"
+      },
+      {
+       "q": "In a gas turbine",
+       "o": [
+        "Four continuous events take place",
+        "Intake, compression, ignition, power and exhaust events take place continuously",
+        "Intake, compression, ignition, power and exhaust events take place intermittently",
+        "As in a, intake, compression, expansion and exhaust events take place continuously"
+       ],
+       "kw": [],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-135"
+      },
+      {
+       "q": "Which turbine engine compressor offers the greatest advantages for both starting flexibility and improved high-altitude performance",
+       "o": [
+        "Dual-stage, centrifugal-flow",
+        "Split-spool, axial-flow",
+        "Single-spool, axial-flow"
+       ],
+       "kw": [
+        "compressor",
+        "offers",
+        "greatest"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-136"
+      }
+     ]
+    },
+    {
+     "name": "Principles and engine types",
+     "questions": [
+      {
+       "q": "Advantage of turbofan engine",
+       "o": [
+        "Falls b/w turbojet and turboprop",
+        "Ground clearance less than turboprop",
+        "Superior to turbojet in hot day performance",
+        "All"
+       ],
+       "kw": [
+        "advantage",
+        "turbofan"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-137"
+      },
+      {
+       "q": "A free turbine aircraft engine is most likely to be used on a",
+       "o": [
+        "High bypass engine",
+        "A direct coupled engine",
+        "A helicopter engine"
+       ],
+       "kw": [
+        "free",
+        "aircraft",
+        "likely"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-138"
+      },
+      {
+       "q": "A Gas Turbine's propulsion force is produced by",
+       "o": [
+        "Reaction of the rearward moving gasses",
+        "Impingement of the gasses on the surrounding air",
+        "Induced airflow into the engine"
+       ],
+       "kw": [
+        "propulsion",
+        "force",
+        "produced"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-139"
+      },
+      {
+       "q": "A modular constructed gas turbine engine means that",
+       "o": [
+        "Its major assemblies can be removed and replaced",
+        "All engines have a specific component layout",
+        "The engine is constructed by the vertical assembly technique"
+       ],
+       "kw": [
+        "modular",
+        "constructed",
+        "means"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-140"
+      },
+      {
+       "q": "An aircraft flying at 800mph would typically use",
+       "o": [
+        "Turbojet",
+        "Turbofan",
+        "Turboprop"
+       ],
+       "kw": [
+        "aircraft",
+        "flying",
+        "mph"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-141"
+      },
+      {
+       "q": "At low speed turbojet efficiency is",
+       "o": [
+        "More than piston engine",
+        "More than propeller",
+        "Low than turboprop",
+        "More than turbofan"
+       ],
+       "kw": [
+        "low",
+        "speed",
+        "turbojet"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-142"
+      },
+      {
+       "q": "Augmentation or after fire system is used in",
+       "o": [
+        "Turbojet",
+        "Turboprop",
+        "Reciprocating engine"
+       ],
+       "kw": [
+        "augmentation",
+        "after",
+        "fire"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-143"
+      },
+      {
+       "q": "Fan of turbofan engine is driven from",
+       "o": [
+        "HP",
+        "LP",
+        "AGB"
+       ],
+       "kw": [
+        "fan",
+        "turbofan",
+        "driven"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-144"
+      },
+      {
+       "q": "Following are the specific characteristics of turboprop engine compared to other gas turbine engines",
+       "o": [
+        "High propulsive efficiency",
+        "As in a and high thrust at low speed",
+        "As in a and b and lowest TSFC",
+        "As in c and limited to 500 MPH"
+       ],
+       "kw": [
+        "specific",
+        "characteristics",
+        "turboprop"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-145"
+      },
+      {
+       "q": "Gas turbines work on the",
+       "o": [
+        "Otto cycle",
+        "Brayton cycle",
+        "Diesel cycle"
+       ],
+       "kw": [
+        "turbines",
+        "work"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-146"
+      },
+      {
+       "q": "In a turbine engine used to drive a propeller, the power from the engine is",
+       "o": [
+        "Majority for jet reaction and the residual to drive the prop",
+        "The majority of power is used to drive the prop, with the residual giving a jet reaction",
+        "The power is divided equally"
+       ],
+       "kw": [
+        "drive",
+        "propeller",
+        "power"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-147"
+      },
+      {
+       "q": "In turboprop aircraft, low (fine) pitch is required at",
+       "o": [
+        "Cruise",
+        "Take off condition",
+        "Feathering"
+       ],
+       "kw": [
+        "turboprop",
+        "aircraft",
+        "low"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-148"
+      },
+      {
+       "q": "Low pitch, high RPM of turboprop is used during",
+       "o": [
+        "Take off",
+        "Approach and landing",
+        "Cruise"
+       ],
+       "kw": [
+        "low",
+        "pitch",
+        "high"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-149"
+      },
+      {
+       "q": "Mark the correct statement for Turboprop engine",
+       "o": [
+        "Turboprop engines are efficient at low speeds",
+        "Turboprop engines are efficient at max speeds"
+       ],
+       "kw": [
+        "turboprop"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-150"
+      },
+      {
+       "q": "Mark the true statement",
+       "o": [
+        "Turboprop engine efficiency increases with speed",
+        "Turboprop engine efficiency decreases with speed"
+       ],
+       "kw": [],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-151"
+      },
+      {
+       "q": "On a gas turbine engine, what is the fan driven by",
+       "o": [
+        "HP turbine",
+        "LP turbine",
+        "IP turbine"
+       ],
+       "kw": [
+        "fan",
+        "driven"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-152"
+      },
+      {
+       "q": "Small air mass, high acceleration",
+       "o": [
+        "Turboprop",
+        "Turbojet",
+        "Turboshaft"
+       ],
+       "kw": [
+        "small",
+        "air",
+        "mass"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-153"
+      },
+      {
+       "q": "The cycle of a gas turbine engine is",
+       "o": [
+        "Completed in one revolution of engine",
+        "Completed in two revolution of the engine",
+        "Continuous"
+       ],
+       "kw": [
+        "cycle"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-154"
+      },
+      {
+       "q": "The field of a propulsive engine to produce force depends on",
+       "o": [
+        "Type of engine",
+        "Type of fuel",
+        "Type of aircraft"
+       ],
+       "kw": [
+        "field",
+        "propulsive",
+        "produce"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-155"
+      },
+      {
+       "q": "The flat rating of gas turbine engine performance is guaranteed by the manufacturer under what specific conditions",
+       "o": [
+        "Take off",
+        "Maximum continuous climb",
+        "Cruise power setting",
+        "As in a, b and c all are correct"
+       ],
+       "kw": [
+        "flat",
+        "rating",
+        "performance"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-156"
+      },
+      {
+       "q": "The fluid used for propulsive force of a propeller and the energy generated by the engine are",
+       "o": [
+        "Same",
+        "Different",
+        "Depends on the engine In turbojet,ramjet,pulsejet use the same working fluid for propulsive force that is used with in engine"
+       ],
+       "kw": [
+        "fluid",
+        "propulsive",
+        "force"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-157"
+      },
+      {
+       "q": "The optimum turbine speed is defined as",
+       "o": [
+        "The most efficient speed of the turbine",
+        "100% RPM of the engine",
+        "95 % RPM of the engine"
+       ],
+       "kw": [
+        "optimum",
+        "speed",
+        "defined"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-158"
+      },
+      {
+       "q": "The statement \"To every action there is an equal and opposite reaction\" is",
+       "o": [
+        "Newton's first law of motion",
+        "Newton's second law of motion",
+        "Newton's third law of motion"
+       ],
+       "kw": [
+        "every",
+        "action",
+        "equal"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-159"
+      },
+      {
+       "q": "The term \"Mass Flow\" as used in a jet engine refers to",
+       "o": [
+        "Total mass of air divided by time",
+        "Total volume multiplied by velocity of airflow",
+        "Total volume of air multiplied by relative density"
+       ],
+       "kw": [
+        "term",
+        "mass",
+        "flow"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-160"
+      },
+      {
+       "q": "The total power in a turboprop engine is the",
+       "o": [
+        "SHP",
+        "ESHP",
+        "BHP"
+       ],
+       "kw": [
+        "total",
+        "power",
+        "turboprop"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-161"
+      },
+      {
+       "q": "Thrust is generated in a turboprop system by",
+       "o": [
+        "Moving a small mass of air quickly",
+        "Moving a large mass of air quickly",
+        "Moving a large mass of air slowly"
+       ],
+       "kw": [
+        "thrust",
+        "generated",
+        "turboprop"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-162"
+      },
+      {
+       "q": "Thrust is provided by",
+       "o": [
+        "Newton's first law",
+        "Newton's second law",
+        "Newton's third law"
+       ],
+       "kw": [
+        "thrust",
+        "provided"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-163"
+      },
+      {
+       "q": "Turbojet engine has",
+       "o": [
+        "High thrust at low speed",
+        "Low thrust at low speed",
+        "Short take-off roll"
+       ],
+       "kw": [
+        "turbojet"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-164"
+      },
+      {
+       "q": "Turbojet is used for",
+       "o": [
+        "High speed",
+        "High altitude",
+        "Long distance",
+        "All"
+       ],
+       "kw": [
+        "turbojet"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-165"
+      },
+      {
+       "q": "Turbojet, ramjet, pulse jet",
+       "o": [
+        "Small air mass, change of large velocity",
+        "Small air mass, change of small velocity",
+        "Large air mass, change of small velocity"
+       ],
+       "kw": [
+        "turbojet",
+        "ramjet",
+        "pulse"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-166"
+      },
+      {
+       "q": "Turboprop efficiency",
+       "o": [
+        "Efficiency increases with increase in speed",
+        "Efficiency decreases with increase in speed",
+        "A + low TSFC"
+       ],
+       "kw": [
+        "turboprop",
+        "efficiency"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-167"
+      },
+      {
+       "q": "Turboprop, mark the true statement",
+       "o": [
+        "High propulsive efficiency, shorter take-off rolls",
+        "More complicated design and heavier weight than turbojet",
+        "Lifting heavy loads off short and medium length runways",
+        "All"
+       ],
+       "kw": [
+        "turboprop"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-168"
+      },
+      {
+       "q": "Types of turbine construction",
+       "o": [
+        "Impulse",
+        "Impulse-reaction",
+        "Reaction",
+        "All"
+       ],
+       "kw": [
+        "construction"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-169"
+      },
+      {
+       "q": "When the stem of an inflated balloon is released, the balloon will",
+       "o": [
+        "Move in the direction of the stem",
+        "Move in the opposite direction of the stem",
+        "Remain stationary"
+       ],
+       "kw": [
+        "stem",
+        "inflated",
+        "balloon"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-170"
+      },
+      {
+       "q": "Which engine is used on helicopters",
+       "o": [
+        "Turbojet",
+        "Turbofan",
+        "Turboshaft"
+       ],
+       "kw": [
+        "helicopters"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-171"
+      },
+      {
+       "q": "Brayton cycle",
+       "o": [
+        "Open cycle",
+        "Close cycle",
+        "Constant temperature cycle"
+       ],
+       "kw": [
+        "brayton",
+        "cycle"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-172"
+      },
+      {
+       "q": "Charles Law",
+       "o": [
+        "Volume and temperature are directly proportional",
+        "Pressure and temperature are directly proportional",
+        "Both (a) and (b)",
+        "Pressure is inversely proportional to volume"
+       ],
+       "kw": [
+        "charles",
+        "law"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-173"
+      },
+      {
+       "q": "Charles law states that at constant pressure",
+       "o": [
+        "The change in volume will vary with the change in temperature",
+        "Pressure varies inversely with volume",
+        "Pressure varies directly with temperature"
+       ],
+       "kw": [
+        "charles",
+        "law",
+        "states"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-174"
+      },
+      {
+       "q": "Feathering of propeller is done by",
+       "o": [
+        "Engine oil pressure only",
+        "Feather motor (pump)",
+        "Centrifugal twisting moment"
+       ],
+       "kw": [
+        "feathering",
+        "propeller",
+        "done"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-175"
+      },
+      {
+       "q": "Power is adjusted in a variable pitch turboprop aircraft by",
+       "o": [
+        "Increasing RPM",
+        "Increasing fuel flow",
+        "Increasing pitch"
+       ],
+       "kw": [
+        "power",
+        "adjusted",
+        "variable"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-176"
+      },
+      {
+       "q": "Torque producing engine is",
+       "o": [
+        "Turbojet",
+        "Turboprop",
+        "Turbofan"
+       ],
+       "kw": [
+        "torque",
+        "producing"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-177"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "14.2",
+   "title": "Engine Indicating Systems",
+   "slug": "aircraft-dgca-m14-02-engine-indicating-systems",
+   "count": 184,
+   "topics": [
+    {
+     "name": "Temperature measurement (EGT, thermocouples, ratiometers)",
+     "questions": [
+      {
+       "q": "A range between 2 fixed points, the ice point and steam point at 760 mm pressure, is called",
+       "o": [
+        "Melting point",
+        "Boiling point",
+        "Fundamental interval",
+        "All above"
+       ],
+       "kw": [
+        "range",
+        "between",
+        "fixed"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-1"
+      },
+      {
+       "q": "Heat energy converted to electrical energy is",
+       "o": [
+        "Seebeck effect",
+        "Thomson effect",
+        "Peltier effect"
+       ],
+       "kw": [
+        "heat",
+        "energy",
+        "converted"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-2"
+      },
+      {
+       "q": "Heat is a form of energy possessed by a substance and is associated with the motion of",
+       "o": [
+        "Atom",
+        "Proton",
+        "Electron",
+        "Molecule"
+       ],
+       "kw": [
+        "heat",
+        "form",
+        "energy"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-3"
+      },
+      {
+       "q": "In CHT, the resistor used with iron and constantan type is",
+       "o": [
+        "Eureka",
+        "Manganin",
+        "Copper",
+        "Iron"
+       ],
+       "kw": [
+        "cht",
+        "resistor",
+        "iron"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-4"
+      },
+      {
+       "q": "1. 0 K = -273 C 2. 0 C = 273 K 3. 0 R = -459 F 4. 32 F = 491 R",
+       "o": [
+        "1 is correct",
+        "1, 2 correct",
+        "1, 2, 3 correct",
+        "1, 2, 3, 4 all correct"
+       ],
+       "kw": [],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-5"
+      },
+      {
+       "q": "The transfer of heat from one substance to another may take place by",
+       "o": [
+        "Conduction",
+        "Convection",
+        "Radiation",
+        "All above"
+       ],
+       "kw": [
+        "transfer",
+        "heat",
+        "substance"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-6"
+      },
+      {
+       "q": "Which statement is true",
+       "o": [
+        "0 K = -273.15 C",
+        "0 C = 273.15 K",
+        "32 F = 491.67 R",
+        "A, b, c all correct"
+       ],
+       "kw": [],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-7"
+      },
+      {
+       "q": "An EMF is produced by a thermocouple. This is sensed",
+       "o": [
+        "At the hot junction",
+        "At the cold junction",
+        "Between the hot and cold junctions"
+       ],
+       "kw": [
+        "emf",
+        "produced",
+        "thermocouple"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-8"
+      },
+      {
+       "q": "A sensing element goes open circuit in a ratiometer. What will be happen",
+       "o": [
+        "Temperature indicates below ambient",
+        "Full scale deflection",
+        "Hairspring takes indicator off scale"
+       ],
+       "kw": [
+        "sensing",
+        "element",
+        "goes"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-9"
+      },
+      {
+       "q": "A short circuit in a d.c ratiometer will give",
+       "o": [
+        "Max scale reading",
+        "Zero scale reading",
+        "Min scale reading"
+       ],
+       "kw": [
+        "short",
+        "circuit",
+        "ratiometer"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-10"
+      },
+      {
+       "q": "A temperature indicating system incorporating a resistance bulb on a selected range has pointer movement",
+       "o": [
+        "Proportional to bulb resistance",
+        "Inversely proportional to bulb resistance",
+        "Resistance does not affect pointer movement"
+       ],
+       "kw": [
+        "temperature",
+        "indicating",
+        "system"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-11"
+      },
+      {
+       "q": "A thermocouple indication is taken from the",
+       "o": [
+        "Hot junction",
+        "Cold junction",
+        "Difference between the hot junction and the cold junction"
+       ],
+       "kw": [
+        "thermocouple",
+        "indication",
+        "taken"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-12"
+      },
+      {
+       "q": "A thermocouple indicator is basically a",
+       "o": [
+        "Millivoltmeter",
+        "Milliohmeter",
+        "Milliameter"
+       ],
+       "kw": [
+        "thermocouple",
+        "indicator",
+        "basically"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-13"
+      },
+      {
+       "q": "A thermocouple is constructed of",
+       "o": [
+        "Two dissimilar metals welded together",
+        "Two dissimilar metals with an air gap between them",
+        "Three dissimilar metals welded together"
+       ],
+       "kw": [
+        "thermocouple",
+        "constructed"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-14"
+      },
+      {
+       "q": "A thermocouple sensing system test set requires",
+       "o": [
+        "A serviceable battery",
+        "No power",
+        "24V DC"
+       ],
+       "kw": [
+        "thermocouple",
+        "sensing",
+        "system"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-15"
+      },
+      {
+       "q": "Calibration for a ratiometer type temperature indicator takes into account",
+       "o": [
+        "The material of the coils",
+        "The material of the sensing element",
+        "The type of representation on the dial"
+       ],
+       "kw": [
+        "calibration",
+        "ratiometer",
+        "temperature"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-16"
+      },
+      {
+       "q": "Chromel and alumel type thermocouples are used to measure temperature up to",
+       "o": [
+        "400 C",
+        "800 C",
+        "1100 C",
+        "1400 C"
+       ],
+       "kw": [
+        "chromel",
+        "alumel",
+        "thermocouples"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-17"
+      },
+      {
+       "q": "Devices used for temperature compensation due to change in ambient temperature are",
+       "o": [
+        "Bi-metal",
+        "Thermo magnetic shunt",
+        "Thermistor",
+        "All above correct"
+       ],
+       "kw": [
+        "devices",
+        "temperature",
+        "compensation"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-18"
+      },
+      {
+       "q": "100 divisions on Celsius scale correspond to ____ divisions of Fahrenheit",
+       "o": [
+        "180",
+        "212",
+        "273"
+       ],
+       "kw": [
+        "divisions",
+        "celsius",
+        "scale"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-19"
+      },
+      {
+       "q": "EGT external resistance is",
+       "o": [
+        "Resistance of thermocouple",
+        "Resistance of extension lead",
+        "Resistance of manganin wire",
+        "It includes all above"
+       ],
+       "kw": [
+        "egt",
+        "external",
+        "resistance"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-20"
+      },
+      {
+       "q": "EGT thermocouple",
+       "o": [
+        "Alumel +ve, chromel -ve",
+        "Chromel +ve, alumel -ve",
+        "Cu +ve, constantan -ve",
+        "Pt +ve, rhodium -ve"
+       ],
+       "kw": [
+        "egt",
+        "thermocouple"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-21"
+      },
+      {
+       "q": "EGT thermocouples are usually made of",
+       "o": [
+        "Nickel and platinum",
+        "Chromel and platinum",
+        "Chromel and alumel"
+       ],
+       "kw": [
+        "egt",
+        "thermocouples",
+        "usually"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-22"
+      },
+      {
+       "q": "Electrical thermometer indicating systems fall in which category",
+       "o": [
+        "Variable resistance",
+        "Thermo-electric",
+        "Radiation type",
+        "A and b both"
+       ],
+       "kw": [
+        "electrical",
+        "thermometer",
+        "indicating"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-23"
+      },
+      {
+       "q": "Exhaust gas temperature gauges are designed to work with specific value of external resistance",
+       "o": [
+        "8 ohm",
+        "25 ohm",
+        "A or b any one",
+        "None is correct"
+       ],
+       "kw": [
+        "exhaust",
+        "temperature",
+        "gauges"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-24"
+      },
+      {
+       "q": "For measurement of actual turbine temperature the technique used is",
+       "o": [
+        "Variable resistance type",
+        "Expansion type",
+        "Radiation type"
+       ],
+       "kw": [
+        "measurement",
+        "actual",
+        "temperature"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-25"
+      },
+      {
+       "q": "For measuring cylinder head temperature, thermocouple used is",
+       "o": [
+        "Stagnation type",
+        "Rapid response type",
+        "Surface contact type",
+        "Immersion type"
+       ],
+       "kw": [
+        "measuring",
+        "cylinder",
+        "head"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-26"
+      },
+      {
+       "q": "For measuring temperature, two fundamental equilibrium conditions are selected and they are",
+       "o": [
+        "Melting point and freezing point",
+        "Melting point and boiling point",
+        "Boiling point and steam point"
+       ],
+       "kw": [
+        "measuring",
+        "temperature",
+        "fundamental"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-27"
+      },
+      {
+       "q": "If the radiation is measured and emissivity is known, the temp of body can be determined by the method",
+       "o": [
+        "Pressure type",
+        "Electrical",
+        "Radiation pyrometry"
+       ],
+       "kw": [
+        "radiation",
+        "measured",
+        "emissivity"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-28"
+      },
+      {
+       "q": "Immersion type temperature probe is used on",
+       "o": [
+        "Turbojet",
+        "Turbofan",
+        "Turboprop",
+        "All"
+       ],
+       "kw": [
+        "immersion",
+        "temperature",
+        "probe"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-29"
+      },
+      {
+       "q": "Immersion type thermocouple is classified as",
+       "o": [
+        "Surface contact and stagnation type",
+        "Stagnation and rapid response type",
+        "Surface contact and rapid response type"
+       ],
+       "kw": [
+        "immersion",
+        "thermocouple",
+        "classified"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-30"
+      },
+      {
+       "q": "In a multiple probe thermocouple system, what is the effect if one probe fails",
+       "o": [
+        "No noticeable effect",
+        "Reduction in temp reading",
+        "Increase in temp reading"
+       ],
+       "kw": [
+        "multiple",
+        "probe",
+        "thermocouple"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-31"
+      },
+      {
+       "q": "In a servo EGT indicator, the power-off flag will also appear if 115 V AC falls below",
+       "o": [
+        "90 V AC",
+        "100 V AC",
+        "110 V AC"
+       ],
+       "kw": [
+        "servo",
+        "egt",
+        "indicator"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-32"
+      },
+      {
+       "q": "In a temperature sensing ratiometer what determines the actual temperature",
+       "o": [
+        "The material of the sensor",
+        "The material of the sensing coil",
+        "The material of the balancing coil"
+       ],
+       "kw": [
+        "temperature",
+        "sensing",
+        "ratiometer"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-33"
+      },
+      {
+       "q": "In a 24 thermocouple system, one thermocouple goes open circuit. What error is detected at the indicator",
+       "o": [
+        "None",
+        "No indication",
+        "Gauge freezes at last known reading"
+       ],
+       "kw": [
+        "thermocouple",
+        "system",
+        "goes"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-34"
+      },
+      {
+       "q": "In a thermocouple temperature sensing system, what is the purpose of the compensating resistor",
+       "o": [
+        "To standardize the reading for different engine types",
+        "To correct for varying ambient temperatures at the cold junction",
+        "To correct for varying ambient temperatures at the hot junction"
+       ],
+       "kw": [
+        "thermocouple",
+        "temperature",
+        "sensing"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-35"
+      },
+      {
+       "q": "In DC ratiometer, if the pins are shorted, what indication",
+       "o": [
+        "Full scale reading",
+        "Zero reading",
+        "Minimum deflection"
+       ],
+       "kw": [
+        "ratiometer",
+        "pins",
+        "shorted"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-36"
+      },
+      {
+       "q": "In EGT, adjustable series resistor is",
+       "o": [
+        "Manganin",
+        "Eureka",
+        "Copper",
+        "Iron"
+       ],
+       "kw": [
+        "egt",
+        "adjustable",
+        "series"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-37"
+      },
+      {
+       "q": "In EGT/JPT/CHT, adjustable series resistor is of",
+       "o": [
+        "Eureka or manganin",
+        "Chromel or alumel",
+        "Copper or constantan",
+        "Iron or constantan"
+       ],
+       "kw": [
+        "egt/jpt/cht",
+        "adjustable",
+        "series"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-38"
+      },
+      {
+       "q": "In EGT thermocouples, alumel is the",
+       "o": [
+        "Positive terminal",
+        "Negative terminal",
+        "Neutral wire"
+       ],
+       "kw": [
+        "egt",
+        "thermocouples",
+        "alumel"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-39"
+      },
+      {
+       "q": "In radiation type pyrometer, conversion of optical signal into electrical signal is effected by",
+       "o": [
+        "Diode",
+        "SCR",
+        "Silicon photo cell",
+        "Transformer"
+       ],
+       "kw": [
+        "radiation",
+        "pyrometer",
+        "conversion"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-40"
+      },
+      {
+       "q": "In ratiometer, spring is used to",
+       "o": [
+        "Provide damping",
+        "Bring needle to zero position when engine is stopped"
+       ],
+       "kw": [
+        "ratiometer",
+        "spring"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-41"
+      },
+      {
+       "q": "In thermocouple, if cold junction temp increases the gauge will",
+       "o": [
+        "No effect",
+        "Over read",
+        "Under read"
+       ],
+       "kw": [
+        "thermocouple",
+        "cold",
+        "junction"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-42"
+      },
+      {
+       "q": "____ is a measure of hotness or coldness of a substance",
+       "o": [
+        "Radiation",
+        "Heat",
+        "Conduction",
+        "Temperature"
+       ],
+       "kw": [
+        "measure",
+        "hotness",
+        "coldness"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-43"
+      },
+      {
+       "q": "Leads to measure thermocouple temperature are",
+       "o": [
+        "Calibrated for circuit in used and cannot be shortened",
+        "Affected by Magnetic and electrical interference",
+        "Insulated by heat legging device to reduce errors in the indication end"
+       ],
+       "kw": [
+        "leads",
+        "measure",
+        "thermocouple"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-44"
+      },
+      {
+       "q": "Manganin wire is connected to",
+       "o": [
+        "Chromel or positive line",
+        "Alumel or negative line",
+        "Copper or positive line",
+        "Constantan or negative line"
+       ],
+       "kw": [
+        "manganin",
+        "wire",
+        "connected"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-45"
+      },
+      {
+       "q": "Mark the true statement",
+       "o": [
+        "Chromel positive colour white",
+        "Alumel negative colour green",
+        "Copper positive colour red",
+        "A, b, c all correct"
+       ],
+       "kw": [],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-46"
+      },
+      {
+       "q": "Mark the true statement",
+       "o": [
+        "Thermocouple type indicators do not require external power",
+        "Thermocouple type indicators require 28 V DC",
+        "Thermocouple type indicators require 115 V AC"
+       ],
+       "kw": [],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-47"
+      },
+      {
+       "q": "Mark the true statement",
+       "o": [
+        "Resistance thermometers are independent of any external electrical supply",
+        "The form of energy conversion in a thermocouple is known as Seebeck effect",
+        "Both"
+       ],
+       "kw": [],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-48"
+      },
+      {
+       "q": "Method used for temperature measurement are",
+       "o": [
+        "Expansion type",
+        "Electrical type",
+        "Radiation type",
+        "All above"
+       ],
+       "kw": [
+        "method",
+        "temperature",
+        "measurement"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-49"
+      },
+      {
+       "q": "No power to EGT is indicated by",
+       "o": [
+        "Yellow flag in front counter",
+        "Bug moves in the x direction",
+        "Bug moves in the y direction"
+       ],
+       "kw": [
+        "power",
+        "egt",
+        "indicated"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-50"
+      },
+      {
+       "q": "On a thermocouple circuit on a non FADEC engine, what is the purpose of the ballast resistor",
+       "o": [
+        "To compensate for ambient temperatures",
+        "To standardise both engine's EGT readings",
+        "To compensate for altitude"
+       ],
+       "kw": [
+        "thermocouple",
+        "circuit",
+        "non"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-51"
+      },
+      {
+       "q": "One degree on the Celsius scale is what fraction of the fundamental interval",
+       "o": [
+        "0 C",
+        "100 C",
+        "1/100"
+       ],
+       "kw": [
+        "degree",
+        "celsius",
+        "scale"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-52"
+      },
+      {
+       "q": "Pure jet engines use",
+       "o": [
+        "Stagnation thermocouples",
+        "Rapid response",
+        "Variable resistance thermocouples"
+       ],
+       "kw": [
+        "pure",
+        "jet"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-53"
+      },
+      {
+       "q": "Purpose of hair spring in ratio meter type indicator is",
+       "o": [
+        "Controlling force",
+        "Zero adjuster and supply",
+        "Bring back pointer to zero or off scale when deflecting force is removed",
+        "All a, b, c correct"
+       ],
+       "kw": [
+        "purpose",
+        "hair",
+        "spring"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-54"
+      },
+      {
+       "q": "Purpose of thermo-magnetic shunt in RPM / temperature indicator is",
+       "o": [
+        "To increase sensitivity",
+        "To prevent error due to temperature increase",
+        "To provide damping"
+       ],
+       "kw": [
+        "purpose",
+        "thermo-magnetic",
+        "shunt"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-55"
+      },
+      {
+       "q": "Rapid response thermocouple is used in EGT system of which engine",
+       "o": [
+        "Pure jet",
+        "Turbofan",
+        "Turbo propeller"
+       ],
+       "kw": [
+        "rapid",
+        "response",
+        "thermocouple"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-56"
+      },
+      {
+       "q": "Ratiometer pointer movement is achieved by",
+       "o": [
+        "One coil providing a torque against a permanent magnet",
+        "Two opposing coils providing a torque in a varying magnetic field",
+        "Two opposing coils providing a torque in a permanent magnetic field"
+       ],
+       "kw": [
+        "ratiometer",
+        "pointer",
+        "movement"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-57"
+      },
+      {
+       "q": "Ratio meter type gauge is used to measure",
+       "o": [
+        "Oil temp",
+        "Fuel temp",
+        "EGT",
+        "A and b correct"
+       ],
+       "kw": [
+        "ratio",
+        "meter",
+        "gauge"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-58"
+      },
+      {
+       "q": "Response time for stagnation type thermocouple is",
+       "o": [
+        "1-2 sec",
+        "0.5 sec to 1.0 sec",
+        "2-3 sec",
+        "5 sec"
+       ],
+       "kw": [
+        "response",
+        "time",
+        "stagnation"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-59"
+      },
+      {
+       "q": "Stagnation type thermocouple is used in",
+       "o": [
+        "Pure jet engine",
+        "Turbofan",
+        "Turboprop"
+       ],
+       "kw": [
+        "stagnation",
+        "thermocouple"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-60"
+      },
+      {
+       "q": "The physical law used for calibrating a thermocouple indicator depends on",
+       "o": [
+        "The materials of the sensing element",
+        "The materials of the coils in the meter",
+        "The range that the meter is required to read - i.e. operating scale"
+       ],
+       "kw": [
+        "physical",
+        "law",
+        "calibrating"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-61"
+      },
+      {
+       "q": "The principle of operation of a DC ratio meter is",
+       "o": [
+        "One coil moving in a uniform magnetic field",
+        "Two coils moving in a uniform magnetic field",
+        "Two coils moving in a non-uniform magnetic field"
+       ],
+       "kw": [
+        "principle",
+        "operation",
+        "ratio"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-62"
+      },
+      {
+       "q": "The quantity of heat possessed by a substance depends upon its",
+       "o": [
+        "Temperature",
+        "Mass",
+        "Nature of material of body",
+        "All above"
+       ],
+       "kw": [
+        "quantity",
+        "heat",
+        "possessed"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-63"
+      },
+      {
+       "q": "The radiation emitted by any body at any wavelength is a function of the temperature of the body and what is termed as",
+       "o": [
+        "Conductivity",
+        "Resistivity",
+        "Emissivity",
+        "Fusibility"
+       ],
+       "kw": [
+        "radiation",
+        "emitted",
+        "any"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-64"
+      },
+      {
+       "q": "Thermocouple harness probes are always connected in",
+       "o": [
+        "Series",
+        "Parallel",
+        "Series-parallel"
+       ],
+       "kw": [
+        "thermocouple",
+        "harness",
+        "probes"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-65"
+      },
+      {
+       "q": "The temperature at which solid and liquid can exist together in equilibrium is",
+       "o": [
+        "Heat",
+        "Temp",
+        "Melting point",
+        "Boiling point"
+       ],
+       "kw": [
+        "temperature",
+        "solid",
+        "liquid"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-66"
+      },
+      {
+       "q": "To check/test a temperature indicator you would",
+       "o": [
+        "Connect a decade box in place of the temperature sensing element",
+        "Connect a decade box in series with the temperature sensing element",
+        "Connect a decade box in parallel with the temperature sensing element"
+       ],
+       "kw": [
+        "check/test",
+        "temperature",
+        "indicator"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-67"
+      },
+      {
+       "q": "To measure oil temperature, which of the following would most likely be used",
+       "o": [
+        "Resistance temperature measurement",
+        "Thermocouple measurement",
+        "Optical pyrometer"
+       ],
+       "kw": [
+        "measure",
+        "oil",
+        "temperature"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-68"
+      },
+      {
+       "q": "Turboprop thermocouple probes are",
+       "o": [
+        "Rapid response",
+        "Stagnation",
+        "Surface mounted"
+       ],
+       "kw": [
+        "turboprop",
+        "thermocouple",
+        "probes"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-69"
+      },
+      {
+       "q": "What exactly does a thermocouple measure",
+       "o": [
+        "The difference between the hot and cold junction",
+        "Hot junction temperature",
+        "Cold junction temperature"
+       ],
+       "kw": [
+        "exactly",
+        "thermocouple",
+        "measure"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-70"
+      },
+      {
+       "q": "What is the temperature which is common or same on both Celsius and Fahrenheit scale",
+       "o": [
+        "0",
+        "32",
+        "40",
+        "-40"
+       ],
+       "kw": [
+        "temperature",
+        "common",
+        "same"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-71"
+      },
+      {
+       "q": "What power supply is required for a thermocouple system to work",
+       "o": [
+        "Direct current",
+        "Alternating current",
+        "Neither of the above"
+       ],
+       "kw": [
+        "power",
+        "supply",
+        "required"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-72"
+      },
+      {
+       "q": "When an EGT harness goes through a bulkhead disconnect you must ensure that",
+       "o": [
+        "Pins and sockets are of the same material as the thermocouple leads",
+        "The pins etc should be silver soldered and their connections properly made",
+        "Pins and sockets must be correctly crimped or braised and tested using a 250 Volt megger"
+       ],
+       "kw": [
+        "egt",
+        "harness",
+        "goes"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-73"
+      },
+      {
+       "q": "When a thermocouple fails, the temperature reading will",
+       "o": [
+        "Over read",
+        "Under read",
+        "Stay the same"
+       ],
+       "kw": [
+        "thermocouple",
+        "fails",
+        "temperature"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-74"
+      },
+      {
+       "q": "When terminating connections for a EGT sensing system",
+       "o": [
+        "Ensure that the pins and sockets are correctly crimped and brazed",
+        "Ensure that all connections are silver soldered",
+        "Ensure that the pins and sockets are of the same material as the leads"
+       ],
+       "kw": [
+        "terminating",
+        "connections",
+        "egt"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-75"
+      },
+      {
+       "q": "When using a test set to test an EGT thermocouple circuit",
+       "o": [
+        "No compensation for ambient temperature is required",
+        "Only consider ambient temperature compensation if the ambient temperature is over 20oC",
+        "Always compensate for ambient temperature"
+       ],
+       "kw": [
+        "using",
+        "test",
+        "set"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-76"
+      },
+      {
+       "q": "Where is EGT measured",
+       "o": [
+        "In the combustion chamber",
+        "Downstream of the combustion chamber",
+        "Upstream of the combustion chamber"
+       ],
+       "kw": [
+        "egt",
+        "measured"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-77"
+      },
+      {
+       "q": "Where is the hot junction of a EGT thermocouple system found",
+       "o": [
+        "In the indicator",
+        "Upstream of the combustion chamber",
+        "Downstream of the combustion chamber"
+       ],
+       "kw": [
+        "hot",
+        "junction",
+        "egt"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-78"
+      }
+     ]
+    },
+    {
+     "name": "Speed and synchroscope",
+     "questions": [
+      {
+       "q": "With reciprocating engine the speed measured is of",
+       "o": [
+        "Turbine shaft",
+        "Crank shaft",
+        "Compressor shaft"
+       ],
+       "kw": [
+        "reciprocating",
+        "speed",
+        "measured"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-79"
+      },
+      {
+       "q": "Advantage of tacho probe",
+       "o": [
+        "Supply separate electrical output and indicate speed",
+        "No moving parts",
+        "Both"
+       ],
+       "kw": [
+        "advantage",
+        "tacho",
+        "probe"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-80"
+      },
+      {
+       "q": "A synchroscope provides",
+       "o": [
+        "Colour display",
+        "Quantitative display",
+        "Qualitative display"
+       ],
+       "kw": [
+        "synchroscope",
+        "provides"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-81"
+      },
+      {
+       "q": "A tachometer is required for",
+       "o": [
+        "Piston engine",
+        "Turbojet engine",
+        "Turboprop engine",
+        "A, b, c all correct"
+       ],
+       "kw": [
+        "tachometer",
+        "required"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-82"
+      },
+      {
+       "q": "A tachometer used to measure Rev/Min in turbine engines",
+       "o": [
+        "Develops its own power for the system",
+        "28V DC is required",
+        "115V AC is required"
+       ],
+       "kw": [
+        "tachometer",
+        "measure",
+        "rev/min"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-83"
+      },
+      {
+       "q": "A tacho pointer is moved by",
+       "o": [
+        "Drag cup coupling",
+        "AC servo motor",
+        "Synchronous motor"
+       ],
+       "kw": [
+        "tacho",
+        "pointer",
+        "moved"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-84"
+      },
+      {
+       "q": "Connection to a tachogenerator",
+       "o": [
+        "3 phase star",
+        "3 phase delta",
+        "2 phase star"
+       ],
+       "kw": [
+        "connection",
+        "tachogenerator"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-85"
+      },
+      {
+       "q": "Electrically operated tachometer indicator consists of a",
+       "o": [
+        "DC motor",
+        "Induction motor",
+        "Synchronous motor",
+        "Hysteresis motor"
+       ],
+       "kw": [
+        "electrically",
+        "operated",
+        "tachometer"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-86"
+      },
+      {
+       "q": "Fan blade speed is measured by",
+       "o": [
+        "Phonic wheel",
+        "Drag cup and tachometer",
+        "Eddy currents"
+       ],
+       "kw": [
+        "fan",
+        "blade",
+        "speed"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-87"
+      },
+      {
+       "q": "For percentage RPM indicator, various types of engine with various optimum speed produce a fixed RPM at the generator drive gear box of",
+       "o": [
+        "4200 RPM",
+        "420 RPM",
+        "42000 RPM",
+        "100 RPM"
+       ],
+       "kw": [
+        "percentage",
+        "rpm",
+        "indicator"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-88"
+      },
+      {
+       "q": "For servo operated tacho generator is of",
+       "o": [
+        "4 pole type",
+        "2 pole type",
+        "12 pole type",
+        "None"
+       ],
+       "kw": [
+        "servo",
+        "operated",
+        "tacho"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-89"
+      },
+      {
+       "q": "How is power indicated on a fixed pitch propeller",
+       "o": [
+        "RPM gauge",
+        "Torque gauge",
+        "Horsepower gauge"
+       ],
+       "kw": [
+        "how",
+        "power",
+        "indicated"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-90"
+      },
+      {
+       "q": "How is power known on an aircraft with a fixed pitch propeller",
+       "o": [
+        "Fuel flow",
+        "Oil pressure",
+        "Engine speed"
+       ],
+       "kw": [
+        "how",
+        "power",
+        "known"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-91"
+      },
+      {
+       "q": "How is the N1 and N2 measured on a triple spool engine",
+       "o": [
+        "Pulse type speed probes",
+        "Tachometer connected to the external gearbox",
+        "Tachometer connected to the internal gearbox"
+       ],
+       "kw": [
+        "how",
+        "measured",
+        "triple"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-92"
+      },
+      {
+       "q": "If a tachogenerator indicated in reverse, the probable cause is",
+       "o": [
+        "Wrong input frequency",
+        "Two phases cross connected",
+        "Supply and transmitter cross connected"
+       ],
+       "kw": [
+        "tachogenerator",
+        "indicated",
+        "reverse"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-93"
+      },
+      {
+       "q": "In order to facilitate manual adjustment of engine speed, an additional instrument is provided called",
+       "o": [
+        "Tachometer",
+        "Torque meter",
+        "Synchroscope"
+       ],
+       "kw": [
+        "order",
+        "facilitate",
+        "manual"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-94"
+      },
+      {
+       "q": "In synchroscope, stator winding is connected to the output of tachogenerator of",
+       "o": [
+        "Master engine",
+        "Slave engine",
+        "A and b both"
+       ],
+       "kw": [
+        "synchroscope",
+        "stator",
+        "winding"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-95"
+      },
+      {
+       "q": "In tacho generator, poles of 4 pole rotor are angled so that when one end of pole leaves one stator tooth the other end is entering the next tooth. This produces",
+       "o": [
+        "Best wave form",
+        "Even driving torque",
+        "Induces maximum voltage",
+        "All above correct"
+       ],
+       "kw": [
+        "tacho",
+        "generator",
+        "poles"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-96"
+      },
+      {
+       "q": "In tachometer, drag cup is attached to",
+       "o": [
+        "Pointer",
+        "Controlling spring",
+        "A and b both",
+        "None"
+       ],
+       "kw": [
+        "tachometer",
+        "drag",
+        "cup"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-97"
+      },
+      {
+       "q": "In tachometer indicator, pointer is attached to",
+       "o": [
+        "Magnet",
+        "Drag cup",
+        "Synchronous motor",
+        "All above"
+       ],
+       "kw": [
+        "tachometer",
+        "indicator",
+        "pointer"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-98"
+      },
+      {
+       "q": "Motor in electrically operated tachometer is directly connected to",
+       "o": [
+        "Magnet",
+        "Drag cup",
+        "Pointer"
+       ],
+       "kw": [
+        "motor",
+        "electrically",
+        "operated"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-99"
+      },
+      {
+       "q": "On a fixed pitch propeller single engine aircraft, what is indicated as a measure of power",
+       "o": [
+        "Oil pressure",
+        "Engine speed",
+        "Cylinder head temperature"
+       ],
+       "kw": [
+        "fixed",
+        "pitch",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-100"
+      },
+      {
+       "q": "Propeller speed is measured from",
+       "o": [
+        "A slip ring pulse probe",
+        "A tachometer on the LP turbine shaft",
+        "A pulse probe at the engine side of the reduction gear"
+       ],
+       "kw": [
+        "propeller",
+        "speed",
+        "measured"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-101"
+      },
+      {
+       "q": "Synchroscope designed for use with four engine aircraft will have",
+       "o": [
+        "Four induction motors",
+        "2 induction motors",
+        "3 induction motors",
+        "One is sufficient"
+       ],
+       "kw": [
+        "synchroscope",
+        "designed",
+        "four"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-102"
+      },
+      {
+       "q": "Tacho generator consists of a permanent magnet rotor which may have",
+       "o": [
+        "4 pole type",
+        "2 pole type",
+        "12 pole type",
+        "All above correct"
+       ],
+       "kw": [
+        "tacho",
+        "generator",
+        "consists"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-103"
+      },
+      {
+       "q": "Tachogenerator indication is measured in",
+       "o": [
+        "RPM",
+        "% of RPM"
+       ],
+       "kw": [
+        "tachogenerator",
+        "indication",
+        "measured"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-104"
+      },
+      {
+       "q": "Tachogenerators can be used in",
+       "o": [
+        "Only high bypass engines",
+        "Where convenient location is available near accessory gearbox",
+        "On engine in case phonic wheel installation is not possible"
+       ],
+       "kw": [
+        "tachogenerators"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-105"
+      },
+      {
+       "q": "Tachometer consists of",
+       "o": [
+        "AC generator and 3 phase induction motor",
+        "AC generator and 3 phase synchronous motor"
+       ],
+       "kw": [
+        "tachometer",
+        "consists"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-106"
+      },
+      {
+       "q": "The tacho generator output has",
+       "o": [
+        "A fixed frequency",
+        "A Variable frequency",
+        "A DC Current output"
+       ],
+       "kw": [
+        "tacho",
+        "generator",
+        "output"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-107"
+      },
+      {
+       "q": "What is the supply voltage to tacho generators",
+       "o": [
+        "28vdc",
+        "115vac",
+        "It has no supply"
+       ],
+       "kw": [
+        "supply",
+        "voltage",
+        "tacho"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-108"
+      },
+      {
+       "q": "With an aircraft with a fixed pitch propeller, what indication has the pilot got of the output power",
+       "o": [
+        "Fuel flow",
+        "Oil pressure",
+        "Engine speed indicator"
+       ],
+       "kw": [
+        "aircraft",
+        "fixed",
+        "pitch"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-109"
+      },
+      {
+       "q": "Working principle of synchroscope is",
+       "o": [
+        "DC motor",
+        "Induction motor",
+        "Synchronous motor",
+        "Universal motor"
+       ],
+       "kw": [
+        "working",
+        "principle",
+        "synchroscope"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-110"
+      }
+     ]
+    },
+    {
+     "name": "Pressure, EPR, torque, fuel flow and oil",
+     "questions": [
+      {
+       "q": "Boost pressure is",
+       "o": [
+        "Atmospheric above ambient",
+        "Atmospheric below ambient",
+        "The absolute of the manifold chamber"
+       ],
+       "kw": [
+        "boost",
+        "pressure"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-111"
+      },
+      {
+       "q": "Boost pressure is measured in",
+       "o": [
+        "Inches of Hg",
+        "Inches of water",
+        "PSI"
+       ],
+       "kw": [
+        "boost",
+        "pressure",
+        "measured"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-112"
+      },
+      {
+       "q": "Oil systems consists of",
+       "o": [
+        "2 systems",
+        "3 systems",
+        "4 systems"
+       ],
+       "kw": [
+        "oil",
+        "systems",
+        "consists"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-113"
+      },
+      {
+       "q": "Piezo electric transducers convert",
+       "o": [
+        "A tensile stress into a current output",
+        "A pressure input into a resistance output",
+        "A force input into a voltage output"
+       ],
+       "kw": [
+        "piezo",
+        "electric",
+        "transducers"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-114"
+      },
+      {
+       "q": "Relative permeability of fuel is also known as",
+       "o": [
+        "Density of the fuel",
+        "Weight of the fuel",
+        "Dielectric constant of the fuel"
+       ],
+       "kw": [
+        "relative",
+        "permeability",
+        "fuel"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-115"
+      },
+      {
+       "q": "A boost gauge measures",
+       "o": [
+        "Absolute pressure on the inlet port",
+        "Brake mean effective pressure",
+        "Gauge pressure at the injector"
+       ],
+       "kw": [
+        "boost",
+        "gauge",
+        "measures"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-116"
+      },
+      {
+       "q": "A fuel flow transmitter requires a motor or a synchronous motor to have a",
+       "o": [
+        "Constant voltage within small tolerances",
+        "Constant frequency within small tolerances",
+        "Low EMF as it is immersed in fuel"
+       ],
+       "kw": [
+        "fuel",
+        "flow",
+        "transmitter"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-117"
+      },
+      {
+       "q": "A full flow oil system has",
+       "o": [
+        "A single fixed minimum oil pressure",
+        "A hot and cold oil pressure limit",
+        "A variable oil pressure dependant upon throttle setting"
+       ],
+       "kw": [
+        "full",
+        "flow",
+        "oil"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-118"
+      },
+      {
+       "q": "An EPR gauge indicates '1'. You should",
+       "o": [
+        "Adjust the indicator back to zero",
+        "Replace the indicator, there is no adjustment",
+        "Do nothing this is what it should read with the engine shut down"
+       ],
+       "kw": [
+        "epr",
+        "gauge",
+        "indicates"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-119"
+      },
+      {
+       "q": "An EPR system reads slightly over 1, this would mean",
+       "o": [
+        "The transmitter datum point has moved and needs replacing",
+        "No action required this is normal",
+        "The indicator needs re-calibrating back to 1"
+       ],
+       "kw": [
+        "epr",
+        "system",
+        "reads"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-120"
+      },
+      {
+       "q": "An increase in fuel flow through the impeller type fuel flow transmitter is measured by",
+       "o": [
+        "Drum lags impeller",
+        "Impeller lags turbine",
+        "Decreasing angle between the two"
+       ],
+       "kw": [
+        "increase",
+        "fuel",
+        "flow"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-121"
+      },
+      {
+       "q": "A synchro pressure measuring system requires",
+       "o": [
+        "Alternating current",
+        "Direct current",
+        "Either AC or DC"
+       ],
+       "kw": [
+        "synchro",
+        "pressure",
+        "measuring"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-122"
+      },
+      {
+       "q": "A synchro pressure measuring system works on the principle of changes in pressure related to changes in",
+       "o": [
+        "Frequency",
+        "Voltage",
+        "Flux"
+       ],
+       "kw": [
+        "synchro",
+        "pressure",
+        "measuring"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-123"
+      },
+      {
+       "q": "A torque pressure measuring indicator is fed by",
+       "o": [
+        "Direct oil pressure",
+        "Differential pneumatic pressure",
+        "Servo operated"
+       ],
+       "kw": [
+        "torque",
+        "pressure",
+        "measuring"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-124"
+      },
+      {
+       "q": "Basic oil quantity measurement is by",
+       "o": [
+        "Float switch",
+        "Reed switch"
+       ],
+       "kw": [
+        "basic",
+        "oil",
+        "quantity"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-125"
+      },
+      {
+       "q": "Boost pressure is a measure of",
+       "o": [
+        "Manifold pressure",
+        "Atmospheric pressure plus turbocharger inlet pressure",
+        "Atmospheric pressure less turbocharger inlet pressure"
+       ],
+       "kw": [
+        "boost",
+        "pressure",
+        "measure"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-126"
+      },
+      {
+       "q": "Damping in an integrated fuel flow meter is by",
+       "o": [
+        "Gravity",
+        "Eddy current damper",
+        "Counterweight"
+       ],
+       "kw": [
+        "damping",
+        "integrated",
+        "fuel"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-127"
+      },
+      {
+       "q": "EPR is a measure of",
+       "o": [
+        "Exhaust pressure compared to compressor inlet pressure",
+        "Exhaust pressure compared to combustor pressure",
+        "Combustion pressure compared to compressor inlet pressure"
+       ],
+       "kw": [
+        "epr",
+        "measure"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-128"
+      },
+      {
+       "q": "EPR is a ratio of",
+       "o": [
+        "P1 to P4",
+        "P1 to Pfan",
+        "P1 to P6"
+       ],
+       "kw": [
+        "epr",
+        "ratio"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-129"
+      },
+      {
+       "q": "EPR is measured between inlet and",
+       "o": [
+        "Jet pipe",
+        "Cold and hot exhaust",
+        "Front of turbine"
+       ],
+       "kw": [
+        "epr",
+        "measured",
+        "between"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-130"
+      },
+      {
+       "q": "From where is manifold pressure taken on a supercharged engine",
+       "o": [
+        "Between the carburetor and the supercharger",
+        "Between the supercharger and the throttle",
+        "Between the carburetor and the induction ports"
+       ],
+       "kw": [
+        "manifold",
+        "pressure",
+        "taken"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-131"
+      },
+      {
+       "q": "Fuel flow meter (integrated) torque motor flowing is",
+       "o": [
+        "Single phase",
+        "2 phase",
+        "3 phase"
+       ],
+       "kw": [
+        "fuel",
+        "flow",
+        "meter"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-132"
+      },
+      {
+       "q": "How does a boost gauge compensate for altitude changes",
+       "o": [
+        "Spring sealed bellows",
+        "Two bellows against atmospheric pressure",
+        "There is no compensation"
+       ],
+       "kw": [
+        "how",
+        "boost",
+        "gauge"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-133"
+      },
+      {
+       "q": "In a dive, with the throttles fixed, the EPR will",
+       "o": [
+        "Increase",
+        "Decrease",
+        "Not change"
+       ],
+       "kw": [
+        "dive",
+        "throttles",
+        "fixed"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-134"
+      },
+      {
+       "q": "In EPR indicating system, sensor used is",
+       "o": [
+        "E and I bar",
+        "RVDT",
+        "Moving vane",
+        "LVDT"
+       ],
+       "kw": [
+        "epr",
+        "indicating",
+        "system"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-135"
+      },
+      {
+       "q": "Integrated fuel flow gives",
+       "o": [
+        "Fuel flow and acceleration",
+        "Average fuel flow",
+        "Total fuel consumed"
+       ],
+       "kw": [
+        "integrated",
+        "fuel",
+        "flow"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-136"
+      },
+      {
+       "q": "In the Fuel flow Indicating/measurement system, the input voltage 115v single phase 400 Hz is converted into",
+       "o": [
+        "60V 8 Hz Two Phase Output",
+        "36v 50Hz",
+        "36v 400 Hz"
+       ],
+       "kw": [
+        "fuel",
+        "flow",
+        "indicating/measurement"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-137"
+      },
+      {
+       "q": "In the fuel flow indicator, which type of motor is used for the impeller",
+       "o": [
+        "DC",
+        "1 phase AC",
+        "2 phase AC"
+       ],
+       "kw": [
+        "fuel",
+        "flow",
+        "indicator"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-138"
+      },
+      {
+       "q": "In torque pressure indicating system, the bourdon tube free end is connected to the",
+       "o": [
+        "Rotor of CX",
+        "Rotor of CT",
+        "Stator of CX",
+        "Stator of CT"
+       ],
+       "kw": [
+        "torque",
+        "pressure",
+        "indicating"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-139"
+      },
+      {
+       "q": "Manifold pressure gauge is used in",
+       "o": [
+        "Turbojet",
+        "Turboprop",
+        "Piston engine with supercharger",
+        "All"
+       ],
+       "kw": [
+        "manifold",
+        "pressure",
+        "gauge"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-140"
+      },
+      {
+       "q": "Manifold pressure gauges are calibrated to measure",
+       "o": [
+        "Gauge pressure",
+        "Atmospheric pressure",
+        "Absolute pressure"
+       ],
+       "kw": [
+        "manifold",
+        "pressure",
+        "gauges"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-141"
+      },
+      {
+       "q": "Manifold pressure is measured",
+       "o": [
+        "At inlet port above and below ambient conditions",
+        "At inlet port above and below standard atmosphere at sea level",
+        "At inlet port indicating boost pressure"
+       ],
+       "kw": [
+        "manifold",
+        "pressure",
+        "measured"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-142"
+      },
+      {
+       "q": "Manifold pressure is measured in",
+       "o": [
+        "Direct absolute pressure in Bars",
+        "Differential pressure in millibars",
+        "Direct absolute pressure in inch of Hg"
+       ],
+       "kw": [
+        "manifold",
+        "pressure",
+        "measured"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-143"
+      },
+      {
+       "q": "Modern oil pressure servo transmitters sense",
+       "o": [
+        "Differential pressure",
+        "Absolute pressure",
+        "HP oil pressure"
+       ],
+       "kw": [
+        "modern",
+        "oil",
+        "pressure"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-144"
+      },
+      {
+       "q": "On a fuel flow measuring device located on the engine",
+       "o": [
+        "No adjustments can be made",
+        "External adjustments can be made for maximum rate fuel flow",
+        "External adjustments can be made for minimum rate fuel flow"
+       ],
+       "kw": [
+        "fuel",
+        "flow",
+        "measuring"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-145"
+      },
+      {
+       "q": "Propeller torque is analogous to",
+       "o": [
+        "Engine RPM",
+        "Shaft horsepower",
+        "Propeller RPM"
+       ],
+       "kw": [
+        "propeller",
+        "torque",
+        "analogous"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-146"
+      },
+      {
+       "q": "Rotating vane fuel flow transmitter oscillation is removed by",
+       "o": [
+        "Counter balance",
+        "Eddy current damper",
+        "Hair spring"
+       ],
+       "kw": [
+        "rotating",
+        "vane",
+        "fuel"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-147"
+      },
+      {
+       "q": "Strain gauges may be used to measure",
+       "o": [
+        "Thrust",
+        "Torque",
+        "Pressure"
+       ],
+       "kw": [
+        "strain",
+        "gauges",
+        "measure"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-148"
+      },
+      {
+       "q": "Synchronous transmission-type Oil pressure indicating system uses",
+       "o": [
+        "Torque synchro TX and RX",
+        "Control synchro TX and RX",
+        "Servo motors at TX and RX"
+       ],
+       "kw": [
+        "synchronous",
+        "transmission-type",
+        "oil"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-149"
+      },
+      {
+       "q": "The EPR reading is taken from a ratio of",
+       "o": [
+        "Jet pipe pressure to compressor inlet pressure",
+        "Compressor delivery pressure to compressor inlet pressure",
+        "Turbine inlet pressure to compressor delivery pressure"
+       ],
+       "kw": [
+        "epr",
+        "reading",
+        "taken"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-150"
+      },
+      {
+       "q": "The fuel flow transmitter is downstream of",
+       "o": [
+        "Prsov",
+        "H.p pump",
+        "L.p pump"
+       ],
+       "kw": [
+        "fuel",
+        "flow",
+        "transmitter"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-151"
+      },
+      {
+       "q": "The swirling motion in fuel flow indicating system is due to",
+       "o": [
+        "Impeller",
+        "Straight flow"
+       ],
+       "kw": [
+        "swirling",
+        "motion",
+        "fuel"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-152"
+      },
+      {
+       "q": "The vane on a vane type fuel flow measuring device becomes stuck. What safety backup is available for the engine fuel flow",
+       "o": [
+        "A fuel bleed valve",
+        "A bypass valve",
+        "A differential pressure bypass valve"
+       ],
+       "kw": [
+        "vane",
+        "fuel",
+        "flow"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-153"
+      },
+      {
+       "q": "Thrust in a high bypass engine is measured by measuring",
+       "o": [
+        "N3 RPM",
+        "Fuel flow",
+        "Neither of the above, thrust is not indicated in flight"
+       ],
+       "kw": [
+        "thrust",
+        "high",
+        "bypass"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-154"
+      },
+      {
+       "q": "Thrust in a high bypass fan engine is indicated by",
+       "o": [
+        "N1 RPM or EPR",
+        "N3 RPM or P1/P4 ratio",
+        "N1 RPM or N3 RPM"
+       ],
+       "kw": [
+        "thrust",
+        "high",
+        "bypass"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-155"
+      },
+      {
+       "q": "Thrust produced by an axial compressor engine is measured by measuring the",
+       "o": [
+        "RPM and EGT",
+        "Compressor intake pressure and compressor outlet pressure ratio",
+        "Intake pressure and temperature ratio",
+        "Outlet pressure and temperature ratio"
+       ],
+       "kw": [
+        "thrust",
+        "produced",
+        "axial"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-156"
+      },
+      {
+       "q": "Torque is a useful measure",
+       "o": [
+        "On engines where a portion of thrust produces torque",
+        "On engines which only produce thrust",
+        "On all engines"
+       ],
+       "kw": [
+        "torque",
+        "useful",
+        "measure"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-157"
+      },
+      {
+       "q": "Torque is measured in gas turbine engines",
+       "o": [
+        "Never",
+        "Where there is a free turbine providing the power",
+        "On small pure jet engines"
+       ],
+       "kw": [
+        "torque",
+        "measured"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-158"
+      },
+      {
+       "q": "Torque measurement is taken from the",
+       "o": [
+        "Free turbine shaft",
+        "Reduction gearbox",
+        "Prop shaft"
+       ],
+       "kw": [
+        "torque",
+        "measurement",
+        "taken"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-159"
+      },
+      {
+       "q": "Torque pressure indication is required for",
+       "o": [
+        "Jet engine",
+        "Turbojet engine",
+        "Turboprop engine",
+        "All"
+       ],
+       "kw": [
+        "torque",
+        "pressure",
+        "indication"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-160"
+      },
+      {
+       "q": "Torque pressure indication to measure power output of an engine is",
+       "o": [
+        "Used in all Gas Turbine engines",
+        "Not used in Gas Turbine engines",
+        "Only used when engine output pressure is used for torque not for thrust"
+       ],
+       "kw": [
+        "torque",
+        "pressure",
+        "indication"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-161"
+      },
+      {
+       "q": "Typically a torque pressure indication system is",
+       "o": [
+        "Differential pressure type",
+        "Remote synchronous type",
+        "Direct Oil Pressure sensing type"
+       ],
+       "kw": [
+        "typically",
+        "torque",
+        "pressure"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-162"
+      },
+      {
+       "q": "What are the units of manifold pressure on a normally aspirated engine",
+       "o": [
+        "PSI",
+        "Inches of water",
+        "Inches of mercury"
+       ],
+       "kw": [
+        "units",
+        "manifold",
+        "pressure"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-163"
+      },
+      {
+       "q": "What indication does the pilot receive that thrust reversers have deployed",
+       "o": [
+        "A feeling of rapid deceleration",
+        "An audible warning",
+        "A sequence of lights"
+       ],
+       "kw": [
+        "indication",
+        "pilot",
+        "receive"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-164"
+      },
+      {
+       "q": "When engine is shut down, EPR reading would be",
+       "o": [
+        "Less than 1",
+        "Equal to 1",
+        "Will read ambient pressure"
+       ],
+       "kw": [
+        "shut",
+        "down",
+        "epr"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-165"
+      },
+      {
+       "q": "Oil quantity is transmitted to the EICAS by",
+       "o": [
+        "A float switch in the oil tank",
+        "A reed switch ladder activated by magnetic float in the oil tank",
+        "A belt type capacitor system"
+       ],
+       "kw": [
+        "oil",
+        "quantity",
+        "transmitted"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-166"
+      },
+      {
+       "q": "The Fuel quantity indication system uses",
+       "o": [
+        "Potentiometer",
+        "Capacitor",
+        "Flow type"
+       ],
+       "kw": [
+        "fuel",
+        "quantity",
+        "indication"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-167"
+      }
+     ]
+    },
+    {
+     "name": "EICAS, vibration and fire detection",
+     "questions": [
+      {
+       "q": "Event recording switch is used to",
+       "o": [
+        "Activate DFDR",
+        "Activate CVR",
+        "Record suspected malfunction of equipment"
+       ],
+       "kw": [
+        "event",
+        "recording",
+        "switch"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-168"
+      },
+      {
+       "q": "Gas type fire wires operate by utilizing",
+       "o": [
+        "The change in the gas pressure",
+        "The change in the gas dielectric level",
+        "The change in the electrical resistance of the gas"
+       ],
+       "kw": [
+        "fire",
+        "wires",
+        "operate"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-169"
+      },
+      {
+       "q": "Message requiring immediate crew awareness and possible action",
+       "o": [
+        "Level A",
+        "Level B",
+        "Level C"
+       ],
+       "kw": [
+        "message",
+        "requiring",
+        "immediate"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-170"
+      },
+      {
+       "q": "Monitored malfunction of engine can be selected by",
+       "o": [
+        "Activate FDR switch",
+        "Activate CVR",
+        "Event record switch to enable flight crew"
+       ],
+       "kw": [
+        "monitored",
+        "malfunction",
+        "selected"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-171"
+      },
+      {
+       "q": "The test switch of a continuous loop fire detector gives a",
+       "o": [
+        "Continuity check",
+        "Bonding check",
+        "Insulation check"
+       ],
+       "kw": [
+        "test",
+        "switch",
+        "continuous"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-172"
+      },
+      {
+       "q": "What are the types of continuous fire detection system",
+       "o": [
+        "Capacitive and resistive",
+        "Capacitive",
+        "Inductive and capacitive"
+       ],
+       "kw": [
+        "continuous",
+        "fire",
+        "detection"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-173"
+      },
+      {
+       "q": "A broadband vibration reading indicates",
+       "o": [
+        "The N1 vibration",
+        "The average vibration",
+        "The peak allowable vibration"
+       ],
+       "kw": [
+        "broadband",
+        "vibration",
+        "reading"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-174"
+      },
+      {
+       "q": "EICAS, lower display fails",
+       "o": [
+        "Alert message on upper part of lower display",
+        "Alert message on upper part of upper display"
+       ],
+       "kw": [
+        "eicas",
+        "lower",
+        "display"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-175"
+      },
+      {
+       "q": "For vibration monitoring, following sensor is used",
+       "o": [
+        "Accelerometer",
+        "Pulse type pickups"
+       ],
+       "kw": [
+        "vibration",
+        "monitoring",
+        "sensor"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-176"
+      },
+      {
+       "q": "In EICAS, crew awareness and further action is",
+       "o": [
+        "Level A warning",
+        "Level B caution",
+        "Level C advisory"
+       ],
+       "kw": [
+        "eicas",
+        "crew",
+        "awareness"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-177"
+      },
+      {
+       "q": "In EICAS, immediate crew awareness and response",
+       "o": [
+        "Level A",
+        "Level B",
+        "Level C"
+       ],
+       "kw": [
+        "eicas",
+        "immediate",
+        "crew"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-178"
+      },
+      {
+       "q": "In EICAS maximum range is shown by",
+       "o": [
+        "Amber colour",
+        "Green colour",
+        "Red colour"
+       ],
+       "kw": [
+        "eicas",
+        "maximum",
+        "range"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-179"
+      },
+      {
+       "q": "Maximum limit marks on an instrument scale are",
+       "o": [
+        "Green",
+        "Amber",
+        "Red"
+       ],
+       "kw": [
+        "maximum",
+        "limit",
+        "marks"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-180"
+      },
+      {
+       "q": "Output voltage from one stage of the servo amplifier is also fed to a loop monitor. Its purpose is",
+       "o": [
+        "To detect any failure of the loop to back off error",
+        "To amplify the error signal",
+        "To drive the pointer directly"
+       ],
+       "kw": [
+        "output",
+        "voltage",
+        "stage"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-181"
+      },
+      {
+       "q": "Vibration analysers determine which component is vibrating by analysing",
+       "o": [
+        "Frequency",
+        "Amplitude",
+        "Voltage"
+       ],
+       "kw": [
+        "vibration",
+        "analysers",
+        "determine"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-182"
+      },
+      {
+       "q": "Compact display message is removed by",
+       "o": [
+        "Engine switch",
+        "Starter switch",
+        "Record switch"
+       ],
+       "kw": [
+        "compact",
+        "display",
+        "message"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-183"
+      },
+      {
+       "q": "Compact format of upper EICAS can be cancelled by",
+       "o": [
+        "Engine switch",
+        "Starter switch",
+        "Event switch"
+       ],
+       "kw": [
+        "compact",
+        "format",
+        "upper"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-184"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "14.3",
+   "title": "Starting and Ignition Systems",
+   "slug": "aircraft-dgca-m14-03-starting-and-ignition-systems",
+   "count": 50,
+   "topics": [
+    {
+     "name": "Starters and starter generators",
+     "questions": [
+      {
+       "q": "Gas turbine engine initially rotates",
+       "o": [
+        "LP compressor",
+        "HP compressor",
+        "Fan"
+       ],
+       "kw": [
+        "initially",
+        "rotates"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-1"
+      },
+      {
+       "q": "A DC starter motor disconnects due to",
+       "o": [
+        "Current increasing switching off an overspeed relay",
+        "Current decreasing switching off an overspeed relay",
+        "A centrifugal switch that acts like an overspeed relay"
+       ],
+       "kw": [
+        "starter",
+        "motor",
+        "disconnects"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-2"
+      },
+      {
+       "q": "Advantage of starter generator",
+       "o": [
+        "Light weight and space",
+        "Consists of less parts",
+        "Consists of starter and generator",
+        "All"
+       ],
+       "kw": [
+        "advantage",
+        "starter",
+        "generator"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-3"
+      },
+      {
+       "q": "Air starter advantages over electric Starter",
+       "o": [
+        "Direct cranking electric starters are used on small reciprocating engines, small turboshafts and APUs",
+        "Weight of air starter is 1/4 to 1/2 that of electric starter",
+        "High torque compared to electric starter",
+        "Both b and c"
+       ],
+       "kw": [
+        "air",
+        "starter",
+        "advantages"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-4"
+      },
+      {
+       "q": "Air turbine starter drives engine till",
+       "o": [
+        "Fuel injection",
+        "Self sustaining speed",
+        "Ignition",
+        "Idle speed"
+       ],
+       "kw": [
+        "air",
+        "starter",
+        "drives"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-5"
+      },
+      {
+       "q": "Air turbine starter power supply is by",
+       "o": [
+        "Bleed air from engine",
+        "Ground air supply or pneumatic cartridge",
+        "By APU",
+        "All"
+       ],
+       "kw": [
+        "air",
+        "starter",
+        "power"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-6"
+      },
+      {
+       "q": "ATS consists of an axial flow turbine that turns a drive coupling through a starter clutch mechanism &",
+       "o": [
+        "Engine shaft",
+        "Drive gear",
+        "Reduction gear train"
+       ],
+       "kw": [
+        "ats",
+        "consists",
+        "axial"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-7"
+      },
+      {
+       "q": "ATS gets bleed air from",
+       "o": [
+        "Ground power unit",
+        "APU / crossbleed",
+        "Cartridge",
+        "All"
+       ],
+       "kw": [
+        "ats",
+        "gets",
+        "bleed"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-8"
+      },
+      {
+       "q": "Bleed air for engine start is from",
+       "o": [
+        "APU cross bleed",
+        "Ground air supply",
+        "Pneumatic cartridge",
+        "All the above"
+       ],
+       "kw": [
+        "bleed",
+        "air",
+        "start"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-9"
+      },
+      {
+       "q": "Dual axial flow compressor",
+       "o": [
+        "LP comp driven by starter",
+        "HP comp driven by starter",
+        "Both"
+       ],
+       "kw": [
+        "dual",
+        "axial",
+        "flow"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-10"
+      },
+      {
+       "q": "FADEC system uses the starter system air",
+       "o": [
+        "From the APU",
+        "From the ground",
+        "Cross bleed air source",
+        "All of the above with the help of air starter"
+       ],
+       "kw": [
+        "fadec",
+        "system",
+        "uses"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-11"
+      },
+      {
+       "q": "Gas turbine engine is started by rotating",
+       "o": [
+        "HP",
+        "LP",
+        "Fan"
+       ],
+       "kw": [
+        "started",
+        "rotating"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-12"
+      },
+      {
+       "q": "Mark the incorrect statement for ATS",
+       "o": [
+        "Air turbine starter has 1/2 to 1/4 the weight of an electric starter",
+        "Small lightweight source",
+        "Less torque than electric starter"
+       ],
+       "kw": [
+        "ats"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-13"
+      },
+      {
+       "q": "Mark the true statement",
+       "o": [
+        "ATS has 1/2 - 1/4 weight of electric starter",
+        "ATS has less weight and more torque",
+        "ATS has less torque than electric starter"
+       ],
+       "kw": [],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-14"
+      },
+      {
+       "q": "Mark the correct statement Starter generators",
+       "o": [
+        "Series generator with heavy shunt windings",
+        "Series generator with series winding",
+        "Shunt generator with light series windings",
+        "Shunt generator with an additional heavy series winding"
+       ],
+       "kw": [
+        "starter",
+        "generators"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-15"
+      },
+      {
+       "q": "Pneumatic source for Air starters on large commercial Aircrafts are from",
+       "o": [
+        "Onboard Auxiliary Power unit",
+        "A ground power unit",
+        "Cross-bleed source of another operating engine",
+        "All the above"
+       ],
+       "kw": [
+        "pneumatic",
+        "source",
+        "air"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-16"
+      },
+      {
+       "q": "Series C (starter generator) works as",
+       "o": [
+        "Starter",
+        "Generator",
+        "Both"
+       ],
+       "kw": [
+        "series",
+        "starter",
+        "generator"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-17"
+      },
+      {
+       "q": "Series winding in starting",
+       "o": [
+        "Uses shunt, compensating, commutating",
+        "Uses series, compensating, commutating",
+        "Uses shunt, series, compensating, commutating"
+       ],
+       "kw": [
+        "series",
+        "winding",
+        "starting"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-18"
+      },
+      {
+       "q": "Shunt winding in starter generator works as",
+       "o": [
+        "Starter and motor",
+        "Generator only",
+        "Generator and motor both"
+       ],
+       "kw": [
+        "shunt",
+        "winding",
+        "starter"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-19"
+      },
+      {
+       "q": "Shunt winding is used as",
+       "o": [
+        "Starter",
+        "Generator"
+       ],
+       "kw": [
+        "shunt",
+        "winding"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-20"
+      },
+      {
+       "q": "Starter generator as generator",
+       "o": [
+        "Uses shunt field, compensating field, commutating field",
+        "Uses series field, compensating field, commutating field",
+        "Not required shunt field"
+       ],
+       "kw": [
+        "starter",
+        "generator"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-21"
+      },
+      {
+       "q": "Starter generator has",
+       "o": [
+        "Shunt generator, series heavy winding",
+        "Series generator, heavy shunt winding",
+        "Series generator, series heavy winding",
+        "Shunt generator, shunt heavy winding"
+       ],
+       "kw": [
+        "starter",
+        "generator"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-22"
+      },
+      {
+       "q": "Starter generator unit is basically a",
+       "o": [
+        "Shunt generator with an additional heavy series winding",
+        "Series generator with an additional shunt winding",
+        "Compound motor only"
+       ],
+       "kw": [
+        "starter",
+        "generator",
+        "unit"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-23"
+      },
+      {
+       "q": "Starter generator while starting uses",
+       "o": [
+        "C-winding, compensating winding, commutating winding",
+        "C-winding, compensating winding, shunt winding",
+        "Shunt winding only"
+       ],
+       "kw": [
+        "starter",
+        "generator",
+        "while"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-24"
+      },
+      {
+       "q": "Starter starts up to",
+       "o": [
+        "Light up",
+        "Self sustaining speed",
+        "Idle speed"
+       ],
+       "kw": [
+        "starter",
+        "starts"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-25"
+      },
+      {
+       "q": "The advantage of using starter generators in Auxiliary Power Units of a Turbofan Engine and small Turbo shaft engines",
+       "o": [
+        "Starter generator can be used for starting and power generation purpose",
+        "Avoids use of separate starters for starting and power generation",
+        "Both a and b"
+       ],
+       "kw": [
+        "advantage",
+        "using",
+        "starter"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-26"
+      },
+      {
+       "q": "The bleed valve on a engine at start up is",
+       "o": [
+        "Open",
+        "Closed",
+        "Modulating"
+       ],
+       "kw": [
+        "bleed",
+        "valve",
+        "start"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-27"
+      },
+      {
+       "q": "The starter light is on during a start cycle (low voltage electrical starter)",
+       "o": [
+        "This is normal for 30 seconds, take no action",
+        "If the light stays on after 30 seconds action is required",
+        "Indicates electrical power is flowing to the starter"
+       ],
+       "kw": [
+        "starter",
+        "light",
+        "during"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-28"
+      },
+      {
+       "q": "Turbofan starter rotates",
+       "o": [
+        "HP compressor",
+        "LP compressor",
+        "Inlet fan"
+       ],
+       "kw": [
+        "turbofan",
+        "starter",
+        "rotates"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-29"
+      },
+      {
+       "q": "Which starter gives high starting torque and is light in weight",
+       "o": [
+        "Air turbine starter",
+        "Electric starter",
+        "None"
+       ],
+       "kw": [
+        "starter",
+        "gives",
+        "high"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-30"
+      }
+     ]
+    },
+    {
+     "name": "Ignition systems",
+     "questions": [
+      {
+       "q": "Action required to prevent ignition lead shorts and voltage arcing",
+       "o": [
+        "Tighten & secure",
+        "Secure as required",
+        "Replace faulty components & wiring"
+       ],
+       "kw": [
+        "action",
+        "required",
+        "prevent"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-31"
+      },
+      {
+       "q": "As per standard practice, during maintenance of the ignition system igniter plug",
+       "o": [
+        "Disconnect the igniter lead coupling nut at the exciter end first",
+        "Disconnect the igniter lead coupling nut at the igniter plug end first",
+        "Hold by hand and remove by tool"
+       ],
+       "kw": [
+        "per",
+        "standard",
+        "practice"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-32"
+      },
+      {
+       "q": "A typical intermediate (high energy) ignition system consists of",
+       "o": [
+        "Exciter, two transformers, two intermediate ignition leads, two capacitors and two high tension leads",
+        "One transformer, one ignition lead and one capacitor",
+        "Magneto, distributor and spark plugs"
+       ],
+       "kw": [
+        "typical",
+        "intermediate",
+        "high"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-33"
+      },
+      {
+       "q": "Both capacitors are located in",
+       "o": [
+        "Exciter box",
+        "Dynamotor",
+        "Ignition lead",
+        "Triggering transformer"
+       ],
+       "kw": [
+        "both",
+        "capacitors",
+        "located"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-34"
+      },
+      {
+       "q": "Capacitor discharge unit is",
+       "o": [
+        "Air cooled",
+        "Oil cooled",
+        "Insulated"
+       ],
+       "kw": [
+        "capacitor",
+        "discharge",
+        "unit"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-35"
+      },
+      {
+       "q": "Capacitor type discharge ignites",
+       "o": [
+        "Abnormal fuel fixture",
+        "A + burns away also any foreign deposits on the plug electrodes",
+        "Only normal fuel mixture"
+       ],
+       "kw": [
+        "capacitor",
+        "discharge",
+        "ignites"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-36"
+      },
+      {
+       "q": "During normal running conditions",
+       "o": [
+        "Combustion is continuously supported by ignition",
+        "Combustion is intermittently supported by ignition",
+        "Combustion is self supporting"
+       ],
+       "kw": [
+        "during",
+        "normal",
+        "running"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-37"
+      },
+      {
+       "q": "Electronic type ignition uses what to store energy",
+       "o": [
+        "Insulator",
+        "Capacitor",
+        "Conductor"
+       ],
+       "kw": [
+        "electronic",
+        "ignition",
+        "uses"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-38"
+      },
+      {
+       "q": "Igniter plugs, mark the true statement",
+       "o": [
+        "Electrode must be capable of withstanding current of much higher energy than spark plug electrode",
+        "Electrode gap much smaller than spark plug",
+        "Electrode fouling is maximum than spark plug"
+       ],
+       "kw": [
+        "igniter",
+        "plugs"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-39"
+      },
+      {
+       "q": "Ignition maintenance procedure",
+       "o": [
+        "Disconnect igniter lead at exciter end first",
+        "Insulated tool must be used, not touched by bare hand",
+        "Follow manufacturer's procedure",
+        "All"
+       ],
+       "kw": [
+        "ignition",
+        "maintenance",
+        "procedure"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-40"
+      },
+      {
+       "q": "In high energy ignition capacitors are located in",
+       "o": [
+        "Secondary ignition transformer",
+        "In the exciter unit",
+        "In the ignition lead"
+       ],
+       "kw": [
+        "high",
+        "energy",
+        "ignition"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-41"
+      },
+      {
+       "q": "In the HEIU the discharge resistor",
+       "o": [
+        "Allows sufficient voltage to be stored to provide relight facilities up to 55,000 ft",
+        "Protects the unit from excessive voltages",
+        "Allows the capacitors to discharge when the unit is switched off"
+       ],
+       "kw": [
+        "heiu",
+        "discharge",
+        "resistor"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-42"
+      },
+      {
+       "q": "Mark the correct statement",
+       "o": [
+        "To perform igniter maintenance, standard procedure calls for disconnection of igniter lead coupling nuts at exciter end first",
+        "Insulated tools must be used and coupling nuts or connectors should not be touched with bare hands",
+        "Follow all manufacturer's procedure",
+        "All"
+       ],
+       "kw": [],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-43"
+      },
+      {
+       "q": "Mark the true statement",
+       "o": [
+        "Igniter plug electrode in the turbine engine must withstand much higher energy than electrode of conventional spark plug",
+        "Electrode gap of igniter is less than spark plug",
+        "Fouling is more common in igniter plug"
+       ],
+       "kw": [],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-44"
+      },
+      {
+       "q": "Mark the true statement",
+       "o": [
+        "Holding coupling nut by bare hand",
+        "Disconnect igniter lead at exciter end first",
+        "Disconnect igniter lead at igniter end first"
+       ],
+       "kw": [],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-45"
+      },
+      {
+       "q": "Precautions while working on Igniter Circuits Mark the correct statement",
+       "o": [
+        "Disconnect electrical connectors from exciter units",
+        "Apply steady pressure with one hand on the hinge handle, holding the socket in alignment with the other hand to remove Igniter plug",
+        "Disconnect electrical connector from the igniter plug"
+       ],
+       "kw": [
+        "precautions",
+        "while",
+        "working"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-46"
+      },
+      {
+       "q": "The capacitors of exciters are ____ to prevent overheating",
+       "o": [
+        "Air cooled",
+        "Oil cooled",
+        "Insulated"
+       ],
+       "kw": [
+        "capacitors",
+        "exciters",
+        "prevent"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-47"
+      },
+      {
+       "q": "To perform igniter maintenance",
+       "o": [
+        "Disconnect igniter lead coupling nuts at exciter end first",
+        "Disconnect igniter lead coupling nuts at igniter end first",
+        "Coupling nuts should be removed by bare hands"
+       ],
+       "kw": [
+        "perform",
+        "igniter",
+        "maintenance"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-48"
+      },
+      {
+       "q": "To perform ignition maintenance, standard procedure",
+       "o": [
+        "Touch with bare hands",
+        "Remove igniter lead at the igniter end first",
+        "Remove igniter lead at the exciter end first"
+       ],
+       "kw": [
+        "perform",
+        "ignition",
+        "maintenance"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-49"
+      },
+      {
+       "q": "To prevent ignition lead from shorts and damage of wire",
+       "o": [
+        "Tighten and secure",
+        "Secure as required",
+        "Replace the wire"
+       ],
+       "kw": [
+        "prevent",
+        "ignition",
+        "lead"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-50"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

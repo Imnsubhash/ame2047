@@ -1,0 +1,6743 @@
+{
+ "sources": {
+  "BANK": "Module 17 Propeller practice question bank with marked answers (EASA-style Module 17 bank, 23 practice exams)",
+  "REC": "Recall papers from DGCA AME Module 17 exams (Mar and Aug 2017, Jan, Feb and May 2018, Apr and Jun 2019, Feb 2020 sessions, mostly handwritten), answers checked",
+  "NOTES": "Module 17 online practice test (40 questions) and topic notes, answers checked"
+ },
+ "submodules": [
+  {
+   "id": "17.1",
+   "title": "Fundamentals",
+   "slug": "aircraft-dgca-m17-01-fundamentals",
+   "count": 77,
+   "topics": [
+    {
+     "name": "Pitch, slip and blade angles",
+     "questions": [
+      {
+       "q": "Actual distance the airplane moves forward during one revolution",
+       "o": [
+        "Effective pitch",
+        "Geometric pitch",
+        "Collective pitch"
+       ],
+       "kw": [
+        "actual",
+        "distance",
+        "airplane"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-1"
+      },
+      {
+       "q": "Angle between face of the blade section and direction of the relative airstream",
+       "o": [
+        "Angle of attack of the propeller blade",
+        "Angle of incidence of the propeller blade",
+        "Effective pitch"
+       ],
+       "kw": [
+        "angle",
+        "between",
+        "face"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-2"
+      },
+      {
+       "q": "At constant RPM, advance per revolution depends on",
+       "o": [
+        "The angle of advance",
+        "Forward speed",
+        "SHP"
+       ],
+       "kw": [
+        "constant",
+        "rpm",
+        "advance"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-3"
+      },
+      {
+       "q": "Blade angle is measured in",
+       "o": [
+        "Inches",
+        "Degrees",
+        "Millimeters"
+       ],
+       "kw": [
+        "blade",
+        "angle",
+        "measured"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-4"
+      },
+      {
+       "q": "Blade angle is taken from the chord and",
+       "o": [
+        "Relative airflow",
+        "Propeller shaft",
+        "Plane of rotation"
+       ],
+       "kw": [
+        "blade",
+        "angle",
+        "taken"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-5"
+      },
+      {
+       "q": "Centrifugal twisting force acting on moving propeller blades tends to",
+       "o": [
+        "Turn the blade angle towards low pitch",
+        "Turn the blade angle towards high pitch",
+        "Remain constant"
+       ],
+       "kw": [
+        "centrifugal",
+        "twisting",
+        "force"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-6"
+      },
+      {
+       "q": "Centrifugal twisting moment acts",
+       "o": [
+        "Towards low pitch",
+        "Towards high pitch",
+        "Bending force towards plane of rotation",
+        "Bending force forward of propeller"
+       ],
+       "kw": [
+        "centrifugal",
+        "twisting",
+        "moment"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-7"
+      },
+      {
+       "q": "Coarse pitch is used for",
+       "o": [
+        "Take off and climb",
+        "Maximum economical cruise in level flight",
+        "Landing and power checks"
+       ],
+       "kw": [
+        "coarse",
+        "pitch"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-8"
+      },
+      {
+       "q": "Difference between geometric pitch and effective pitch",
+       "o": [
+        "Slip",
+        "Chord angle",
+        "Stalling angle"
+       ],
+       "kw": [
+        "difference",
+        "between",
+        "geometric"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-9"
+      },
+      {
+       "q": "Distance an element of propeller would advance in one revolution along a helix having an angle equal to its blade angle",
+       "o": [
+        "Effective pitch",
+        "Collective pitch",
+        "Geometric pitch"
+       ],
+       "kw": [
+        "distance",
+        "element",
+        "propeller"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-10"
+      },
+      {
+       "q": "During take-off we need high engine thrust and power, condition is",
+       "o": [
+        "High blade angle",
+        "Low pitch used",
+        "Very fine pitch is used"
+       ],
+       "kw": [
+        "during",
+        "take-off",
+        "need"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-11"
+      },
+      {
+       "q": "Geometric pitch is defined as",
+       "o": [
+        "Distance a propeller should advance in one revolution",
+        "Distance a propeller actually advances",
+        "Difference between pitch and slip"
+       ],
+       "kw": [
+        "geometric",
+        "pitch",
+        "defined"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-12"
+      },
+      {
+       "q": "Geometric Pitch is the distance moved",
+       "o": [
+        "In one revolution without slip",
+        "In one revolution when slip is maximum",
+        "In one revolution"
+       ],
+       "kw": [
+        "geometric",
+        "pitch",
+        "distance"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-13"
+      },
+      {
+       "q": "Gradual change of blade section angles is called",
+       "o": [
+        "Chord distribution",
+        "Pitch distribution",
+        "Geometrical distribution"
+       ],
+       "kw": [
+        "gradual",
+        "change",
+        "blade"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-14"
+      },
+      {
+       "q": "If the blade angle is increased",
+       "o": [
+        "The pitch becomes finer",
+        "The pitch becomes coarser",
+        "Lateral stability decreases"
+       ],
+       "kw": [
+        "blade",
+        "angle",
+        "increased"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-15"
+      },
+      {
+       "q": "In low pitch position",
+       "o": [
+        "Small angle of attack",
+        "Smaller amount of air handled per revolution",
+        "High RPM",
+        "All are correct"
+       ],
+       "kw": [
+        "low",
+        "pitch",
+        "position"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-16"
+      },
+      {
+       "q": "Mark the correct statement",
+       "o": [
+        "CTM tends to low pitch",
+        "CTM tends to high pitch",
+        "Bending force towards the plane of rotation",
+        "Bending force towards the engine"
+       ],
+       "kw": [],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-17"
+      },
+      {
+       "q": "Mark the correct statement",
+       "o": [
+        "Aerodynamic twisting moment tends to turn the blades towards high pitch",
+        "Aerodynamic twisting moment tends to turn the blades towards low pitch",
+        "Centrifugal twisting moment tends to turn the blades towards high pitch"
+       ],
+       "kw": [],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-18"
+      },
+      {
+       "q": "Pitch ratio of the blade",
+       "o": [
+        "Pitch to diameter",
+        "Diameter to pitch",
+        "Both 1 & 2"
+       ],
+       "kw": [
+        "pitch",
+        "ratio",
+        "blade"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-19"
+      },
+      {
+       "q": "Propeller efficiency",
+       "o": [
+        "The ratio of the useful work done by the propeller to work done by the engine on the propeller",
+        "The ratio of the work applied to the geometric pitch to useful work on the C.S.U",
+        "Ratio of output speed to input propeller speed"
+       ],
+       "kw": [
+        "propeller",
+        "efficiency"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-20"
+      },
+      {
+       "q": "Propeller slip is the",
+       "o": [
+        "Difference between geometric pitch and effective pitch",
+        "Geometric pitch minus effective pitch",
+        "Both"
+       ],
+       "kw": [
+        "propeller",
+        "slip"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-21"
+      },
+      {
+       "q": "Solidity of a propeller can be increased by",
+       "o": [
+        "Increasing blade thickness",
+        "Increasing blade angle",
+        "Increasing blade chord"
+       ],
+       "kw": [
+        "solidity",
+        "propeller",
+        "increased"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-22"
+      },
+      {
+       "q": "The angle between the resultant airflow direction and the propeller blade plane of rotation is known as",
+       "o": [
+        "Angle of attack",
+        "Helix angle or angle of advance",
+        "Blade angle"
+       ],
+       "kw": [
+        "angle",
+        "between",
+        "resultant"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-23"
+      },
+      {
+       "q": "The distance a propeller should advance in one revolution is called",
+       "o": [
+        "Effective pitch",
+        "Slip",
+        "Geometric pitch"
+       ],
+       "kw": [
+        "distance",
+        "propeller",
+        "advance"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-24"
+      },
+      {
+       "q": "The optimum blade angle of attack for a fixed pitch propeller is about",
+       "o": [
+        "2 - 4 degrees",
+        "6 - 10 degrees",
+        "15 degrees"
+       ],
+       "kw": [
+        "optimum",
+        "blade",
+        "angle"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-25"
+      },
+      {
+       "q": "The plane of rotation is defined as",
+       "o": [
+        "The plane in which the propeller rotates",
+        "The plane in which thrust force acts",
+        "The angle at which the blade strikes the airflow"
+       ],
+       "kw": [
+        "plane",
+        "rotation",
+        "defined"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-26"
+      },
+      {
+       "q": "The velocity of the slipstream behind the aircraft in relation to the ambient air is",
+       "o": [
+        "Equal",
+        "Greater",
+        "Less"
+       ],
+       "kw": [
+        "velocity",
+        "slipstream",
+        "behind"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-27"
+      },
+      {
+       "q": "Blade angle",
+       "o": [
+        "Increases from root to tip",
+        "Decreases from root to tip",
+        "Decreases from tip to root"
+       ],
+       "kw": [
+        "blade",
+        "angle"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-28"
+      },
+      {
+       "q": "Blade angle at the root is",
+       "o": [
+        "Low",
+        "High",
+        "Master blade angle"
+       ],
+       "kw": [
+        "blade",
+        "angle",
+        "root"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-29"
+      },
+      {
+       "q": "Blade angles gradually",
+       "o": [
+        "Decrease toward the tip of the blade",
+        "Increase toward the shank",
+        "Both 1 & 2"
+       ],
+       "kw": [
+        "blade",
+        "angles",
+        "gradually"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-30"
+      },
+      {
+       "q": "Centrifugal twisting moment (CTM)",
+       "o": [
+        "Turns blade towards low blade angle",
+        "Turns blade towards high blade angle",
+        "Tries to pull the blades away from hub"
+       ],
+       "kw": [
+        "centrifugal",
+        "twisting",
+        "moment"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-31"
+      },
+      {
+       "q": "Effective pitch is",
+       "o": [
+        "Geometric pitch plus slip",
+        "Distance moved in one revolution",
+        "Pitch measured at the master station"
+       ],
+       "kw": [
+        "effective",
+        "pitch"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-32"
+      },
+      {
+       "q": "Propeller blade angle",
+       "o": [
+        "Increases from root to tip",
+        "Decreases from root to tip",
+        "Is constant along the blade length"
+       ],
+       "kw": [
+        "propeller",
+        "blade",
+        "angle"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-33"
+      },
+      {
+       "q": "The blade angle at the root is",
+       "o": [
+        "Greater than the tip",
+        "Less than the tip",
+        "Same from tip to root"
+       ],
+       "kw": [
+        "blade",
+        "angle",
+        "root"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-34"
+      },
+      {
+       "q": "The chord line of a propeller is",
+       "o": [
+        "A line joining the tips of the blades",
+        "A line joining the leading and trailing edges",
+        "A line joining the tip to the root of the blade"
+       ],
+       "kw": [
+        "chord",
+        "line",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-35"
+      },
+      {
+       "q": "The purpose of blade twist is to",
+       "o": [
+        "Reduce angle of attack at the blade root",
+        "To even out thrust distribution across the propeller",
+        "To ensure that tip speed does not go faster than Mach 1"
+       ],
+       "kw": [
+        "purpose",
+        "blade",
+        "twist"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-36"
+      },
+      {
+       "q": "The purpose of prop twist is",
+       "o": [
+        "To maintain Angle of Attack at the same value along the blade",
+        "To maintain Blade Angle along the blade",
+        "Coarsen the blade angle at the root"
+       ],
+       "kw": [
+        "purpose",
+        "prop",
+        "twist"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-37"
+      },
+      {
+       "q": "Aerodynamic Twisting Moment",
+       "o": [
+        "Turns the blades to high pitch",
+        "Turns the blade to low pitch",
+        "Turns the blade to windmill"
+       ],
+       "kw": [
+        "aerodynamic",
+        "twisting",
+        "moment"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-38"
+      },
+      {
+       "q": "Angle between the face/chord of aerofoil and plane of rotation",
+       "o": [
+        "Blade angle",
+        "Angle of attack",
+        "Feathered angle"
+       ],
+       "kw": [
+        "angle",
+        "between",
+        "face/chord"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-39"
+      },
+      {
+       "q": "CTM changes the pitch of a blade",
+       "o": [
+        "About its twisting axis",
+        "Towards the feather plane",
+        "Bending forward"
+       ],
+       "kw": [
+        "ctm",
+        "changes",
+        "pitch"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-40"
+      },
+      {
+       "q": "In high pitch mechanism the force used is",
+       "o": [
+        "Centrifugal twisting force",
+        "Aerodynamic twisting force",
+        "Torque bending force"
+       ],
+       "kw": [
+        "high",
+        "pitch",
+        "mechanism"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-41"
+      },
+      {
+       "q": "Propeller torque is the resistance offered by the propeller to",
+       "o": [
+        "Changing pitch",
+        "Rotation",
+        "Feathering"
+       ],
+       "kw": [
+        "propeller",
+        "torque",
+        "resistance"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-42"
+      },
+      {
+       "q": "Torque acts",
+       "o": [
+        "In opposition to the direction of rotation",
+        "In the same direction as the plane of rotation",
+        "At right angles to the plane of rotation"
+       ],
+       "kw": [
+        "torque",
+        "acts"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-43"
+      },
+      {
+       "q": "What force on a propeller blade turns the blades to a fine pitch",
+       "o": [
+        "Torque",
+        "ATM",
+        "CTM"
+       ],
+       "kw": [
+        "force",
+        "propeller",
+        "blade"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-44"
+      },
+      {
+       "q": "When blade angle is increased",
+       "o": [
+        "More air is handled per revolution",
+        "Less air is handled per revolution",
+        "Amount of air handled per revolution is independent of blade angle"
+       ],
+       "kw": [
+        "blade",
+        "angle",
+        "increased"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-45"
+      }
+     ]
+    },
+    {
+     "name": "Forces, thrust and efficiency",
+     "questions": [
+      {
+       "q": "A left handed propeller is one that",
+       "o": [
+        "Rotates clockwise when viewed from the front",
+        "Rotates clockwise when viewed from the rear",
+        "Is fitted to an engine on the left side of the aircraft"
+       ],
+       "kw": [
+        "left",
+        "handed",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-46"
+      },
+      {
+       "q": "A rotating propeller imparts rearwards motion to a",
+       "o": [
+        "Small mass of air at high velocity",
+        "Large mass of air at low velocity",
+        "Small mass of air at low velocity"
+       ],
+       "kw": [
+        "rotating",
+        "propeller",
+        "imparts"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-47"
+      },
+      {
+       "q": "As propeller rotation speed increases the centrifugal turning moment on the blades will",
+       "o": [
+        "Remain constant through r.p.m. range",
+        "Increase",
+        "Decrease"
+       ],
+       "kw": [
+        "propeller",
+        "rotation",
+        "speed"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-48"
+      },
+      {
+       "q": "A turbo-prop engine",
+       "o": [
+        "Uses a spur gear reduction system",
+        "Uses an epicyclic reduction gear system",
+        "Does not require a reduction gear system due to the propshaft being driven from the low speed compressor"
+       ],
+       "kw": [
+        "turbo-prop"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-49"
+      },
+      {
+       "q": "Contra-rotating propellers are",
+       "o": [
+        "Propellers geared to rotate in the opposite direction to the engine",
+        "Two propellers on the same shaft on one engine-each revolving in a different direction",
+        "Propellers on a twin engined aircraft revolving in opposite directions"
+       ],
+       "kw": [
+        "contra-rotating",
+        "propellers"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-50"
+      },
+      {
+       "q": "CTM will",
+       "o": [
+        "Turn the blade about the lateral axis",
+        "Try to bend the blade away from the engine",
+        "Cause the tips to rotate at supersonic speeds"
+       ],
+       "kw": [
+        "ctm"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-51"
+      },
+      {
+       "q": "Each section of the blade travels at",
+       "o": [
+        "Same speed",
+        "Different rate of speed",
+        "Both 1 & 2"
+       ],
+       "kw": [
+        "section",
+        "blade",
+        "travels"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-52"
+      },
+      {
+       "q": "Forces acting on propeller",
+       "o": [
+        "Centrifugal",
+        "Bending",
+        "Twisting",
+        "All"
+       ],
+       "kw": [
+        "forces",
+        "acting",
+        "propeller"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-53"
+      },
+      {
+       "q": "Propeller converts",
+       "o": [
+        "Engine thrust into propulsive force",
+        "Engine force into propulsive thrust",
+        "Engine power into propulsive force",
+        "Engine force into propulsive force"
+       ],
+       "kw": [
+        "propeller",
+        "converts"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-54"
+      },
+      {
+       "q": "Propeller converts",
+       "o": [
+        "IHP to THP",
+        "BHP to THP",
+        "Produce BHP only"
+       ],
+       "kw": [
+        "propeller",
+        "converts"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-55"
+      },
+      {
+       "q": "Propeller converts",
+       "o": [
+        "Brake horse power to thrust horse power",
+        "Thrust horse power to brake horse power",
+        "Engine RPM to brake horse power"
+       ],
+       "kw": [
+        "propeller",
+        "converts"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-56"
+      },
+      {
+       "q": "Propeller efficiency is the ratio of",
+       "o": [
+        "Thrust horsepower to brake horsepower",
+        "Brake horsepower to thrust horsepower",
+        "Thrust horsepower to indicated horsepower"
+       ],
+       "kw": [
+        "propeller",
+        "efficiency",
+        "ratio"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-57"
+      },
+      {
+       "q": "Propeller transforms",
+       "o": [
+        "Rotary power to thrust",
+        "Mechanical power to rotary power",
+        "Linear motion to rotary motion"
+       ],
+       "kw": [
+        "propeller",
+        "transforms"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-58"
+      },
+      {
+       "q": "The propeller blade face is also subjected to",
+       "o": [
+        "Tension from centrifugal force",
+        "Tension from centrifugal force and additional tension from the bending",
+        "Only tension from the bending"
+       ],
+       "kw": [
+        "propeller",
+        "blade",
+        "face"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-59"
+      },
+      {
+       "q": "The propulsive efficiency of a propeller-turbine engine is higher than that of a jet-turbine engine at aircraft speeds",
+       "o": [
+        "Above approximately 450 mph",
+        "Below approximately 450 mph",
+        "Within the range 450 mph and 700 mph"
+       ],
+       "kw": [
+        "propulsive",
+        "efficiency",
+        "propeller-turbine"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-60"
+      },
+      {
+       "q": "Thrust is greatest",
+       "o": [
+        "At 70 to 80% of prop length",
+        "The same all along the length",
+        "In the first 50%"
+       ],
+       "kw": [
+        "thrust",
+        "greatest"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-61"
+      },
+      {
+       "q": "Total power of a tubo-prop engine is measured in",
+       "o": [
+        "Brake Horsepower (BHP)",
+        "Shaft Horsepower (SHP)",
+        "Equivalent Shaft Horsepower (ESHP)"
+       ],
+       "kw": [
+        "total",
+        "power",
+        "tubo-prop"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-62"
+      },
+      {
+       "q": "Which force is greater compared to which",
+       "o": [
+        "Centrifugal force greater than aerodynamic twisting force",
+        "Aerodynamic twisting force greater than centrifugal force",
+        "Both forces are equal"
+       ],
+       "kw": [
+        "force",
+        "greater",
+        "compared"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-63"
+      },
+      {
+       "q": "Airfoil sections joined together side by side",
+       "o": [
+        "Blade element theory",
+        "Geometrical theory",
+        "Tractor theory",
+        "Cuff theory"
+       ],
+       "kw": [
+        "airfoil",
+        "sections",
+        "joined"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-64"
+      },
+      {
+       "q": "Factor determining the efficiency of high performance propeller",
+       "o": [
+        "Tip speed",
+        "Ground speed",
+        "Effective speed"
+       ],
+       "kw": [
+        "factor",
+        "determining",
+        "efficiency"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-65"
+      },
+      {
+       "q": "Reduction gearing allows the",
+       "o": [
+        "Blade tips to operate above the speed of sound",
+        "Blade tips to rotate slower than the root of the propeller blade",
+        "Blade tips to operate below the speed of sound"
+       ],
+       "kw": [
+        "reduction",
+        "gearing",
+        "allows"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-66"
+      },
+      {
+       "q": "A physical force that tends to throw the rotating propeller blades away from the hub when the propeller is under constant speed is",
+       "o": [
+        "Centrifugal twisting force",
+        "Centrifugal force",
+        "Aerodynamic twisting force",
+        "None"
+       ],
+       "kw": [
+        "physical",
+        "force",
+        "tends"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-67"
+      },
+      {
+       "q": "A propeller on a piston engine is",
+       "o": [
+        "A rotating wing",
+        "A heat engine",
+        "A fan only"
+       ],
+       "kw": [
+        "propeller",
+        "piston"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-68"
+      },
+      {
+       "q": "To reduce the tip speed of a propeller",
+       "o": [
+        "Governor is used",
+        "Reduction gear is used",
+        "3-bladed propeller is used"
+       ],
+       "kw": [
+        "reduce",
+        "tip",
+        "speed"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-69"
+      },
+      {
+       "q": "As a propeller blade moves through the air, forces are produced, which are known as",
+       "o": [
+        "Lift and drag",
+        "Lift and torque",
+        "Thrust and torque"
+       ],
+       "kw": [
+        "propeller",
+        "blade",
+        "moves"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-70"
+      },
+      {
+       "q": "Flutter or vibration may be caused by",
+       "o": [
+        "Shank of the blade",
+        "Tip of the propeller blade",
+        "As in 2 and blade travelling at speed of sound"
+       ],
+       "kw": [
+        "flutter",
+        "vibration",
+        "caused"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-71"
+      },
+      {
+       "q": "Forces acting on a propeller are",
+       "o": [
+        "Centrifugal, twisting, and bending",
+        "Torsion, tension and thrust",
+        "Torque Thrust and Centrifugal"
+       ],
+       "kw": [
+        "forces",
+        "acting",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-72"
+      },
+      {
+       "q": "Forces acting on propeller",
+       "o": [
+        "CTM",
+        "ATM",
+        "Torque bending force",
+        "All the above"
+       ],
+       "kw": [
+        "forces",
+        "acting",
+        "propeller"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-73"
+      },
+      {
+       "q": "Force that tends to bend the aircraft propeller blades forward",
+       "o": [
+        "Thrust bending force",
+        "Torque bending force",
+        "Centrifugal force"
+       ],
+       "kw": [
+        "force",
+        "tends",
+        "bend"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.1-74"
+      },
+      {
+       "q": "Length of propeller blades is limited because",
+       "o": [
+        "Excessive tip speed reduces efficiency",
+        "Excessive tip speed produces vibration and flutter",
+        "Lower tip speed produces less thrust",
+        "Both a and b"
+       ],
+       "kw": [
+        "length",
+        "propeller",
+        "blades"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.1-75"
+      },
+      {
+       "q": "Mechanical vibration relating to propellers in a piston powered aircraft",
+       "o": [
+        "Is due to the lead lag of the propeller compared to the engine",
+        "Is due to the power stroke of the engine and may have a more detrimental effect than aerodynamic vibration",
+        "Is due to the crankshaft at intermittent power settings"
+       ],
+       "kw": [
+        "mechanical",
+        "vibration",
+        "relating"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-76"
+      },
+      {
+       "q": "What forces act on a propeller blade",
+       "o": [
+        "Thrust and torque",
+        "Bending, centrifugal CTM and ATM",
+        "Bending, thrust, torque"
+       ],
+       "kw": [
+        "forces",
+        "act",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.1-77"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "17.2",
+   "title": "Propeller Construction",
+   "slug": "aircraft-dgca-m17-02-propeller-construction",
+   "count": 47,
+   "topics": [
+    {
+     "name": "Blade parts and stations",
+     "questions": [
+      {
+       "q": "Blade face is",
+       "o": [
+        "Flat side of the blade",
+        "Cambered side of the blade",
+        "Leading edge to trailing edge is called face"
+       ],
+       "kw": [
+        "blade",
+        "face"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-1"
+      },
+      {
+       "q": "Pusher propellers are those mounted",
+       "o": [
+        "On the downstream end of a drive shaft behind the supporting structure",
+        "On the upstream end of a drive shaft in front of the supporting structure",
+        "On the wing tips"
+       ],
+       "kw": [
+        "pusher",
+        "propellers",
+        "those"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-2"
+      },
+      {
+       "q": "The pressure face of a propeller is",
+       "o": [
+        "The leading edge",
+        "The camber face",
+        "The flat face"
+       ],
+       "kw": [
+        "pressure",
+        "face",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-3"
+      },
+      {
+       "q": "Typical propeller blade can be described as a twisted",
+       "o": [
+        "Airfoil of regular planform",
+        "Airfoil of irregular planform"
+       ],
+       "kw": [
+        "typical",
+        "propeller",
+        "blade"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-4"
+      },
+      {
+       "q": "A propeller must withstand severe stresses caused by centrifugal force and thrust. These stresses are greatest",
+       "o": [
+        "Near the hub",
+        "At the blade tip",
+        "At mid-span",
+        "At the trailing edge"
+       ],
+       "kw": [
+        "propeller",
+        "withstand",
+        "severe"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-5"
+      },
+      {
+       "q": "A propeller with an adjustable blade can be adjusted",
+       "o": [
+        "In flight",
+        "On the ground with the engine running",
+        "On the ground with the engine stationary"
+       ],
+       "kw": [
+        "propeller",
+        "adjustable",
+        "blade"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-6"
+      },
+      {
+       "q": "Blade cuffs are fitted to the root of the blades",
+       "o": [
+        "To increase thrust",
+        "To increase the strength of the blade",
+        "To increase flow of cooling air into the engine nacelle"
+       ],
+       "kw": [
+        "blade",
+        "cuffs",
+        "fitted"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-7"
+      },
+      {
+       "q": "Blade shank is",
+       "o": [
+        "At the root of the blade",
+        "Fits inside the hub",
+        "Thick and round section of blade"
+       ],
+       "kw": [
+        "blade",
+        "shank"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-8"
+      },
+      {
+       "q": "Blade stations are measured from the",
+       "o": [
+        "Centreline of the hub",
+        "Blade tip",
+        "Blade shank"
+       ],
+       "kw": [
+        "blade",
+        "stations",
+        "measured"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-9"
+      },
+      {
+       "q": "Blade stations are measured in",
+       "o": [
+        "Inches",
+        "As in 1, along the blade from the center of hub",
+        "Both 1 & 2"
+       ],
+       "kw": [
+        "blade",
+        "stations",
+        "measured"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-10"
+      },
+      {
+       "q": "Flat side of the propeller blade",
+       "o": [
+        "Cambered side",
+        "Face of the blade",
+        "Back of the blade"
+       ],
+       "kw": [
+        "flat",
+        "side",
+        "propeller"
+       ],
+       "refs": [
+        "NOTES",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-11"
+      },
+      {
+       "q": "Given that blade angle is measured from the centre of the hub, the blade angle at the hub is considered to be",
+       "o": [
+        "Highest",
+        "Lowest",
+        "Master Station value"
+       ],
+       "kw": [
+        "given",
+        "blade",
+        "angle"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-12"
+      },
+      {
+       "q": "High speed aerofoils are employed at",
+       "o": [
+        "The tips",
+        "The master station",
+        "The root"
+       ],
+       "kw": [
+        "high",
+        "speed",
+        "aerofoils"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-13"
+      },
+      {
+       "q": "How are blade station measured",
+       "o": [
+        "In inches from the tip",
+        "In inches from the centre of the hub",
+        "As a percentage of blade length from the tip"
+       ],
+       "kw": [
+        "how",
+        "blade",
+        "station"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-14"
+      },
+      {
+       "q": "In blade station numbering the stations nearest the hub are",
+       "o": [
+        "Highest",
+        "Lowest",
+        "Datum"
+       ],
+       "kw": [
+        "blade",
+        "station",
+        "numbering"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-15"
+      },
+      {
+       "q": "Metal tipping screws in wooden propellers are prevented from loosening by",
+       "o": [
+        "Head of the screws soldered",
+        "A lockwasher is used",
+        "Locknut is used",
+        "All the above"
+       ],
+       "kw": [
+        "metal",
+        "tipping",
+        "screws"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-16"
+      },
+      {
+       "q": "Mark the correct statement: Station numbers",
+       "o": [
+        "Are measured in centimeters",
+        "Are measured from center of hub",
+        "Are measured from center of propeller shank"
+       ],
+       "kw": [
+        "station",
+        "numbers"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-17"
+      },
+      {
+       "q": "Propeller station numbers are measured from",
+       "o": [
+        "Centre of hub",
+        "Centre of nut",
+        "Centre of shank",
+        "All"
+       ],
+       "kw": [
+        "propeller",
+        "station",
+        "numbers"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-18"
+      },
+      {
+       "q": "Station numbers are marked in",
+       "o": [
+        "Inches",
+        "Degrees",
+        "Centigrade"
+       ],
+       "kw": [
+        "station",
+        "numbers",
+        "marked"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-19"
+      },
+      {
+       "q": "The airfoil shape is carried to the hub by means of",
+       "o": [
+        "Blade cuffs",
+        "Base of the blade",
+        "Fairings"
+       ],
+       "kw": [
+        "airfoil",
+        "shape",
+        "carried"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-20"
+      },
+      {
+       "q": "The ________ consists of machined ridges which fit into grooves inside the hub",
+       "o": [
+        "Blade root",
+        "Blade shank",
+        "Blade tip"
+       ],
+       "kw": [
+        "consists",
+        "machined",
+        "ridges"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-21"
+      },
+      {
+       "q": "The ________ is that portion of the blade near the butt of the blade",
+       "o": [
+        "Blade shank",
+        "Blade root",
+        "Cambered face"
+       ],
+       "kw": [
+        "portion",
+        "blade",
+        "near"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-22"
+      },
+      {
+       "q": "The portion of the propeller blade farthest from the hub, generally defined as the last 6 inches of the blade, is the",
+       "o": [
+        "Blade tip",
+        "Blade shank",
+        "Blade cuff"
+       ],
+       "kw": [
+        "portion",
+        "propeller",
+        "blade"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-23"
+      },
+      {
+       "q": "The term spinner is applied to",
+       "o": [
+        "An acrobatic manoeuvre",
+        "A streamline covering over the propeller hub",
+        "A propeller tip vortex"
+       ],
+       "kw": [
+        "term",
+        "spinner",
+        "applied"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-24"
+      },
+      {
+       "q": "The thrust face of a propeller blade is the",
+       "o": [
+        "Rear face or flat side",
+        "Front face or curved side",
+        "Root to which the gear segment is fitted"
+       ],
+       "kw": [
+        "thrust",
+        "face",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-25"
+      },
+      {
+       "q": "Under normal operation the point of maximum stress on a propeller blade is at the",
+       "o": [
+        "Root",
+        "Tip",
+        "Master station"
+       ],
+       "kw": [
+        "under",
+        "normal",
+        "operation"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-26"
+      },
+      {
+       "q": "Metal at the tip and along the leading edge of a wooden propeller is",
+       "o": [
+        "For protection",
+        "For Anti-icing",
+        "For balancing"
+       ],
+       "kw": [
+        "metal",
+        "tip",
+        "along"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-27"
+      },
+      {
+       "q": "In wooden propellers, the heads of screws in tipping are soldered to",
+       "o": [
+        "Prevent opening or removal by technician",
+        "Make it air and water tight",
+        "Prevent loosening"
+       ],
+       "kw": [
+        "wooden",
+        "propellers",
+        "heads"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-28"
+      },
+      {
+       "q": "The primary purpose of front and rear cones when installing a propeller on a splined shaft is",
+       "o": [
+        "To centre the propeller hub on the shaft",
+        "To lock the retaining nut",
+        "To act as pitch stops"
+       ],
+       "kw": [
+        "primary",
+        "purpose",
+        "front"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-29"
+      },
+      {
+       "q": "The purpose of drain holes in the metal tipping of a wooden propeller is",
+       "o": [
+        "To allow moisture to drain away or be thrown out by centrifugal force",
+        "To lighten the tipping",
+        "To allow inspection of the screws"
+       ],
+       "kw": [
+        "purpose",
+        "drain",
+        "holes"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-30"
+      },
+      {
+       "q": "The purpose of metal tipping fitted on the leading edge of a wooden propeller is",
+       "o": [
+        "To prevent damage (FOD protection)",
+        "To increase the blade weight",
+        "To improve static balance"
+       ],
+       "kw": [
+        "purpose",
+        "metal",
+        "tipping"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-31"
+      },
+      {
+       "q": "What are the purpose of small holes at the tip of wooden propellers",
+       "o": [
+        "Balancing",
+        "Pivot points used during manufacture",
+        "Drainage"
+       ],
+       "kw": [
+        "purpose",
+        "small",
+        "holes"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-32"
+      }
+     ]
+    },
+    {
+     "name": "Types, materials and installation",
+     "questions": [
+      {
+       "q": "A pusher propeller is mounted",
+       "o": [
+        "On the downstream end of the drive shaft",
+        "On the upstream end of the drive shaft",
+        "In front of the wing leading edge"
+       ],
+       "kw": [
+        "pusher",
+        "propeller",
+        "mounted"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-33"
+      },
+      {
+       "q": "Fixed pitch propeller",
+       "o": [
+        "Pitch can be changed in flight",
+        "Pitch cannot be changed after manufacturing",
+        "Has two separate blades"
+       ],
+       "kw": [
+        "fixed",
+        "pitch",
+        "propeller"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-34"
+      },
+      {
+       "q": "Fixed pitch propellers are designed for best efficiency",
+       "o": [
+        "At one rotational speed",
+        "At one forward speed",
+        "Designed to fit a set of conditions of both airplane and engine speeds",
+        "All"
+       ],
+       "kw": [
+        "fixed",
+        "pitch",
+        "propellers"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-35"
+      },
+      {
+       "q": "Fixed-pitch propellers are used on",
+       "o": [
+        "Small aircraft",
+        "Low horsepower engines",
+        "When max efficiency at all conditions is not important",
+        "All the above"
+       ],
+       "kw": [
+        "fixed-pitch",
+        "propellers"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-36"
+      },
+      {
+       "q": "Mark the correct statement",
+       "o": [
+        "In a fixed pitch propeller, the blade angle cannot be changed after the propeller is built",
+        "A fixed pitch propeller can have its pitch adjusted on the ground",
+        "A fixed pitch propeller changes pitch automatically"
+       ],
+       "kw": [],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-37"
+      },
+      {
+       "q": "The blade angle of a fixed pitch propeller is chosen for",
+       "o": [
+        "Take-off",
+        "Level (cruise) flight",
+        "Climb"
+       ],
+       "kw": [
+        "blade",
+        "angle",
+        "fixed"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-38"
+      },
+      {
+       "q": "Tractor propellers are",
+       "o": [
+        "Those mounted on the downstream end behind the propeller shaft",
+        "Those mounted on the upstream end in front of the supporting structure",
+        "Seaplanes and amphibians use a greater percentage of tractor propellers"
+       ],
+       "kw": [
+        "tractor",
+        "propellers"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-39"
+      },
+      {
+       "q": "When fitting a propeller to a tapered shaft",
+       "o": [
+        "Locate the master spline",
+        "Ensure fully seated",
+        "Ensure the master spline and blade alignment are in accordance with the MM"
+       ],
+       "kw": [
+        "fitting",
+        "propeller",
+        "tapered"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-40"
+      },
+      {
+       "q": "A ducted propeller is used because",
+       "o": [
+        "Only ducted propellers can be vectored",
+        "Ducted props give less thrust for the diameter of disc",
+        "Ducted props give more thrust for the diameter of disc"
+       ],
+       "kw": [
+        "ducted",
+        "propeller",
+        "because"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-41"
+      },
+      {
+       "q": "Fixed pitch propellers are of one piece construction made of",
+       "o": [
+        "Wood or aluminium alloy",
+        "Steel only",
+        "Composite only"
+       ],
+       "kw": [
+        "fixed",
+        "pitch",
+        "propellers"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-42"
+      },
+      {
+       "q": "Wood propeller is made up of",
+       "o": [
+        "Cut from solid block",
+        "Number of separate layers",
+        "Both 1 & 2",
+        "All"
+       ],
+       "kw": [
+        "wood",
+        "propeller",
+        "made"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.2-43"
+      },
+      {
+       "q": "A propeller mounted forward of the engine is known as",
+       "o": [
+        "Hydromatic propeller",
+        "A tractor propeller",
+        "A pusher propeller"
+       ],
+       "kw": [
+        "propeller",
+        "mounted",
+        "forward"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-44"
+      },
+      {
+       "q": "In a ground adjustable propeller",
+       "o": [
+        "Blade angle can be adjusted only on the ground",
+        "Blade angle can be adjusted in flight",
+        "Blade angle cannot be adjusted"
+       ],
+       "kw": [
+        "ground",
+        "adjustable",
+        "propeller"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.2-45"
+      },
+      {
+       "q": "A propeller is centralised on the propeller shaft by",
+       "o": [
+        "The front git seal",
+        "The rear pre-load shims",
+        "The front and rear cones"
+       ],
+       "kw": [
+        "propeller",
+        "centralised",
+        "shaft"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-46"
+      },
+      {
+       "q": "The thrust of a propeller is normally taken by the",
+       "o": [
+        "Propeller rear cone",
+        "Torque meter",
+        "Front bearing in the reduction gear"
+       ],
+       "kw": [
+        "thrust",
+        "propeller",
+        "normally"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.2-47"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "17.3",
+   "title": "Propeller Pitch Control",
+   "slug": "aircraft-dgca-m17-03-propeller-pitch-control",
+   "count": 99,
+   "topics": [
+    {
+     "name": "Governors and constant speed units",
+     "questions": [
+      {
+       "q": "If the TAS of an aircraft increases the CSU will",
+       "o": [
+        "Change the blade angle to provide constant RPM",
+        "Increase the blade angle to provide constant RPM",
+        "Decrease the blade angle to provide constant RPM"
+       ],
+       "kw": [
+        "tas",
+        "aircraft",
+        "increases"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-1"
+      },
+      {
+       "q": "In an 'on speed' condition, oil in the tube",
+       "o": [
+        "Flows out of the tubes",
+        "Flows in the tubes",
+        "Remains constant"
+       ],
+       "kw": [
+        "speed",
+        "condition",
+        "oil"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-2"
+      },
+      {
+       "q": "Oil for an 'on-speed' condition passes through",
+       "o": [
+        "The coarse pitch line",
+        "The fine pitch line",
+        "Neither of the lines"
+       ],
+       "kw": [
+        "oil",
+        "on-speed",
+        "condition"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-3"
+      },
+      {
+       "q": "When the engine is running the CSU is sensing",
+       "o": [
+        "Engine RPM",
+        "Propeller tip speed",
+        "Propeller blade angle"
+       ],
+       "kw": [
+        "running",
+        "csu",
+        "sensing"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-4"
+      },
+      {
+       "q": "A constant speed propeller maintains RPM by",
+       "o": [
+        "Varying the blade angle through the governor",
+        "Varying the throttle setting",
+        "Varying the fuel flow"
+       ],
+       "kw": [
+        "constant",
+        "speed",
+        "propeller"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.3-5"
+      },
+      {
+       "q": "A constant speed variable pitch propeller is running whilst stationary on the ground. I f it is facing into a headwind will it",
+       "o": [
+        "Speed Up",
+        "Slow Down",
+        "Remain Constant"
+       ],
+       "kw": [
+        "constant",
+        "speed",
+        "variable"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-6"
+      },
+      {
+       "q": "A hydraulic pitch lock is utilised in a hydromatic propeller to",
+       "o": [
+        "Lock out the course pitch oil line in the event of underspeeding",
+        "Prevent the propeller overspeeding in the event of oil supply failure",
+        "Lock out the fine pitch oil line in the event of overspeeding"
+       ],
+       "kw": [
+        "hydraulic",
+        "pitch",
+        "lock"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-7"
+      },
+      {
+       "q": "An overspeed condition causes governor spring pressure to be",
+       "o": [
+        "Less than centrifugal force",
+        "The same as centrifugal force",
+        "More than centrifugal force"
+       ],
+       "kw": [
+        "overspeed",
+        "condition",
+        "causes"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-8"
+      },
+      {
+       "q": "Constant speed means",
+       "o": [
+        "Engine RPM constant",
+        "Propeller RPM constant",
+        "Aircraft speed constant"
+       ],
+       "kw": [
+        "constant",
+        "speed",
+        "means"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-9"
+      },
+      {
+       "q": "During normal propeller operation, oil pressure for the governor is provided by",
+       "o": [
+        "The engine driven pump",
+        "A variable volume pump",
+        "A pump in the governor"
+       ],
+       "kw": [
+        "during",
+        "normal",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-10"
+      },
+      {
+       "q": "Fixed forces that are used to move propeller blades",
+       "o": [
+        "Counterweights",
+        "Speeder spring",
+        "Flywheel"
+       ],
+       "kw": [
+        "fixed",
+        "forces",
+        "move"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.3-11"
+      },
+      {
+       "q": "If force is applied to the speeder spring, what will happen",
+       "o": [
+        "Blade angle coarsen",
+        "Blade angle finer",
+        "Blade angle is frozen in last known position"
+       ],
+       "kw": [
+        "force",
+        "applied",
+        "speeder"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-12"
+      },
+      {
+       "q": "If governor fly wheel overcomes the speeder spring, it indicates",
+       "o": [
+        "Overspeed",
+        "Underspeed",
+        "Onspeed"
+       ],
+       "kw": [
+        "governor",
+        "fly",
+        "wheel"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-13"
+      },
+      {
+       "q": "If governor weight spring pressure is reduced",
+       "o": [
+        "Governor weights will spring outwards raising the governor valve allowing the blades to move to a coarser pitch",
+        "Governor weights will spring outwards raising the governor valve allowing the blades to move to a finer pitch",
+        "Governor weights will pivot inwards raising the governor valve allowing the blades to move to a coarser pitch"
+       ],
+       "kw": [
+        "governor",
+        "weight",
+        "spring"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-14"
+      },
+      {
+       "q": "If pressure is increased on the speeder spring, RPM increases. What happens to the blade angle",
+       "o": [
+        "Increases",
+        "Decreases",
+        "Remains unchanged"
+       ],
+       "kw": [
+        "pressure",
+        "increased",
+        "speeder"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-15"
+      },
+      {
+       "q": "If the speeder spring pressure of a CSU is increased the blade will",
+       "o": [
+        "Fine off",
+        "Coarsen off",
+        "Will not move"
+       ],
+       "kw": [
+        "speeder",
+        "spring",
+        "pressure"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-16"
+      },
+      {
+       "q": "If the spur gear pump in a single acting propeller governor failed, the",
+       "o": [
+        "Blades would turn to a coarse pitch",
+        "Blades would rotate to a fine pitch",
+        "Blades would move to the feather position"
+       ],
+       "kw": [
+        "spur",
+        "gear",
+        "pump"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-17"
+      },
+      {
+       "q": "In a propeller governor the purpose of the pilot valve is",
+       "o": [
+        "To control the propeller RPM by directing oil to or from the pitch change mechanism",
+        "To control engine oil pressure",
+        "To relieve excess oil pressure"
+       ],
+       "kw": [
+        "propeller",
+        "governor",
+        "purpose"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-18"
+      },
+      {
+       "q": "Mark the correct statement",
+       "o": [
+        "Alpha range control is accomplished by flyball actuated governor",
+        "Beta range control is accomplished by flyball actuated governor",
+        "In alpha range the propeller cannot reach 100% of its normal operating range",
+        "None of the above"
+       ],
+       "kw": [],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-19"
+      },
+      {
+       "q": "On a free turbine engine it is possible to vary the propeller RPM whilst the engine RPM remains constant",
+       "o": [
+        "By operating the PCU control Lever",
+        "By operating the Power lever",
+        "It is not possible to vary the propeller RPM"
+       ],
+       "kw": [
+        "free",
+        "possible",
+        "vary"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-20"
+      },
+      {
+       "q": "On an underspeed condition the blades are turned to",
+       "o": [
+        "Feather",
+        "Coarse",
+        "Fine"
+       ],
+       "kw": [
+        "underspeed",
+        "condition",
+        "blades"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-21"
+      },
+      {
+       "q": "On large aircraft the propeller pitch change mechanism is controlled by",
+       "o": [
+        "An engine driven propeller governor",
+        "A manual pitch lever only",
+        "An electric motor only"
+       ],
+       "kw": [
+        "large",
+        "aircraft",
+        "propeller"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-22"
+      },
+      {
+       "q": "Relaxing tension on the governor spring will result in the blade coarsening and",
+       "o": [
+        "RPM increasing manifold pressure increasing",
+        "Manifold pressure constant, RPM decreasing",
+        "RPM decreasing , manifold pressure increasing"
+       ],
+       "kw": [
+        "relaxing",
+        "tension",
+        "governor"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-23"
+      },
+      {
+       "q": "The constant speed unit (C.S.U.) governor works on the principle of",
+       "o": [
+        "Manual selection through a gearbox",
+        "Centrifugal twisting moments",
+        "Spring pressure acting against centrifugal force"
+       ],
+       "kw": [
+        "constant",
+        "speed",
+        "unit"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-24"
+      },
+      {
+       "q": "The CSU oil pump is provided to",
+       "o": [
+        "Boost engine oil pressure to alter pitch",
+        "Boost engine oil pressure to increase pitch",
+        "Boost engine oil pressure to decrease pitch"
+       ],
+       "kw": [
+        "csu",
+        "oil",
+        "pump"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-25"
+      },
+      {
+       "q": "The purpose of an accumulator in a double acting propeller system is to",
+       "o": [
+        "Provide back up to the governor pump",
+        "Accelerate the unfeathering process",
+        "To port oil to the coarse pitch oil line to assist in feathering the propeller"
+       ],
+       "kw": [
+        "purpose",
+        "accumulator",
+        "double"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-26"
+      },
+      {
+       "q": "Variable force used to change blade angle",
+       "o": [
+        "Counterweight",
+        "Governor oil pressure",
+        "Both 1 & 2"
+       ],
+       "kw": [
+        "variable",
+        "force",
+        "change"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.3-27"
+      },
+      {
+       "q": "What is the purpose of the auto coarsening system",
+       "o": [
+        "To reduce drag during power loss",
+        "To prevent overspeeding in the event of the flight fine pitch stop failing",
+        "To save the pilot making minor changes when changing altitude"
+       ],
+       "kw": [
+        "purpose",
+        "auto",
+        "coarsening"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-28"
+      },
+      {
+       "q": "When aircraft is in a dive condition",
+       "o": [
+        "Blade angle/pitch decreases to prevent overspeeding",
+        "Blade angle/pitch increases to prevent overspeeding",
+        "Pitch remains constant in dive"
+       ],
+       "kw": [
+        "aircraft",
+        "dive",
+        "condition"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-29"
+      },
+      {
+       "q": "When an engine fails",
+       "o": [
+        "The prop is feathered using the propeller governor pump",
+        "The prop is feathered using counterweights",
+        "The prop is feathered using an electrical feathering pump"
+       ],
+       "kw": [
+        "fails"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-30"
+      },
+      {
+       "q": "When a propeller rotates in an underspeed condition the blade angle will be",
+       "o": [
+        "Fine (low pitch), as the load is more",
+        "Coarse (high pitch)",
+        "Unchanged"
+       ],
+       "kw": [
+        "propeller",
+        "rotates",
+        "underspeed"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-31"
+      },
+      {
+       "q": "When speeder spring force is reduced the propeller blade angle will",
+       "o": [
+        "Increase",
+        "Decrease",
+        "Remain same",
+        "None"
+       ],
+       "kw": [
+        "speeder",
+        "spring",
+        "force"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-32"
+      },
+      {
+       "q": "When the fly weights fly outwards in a PCU, this is known as",
+       "o": [
+        "On speed",
+        "Under speed",
+        "Overspeed"
+       ],
+       "kw": [
+        "fly",
+        "weights",
+        "outwards"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-33"
+      },
+      {
+       "q": "When the flyweights overcome the speeder spring pressure it means",
+       "o": [
+        "The propeller rotates in an overspeed condition",
+        "The propeller rotates in an underspeed condition",
+        "The propeller is on speed"
+       ],
+       "kw": [
+        "flyweights",
+        "overcome",
+        "speeder"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-34"
+      },
+      {
+       "q": "When unfeathering a propeller, the blade should be put into what position to stop propeller overspeed",
+       "o": [
+        "Coarse pitch",
+        "Fine pitch",
+        "Negative pitch"
+       ],
+       "kw": [
+        "unfeathering",
+        "propeller",
+        "blade"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-35"
+      },
+      {
+       "q": "Torque sensing is used to",
+       "o": [
+        "Reduce drag",
+        "Reduce drag following engine shutdown",
+        "Synchronise blade angles"
+       ],
+       "kw": [
+        "torque",
+        "sensing"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-36"
+      },
+      {
+       "q": "A conventional turboprop torque meter uses",
+       "o": [
+        "Engine oil as the pressure medium",
+        "Hydraulic oil as the pressure medium",
+        "Coiled spring levers as the pressure medium"
+       ],
+       "kw": [
+        "conventional",
+        "turboprop",
+        "torque"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-37"
+      },
+      {
+       "q": "A propeller control Unit hydraulic system is supplied with oil from the",
+       "o": [
+        "Aircraft hydraulic System",
+        "PCU oil tank",
+        "Engine lubrication oil tank"
+       ],
+       "kw": [
+        "propeller",
+        "control",
+        "unit"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-38"
+      },
+      {
+       "q": "Electronic torque measuring systems utilise",
+       "o": [
+        "Stress gauges in the reduction gear",
+        "Pressure transducers in the reduction gear",
+        "Strain gauges in the reduction gear"
+       ],
+       "kw": [
+        "electronic",
+        "torque",
+        "measuring"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-39"
+      },
+      {
+       "q": "Engine RPM increases faster than selected RPM",
+       "o": [
+        "Flyweights will move outward",
+        "Flyweights will move inward",
+        "Remain in balance condition"
+       ],
+       "kw": [
+        "rpm",
+        "increases",
+        "faster"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.3-40"
+      },
+      {
+       "q": "Low torque sensing is used to",
+       "o": [
+        "Increase power",
+        "Increase pitch",
+        "Initiate auto-feather"
+       ],
+       "kw": [
+        "low",
+        "torque",
+        "sensing"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-41"
+      },
+      {
+       "q": "Pitch control using torque measuring is for",
+       "o": [
+        "Increasing drag",
+        "Reducing drag in engine failure",
+        "Reducing drag in binding"
+       ],
+       "kw": [
+        "pitch",
+        "control",
+        "using"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-42"
+      },
+      {
+       "q": "The gear segments on the blade roots of a hydromatic propeller mesh with the",
+       "o": [
+        "Stationary cam",
+        "Torque tubes and eye bolts",
+        "Moving cam"
+       ],
+       "kw": [
+        "gear",
+        "segments",
+        "blade"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-43"
+      },
+      {
+       "q": "The gear type pump in a C.S.U. or P.C.U",
+       "o": [
+        "Lubricates the entire propeller system",
+        "Boosts engine oil system pressure",
+        "Assist the governor valve to move"
+       ],
+       "kw": [
+        "gear",
+        "pump"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-44"
+      },
+      {
+       "q": "The oil used in the torquemeter system is",
+       "o": [
+        "DTD585",
+        "PCU oil pressure",
+        "Engine oil pressure boosted by a pump driven off the reduction gear"
+       ],
+       "kw": [
+        "oil",
+        "torquemeter",
+        "system"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-45"
+      },
+      {
+       "q": "Variable pitch propellers are used because they are",
+       "o": [
+        "More economical",
+        "Reduce vibration and noise",
+        "Have peak efficiency over a greater speed range"
+       ],
+       "kw": [
+        "variable",
+        "pitch",
+        "propellers"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-46"
+      },
+      {
+       "q": "What does the torque meter reading indicate in a gas turbine engine",
+       "o": [
+        "Torque reaction at the reduction gear",
+        "Engine torque",
+        "The ratio between engine thrust and engine torque"
+       ],
+       "kw": [
+        "torque",
+        "meter",
+        "reading"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-47"
+      },
+      {
+       "q": "When is superfine pitch used",
+       "o": [
+        "In cruise",
+        "Landing and takeoff",
+        "Engine starting to reduce propeller torque loading on starter motor"
+       ],
+       "kw": [
+        "superfine",
+        "pitch"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-48"
+      }
+     ]
+    },
+    {
+     "name": "Feathering, reverse pitch and beta range",
+     "questions": [
+      {
+       "q": "An accumulator may be fitted to",
+       "o": [
+        "Feather the propeller",
+        "Unfeather the propeller",
+        "Provide emergency control"
+       ],
+       "kw": [
+        "accumulator",
+        "fitted"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-49"
+      },
+      {
+       "q": "An aerodynamic braking propeller goes through",
+       "o": [
+        "The coarse pitch position to act as a brake",
+        "The feathered pitch position to act as a brake",
+        "The fine pitch position to act as a brake"
+       ],
+       "kw": [
+        "aerodynamic",
+        "braking",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-50"
+      },
+      {
+       "q": "A propeller operating in the Beta range is operating between",
+       "o": [
+        "Flight Idle and Ground Idle",
+        "Coarse and flight fine pitch",
+        "Maximum reverse pitch and Flight idle pitch"
+       ],
+       "kw": [
+        "propeller",
+        "operating",
+        "beta"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-51"
+      },
+      {
+       "q": "Autofeathering is accomplished",
+       "o": [
+        "Automatically",
+        "Manually by pilot",
+        "Both automatically and manually"
+       ],
+       "kw": [
+        "autofeathering",
+        "accomplished"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-52"
+      },
+      {
+       "q": "A windmilling Propeller has",
+       "o": [
+        "A small positive blade angle",
+        "A small positive angle of attack",
+        "A small negative angle of attack"
+       ],
+       "kw": [
+        "windmilling",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-53"
+      },
+      {
+       "q": "A windmilling propeller will create",
+       "o": [
+        "More drag in fine pitch",
+        "More drag in coarse pitch",
+        "More drag in feather"
+       ],
+       "kw": [
+        "windmilling",
+        "propeller",
+        "create"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-54"
+      },
+      {
+       "q": "Blade angles can be changed to a negative value during operation",
+       "o": [
+        "True pitch",
+        "Automatic pitch",
+        "Reverse pitch",
+        "All"
+       ],
+       "kw": [
+        "blade",
+        "angles",
+        "changed"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.3-55"
+      },
+      {
+       "q": "Feathering is used on",
+       "o": [
+        "Twin engine",
+        "Multi engine",
+        "Turbine engine"
+       ],
+       "kw": [
+        "feathering"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-56"
+      },
+      {
+       "q": "Feathering of a propeller is required to",
+       "o": [
+        "Stop windmilling",
+        "Increase take-off thrust",
+        "Provide reverse thrust"
+       ],
+       "kw": [
+        "feathering",
+        "propeller",
+        "required"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-57"
+      },
+      {
+       "q": "Feathering process occurs by",
+       "o": [
+        "Engine oil pressure",
+        "Counterweight and feathering spring",
+        "Feathering spring"
+       ],
+       "kw": [
+        "feathering",
+        "process",
+        "occurs"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-58"
+      },
+      {
+       "q": "Feathering uses",
+       "o": [
+        "Hydraulic oil",
+        "Engine oil",
+        "Specified oil"
+       ],
+       "kw": [
+        "feathering",
+        "uses"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-59"
+      },
+      {
+       "q": "From reverse pitch, to return to normal pitch it",
+       "o": [
+        "Passes through fine",
+        "Passes through coarse",
+        "Passes through coarse then fine"
+       ],
+       "kw": [
+        "reverse",
+        "pitch",
+        "return"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-60"
+      },
+      {
+       "q": "If a propeller is in fine pitch and then moves to feather it will pass through",
+       "o": [
+        "Reverse",
+        "Flight fine only",
+        "Coarse"
+       ],
+       "kw": [
+        "propeller",
+        "fine",
+        "pitch"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-61"
+      },
+      {
+       "q": "In a single acting propeller blade angle is increased by",
+       "o": [
+        "CTM",
+        "Oil pressure",
+        "Counterweights and a feathering spring"
+       ],
+       "kw": [
+        "single",
+        "acting",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-62"
+      },
+      {
+       "q": "In the Beta range,angle of attack increases. The fuel flow increases, and what else",
+       "o": [
+        "RPM and EGT",
+        "EPR and fuel temperature",
+        "Fuel temp"
+       ],
+       "kw": [
+        "beta",
+        "range",
+        "angle"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-63"
+      },
+      {
+       "q": "In turboprop engine",
+       "o": [
+        "Thrust produced directly",
+        "Beta range comes under to produce negative thrust",
+        "None of the above are true"
+       ],
+       "kw": [
+        "turboprop"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-64"
+      },
+      {
+       "q": "On a reversing prop moving to the max reversing angle, the prop goes",
+       "o": [
+        "From fine pitch through plane of rotation, fine reverse then course reverse",
+        "From fine pitch through plane of rotation, course reverse then fine reverse",
+        "From course pitch through plane of rotation course,fine reverse then course reverse"
+       ],
+       "kw": [
+        "reversing",
+        "prop",
+        "moving"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-65"
+      },
+      {
+       "q": "The advantage of the beta range is it allows",
+       "o": [
+        "Low fine pitch settings with high power",
+        "Low power settings with higher than normal pitch setting for ground manoeuvres",
+        "High power settings with higher than normal pitch settings when in flight"
+       ],
+       "kw": [
+        "advantage",
+        "beta",
+        "range"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-66"
+      },
+      {
+       "q": "The condition lever normally has the following settings",
+       "o": [
+        "Rich, lean and cut-off",
+        "Cut-off, idle and high idle",
+        "Normal, beta-range and reverse range"
+       ],
+       "kw": [
+        "condition",
+        "lever",
+        "normally"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-67"
+      },
+      {
+       "q": "The disadvantage of using reverse pitch on a turbo-propeller engine is",
+       "o": [
+        "Debris ingestion",
+        "High gas temperature",
+        "Exhaust gas ingestion , high gas temperature and debris ingestion"
+       ],
+       "kw": [
+        "disadvantage",
+        "using",
+        "reverse"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-68"
+      },
+      {
+       "q": "The propeller is \"feathered\" when the blades are at",
+       "o": [
+        "90o to plane of rotation",
+        "0o to plane of rotation",
+        "20o to plane of rotation"
+       ],
+       "kw": [
+        "propeller",
+        "feathered",
+        "blades"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-69"
+      },
+      {
+       "q": "The purpose of reverse pitch in a propeller is",
+       "o": [
+        "To change blade angle to a negative value during landing to provide negative thrust",
+        "To feather the propeller",
+        "To reduce engine RPM in a dive"
+       ],
+       "kw": [
+        "purpose",
+        "reverse",
+        "pitch"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-70"
+      },
+      {
+       "q": "The purpose of the pitch change cams is to",
+       "o": [
+        "Convert linear motion to rotary motion",
+        "Convert rotary motion to linear motion",
+        "Prevent windmilling"
+       ],
+       "kw": [
+        "purpose",
+        "pitch",
+        "change"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-71"
+      },
+      {
+       "q": "The purpose of using reverse pitch propellers is to",
+       "o": [
+        "Provide aerodynamic breaking",
+        "Reverse the direction of rotation of the propeller",
+        "Allow aircraft to taxi backwards"
+       ],
+       "kw": [
+        "purpose",
+        "using",
+        "reverse"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-72"
+      },
+      {
+       "q": "Unfeathering should be carried out when a turbo prop engine is running at",
+       "o": [
+        "Any RPM",
+        "Max RPM",
+        "Min RPM"
+       ],
+       "kw": [
+        "unfeathering",
+        "carried",
+        "out"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-73"
+      },
+      {
+       "q": "When in reverse pitch, CTM will tend to move the propeller blades towards",
+       "o": [
+        "A negative pitch",
+        "A positive pitch",
+        "A position depending on RPM"
+       ],
+       "kw": [
+        "reverse",
+        "pitch",
+        "ctm"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-74"
+      },
+      {
+       "q": "When in the beta range the propeller pitch is controlled",
+       "o": [
+        "Directly from the pitch change mechanism to the PCU",
+        "Indirectly from the power lever",
+        "Directly from the power lever"
+       ],
+       "kw": [
+        "beta",
+        "range",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-75"
+      },
+      {
+       "q": "When in the windmill position ATM",
+       "o": [
+        "Assists CTM",
+        "Opposes CTM",
+        "Is not related to CTM"
+       ],
+       "kw": [
+        "windmill",
+        "position",
+        "atm"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-76"
+      },
+      {
+       "q": "Windmilling causes",
+       "o": [
+        "Propeller underspeeding",
+        "Maximum propeller drag",
+        "Centrifugal Twisting Moment"
+       ],
+       "kw": [
+        "windmilling",
+        "causes"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-77"
+      },
+      {
+       "q": "Oil for the feathering system is taken from",
+       "o": [
+        "A feathering reserve in the engine oil tank",
+        "A separate feathering oil tank",
+        "The engine lubrication system"
+       ],
+       "kw": [
+        "oil",
+        "feathering",
+        "system"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-78"
+      },
+      {
+       "q": "When auto feathering has taken place the feathering pump is switched off by",
+       "o": [
+        "Pressure control drop switch",
+        "Removing the pump circuit breaker or fuse",
+        "Carrying out the manual feather drill"
+       ],
+       "kw": [
+        "auto",
+        "feathering",
+        "taken"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-79"
+      }
+     ]
+    },
+    {
+     "name": "Pitch change mechanisms",
+     "questions": [
+      {
+       "q": "Automatic pitch control propeller is used on",
+       "o": [
+        "Two blade angle setting",
+        "Multiple blade angle setting",
+        "Automatic pitch changing propeller"
+       ],
+       "kw": [
+        "automatic",
+        "pitch",
+        "control"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-80"
+      },
+      {
+       "q": "Pitch changing mechanism is operated",
+       "o": [
+        "Mechanically",
+        "Hydraulically",
+        "Electrically",
+        "All"
+       ],
+       "kw": [
+        "pitch",
+        "changing",
+        "mechanism"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.3-81"
+      },
+      {
+       "q": "Shortly after takeoff the angle of propeller is",
+       "o": [
+        "Decreased",
+        "Increased",
+        "Engine RPM increase"
+       ],
+       "kw": [
+        "shortly",
+        "after",
+        "takeoff"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.3-82"
+      },
+      {
+       "q": "When the power lever on a turbo prop engine is moved from ground idle to flight fine the fuel flow increases and the blade angle",
+       "o": [
+        "Increases",
+        "Decreases",
+        "Remains the same"
+       ],
+       "kw": [
+        "power",
+        "lever",
+        "turbo"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-83"
+      },
+      {
+       "q": "A compound twin spool engine is",
+       "o": [
+        "Turbo prop propeller driven by a power turbine",
+        "Turbo prop twin spool compressor",
+        "LP Compressor driven by a free turbine"
+       ],
+       "kw": [
+        "compound",
+        "twin",
+        "spool"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-84"
+      },
+      {
+       "q": "A \"double\" acting propeller has",
+       "o": [
+        "Oil pressure on one side of piston",
+        "Oil pressure on two sides of piston",
+        "Nitrogen or air on one side of piston"
+       ],
+       "kw": [
+        "double",
+        "acting",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-85"
+      },
+      {
+       "q": "A two position prop uses",
+       "o": [
+        "Low pitch for take off and climb and high pitch for cruise",
+        "High pitch for take off and low pitch for cruise",
+        "High pitch for take off, low pitch for climb and descent and high pitch for cruise"
+       ],
+       "kw": [
+        "position",
+        "prop",
+        "uses"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-86"
+      },
+      {
+       "q": "Centrifugal force acting on counterweights moves them",
+       "o": [
+        "Axially",
+        "Away from the axis",
+        "Away from plane of rotation"
+       ],
+       "kw": [
+        "centrifugal",
+        "force",
+        "acting"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-87"
+      },
+      {
+       "q": "Hydromatic propellers are",
+       "o": [
+        "Electrical hydraulic",
+        "Mechanical hydraulic",
+        "Mechanical"
+       ],
+       "kw": [
+        "hydromatic",
+        "propellers"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-88"
+      },
+      {
+       "q": "In a Hamilton Standard hydromatic propeller, the pitch changing mechanism is mounted in the",
+       "o": [
+        "Dome assembly",
+        "Hub assembly",
+        "Distributor valve"
+       ],
+       "kw": [
+        "hamilton",
+        "standard",
+        "hydromatic"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-89"
+      },
+      {
+       "q": "In a hydromatic propeller with counterweights what is used to make the propeller move to fine pitch",
+       "o": [
+        "ATM",
+        "Centrifugal force acting on the counterweight",
+        "Engine oil"
+       ],
+       "kw": [
+        "hydromatic",
+        "propeller",
+        "counterweights"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-90"
+      },
+      {
+       "q": "In a two position propeller",
+       "o": [
+        "Oil pushes the prop to fine",
+        "Oil pushes the prop to coarse",
+        "ATM turns the prop to fine"
+       ],
+       "kw": [
+        "position",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-91"
+      },
+      {
+       "q": "On which type of turbo-propeller would you expect to find a parking brake",
+       "o": [
+        "Compounded twin spool",
+        "Free turbine",
+        "Direct coupled twin spool"
+       ],
+       "kw": [
+        "turbo-propeller",
+        "would",
+        "expect"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-92"
+      },
+      {
+       "q": "The function of a propeller pitch lock is to prevent the propeller from",
+       "o": [
+        "Fining off in the event of pitch lock mechanism failure",
+        "Coarsening",
+        "Reducing below flight fine pitch"
+       ],
+       "kw": [
+        "function",
+        "propeller",
+        "pitch"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-93"
+      },
+      {
+       "q": "The hydromatic variable pitch propeller is operated on the principle of",
+       "o": [
+        "Oil pressure moving a piston",
+        "An electrical motor moving a gear segment",
+        "A venturi or \"u\" tube with mercury"
+       ],
+       "kw": [
+        "hydromatic",
+        "variable",
+        "pitch"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-94"
+      },
+      {
+       "q": "The minimum propeller pitch is established by the",
+       "o": [
+        "Flight fine pitch stop",
+        "Superfine pitch stop",
+        "Pitch Lock"
+       ],
+       "kw": [
+        "minimum",
+        "propeller",
+        "pitch"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-95"
+      },
+      {
+       "q": "Turbo-prop engines require a slightly higher viscosity oil than a turbo-jet engine due to",
+       "o": [
+        "Higher engine RPM",
+        "Lower engine RPM",
+        "Reduction gear and propeller pitch change mechanism"
+       ],
+       "kw": [
+        "turbo-prop",
+        "require",
+        "slightly"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-96"
+      },
+      {
+       "q": "Which type of turbo-propeller engine is practically free from surge and requires low power for starting",
+       "o": [
+        "Directly coupled",
+        "One using a centrifugal compressor",
+        "Twin spool free turbine"
+       ],
+       "kw": [
+        "turbo-propeller",
+        "practically",
+        "free"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-97"
+      },
+      {
+       "q": "Hydromatic propeller consists of",
+       "o": [
+        "Hub assembly",
+        "Dome assembly",
+        "Distributor valve and anti-icing assembly",
+        "All of the above"
+       ],
+       "kw": [
+        "hydromatic",
+        "propeller",
+        "consists"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.3-98"
+      },
+      {
+       "q": "Counterweights are used to",
+       "o": [
+        "Counter the ATM of the blades",
+        "Balance the blades",
+        "Counteract the CTM of the blades"
+       ],
+       "kw": [
+        "counterweights"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.3-99"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "17.4",
+   "title": "Propeller Synchronising",
+   "slug": "aircraft-dgca-m17-04-propeller-synchronising",
+   "count": 22,
+   "topics": [
+    {
+     "name": "Synchronising and synchrophasing",
+     "questions": [
+      {
+       "q": "Automatic synchronizing",
+       "o": [
+        "Controls propeller tip speed",
+        "Controls engine RPM and reduces vibration",
+        "Controls power output of engine",
+        "All"
+       ],
+       "kw": [
+        "automatic",
+        "synchronizing"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.4-1"
+      },
+      {
+       "q": "In a propeller synchrophasing system, an electric actuator",
+       "o": [
+        "Equalizes the governor signals",
+        "Rotates (controls) the slave engine governor",
+        "Turns the flexible shaft leading to the trimmer assembly"
+       ],
+       "kw": [
+        "propeller",
+        "synchrophasing",
+        "system"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.4-2"
+      },
+      {
+       "q": "In most multi-engine aircraft, the propeller synchronization system that uses a generator on each engine is known as",
+       "o": [
+        "Master motor synchronization system",
+        "One-engine master synchronization system",
+        "Synchrophasing system"
+       ],
+       "kw": [
+        "multi-engine",
+        "aircraft",
+        "propeller"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.4-3"
+      },
+      {
+       "q": "Magnetic pickup is used in",
+       "o": [
+        "Twin engine aircraft",
+        "One-engine master synchronization",
+        "Master motor synchronization"
+       ],
+       "kw": [
+        "magnetic",
+        "pickup"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.4-4"
+      },
+      {
+       "q": "Propeller synchronization",
+       "o": [
+        "Reduces engine RPM",
+        "Reduces propeller RPM",
+        "Reduces vibration and noise"
+       ],
+       "kw": [
+        "propeller",
+        "synchronization"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.4-5"
+      },
+      {
+       "q": "Propeller synchronizer is used to",
+       "o": [
+        "Eliminate dissimilar RPM settings between engines to reduce vibration and noise",
+        "Increase engine power",
+        "Reduce propeller tip speed"
+       ],
+       "kw": [
+        "propeller",
+        "synchronizer"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.4-6"
+      },
+      {
+       "q": "Synchronisation is used",
+       "o": [
+        "In flight",
+        "In flight except landing and take off",
+        "On the ground"
+       ],
+       "kw": [
+        "synchronisation"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.4-7"
+      },
+      {
+       "q": "Synchronisation is used to",
+       "o": [
+        "Preset the phase angle of propellers",
+        "Reduce vibration and noise",
+        "Reduce the pitch of the fastest running blade"
+       ],
+       "kw": [
+        "synchronisation"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.4-8"
+      },
+      {
+       "q": "Synchronising can only be achieved if the slave propeller is",
+       "o": [
+        "A within 20 RPM of the master",
+        "Within 100 RPM of the master",
+        "The same speed as the master"
+       ],
+       "kw": [
+        "synchronising",
+        "achieved",
+        "slave"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.4-9"
+      },
+      {
+       "q": "Synchronising is carried out to",
+       "o": [
+        "Match engine RPM",
+        "Match prop tip speed",
+        "Match blade phase angle difference"
+       ],
+       "kw": [
+        "synchronising",
+        "carried",
+        "out"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.4-10"
+      },
+      {
+       "q": "Synchronization is used on aircraft with magnetic pickups",
+       "o": [
+        "Single engine aircraft",
+        "All engine aircraft",
+        "Multi engine aircraft"
+       ],
+       "kw": [
+        "synchronization",
+        "aircraft",
+        "magnetic"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.4-11"
+      },
+      {
+       "q": "Synchronizer master unit operates",
+       "o": [
+        "Alternating current generator driven by an accessory drive of the engine",
+        "Alternating voltage directly proportional to drive of engine",
+        "Alternating current inversely proportional to time of rotating engine"
+       ],
+       "kw": [
+        "synchronizer",
+        "master",
+        "unit"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.4-12"
+      },
+      {
+       "q": "Synchronizing system is a means of controlling and synchronizing",
+       "o": [
+        "Engine RPM",
+        "Propeller RPM",
+        "None"
+       ],
+       "kw": [
+        "synchronizing",
+        "system",
+        "means"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.4-13"
+      },
+      {
+       "q": "The synchronizer master unit incorporates",
+       "o": [
+        "Master motor which mechanically drives four contactors",
+        "Slave motor which mechanically drives four contactors",
+        "None"
+       ],
+       "kw": [
+        "synchronizer",
+        "master",
+        "unit"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.4-14"
+      },
+      {
+       "q": "Synchrophasing reduces vibration by the use of",
+       "o": [
+        "Pulse probes and a single synchrophase unit",
+        "Tachometers and correction motors",
+        "Coordinating the RPM of each engine"
+       ],
+       "kw": [
+        "synchrophasing",
+        "reduces",
+        "vibration"
+       ],
+       "refs": [
+        "BANK",
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.4-15"
+      },
+      {
+       "q": "Synchrophasing system uses",
+       "o": [
+        "Pulse detector",
+        "Electronic synchrophaser",
+        "Servo bias correction mechanism",
+        "All"
+       ],
+       "kw": [
+        "synchrophasing",
+        "system",
+        "uses"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.4-16"
+      },
+      {
+       "q": "The propeller synchronising system is put into operation by",
+       "o": [
+        "Adjusting the engine RPM at required cruise speed then switching on the synchroniser",
+        "Adjusting the engine RPM then prop RPM to required speed then switching on",
+        "Switching on the synchroniser then adjust the engine RPM so that all engines adjust together"
+       ],
+       "kw": [
+        "propeller",
+        "synchronising",
+        "system"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.4-17"
+      },
+      {
+       "q": "The synchronisation governor monitors",
+       "o": [
+        "Prop tip speeds",
+        "Thrust tip speeds",
+        "RPM"
+       ],
+       "kw": [
+        "synchronisation",
+        "governor",
+        "monitors"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.4-18"
+      },
+      {
+       "q": "The synchronizer master unit consists of",
+       "o": [
+        "A master motor which mechanically drives four contactor units",
+        "A master motor which mechanically drives four contactor units that are electrically connected to an alternator",
+        "A slave governor on each engine"
+       ],
+       "kw": [
+        "synchronizer",
+        "master",
+        "unit"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.4-19"
+      },
+      {
+       "q": "Unlike the automatic synchronizing system, the synchrophasing system of a two-propeller aircraft",
+       "o": [
+        "Sets the blade phase angle of two constant speed propellers",
+        "Matches the blade angle of variable pitch propellers",
+        "Causes the same rotation speed of the two propellers"
+       ],
+       "kw": [
+        "unlike",
+        "automatic",
+        "synchronizing"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.4-20"
+      },
+      {
+       "q": "Which synchronization system consists of slave governor",
+       "o": [
+        "Master motor synchronization",
+        "One engine master system",
+        "Twin engine aircraft"
+       ],
+       "kw": [
+        "synchronization",
+        "system",
+        "consists"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.4-21"
+      },
+      {
+       "q": "Which type of aircraft is equipped with master engine system",
+       "o": [
+        "Synchronizing motor master",
+        "Multi engine aircraft",
+        "Two engine aircraft"
+       ],
+       "kw": [
+        "aircraft",
+        "equipped",
+        "master"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.4-22"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "17.5",
+   "title": "Propeller Ice Protection",
+   "slug": "aircraft-dgca-m17-05-propeller-ice-protection",
+   "count": 36,
+   "topics": [
+    {
+     "name": "Electrical de-icing",
+     "questions": [
+      {
+       "q": "Cyclic timer",
+       "o": [
+        "Electric motor driven contactor",
+        "Controls power contactor in separate section of the circuit",
+        "Both a and b"
+       ],
+       "kw": [
+        "cyclic",
+        "timer"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-1"
+      },
+      {
+       "q": "Cyclic timer is used for",
+       "o": [
+        "Controlling power contactors in separate sections of circuit",
+        "Energizing the heating element for a complete cycle of 5 minutes",
+        "And is an electric motor driven contactor",
+        "Both a and c"
+       ],
+       "kw": [
+        "cyclic",
+        "timer"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-2"
+      },
+      {
+       "q": "Cyclic timer is used to",
+       "o": [
+        "Control the current flow",
+        "Control the fluid flow",
+        "Energize the heating element circuit"
+       ],
+       "kw": [
+        "cyclic",
+        "timer"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-3"
+      },
+      {
+       "q": "De-icing boots can be checked by",
+       "o": [
+        "Feeling them with hand while one person monitors the loadmeter",
+        "Feeling with hand",
+        "Monitoring the loadmeter"
+       ],
+       "kw": [
+        "de-icing",
+        "boots",
+        "checked"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-4"
+      },
+      {
+       "q": "De-icing fluid goes to a slinger ring from",
+       "o": [
+        "A hand pump",
+        "A tank in the prop hub, providing constant feed once released",
+        "An electrical pump"
+       ],
+       "kw": [
+        "de-icing",
+        "fluid",
+        "goes"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-5"
+      },
+      {
+       "q": "De-icing of the propeller can be monitored by",
+       "o": [
+        "Viewing the blade and observing ice falling off the blade",
+        "An ammeter in the flight deck",
+        "Viewing the deicing fluid level sight glass"
+       ],
+       "kw": [
+        "de-icing",
+        "propeller",
+        "monitored"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-6"
+      },
+      {
+       "q": "Electrical de-icing of propellers",
+       "o": [
+        "Prevents ice from forming",
+        "Removes ice after it has formed",
+        "Works only on the ground"
+       ],
+       "kw": [
+        "electrical",
+        "de-icing",
+        "propellers"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-7"
+      },
+      {
+       "q": "Electrical de-icing system is designed for",
+       "o": [
+        "Continuous application of power to the heating element",
+        "Intermittent application of power to the heating element",
+        "None"
+       ],
+       "kw": [
+        "electrical",
+        "de-icing",
+        "system"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-8"
+      },
+      {
+       "q": "Electrically de-iced propeller slip rings have regular resistance checks for",
+       "o": [
+        "Open circuit heating elements",
+        "Wear between brushes and slip ring",
+        "Oxidisation due to altitude"
+       ],
+       "kw": [
+        "electrically",
+        "de-iced",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-9"
+      },
+      {
+       "q": "Electrical power supplies for electrical deicing are",
+       "o": [
+        "AC",
+        "DC",
+        "Both AC or DC"
+       ],
+       "kw": [
+        "electrical",
+        "power",
+        "supplies"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-10"
+      },
+      {
+       "q": "Electric de-icing is done by",
+       "o": [
+        "Converting electrical energy to heat energy in the heating element",
+        "Converting heat energy to electrical energy",
+        "Pumping fluid to the slinger ring"
+       ],
+       "kw": [
+        "electric",
+        "de-icing",
+        "done"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-11"
+      },
+      {
+       "q": "How is anti icing fluid fed to the individual blades",
+       "o": [
+        "Pump to each blade rubber feed boot",
+        "Pump to a slinger ring",
+        "Under gravity to the slinger ring then on to the blade"
+       ],
+       "kw": [
+        "how",
+        "anti",
+        "icing"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-12"
+      },
+      {
+       "q": "Ice is removed from blades by",
+       "o": [
+        "Inboard and outboard boot sections heated in sequence by action of the timer",
+        "A continuously heated electrical boot",
+        "Rubber boots inflated in sequence using compressor hot air"
+       ],
+       "kw": [
+        "ice",
+        "removed",
+        "blades"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-13"
+      },
+      {
+       "q": "In a fluid anti-icing system, fluid may be pumped to the slinger ring from the supply tank by",
+       "o": [
+        "Independent mechanical pump",
+        "Independent electrically driven pump",
+        "Engine pump"
+       ],
+       "kw": [
+        "fluid",
+        "anti-icing",
+        "system"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-14"
+      },
+      {
+       "q": "In an electrical de-icing system, electrical power is transferred from the aircraft to the rotating propeller by means of",
+       "o": [
+        "Slip rings and brushes",
+        "A rotary transformer",
+        "Flexible cables"
+       ],
+       "kw": [
+        "electrical",
+        "de-icing",
+        "system"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-15"
+      },
+      {
+       "q": "In an electrical de-icing system the timer or cycling unit determines",
+       "o": [
+        "The sequence in which blades (or portions) are de-iced and for what length of time",
+        "The temperature of the boots",
+        "The fluid flow rate"
+       ],
+       "kw": [
+        "electrical",
+        "de-icing",
+        "system"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-16"
+      },
+      {
+       "q": "In de-icing system, electrical power is transferred through",
+       "o": [
+        "Slip ring",
+        "Brush",
+        "Slip ring and brush"
+       ],
+       "kw": [
+        "de-icing",
+        "system",
+        "electrical"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-17"
+      },
+      {
+       "q": "Insulation checks on propeller electrical heating elements should be carried out frequently due to",
+       "o": [
+        "Short/open circuits in the heating system wires along the propeller blade",
+        "Oxidation of slip ring and brush gear assembly",
+        "Deposits formed due to the wear of slip ring and brush gear assembly"
+       ],
+       "kw": [
+        "insulation",
+        "checks",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-18"
+      },
+      {
+       "q": "Insulation testing of electrical de-icing systems should be periodically carried out because of",
+       "o": [
+        "Oxidation due to atmospheric conditions",
+        "Wear on the slip rings",
+        "An open circuit in one of the blades"
+       ],
+       "kw": [
+        "insulation",
+        "testing",
+        "electrical"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-19"
+      },
+      {
+       "q": "Mark the correct statement: Cycling timer",
+       "o": [
+        "Complete cycle of 5 minutes",
+        "Energizes the heating element",
+        "None"
+       ],
+       "kw": [
+        "cycling",
+        "timer"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-20"
+      },
+      {
+       "q": "On an electrical de-icing system fast cycle is used",
+       "o": [
+        "At Low Air Temperature",
+        "At High Air Temperature",
+        "On the Ground"
+       ],
+       "kw": [
+        "electrical",
+        "de-icing",
+        "system"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-21"
+      },
+      {
+       "q": "Procedure for changing the brush of de-icing system of a turboprop engine",
+       "o": [
+        "Brush block and slip rings should be checked through a complete revolution of the propeller",
+        "The brush blocks of propellers used with certain types of turbo-propeller engine are individually adjusted",
+        "Shims are not provided for adjustment purpose",
+        "Both a and b are correct"
+       ],
+       "kw": [
+        "procedure",
+        "changing",
+        "brush"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-22"
+      },
+      {
+       "q": "Propeller blades are de-iced by",
+       "o": [
+        "Electrical heating elements wound around rubber shoes",
+        "Electrical heating elements bound in rubber overshoes on the blade leading edges",
+        "Generating eddy currents in the blade"
+       ],
+       "kw": [
+        "propeller",
+        "blades",
+        "de-iced"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-23"
+      },
+      {
+       "q": "Propeller slip rings should be",
+       "o": [
+        "Lubricated with silicon grease",
+        "Lubricated with graphite grease",
+        "Cleaned and left dry"
+       ],
+       "kw": [
+        "propeller",
+        "slip",
+        "rings"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-24"
+      },
+      {
+       "q": "Proper operation of electrical de-icing boots is checked by",
+       "o": [
+        "Feeling sequence of boot heating and observing the loadmeter indication",
+        "Feeling the boot only",
+        "Observing ammeter for current flow"
+       ],
+       "kw": [
+        "proper",
+        "operation",
+        "electrical"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-25"
+      },
+      {
+       "q": "The cycling timer in an electrical de-icing system applies power to the heating circuits",
+       "o": [
+        "Continuously",
+        "Intermittently",
+        "Automatically when propeller formed ice",
+        "None"
+       ],
+       "kw": [
+        "cycling",
+        "timer",
+        "electrical"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-26"
+      },
+      {
+       "q": "The output of an anti-icing pump is controlled by",
+       "o": [
+        "A cyclic timer",
+        "A rheostat",
+        "The hand pump"
+       ],
+       "kw": [
+        "output",
+        "anti-icing",
+        "pump"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-27"
+      },
+      {
+       "q": "To increase anti icing effectiveness",
+       "o": [
+        "Vary the AC or DC current",
+        "Change cycle times",
+        "Use liquid as well as electrical anti icing systems"
+       ],
+       "kw": [
+        "increase",
+        "anti",
+        "icing"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-28"
+      },
+      {
+       "q": "Where is the de-icing boot",
+       "o": [
+        "Root",
+        "Tip",
+        "Trailing edge"
+       ],
+       "kw": [
+        "de-icing",
+        "boot"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-29"
+      }
+     ]
+    },
+    {
+     "name": "Fluid anti-icing and effects of ice",
+     "questions": [
+      {
+       "q": "Anti-icing fluid",
+       "o": [
+        "Flows laterally along the trailing edge of blade",
+        "Flows laterally along the leading edge of blade",
+        "Flows longitudinally along leading edge of blade"
+       ],
+       "kw": [
+        "anti-icing",
+        "fluid"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-30"
+      },
+      {
+       "q": "Due to ice formation on blade",
+       "o": [
+        "Vibration occurs",
+        "Thrust decreases",
+        "Unbalance",
+        "Both a and b"
+       ],
+       "kw": [
+        "due",
+        "ice",
+        "formation"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-31"
+      },
+      {
+       "q": "Ice formation on the propeller blade when the aircraft is in flight will",
+       "o": [
+        "Decrease engine power",
+        "Decrease thrust",
+        "Cause excessive vibration",
+        "Both b and c"
+       ],
+       "kw": [
+        "ice",
+        "formation",
+        "propeller"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-32"
+      },
+      {
+       "q": "If there is any doubt as to whether the propeller de-icing system is functioning properly, it should be checked during an engine ground run by",
+       "o": [
+        "Flow chart",
+        "Functional test",
+        "Inhibiting"
+       ],
+       "kw": [
+        "any",
+        "doubt",
+        "whether"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-33"
+      },
+      {
+       "q": "Prop anti-icing may be achieved by",
+       "o": [
+        "A using hot air from the compressor",
+        "Using commercial de-icing fluid sprayed on the pro",
+        "Using iso-propyl alcohol de-icing fluid sprayed on the blade"
+       ],
+       "kw": [
+        "prop",
+        "anti-icing",
+        "achieved"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.5-34"
+      },
+      {
+       "q": "The control system permits variation in the pumping rate so that the quantity of fluid delivered to the propeller can be varied",
+       "o": [
+        "Depending upon the ambient pressure",
+        "Depending on the severity of icing",
+        "Depending on the ice quantity"
+       ],
+       "kw": [
+        "control",
+        "system",
+        "permits"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-35"
+      },
+      {
+       "q": "The feed shoes are moulded on blade leading edge",
+       "o": [
+        "Fluid flows from blade shank towards tip by centrifugal force",
+        "Flows laterally from the channels on the leading edge of blade",
+        "The mixture of moisture and fluid reduces formation of ice",
+        "All"
+       ],
+       "kw": [
+        "feed",
+        "shoes",
+        "moulded"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.5-36"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "17.6",
+   "title": "Propeller Maintenance",
+   "slug": "aircraft-dgca-m17-06-propeller-maintenance",
+   "count": 65,
+   "topics": [
+    {
+     "name": "Balancing, tracking and vibration",
+     "questions": [
+      {
+       "q": "Aerodynamic Correction Factor (ACF)",
+       "o": [
+        "Is indicated in the form of degrees and minutes of pitch",
+        "Corrects for dynamic balance",
+        "Corrects for static balance"
+       ],
+       "kw": [
+        "aerodynamic",
+        "correction",
+        "factor"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-1"
+      },
+      {
+       "q": "Aircraft vibration is produced by propeller",
+       "o": [
+        "Static unbalance",
+        "Dynamic unbalance",
+        "Both"
+       ],
+       "kw": [
+        "aircraft",
+        "vibration",
+        "produced"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-2"
+      },
+      {
+       "q": "A metal propeller may be statically balanced by",
+       "o": [
+        "Removing metal from the opposite blade",
+        "Adding varnish to the lighter blade",
+        "Adding or removing lead wool to the hollow blade roots"
+       ],
+       "kw": [
+        "metal",
+        "propeller",
+        "statically"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-3"
+      },
+      {
+       "q": "Blade tracking is adjusted by",
+       "o": [
+        "Reseating the propeller on the front and rear cones",
+        "Adding lead wool tothe blade shank",
+        "By fitting shims to the propeller shaft hub"
+       ],
+       "kw": [
+        "blade",
+        "tracking",
+        "adjusted"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-4"
+      },
+      {
+       "q": "Blade tracking is carried out on a propeller to determine",
+       "o": [
+        "The relative position of each blade, whether they track the same path or not",
+        "The blade angle at each station",
+        "The static balance of the propeller"
+       ],
+       "kw": [
+        "blade",
+        "tracking",
+        "carried"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-5"
+      },
+      {
+       "q": "Difference between propeller vibration and engine vibration is found by",
+       "o": [
+        "Checking whether the propeller hub appears to swing in slight orbit",
+        "Matching the propeller RPM with engine RPM",
+        "Both"
+       ],
+       "kw": [
+        "difference",
+        "between",
+        "propeller"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-6"
+      },
+      {
+       "q": "Dynamic balance is confirmed by use of",
+       "o": [
+        "Knife edges and mandrel",
+        "A tracking check",
+        "A vibration analyser"
+       ],
+       "kw": [
+        "dynamic",
+        "balance",
+        "confirmed"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-7"
+      },
+      {
+       "q": "Engine vibration is indicated",
+       "o": [
+        "If the propeller hub appears to swing in slight orbit",
+        "If the propeller hub does not appear to rotate in an orbit",
+        "If the hub rotates on an absolutely vertical plane at improper RPM"
+       ],
+       "kw": [
+        "vibration",
+        "indicated"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-8"
+      },
+      {
+       "q": "If difficulty is probably caused by propeller vibration",
+       "o": [
+        "Propeller hub appears to swing in slight orbit",
+        "Propeller does not rotate in orbit",
+        "None of the above"
+       ],
+       "kw": [
+        "difficulty",
+        "probably",
+        "caused"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-9"
+      },
+      {
+       "q": "If the propeller hub appears to swing in a slight orbit, the vibration is usually caused by the",
+       "o": [
+        "Propeller",
+        "Engine",
+        "A or B"
+       ],
+       "kw": [
+        "propeller",
+        "hub",
+        "appears"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-10"
+      },
+      {
+       "q": "Preloading propeller blades before installation prevents",
+       "o": [
+        "Blade flutter",
+        "Aerodynamic imbalance on the blades",
+        "Blade distortion"
+       ],
+       "kw": [
+        "preloading",
+        "propeller",
+        "blades"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-11"
+      },
+      {
+       "q": "Propeller blade tracking",
+       "o": [
+        "Tracking shows only position of the blade",
+        "Tracking shows actual position of the blade",
+        "Tracking shows only the relative position of the blade"
+       ],
+       "kw": [
+        "propeller",
+        "blade",
+        "tracking"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-12"
+      },
+      {
+       "q": "Static unbalance occurs when",
+       "o": [
+        "The centre of gravity of the propeller does not coincide with the axis of rotation",
+        "The centre of gravity of similar propeller elements does not follow in the same plane of rotation",
+        "One blade produces more thrust than the other"
+       ],
+       "kw": [
+        "static",
+        "unbalance",
+        "occurs"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-13"
+      },
+      {
+       "q": "The power output of a turbo prop engine is checked by",
+       "o": [
+        "Reference RPM",
+        "Reference Torque",
+        "Reference Thrust"
+       ],
+       "kw": [
+        "power",
+        "output",
+        "turbo"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-14"
+      },
+      {
+       "q": "Thrust and camber faces of a propeller should be blended out to",
+       "o": [
+        "5 times the depth of damage",
+        "10 times to the depth of damage",
+        "30 times to the depth of damage"
+       ],
+       "kw": [
+        "thrust",
+        "camber",
+        "faces"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-15"
+      },
+      {
+       "q": "Vibration in the aircraft may be due to",
+       "o": [
+        "Propeller unbalance, static or dynamic",
+        "Unbalanced tyre",
+        "Flap assembly"
+       ],
+       "kw": [
+        "vibration",
+        "aircraft",
+        "due"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-16"
+      },
+      {
+       "q": "When a propeller is removed, the hub cone seats and shaft are examined to detect",
+       "o": [
+        "Undue wear, galling and corrosion",
+        "Blade track errors",
+        "Blade angle errors"
+       ],
+       "kw": [
+        "propeller",
+        "removed",
+        "hub"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-17"
+      },
+      {
+       "q": "When one propeller is producing more thrust",
+       "o": [
+        "Contouring / blade angle adjustment",
+        "Static unbalancing",
+        "Dynamic unbalancing"
+       ],
+       "kw": [
+        "propeller",
+        "producing",
+        "more"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-18"
+      }
+     ]
+    },
+    {
+     "name": "Damage, repair and inspection",
+     "questions": [
+      {
+       "q": "Blades coming in contact with salt water should be washed with",
+       "o": [
+        "Soap with water",
+        "Fresh water",
+        "Nitric acid"
+       ],
+       "kw": [
+        "blades",
+        "coming",
+        "contact"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-19"
+      },
+      {
+       "q": "Aluminium alloy propellers are cleaned by",
+       "o": [
+        "Washing with a suitable solvent",
+        "Wire brushing",
+        "Steam cleaning only"
+       ],
+       "kw": [
+        "aluminium",
+        "alloy",
+        "propellers"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-20"
+      },
+      {
+       "q": "A line of indentations at one blade section can be",
+       "o": [
+        "Declared unserviceable",
+        "Left for up to 12 months",
+        "Blended within limits"
+       ],
+       "kw": [
+        "line",
+        "indentations",
+        "blade"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-21"
+      },
+      {
+       "q": "Any repair in propeller can be done with the instructions given by",
+       "o": [
+        "Propeller manufacturer",
+        "Regulatory authority of CAA",
+        "DGCA"
+       ],
+       "kw": [
+        "any",
+        "repair",
+        "propeller"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-22"
+      },
+      {
+       "q": "A wooden propeller should be rejected for",
+       "o": [
+        "Elongated bolt holes",
+        "Small nicks parallel to the grain",
+        "Missing decals"
+       ],
+       "kw": [
+        "wooden",
+        "propeller",
+        "rejected"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-23"
+      },
+      {
+       "q": "Blades are inspected for",
+       "o": [
+        "Oil and grease",
+        "Welding or brazing faults",
+        "Nicks, scratches and other flaws"
+       ],
+       "kw": [
+        "blades",
+        "inspected"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-24"
+      },
+      {
+       "q": "Blending of propeller blade defects refers to the",
+       "o": [
+        "Repainting of blade tips after cropping",
+        "Matching of paint finishes for appearances",
+        "Conversion of rough or sharp edges into smooth depres-sions"
+       ],
+       "kw": [
+        "blending",
+        "propeller",
+        "blade"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-25"
+      },
+      {
+       "q": "Composite propellers may have minor repairs carried outby",
+       "o": [
+        "The operator",
+        "Any approved 3rd party maintenance organization",
+        "Any approved composite repair facility"
+       ],
+       "kw": [
+        "composite",
+        "propellers",
+        "minor"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-26"
+      },
+      {
+       "q": "Cropping is permitted to a maximum of",
+       "o": [
+        "½ inch on one blade only",
+        "½ inch on all blades",
+        "1 inch on all blades"
+       ],
+       "kw": [
+        "cropping",
+        "permitted",
+        "maximum"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-27"
+      },
+      {
+       "q": "Damage to a leading edge can be blended in comparison to a blade face",
+       "o": [
+        "By maintaining a smooth depression",
+        "By not exceeding 25% of the chord",
+        "At a steeper angle"
+       ],
+       "kw": [
+        "damage",
+        "leading",
+        "edge"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-28"
+      },
+      {
+       "q": "How is blending carried out on an aluminium propeller blade",
+       "o": [
+        "By using a needle file and finish with emery cloth",
+        "By using a course file and peening",
+        "By using a scraper"
+       ],
+       "kw": [
+        "how",
+        "blending",
+        "carried"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-29"
+      },
+      {
+       "q": "If torque pressure fell to zero during the cruise what would indicate that the gauge had failed",
+       "o": [
+        "Engine would auto feather",
+        "Engine would overspeed",
+        "Engine would continue to run"
+       ],
+       "kw": [
+        "torque",
+        "pressure",
+        "fell"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-30"
+      },
+      {
+       "q": "Immediately after blending out damage to to a blade the repair must be",
+       "o": [
+        "Reprotected against corrosion",
+        "Balanced",
+        "Crack checked"
+       ],
+       "kw": [
+        "immediately",
+        "after",
+        "blending"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-31"
+      },
+      {
+       "q": "Propeller is ________ to prevent corrosion",
+       "o": [
+        "Anodized",
+        "Galvanized",
+        "Painting"
+       ],
+       "kw": [
+        "propeller",
+        "prevent",
+        "corrosion"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.6-32"
+      },
+      {
+       "q": "Removal of material from the propeller blade tips, resulting in a reduction in propeller diameter is called",
+       "o": [
+        "Tipping",
+        "Topping",
+        "Cropping"
+       ],
+       "kw": [
+        "removal",
+        "material",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-33"
+      },
+      {
+       "q": "The most significant effect of stone chips on a propeller is",
+       "o": [
+        "Structural integrity of the propeller",
+        "Aerodynamic capability of the propeller",
+        "Thrust output of the propeller"
+       ],
+       "kw": [
+        "significant",
+        "effect",
+        "stone"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-34"
+      },
+      {
+       "q": "The shank of the propeller is permitted to have",
+       "o": [
+        "Minor repairs",
+        "No repairs",
+        "No decals fitted"
+       ],
+       "kw": [
+        "shank",
+        "propeller",
+        "permitted"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-35"
+      },
+      {
+       "q": "Visual inspection of propeller is for",
+       "o": [
+        "Scratches and cracks",
+        "Dents and bruises",
+        "Erosion",
+        "All the above"
+       ],
+       "kw": [
+        "visual",
+        "inspection",
+        "propeller"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-36"
+      },
+      {
+       "q": "When a propeller has had a report of overspeeding",
+       "o": [
+        "The propeller must be removed and tracked",
+        "Procedure is dependant on the extent of overspeeding",
+        "The propeller must be removed and sent to the manufacturer"
+       ],
+       "kw": [
+        "propeller",
+        "had",
+        "report"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-37"
+      },
+      {
+       "q": "Wooden propeller is rejected if",
+       "o": [
+        "Hub or bolt holes are deformed",
+        "Solder is missing on the head of screw or rivet",
+        "Protective coating is missing",
+        "All"
+       ],
+       "kw": [
+        "wooden",
+        "propeller",
+        "rejected"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-38"
+      }
+     ]
+    },
+    {
+     "name": "Installation, clearances and ground running",
+     "questions": [
+      {
+       "q": "After the fitting of a propeller, the correct assembly can be checked by",
+       "o": [
+        "Micrometer",
+        "Thickness gauge",
+        "Engineers blue or Prussian blue bearing transfer"
+       ],
+       "kw": [
+        "after",
+        "fitting",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-39"
+      },
+      {
+       "q": "Blade angle is measured using a",
+       "o": [
+        "Bevel protractor",
+        "Propeller protractor",
+        "Clinometer"
+       ],
+       "kw": [
+        "blade",
+        "angle",
+        "measured"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-40"
+      },
+      {
+       "q": "How is the concentricity of a propeller shaft checked",
+       "o": [
+        "Ring gauge",
+        "Micrometer",
+        "Dial Test Indicator (DTI)"
+       ],
+       "kw": [
+        "how",
+        "concentricity",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-41"
+      },
+      {
+       "q": "On propeller securing plates circlips should be",
+       "o": [
+        "Used once only",
+        "Used again as long as the circlip springs back first time",
+        "Annealed and the springiness put back into the circlip before it can be used again"
+       ],
+       "kw": [
+        "propeller",
+        "securing",
+        "plates"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-42"
+      },
+      {
+       "q": "To conduct a power check of an internal combustion engine requires",
+       "o": [
+        "Coarse pitch setting and advance the throttle to the target RPM",
+        "Fine pitch setting and advance the engine to the max RPM setting",
+        "Fine pitch setting and advance the engine to the target RPM setting"
+       ],
+       "kw": [
+        "conduct",
+        "power",
+        "check"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-43"
+      },
+      {
+       "q": "With a propeller defect, will the frequency be",
+       "o": [
+        "Higher than a turbine defect",
+        "Higher than a auxiliary gearbox defect",
+        "Lower than a turbine defect"
+       ],
+       "kw": [
+        "propeller",
+        "defect",
+        "frequency"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-44"
+      },
+      {
+       "q": "Prior to using the universal propeller protractor",
+       "o": [
+        "Check date stamp for serviceability",
+        "Determine the reference blade station",
+        "Ensure the propeller blade is at the horizontal"
+       ],
+       "kw": [
+        "prior",
+        "using",
+        "universal"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-45"
+      },
+      {
+       "q": "During engine warm up the mixture should be at",
+       "o": [
+        "Lean, blades at superfine",
+        "Rich, blades at superfine",
+        "Rich, blades at feather"
+       ],
+       "kw": [
+        "during",
+        "warm",
+        "mixture"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-46"
+      },
+      {
+       "q": "When measuring RPM on a super charged engine with variable pitch",
+       "o": [
+        "Engine boost pressure and actual air pressure is used",
+        "Zero boost pressure and actual air pressure is used",
+        "Maximum boost pressure and actual air pressure is used"
+       ],
+       "kw": [
+        "measuring",
+        "rpm",
+        "super"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-47"
+      },
+      {
+       "q": "With the engine stationary the indication that the propeller is in ground fine pitch is",
+       "o": [
+        "Below stop warning light on",
+        "Blade and spinner markings aligned",
+        "Flight fine pitch stop lever withdrawn"
+       ],
+       "kw": [
+        "stationary",
+        "indication",
+        "propeller"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-48"
+      },
+      {
+       "q": "A propeller has the requirement of a",
+       "o": [
+        "Batch no",
+        "Manufacturers data plate",
+        "Type certificate or equivalent certificate"
+       ],
+       "kw": [
+        "propeller",
+        "requirement"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-49"
+      },
+      {
+       "q": "A splined hub is found to be loose with the retaining nut tight. The probable reason is",
+       "o": [
+        "Front cones bottom against the front end of the splines",
+        "Retaining nut torque loading too low",
+        "Excessive splines wear"
+       ],
+       "kw": [
+        "splined",
+        "hub",
+        "found"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-50"
+      },
+      {
+       "q": "Details of propeller overhaul may be found in",
+       "o": [
+        "Airworthiness Notice 75",
+        "The AMM",
+        "Airworthiness Notice 55"
+       ],
+       "kw": [
+        "details",
+        "propeller",
+        "overhaul"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-51"
+      },
+      {
+       "q": "Greasing and lubrication specifications are taken from",
+       "o": [
+        "Propeller manufacturer",
+        "Engine manufacturer",
+        "Aircraft manufacturer"
+       ],
+       "kw": [
+        "greasing",
+        "lubrication",
+        "specifications"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-52"
+      },
+      {
+       "q": "Ground clearance for the propeller blade tips (tricycle gear)",
+       "o": [
+        "7 inches",
+        "Minimum of 7 inches",
+        "Less than 7 inches"
+       ],
+       "kw": [
+        "ground",
+        "clearance",
+        "propeller"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.6-53"
+      },
+      {
+       "q": "Ground running an aircraft with a fixed pitch prop with its tail into wind causes the engine RPM to",
+       "o": [
+        "Increase",
+        "Decrease",
+        "Stay the same regardless of wind direction"
+       ],
+       "kw": [
+        "ground",
+        "running",
+        "aircraft"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-54"
+      },
+      {
+       "q": "How is the efficiency of a turbo prop engine assessed",
+       "o": [
+        "By comparing compressor and propeller RPM against a reference figure",
+        "By comparing torque meter pressure against a reference figure",
+        "By correcting propeller RPM for ambient Air temperature and barometric pressure"
+       ],
+       "kw": [
+        "how",
+        "efficiency",
+        "turbo"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-55"
+      },
+      {
+       "q": "If the propeller cone or hub cone seats show evidence of galling and wear, the most likely cause is",
+       "o": [
+        "The propeller retaining nut was not tight enough during previous operation",
+        "The front cone was not fully bottomed against the crankshaft splines during installation",
+        "The pitch change stops were located incorrectly, causing the cone seats to act as the high pitch stop"
+       ],
+       "kw": [
+        "propeller",
+        "cone",
+        "hub"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-56"
+      },
+      {
+       "q": "Metal removed from which place in the propeller is according to",
+       "o": [
+        "Propeller manufacturer",
+        "DGCA",
+        "Maintenance organisation"
+       ],
+       "kw": [
+        "metal",
+        "removed",
+        "place"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-57"
+      },
+      {
+       "q": "The minimum percentage seating on a propeller rear cone should be",
+       "o": [
+        "95%",
+        "90%",
+        "70%"
+       ],
+       "kw": [
+        "minimum",
+        "percentage",
+        "seating"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-58"
+      },
+      {
+       "q": "The tip clearance of a multi engine aircraft",
+       "o": [
+        "Is taken between the engines with the props aligned",
+        "Is taken between the prop and the fuselage",
+        "Is taken from the ground"
+       ],
+       "kw": [
+        "tip",
+        "clearance",
+        "multi"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-59"
+      },
+      {
+       "q": "The tip clearance of a sea plane is",
+       "o": [
+        "9 inches",
+        "1 inch",
+        "18 inches"
+       ],
+       "kw": [
+        "tip",
+        "clearance",
+        "sea"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-60"
+      },
+      {
+       "q": "The tip clearance of a single engine tail wheel aircraft is measured with the aircraft",
+       "o": [
+        "Tail wheel on the ground",
+        "Tail wheel in the take off position",
+        "In the rigging position"
+       ],
+       "kw": [
+        "tip",
+        "clearance",
+        "single"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-61"
+      },
+      {
+       "q": "To fit a new front cone to a prop shaft firstly",
+       "o": [
+        "Coat in Engineers blue to ensure seating in the propeller front boss",
+        "Etch the propeller serial number to the rear face",
+        "Cut in half with a hacksaw and etch a unique serial number to both halves"
+       ],
+       "kw": [
+        "fit",
+        "new",
+        "front"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-62"
+      },
+      {
+       "q": "What is the ground clearance for a Tricycle Geared Aircraft",
+       "o": [
+        "7 inches",
+        "1 inch",
+        "9 inches"
+       ],
+       "kw": [
+        "ground",
+        "clearance",
+        "tricycle"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-63"
+      },
+      {
+       "q": "When a propeller is removed, the securing parts are kept with",
+       "o": [
+        "The propeller",
+        "The engine",
+        "All separately in cases"
+       ],
+       "kw": [
+        "propeller",
+        "removed",
+        "securing"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.6-64"
+      },
+      {
+       "q": "Which propeller does not require periodic lubrication of the hub",
+       "o": [
+        "Hydromatic propeller",
+        "Counterweight propeller",
+        "Ground adjustable propeller"
+       ],
+       "kw": [
+        "propeller",
+        "require",
+        "periodic"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.6-65"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "17.7",
+   "title": "Propeller Storage and Preservation",
+   "slug": "aircraft-dgca-m17-07-propeller-storage-and-preservation",
+   "count": 23,
+   "topics": [
+    {
+     "name": "Storage and preservation",
+     "questions": [
+      {
+       "q": "A variable pitch propeller stored more than 3 months with de-icing boots should be",
+       "o": [
+        "Cleaned and dried",
+        "Flushed with inhibiting oil",
+        "Removed and blanked"
+       ],
+       "kw": [
+        "variable",
+        "pitch",
+        "propeller"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-1"
+      },
+      {
+       "q": "If a propeller utilising overshoes (anti-icing boots) is to be inhibited",
+       "o": [
+        "The blades should be covered before commencing the process to prevent deterioration of the overshoes",
+        "The overshoes must be removed first",
+        "No special precaution is needed"
+       ],
+       "kw": [
+        "propeller",
+        "utilising",
+        "overshoes"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.7-2"
+      },
+      {
+       "q": "A 3-bladed propeller should be stored",
+       "o": [
+        "On a propeller stand",
+        "Leaning against a wall",
+        "Lying on the floor on two blades"
+       ],
+       "kw": [
+        "bladed",
+        "propeller",
+        "stored"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-3"
+      },
+      {
+       "q": "A variable pitch propeller mechanism to be stored for a long period should",
+       "o": [
+        "Be completely emptied and dried",
+        "Be filled with special inhibiting oil to prevent condensation and corrosion",
+        "Be filled with the normal operating oil to prevent condensation"
+       ],
+       "kw": [
+        "variable",
+        "pitch",
+        "propeller"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-4"
+      },
+      {
+       "q": "Bearing storage up to twelve months",
+       "o": [
+        "Bearing must be removed and examined for brinelling and corrosion",
+        "If it is found satisfactory must be reassembled on the blade",
+        "Both a and b"
+       ],
+       "kw": [
+        "bearing",
+        "storage",
+        "twelve"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-5"
+      },
+      {
+       "q": "For a propeller retained in storage, a label attached on the propeller shows",
+       "o": [
+        "Year of manufacturing",
+        "Original date of storage",
+        "Engine specification",
+        "All"
+       ],
+       "kw": [
+        "propeller",
+        "retained",
+        "storage"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-6"
+      },
+      {
+       "q": "Hygroscopic materials are not used to cover propellers because",
+       "o": [
+        "They do not absorb moisture",
+        "They absorb moisture",
+        "They resist corrosion"
+       ],
+       "kw": [
+        "hygroscopic",
+        "materials",
+        "cover"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-7"
+      },
+      {
+       "q": "If an engine is likely to be out of use for more than three months, the propeller mechanism should be",
+       "o": [
+        "Flushed with inhibiting oil",
+        "Removed and sent to stores",
+        "Feathered and left feathered"
+       ],
+       "kw": [
+        "likely",
+        "out",
+        "more"
+       ],
+       "refs": [
+        "NOTES"
+       ],
+       "fig": false,
+       "id": "14.7-8"
+      },
+      {
+       "q": "If engine run is not possible, to protect the variable pitch propeller during storage",
+       "o": [
+        "Feather and unfeather the propeller by feathering pump",
+        "Put the blade angle at coarse",
+        "Put the blade angle at very fine"
+       ],
+       "kw": [
+        "run",
+        "possible",
+        "protect"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-9"
+      },
+      {
+       "q": "If the propeller is not retained in the original packing, the propeller requires re-inhibiting every",
+       "o": [
+        "3 years",
+        "Twelve months",
+        "6 months"
+       ],
+       "kw": [
+        "propeller",
+        "retained",
+        "original"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-10"
+      },
+      {
+       "q": "In storage condition, at the end of 12 months the bearings should be examined for",
+       "o": [
+        "Brinelling",
+        "Delamination",
+        "Cracks"
+       ],
+       "kw": [
+        "storage",
+        "condition",
+        "end"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-11"
+      },
+      {
+       "q": "Lubrication of stored propeller",
+       "o": [
+        "3 months",
+        "6 months",
+        "12 months"
+       ],
+       "kw": [
+        "lubrication",
+        "stored",
+        "propeller"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-12"
+      },
+      {
+       "q": "Mark the correct statement: At the end of twelve months (stored propeller)",
+       "o": [
+        "Bearing should be checked for brinelling",
+        "Bearing must be greased",
+        "Should be checked for brinelling and corrosion, and if found satisfactory, should be reassembled"
+       ],
+       "kw": [
+        "end",
+        "twelve",
+        "months"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-13"
+      },
+      {
+       "q": "Propeller blades are stored in condition",
+       "o": [
+        "Dry",
+        "Cool",
+        "Warm",
+        "Both a and c"
+       ],
+       "kw": [
+        "propeller",
+        "blades",
+        "stored"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-14"
+      },
+      {
+       "q": "Propeller blades when stored",
+       "o": [
+        "Are covered with non-hygroscopic material",
+        "Are covered with hygroscopic material",
+        "Are kept in cool and dry environment"
+       ],
+       "kw": [
+        "propeller",
+        "blades",
+        "stored"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-15"
+      },
+      {
+       "q": "Propeller in storage up to 3 months should be checked for",
+       "o": [
+        "Corrosion",
+        "Remove and attach to another aircraft",
+        "Crack"
+       ],
+       "kw": [
+        "propeller",
+        "storage",
+        "months"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-16"
+      },
+      {
+       "q": "Propeller storage more than 3 months (engine cannot be run)",
+       "o": [
+        "Removed and sent to store",
+        "Feathering and unfeathering using feathering pump",
+        "Installed on another aircraft and pitch change mechanism exercised"
+       ],
+       "kw": [
+        "propeller",
+        "storage",
+        "more"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-17"
+      },
+      {
+       "q": "Temporary storage is generally defined as non-use of the aircraft for",
+       "o": [
+        "90 days",
+        "180 days",
+        "1 year",
+        "2 years"
+       ],
+       "kw": [
+        "temporary",
+        "storage",
+        "generally"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-18"
+      },
+      {
+       "q": "Uninstalled variable pitch propeller should be re-inhibited",
+       "o": [
+        "Annually",
+        "3 years",
+        "6 months"
+       ],
+       "kw": [
+        "uninstalled",
+        "variable",
+        "pitch"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-19"
+      },
+      {
+       "q": "What should be labelled on propeller blade when storing",
+       "o": [
+        "Manufacture date",
+        "Date of storage",
+        "Both"
+       ],
+       "kw": [
+        "labelled",
+        "propeller",
+        "blade"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-20"
+      },
+      {
+       "q": "When storing wooden propellers",
+       "o": [
+        "Wrap in greaseproof paper",
+        "Store in a horizontal position",
+        "Store in a dry well ventilated and illuminated location"
+       ],
+       "kw": [
+        "storing",
+        "wooden",
+        "propellers"
+       ],
+       "refs": [
+        "BANK"
+       ],
+       "fig": false,
+       "id": "14.7-21"
+      },
+      {
+       "q": "While storing propellers, the label indicates",
+       "o": [
+        "Part number",
+        "Original date of storage",
+        "Modification standards",
+        "All the above"
+       ],
+       "kw": [
+        "while",
+        "storing",
+        "propellers"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-22"
+      },
+      {
+       "q": "Wooden propellers are stored",
+       "o": [
+        "Horizontally",
+        "Vertically",
+        "In any position"
+       ],
+       "kw": [
+        "wooden",
+        "propellers",
+        "stored"
+       ],
+       "refs": [
+        "REC"
+       ],
+       "fig": false,
+       "id": "14.7-23"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

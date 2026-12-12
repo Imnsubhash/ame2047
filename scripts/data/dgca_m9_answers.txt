@@ -1,0 +1,540 @@
+9.1-1|A|L2|A person-to-person (stores supervisor to shift manager) exchange is the Liveware-Liveware interface of the SHEL model.
+9.1-2|D|L2|Hardware is deficient when there are too few tools, unsuitable equipment or poor design for maintainability.
+9.1-3|B|L2|In SHEL, software covers procedures, manuals, checklists and their layout.
+9.1-4|D|L2|Liveware (the human) is at the centre of the SHEL model.
+9.1-5|D|L2|Liveware interactions can suffer from staff shortages, poor supervision and poor support from managers.
+9.1-6|C|L2|People (engineers, supervisors, planners, managers) are the liveware in SHEL.
+9.1-7|C|L2|Software problems include misinterpreted procedures, badly written manuals and poorly designed checklists.
+9.1-8|B|L2|Tools, test equipment, aircraft structure, flight deck design and controls are hardware in SHEL.
+9.1-9|C|L2|Liveware is at the centre of SHEL. Edwards proposed the model in 1972 (Hawkins modified it in 1975), and it covers human factors interfaces.
+9.1-10|B|L1|Test equipment is hardware in the SHEL model.
+9.1-11|A|L2|Liveware at the centre of SHEL interacts directly with each of the other elements.
+9.1-12|B|L2|The SHEL blocks have irregular edges to show that components must be matched carefully to avoid stress and breakdown.
+9.1-13|A|L2|Liveware (the human) is the hub of the SHEL model.
+9.1-14|B|L2|PEAR = People, Environment, Actions, Resources; A stands for the actions (maintenance tasks).
+9.1-15|B|L1|SHEL = Software, Hardware, Environment, Liveware.
+9.1-16|B|L2|The Liveware-Software interface covers procedures, manuals, checklist layout, symbols and computer programs.
+9.1-17|B|L2|In PEAR, training is one of the Resources.
+9.1-18|B|L1|Aircraft design is hardware in the SHEL model.
+9.1-19|A|L1|Writing and interpreting manuals is software in the SHEL model.
+9.1-20|C|L2|H (hardware) covers equipment in the SHELL model.
+9.1-21|C|L1|Liveware (the human) is the hardest element to protect from error by design or work-arounds.
+9.1-22|C|L2|Work patterns, management structures and public perception of the industry are part of the environment in SHEL.
+9.1-23|C|L2|Accidents with maintenance causes are significant and the proportion has been rising (CAP 715 Ch.1).
+9.1-24|D|L2|Anthropometry is the study of human body dimensions.
+9.1-25|D|L2|Ergonomics matches people with their equipment and environment, which also prevents strain injuries.
+9.1-26|B|L2|In the BAC 1-11 (flight 5390) windscreen incident the Shift Maintenance Manager made perceptual errors in selecting the bolts.
+9.1-27|D|L2|The CAA study (CAP 681) analysed 621 global fatal accidents from 1980 to 1996.
+9.1-28|D|L2|Human factors studies the nature of people, their capabilities and limitations, and their behaviour.
+9.1-29|C|L1|Losing oil from both engines after servicing is a direct result of human error, not chance.
+9.1-30|B|L2|By 1940 about 70% of aircraft accidents were attributed to human error (man's performance).
+9.1-31|C|L2|In the Aloha 243 accident (April 1988) about 18 feet of the upper cabin skin tore away.
+9.1-32|A|L2|Human error is the major factor in accidents and incidents.
+9.1-33|B|L2|Incorrect installation is the most common maintenance-related cause of incidents.
+9.1-34|C|L2|Incorrect installation of components is the most common maintenance-related cause of incidents.
+9.1-35|A|L2|The 1986 US study of 93 accidents found the main factor was pilots deviating from basic operational procedures.
+9.1-36|B|L1|Human factors programmes optimise the relationship between people and systems to improve safety, efficiency and well-being.
+9.1-37|D|L2|The human sciences study human structure, nature, capabilities, limitations and behaviour.
+9.1-38|A|L2|Human error is at the forefront of accident statistics.
+9.1-39|A|L2|The share of accidents linked to maintenance and inspection is significant and rising.
+9.1-40|C|L1|Anthropometrics is the scientific measurement of the human body.
+9.1-41|C|L1|Ergonomics is the study of the efficiency of people in their working environment.
+9.1-42|D|L2|The study of body movement and the forces it can apply is biomechanics, which is not listed.
+9.1-43|C|L2|Sociotechnical safety recognises that major safety issues belong to neither human nor technical components alone.
+9.1-44|C|L1|A Boeing study of in-flight shutdowns found incomplete installation was the leading maintenance cause.
+9.1-45|B|L1|Of these, general health and safety is least associated with human factors.
+9.1-46|A|L1|Murphy's law: if something can go wrong, it will.
+9.1-47|C|L1|Murphy's law is kept alive by complacency, the "it can never happen to me" attitude.
+9.1-48|D|L2|Manufacturers, regulators and company management all need to understand how their actions or inactions affect safety.
+9.1-49|D|L2|Biomechanics studies the movement of body parts and the forces (strength, leverage) they can apply.
+9.1-50|A|L2|Ergonomics matches the working area and work station to human characteristics.
+9.1-51|C|L1|Human factors covers human performance as well as human capabilities and limitations.
+9.1-52|D|L2|Human factors is about people in their living and working situations and their relationships with machines, environment and other people.
+9.1-53|A|L2|Human factors is practical: it is problem-oriented rather than discipline-centred.
+9.1-54|D|L2|Human factors knowledge must be applied at system design, certification and when selecting and training operational personnel.
+9.1-55|B|L2|In the BAC 1-11 accident 84 of the 90 windscreen bolts were smaller in diameter than specified.
+9.1-56|D|L2|Human factors covers human nature, capabilities and limitations, and behaviour.
+9.1-57|C|L2|An organisation must balance resources between production and safety (protection).
+9.1-58|D|L2|Human factors studies human capabilities and limitations, behaviour and human-machine interaction.
+9.1-59|B|L2|Human factors is an applied discipline concerned with solving practical real-world problems.
+9.1-60|D|L2|We cannot redesign humans, but we can work around their unreliability with good training, procedures, tools and duplicate inspections.
+9.1-61|B|L1|Anthropometrics is the measurement of human body dimensions; biomechanics studies body movement and forces.
+9.1-62|D|L2|Human factors affects both flight safety and human efficiency, and motivation is the gap between what a person can do and what they will do.
+9.1-63|C|L2|Human factors aims to optimise the relationship between personnel and systems to improve safety, efficiency and well-being.
+9.1-64|D|L2|The human element is the most flexible, adaptable and valuable part of the system.
+9.1-65|C|L1|Human factors matters equally to technicians, engineers, planners and managers.
+9.1-66|C|L2|Human factors is about understanding predictable human capabilities and limitations and applying that understanding.
+9.1-67|D|L2|Many factors in the system affect the AME, from knowledge to skills and abilities.
+9.1-68|B|L2|Ergonomics comes from the Greek ergon (work) and nomos (natural law).
+9.1-69|B|L2|The ultimate objective of everyone in aviation is safety.
+9.1-70|D|L2|The working environment has physical, social and task components.
+9.1-71|D|L2|Human performance, capabilities, limitations and behaviour are central to human factors.
+9.1-72|A|L2|The aircraft maintenance engineer is the central part of the maintenance system.
+9.2-1|B|L2|The capacity of long term memory appears to be unlimited.
+9.2-2|A|L1|Short term memory holds about 7 items for only about 10 to 20 seconds unless rehearsed.
+9.2-3|B|L2|Short term memory holds about 7 plus or minus 2 items, i.e. 5 to 9.
+9.2-4|A|L1|Iconic memory holds visual information for about half a second.
+9.2-5|C|L2|A well-practised task becomes automatic; the stored skill pattern is called a motor programme.
+9.2-6|A|L1|Unrehearsed information in short-term memory fades in about 10 to 20 seconds.
+9.2-7|B|L1|A routine learned by repeated practice becomes a motor programme.
+9.2-8|C|L1|Long-term memory capacity is effectively unlimited.
+9.2-9|D|L2|Memory depends on registration (input), storage (retention) and retrieval (recovery).
+9.2-10|C|L2|Memory depends on three processes: registration, storage and retrieval.
+9.2-11|A|L2|Episodic memory (memory of events) can be distorted by what a person expected to happen.
+9.2-12|A|L2|Motor programmes are stored in long-term memory.
+9.2-13|A|L2|A motor programme is a task done so often that it becomes automatic.
+9.2-14|B|L2|Sensory stores are ultra short-term memory.
+9.2-15|A|L2|Short-term memory holds about 7 ± 2 items.
+9.2-16|B|L2|Short-term memory is also called working memory.
+9.2-17|C|L1|Working (short-term) memory holds about 7 ± 2 chunks.
+9.2-18|C|L2|Splitting information into chunks increases short-term memory capacity.
+9.2-19|C|L2|Short-term memory can be extended by rehearsal and by encoding information meaningfully.
+9.2-20|A|L1|Information processing starts with sensing and perceiving the stimulus.
+9.2-21|B|L2|Semantic memory (facts) is more accurate and longer lasting than episodic memory (events).
+9.2-22|C|L1|Checklists and other written aids support memory.
+9.2-23|B|L1|Episodic memory is the one most easily coloured by expectations.
+9.2-24|B|L1|Working memory is another name for short-term memory.
+9.2-25|D|L2|The three forms of memory are ultra short-term (sensory), short-term and long-term.
+9.2-26|A|L1|Ultra short-term (sensory) memory lasts up to about 2 seconds.
+9.2-27|A|L2|Ultra short-term (sensory) memory lasts up to about 2 seconds.
+9.2-28|C|L2|Short-term memory is called working memory.
+9.2-29|B|L1|Short-term memory is most easily disrupted by interference and distraction.
+9.2-30|C|L2|Glaucoma is a build-up of fluid pressure inside the eye that can damage the optic nerve and lead to blindness.
+9.2-31|B|L1|Wearing glasses or contact lenses does not restrict duties, provided their adequacy is checked regularly.
+9.2-32|B|L2|Presbyopia is age-related loss of near focusing, so glasses are needed for reading and close detail work.
+9.2-33|B|L1|20/40 means seeing at 20 ft what a normal eye sees at 40 ft, so it is worse than 20/20.
+9.2-34|B|L2|A saccade is a quick jump of the eye between fixation points.
+9.2-35|B|L1|Rods work in low light (night vision); cones need good light and give colour and detail.
+9.2-36|A|L1|About 8% (almost 1 in 10) of men have colour defective vision, far more than women.
+9.2-37|A|L2|Colour defective vision (Daltonism) is inherited and affects far more men than women.
+9.2-38|C|L2|Detail is seen best by the fovea (central vision); movement is sensed best by peripheral vision.
+9.2-39|D|L2|Visual illusions and disorientation directly affect flight safety.
+9.2-40|A|L1|Hypermetropia is long sightedness (image focused behind the retina).
+9.2-41|A|L2|Hypoxia reduces the sensitivity of the rods, so night vision suffers early.
+9.2-42|B|L1|The image on the retina is inverted, but the brain automatically corrects it, so the person feels normal.
+9.2-43|B|L2|The most common colour deficiency is red-green.
+9.2-44|C|L2|Cones work in bright light and give colour vision and fine detail.
+9.2-45|A|L1|Most refraction is done by the cornea; the lens fine-tunes focus.
+9.2-46|A|L1|Light enters the eye through the cornea.
+9.2-47|C|L2|Rods work in dim light and cannot detect colour; cones give colour vision in good light.
+9.2-48|C|L2|Myopia is short-sightedness and is corrected with a concave (diverging) lens.
+9.2-49|A|L2|Near-sightedness (myopia) is corrected with a concave lens.
+9.2-50|D|L2|Visual acuity can be limited by physical factors, ingested substances (alcohol, drugs) and environmental factors.
+9.2-51|C|L1|The cornea does 70-80% of the eye's focusing; the lens fine-tunes.
+9.2-52|C|L2|Sharpness of vision is called visual acuity.
+9.2-53|B|L1|Most colour-defective vision is difficulty telling red from green.
+9.2-54|B|L1|Peripheral vision depends mainly on rods.
+9.2-55|C|L2|Presbyopia is the natural age-related hardening of the lens, which loses flexibility.
+9.2-56|A|L1|Presbyopia usually starts to affect people from about age 40.
+9.2-57|C|L2|The cornea acts as a fixed focusing device; the lens provides the adjustable focus.
+9.2-58|C|L2|Migraine is a severe headache that can cause visual disturbance.
+9.2-59|A|L2|The ciliary muscle changes the lens shape for final focusing on the retina.
+9.2-60|B|L2|Short sight is myopia; long sight is hypermetropia.
+9.2-61|B|L2|Clouding of the lens with age is a cataract.
+9.2-62|A|L1|The pupil can vary the light entering the eye by a factor of about 5:1.
+9.2-63|B|L2|The blind spot shows up in monocular vision; with both eyes, each covers the other's gap.
+9.2-64|B|L2|The central area of the retina is the fovea, packed with cones.
+9.2-65|B|L1|Engineers are responsible for their own eyesight and for wearing corrective lenses.
+9.2-66|C|L1|Presbyopia is the age-related loss of the eye's ability to accommodate.
+9.2-67|B|L2|Myopia is usually caused by an elongated eyeball, so the image focuses in front of the retina.
+9.2-68|A|L2|Where the optic nerve joins the eye there are no rods or cones, so it is the blind spot.
+9.2-69|A|L2|Accommodation is the lens changing shape to focus near or distant objects on the retina.
+9.2-70|B|L2|The pupil constricts (grows smaller) in bright light.
+9.2-71|C|L2|Sound attracts attention faster than sight, but visual information gives a more accurate response.
+9.2-72|C|L1|The retina lines the back of the eye and connects to the optic nerve.
+9.2-73|B|L1|Tiredness reduces visual acuity.
+9.2-74|B|L1|To focus on a near object the lens thickens (becomes more convex).
+9.2-75|B|L2|Loss of lens flexibility with age, so the eye cannot accommodate, is presbyopia.
+9.2-76|B|L2|The retina has two kinds of light-sensitive cells: rods and cones.
+9.2-77|C|L1|Visual acuity is the eye's ability to discriminate sharp detail at varying distances.
+9.2-78|C|L2|20/40 in feet equals 6/12 in metres.
+9.2-79|D|L2|Cataracts, astigmatism and glaucoma are all vision problems.
+9.2-80|B|L2|Focal length = 1 / power = 1 / 3.25 ≈ 0.308 m.
+9.2-81|C|L2|Long and short sight are usually caused by the shape (length) of the eyeball.
+9.2-82|B|L1|The iris controls how much light enters the eye by changing the pupil size.
+9.2-83|A|L1|Cones are colour sensitive.
+9.2-84|A|L1|Long sight (hypermetropia) is corrected with a convex lens.
+9.2-85|B|L1|Short sight (myopia) is corrected with a concave lens.
+9.2-86|A|L1|Dark adaptation takes time; allow at least about 7 minutes (full adaptation takes about 30).
+9.2-87|B|L2|Viewing with one eye is monocular vision.
+9.2-88|C|L2|The image is formed on the retina.
+9.2-89|A|L2|The cornea is a fixed focusing device.
+9.2-90|C|L2|The cornea does about 70-80% of the eye's focusing.
+9.2-91|B|L1|A person with normal hearing should hear a conversational voice in a quiet room at 2 metres (6 feet) (AWN 47).
+9.2-92|B|L2|The audible range of a young healthy ear is about 20 Hz to 20 kHz.
+9.2-93|B|L2|Masking is when one sound component reduces the ear's sensitivity to another.
+9.2-94|D|L2|A blocked Eustachian tube cannot equalise pressure, causing fullness, pain and temporary hearing loss.
+9.2-95|A|L1|Hearing ability normally begins to decline from about age 30 (presbycusis).
+9.2-96|B|L2|Selective attention lets the brain filter out background noise and focus on one input.
+9.2-97|D|L2|Presbycusis is age-related hearing loss; it starts from about 30 and affects high frequencies first.
+9.2-98|B|L1|The aural (acoustic) reflex protects the ear for only about 15 minutes of loud noise.
+9.2-99|C|L1|AWN 47: the standard is hearing an average conversational voice in a quiet room at 2 m (6 ft) with the back turned.
+9.2-100|A|L1|AWN 47: the standard is hearing a conversation in a quiet room at 2 m (6 ft).
+9.2-101|A|L2|The young healthy ear hears from about 20 Hz to 20 kHz.
+9.2-102|C|L2|Sound signals go from the cochlea to the brain through the auditory nerve.
+9.2-103|C|L2|Poking sharp objects into the ear can perforate the eardrum (tympanic membrane).
+9.2-104|A|L2|Sensing and perception errors are most often caused by poor lighting or noise.
+9.2-105|B|L2|The auditory cortex is the part of the brain that interprets sound.
+9.2-106|A|L2|The aural reflex is a muscle reflex in the middle ear that protects against loud noise.
+9.2-107|C|L2|The cochlea is a coiled tube in the inner ear that turns sound vibrations into nerve impulses.
+9.2-108|A|L1|The inner ear's vestibular system detects acceleration, not constant speed.
+9.2-109|C|L2|The otoliths detect linear acceleration; the semicircular canals detect angular acceleration.
+9.2-110|A|L1|Presbycusis affects high-pitched sounds first.
+9.2-111|A|L2|Claustrophobia is an abnormal fear of being in an enclosed space.
+9.2-112|B|L2|Attention is the concentration of mental effort on sensory or mental events.
+9.2-113|C|L2|Doing two tasks at once needs divided attention (time sharing).
+9.2-114|A|L2|A dynamic display shows changing information, like an altimeter; signs, placards and charts are static.
+9.2-115|A|L1|Claustrophobia is fear or extreme discomfort in confined spaces.
+9.2-116|B|L2|Psychological factors are what people bring to work from their knowledge, experience and mental capabilities.
+9.2-117|C|L2|Fascination (fixation) can occur under high workload and also when workload is low and tedium prevails.
+9.2-118|C|L2|Our mental model of the world combines what we sense with past experience.
+9.2-119|D|L2|Perception is shaped by previous experience, current expectations and existing knowledge.
+9.2-120|D|L2|Humans can make errors, have limited perception and show poor judgement through lack of skill or knowledge.
+9.2-121|A|L1|The cocktail party effect is selective attention: picking out one voice among many.
+9.2-122|B|L2|The nose filters, warms and moistens air going to the lungs.
+9.2-123|B|L2|Focused attention is concentrating on one source and ignoring distractions.
+9.2-124|B|L2|Negative transfer is when previous learning interferes with new learning.
+9.2-125|B|L2|Doing more than one thing at once uses divided attention.
+9.3-1|B|L1|In Maslow's hierarchy, safety needs come next after the physiological needs (food, drink, oxygen).
+9.3-2|A|L1|A motivated person is taking action to achieve something.
+9.3-3|D|L2|Physiological needs (Maslow) are basic body needs such as food and drink.
+9.3-4|D|L2|Highly motivated people accept responsibility, accommodate change and co-operate in overcoming problems.
+9.3-5|B|L1|A just culture does not blame honest errors but does not tolerate deliberate violations.
+9.3-6|C|L2|In Maslow's hierarchy, safety and security needs come after physiological needs.
+9.3-7|D|L2|The Hawthorne (observer) effect: people perform better when they know they are being observed.
+9.3-8|A|L2|Motivation, culture, management, supervision and leadership form the social environment.
+9.3-9|A|L1|Motivation is what drives a person to act or behave in a certain way.
+9.3-10|B|L2|Positive reinforcement changes behaviour through rewards.
+9.3-11|D|L2|In Maslow's extended hierarchy, cognitive needs are knowledge and understanding, curiosity and exploration.
+9.3-12|A|L2|Immediate reward is the most effective way of reinforcing behaviour.
+9.3-13|B|L1|Motivation decides the difference between what a person can do and what they will do.
+9.3-14|A|L1|The symptoms of demotivation are very similar to those of stress.
+9.3-15|A|L2|Internal motivation is more effective and lasting than external reward or punishment.
+9.3-16|A|L1|People with low self-esteem are more likely to conform to peer pressure.
+9.3-17|B|L1|A regular behaviour of an individual is a habit; a norm is the group's unwritten rule.
+9.3-18|A|L2|Aviation favours an open (reporting) culture where errors and hazards are reported freely.
+9.3-19|A|L2|ICAO: corporate culture is as relevant to organisational performance as personality is to human behaviour.
+9.3-20|D|L2|"Near enough is good enough" reflects shortcuts, unsafe norms and a poor safety culture.
+9.3-21|A|L1|Organisational culture is "the way we do things around here".
+9.3-22|C|L1|Peer pressure is the perceived pressure to conform to what you believe colleagues expect of you.
+9.3-23|B|L2|Each organisation's own "way of doing things" is its organisational culture.
+9.3-24|C|L2|Safety slogans promote safety culture and can discourage routine violations.
+9.3-25|C|L1|Peer pressure is the desire to conform, letting the group affect one's opinions and actions.
+9.3-26|B|L1|Peer pressure is our behaviour being influenced by friends and colleagues.
+9.3-27|A|L2|An open culture creates a positive environment.
+9.3-28|C|L1|Peer pressure comes from colleagues (peers), not from managers or partners.
+9.3-29|C|L2|Peer pressure comes from colleagues (peers) wanting you to hurry so everyone can go home.
+9.3-30|B|L2|Culture is the collective mental programming that distinguishes one human group from another.
+9.3-31|C|L2|A good leader motivates the team, maintains the group and also fulfils the management role.
+9.3-32|B|L1|In a good team every member has an input.
+9.3-33|D|L2|Good teamwork improves performance, effectiveness and the general working standard.
+9.3-34|C|L1|Effective group work is when everyone contributes in some way.
+9.3-35|B|L1|Diffusion of responsibility happens in groups: each member assumes someone else will act.
+9.3-36|D|L2|Responsibility runs from the accountable manager through managers and supervisors to teams and individuals.
+9.3-37|A|L1|Group polarisation pushes a group to a more extreme (risky or cautious) decision than individuals would make.
+9.3-38|A|L1|In group discussion people tend to defer to the person with the highest status, which can suppress better ideas.
+9.3-39|C|L2|Group decisions are generally better than the average individual decision in the group.
+9.3-40|C|L2|An attitude is a predisposition to respond in a certain way. Learning is an internal process, and negative transfer is when old habits interfere with a new task.
+9.3-41|C|L2|Operational personnel should work in coordination as a team.
+9.3-42|A|L2|A skill is an organised, coordinated pattern of psychomotor, social, linguistic and intellectual activity.
+9.3-43|A|L2|Resource management training for ATM is called Team Resource Management (TRM).
+9.3-44|A|L1|Risky shift: a group settles on a riskier course of action than any individual member would.
+9.3-45|D|L2|Teams can share resources, discuss problems and check each other's work.
+9.3-46|A|L1|The company safety policy is set out in the Maintenance Organisation Exposition (MOE).
+9.3-47|C|L1|Responsibility means being liable to be called to account as in charge or control of, or answerable for, something.
+9.3-48|A|L2|Training develops specific skills, knowledge or attributes for a job or task; education is broader.
+9.3-49|C|L2|Good training improves both productivity and worker satisfaction.
+9.3-50|C|L1|Supervisory judgement should rest on knowledge, experience and reference to approved data.
+9.3-51|D|L2|Engineers are typically highly professional and pragmatic in their outlook.
+9.3-52|C|L2|Keeping knowledge current is the shared responsibility of the engineer and the organisation.
+9.3-53|D|L2|An organisation's culture shows in its philosophy, policies, procedures, selection and training, and quality assurance.
+9.3-54|B|L2|A professional engineer's behaviour should be both goal directed and person directed.
+9.3-55|C|L1|Currency needs at least 6 months of actual maintenance experience in any 2 years plus continuation training.
+9.3-56|D|L2|Keeping current means following new aircraft types, new tools and practices, and modifications to current aircraft.
+9.3-57|C|L1|In the UK, AWN 3 sets out the responsibilities of licensed aircraft engineers.
+9.3-58|A|L1|Engineers are responsible for keeping themselves current on new technology and procedures.
+9.3-59|C|L2|Minimising human factors incidents is everyone's responsibility.
+9.4-1|D|L2|Carbon monoxide, alcohol and illicit drugs are all toxins and foreign substances that affect fitness and performance.
+9.4-2|C|L1|Absorption of alcohol into the blood depends on time (CAP 716 App.R); the level peaks some time after drinking.
+9.4-3|B|L1|Caffeine is a mild stimulant that can be taken without prescription.
+9.4-4|C|L1|AWN 47 deals with drugs such as Sudafed and pep pills; melatonin is covered in CAP 715, not AWN 47.
+9.4-5|A|L1|Alcohol slows mental and physical reactions, so reaction times increase.
+9.4-6|B|L1|Alcohol before sleep reduces REM sleep and so decreases the quality of sleep.
+9.4-7|B|L1|The body removes about one unit of alcohol per hour, so four units drop to two in about two hours.
+9.4-8|B|L1|AWN 47 advises giving new medication a 24-hour trial before working, to check for side effects.
+9.4-9|C|L1|AWN 47 gives guidance for certifying staff on medical fitness.
+9.4-10|B|L1|AWN 47 covers drugs, alcohol and medication for certifying staff.
+9.4-11|D|L2|Alcohol, medication and illicit drugs can all affect an engineer's performance.
+9.4-12|A|L1|Too much caffeine can cause anxiety, headaches and stress-like symptoms.
+9.4-13|D|L2|Alcohol is a nervous system depressant, makes you drowsy (soporific) and disturbs normal sleep patterns.
+9.4-14|C|L2|In the UK one unit of alcohol is about half a pint of ordinary-strength beer.
+9.4-15|D|L2|Regular balanced meals, regular exercise and sensible alcohol intake all help keep engineers fit.
+9.4-16|A|L2|Carbon monoxide from smoking reduces the oxygen carried by the blood, causing hypoxia.
+9.4-17|C|L1|Alcohol leaves the blood at a fixed rate; coffee or sleep cannot speed it up.
+9.4-18|B|L1|Sleeping tablets can slow reaction time and dull the senses the next day.
+9.4-19|A|L1|Cannabis can subtly impair performance for up to 24 hours.
+9.4-20|C|L1|UK law (Railways and Transport Safety Act 2003) sets 20 mg/100 ml for aircrew, air traffic controllers and licensed engineers.
+9.4-21|B|L1|Moderate caffeine temporarily increases alertness and vigilance.
+9.4-22|A|L2|Alzheimer's disease is the leading cause of dementia.
+9.4-23|A|L1|Caffeine (e.g. coffee) is the only stimulant engineers may use; pep pills are not allowed.
+9.4-24|C|L1|Pep pills must never be used; only caffeine (coffee) is acceptable.
+9.4-25|A|L1|AWN 47: take the first dose of a new medicine at least 24 hours before duty to check for side effects.
+9.4-26|C|L1|Large amounts of alcohol may still impair you 8 hours or more later; alcohol leaves the body slowly.
+9.4-27|B|L2|Caffeine is acceptable; beta blockers and antibiotics such as penicillin can affect fitness to work.
+9.4-28|A|L2|CAP 715: work on prescribed drugs only if you know their primary and secondary effects and they do not impair you.
+9.4-29|C|L1|Decongestants such as Sudafed can cause drowsiness; avoid engineering decisions and licensed duties while taking them.
+9.4-30|B|L1|AWN 47: do not work while taking tranquillisers.
+9.4-31|C|L2|Insomnia is difficulty in falling or staying asleep.
+9.4-32|C|L1|Rule of thumb: one hour of good quality sleep is good for two hours of activity.
+9.4-33|A|L1|Alertness and performance fall when body temperature is low (it is lowest in the early morning).
+9.4-34|C|L1|Without external time cues (free-running), the circadian cycle lengthens to about 25 hours.
+9.4-35|C|L2|Clinical insomnia can be caused by stimulants such as caffeine; jet lag and new surroundings cause situational sleep loss.
+9.4-36|B|L1|A complete sleep cycle (stages 1-4 and REM) repeats about every 90 minutes.
+9.4-37|C|L2|Regular physical exercise improves fitness; poor diet, irregular sleep and fatigue harm it.
+9.4-38|A|L2|Errors are most likely when body temperature is at its lowest (early morning), when alertness is lowest.
+9.4-39|A|L2|Acute fatigue follows long duty periods or a short string of demanding tasks; chronic fatigue builds up over time.
+9.4-40|B|L1|Finding familiar tasks harder than usual can be an early sign of chronic fatigue.
+9.4-41|C|L1|Core body temperature is lowest between about 4 and 6 a.m.
+9.4-42|A|L1|There are five stages of sleep: stages 1 to 4 and REM sleep.
+9.4-43|B|L1|Errors are more likely when body temperature is low, as in the early morning (CAP 716).
+9.4-44|B|L2|Mood swings and short-term memory problems are typical symptoms of fatigue.
+9.4-45|B|L2|Stage 2 is deeper sleep than stage 1 but the sleeper can still be woken fairly easily.
+9.4-46|C|L1|Alertness is poorest, and errors most likely, when core body temperature is lowest (about 4-6 a.m.).
+9.4-47|A|L1|Long shifts cause fatigue, which reduces the ability to spot defects.
+9.4-48|B|L1|Long shifts lead to fatigue, which always reduces diagnostic and maintenance ability.
+9.4-49|C|L1|Skipping breaks is counterproductive: fatigue reduces motor skills, perception, awareness and standards.
+9.4-50|A|L2|Skipping breaks is counterproductive because fatigue diminishes motor skills.
+9.4-51|C|L2|Most adults need around 8 hours of sleep in 24 hours.
+9.4-52|C|L2|Acute fatigue comes from long duty periods; chronic fatigue is the cumulative long-term effect. Insomnia means poor sleep.
+9.4-53|A|L2|Normal core body temperature is about 37°C.
+9.4-54|C|L1|REM sleep is called paradoxical sleep: the brain is active while the body is relaxed.
+9.4-55|C|L1|Deep (stage 3/4) sleep is the most restorative for the body.
+9.4-56|B|L1|REM sleep is also called paradoxical sleep.
+9.4-57|C|L2|Sleep involves changes in both the body and the brain.
+9.4-58|C|L2|Stages 1 to 4 are non-REM sleep.
+9.4-59|B|L2|Jet lag is the desynchronisation of body rhythms after long-distance trans-meridian travel.
+9.4-60|C|L2|The body tries to keep core temperature at about 37°C.
+9.4-61|C|L1|Daily cycles of body temperature, sleep need and alertness are circadian rhythms.
+9.4-62|D|L2|Excessive workload, harsh weather and working in the window of circadian low all raise the chance of error.
+9.4-63|A|L2|Vital signs are heart rate, body temperature and blood pressure.
+9.4-64|B|L2|Well-being is affected by fatigue, body rhythms and sleep loss, and by noise, temperature, humidity, light and vibration.
+9.4-65|A|L1|Slow-wave sleep is deep non-REM sleep (stages 3 and 4), not REM or paradoxical sleep.
+9.4-66|C|L2|Insomnia is a sleep disorder.
+9.4-67|C|L1|Both the quality and the quantity of sleep matter.
+9.4-68|A|L1|Long shifts at unsociable hours cause fatigue, which reduces the ability to detect defects.
+9.4-69|A|L1|Acute stress is typically intense but of short duration; chronic stress is long-lasting or recurring.
+9.4-70|A|L2|Acute stress is a short, intense reaction to a sudden (traumatic) event.
+9.4-71|B|L1|Under stress, a person may avoid extra load by seeing a task as someone else's responsibility.
+9.4-72|D|L2|Domestic stress comes from major life changes: marriage or a birth, children leaving home, bereavement, marital problems or divorce.
+9.4-73|C|L2|Life events such as bereavement, money problems and relationships are psychosocial factors.
+9.4-74|C|L2|Regular stretching and exercise reduce the harmful effects of stress; caffeine, fatty meals and broken sleep do not.
+9.4-75|A|L2|Personal stress distracts the mind and reduces concentration.
+9.4-76|A|L1|At high arousal attention narrows onto a few cues.
+9.4-77|B|L1|At high arousal attention narrows onto a few cues.
+9.4-78|C|L1|Performance peaks at an optimum level of arousal and falls off when arousal is too low or too high.
+9.4-79|A|L2|Arousal is a person's readiness to perform work.
+9.4-80|C|L2|Tasks that are challenging or difficult can cause stress.
+9.4-81|A|L2|Stress depends on the perceived demand compared with one's perceived ability to cope.
+9.4-82|C|L1|Something physically damaging to health, such as noise or fumes, is a physical stressor.
+9.4-83|C|L1|Stress symptoms include irritability, forgetfulness, sickness, absence from work and drug or alcohol abuse.
+9.4-84|D|L2|Time pressure comes from poor planning, unscheduled maintenance and commercial competition.
+9.4-85|C|L1|After a general anaesthetic do not return to work for at least 24 to 48 hours (AWN 47).
+9.4-86|B|L1|Common-sense steps to keep fit and healthy are called positive measures (CAP 715 Ch.4).
+9.4-87|C|L1|A BMI of 25 to 30 is overweight, with a raised risk of health problems.
+9.4-88|C|L1|AWN 47 says an engineer must not report for work if unfit (alcohol, drugs, illness).
+9.4-89|D|L2|Day-to-day fitness can be reduced by physical illness, mental illness or injury.
+9.4-90|B|L2|Heart rate is measured in beats per minute.
+9.4-91|C|L1|With a cold or flu, an engineer should stay off duty until fully recovered.
+9.4-92|B|L2|BMI = weight (kg) / height (m)²: 75 kg / (1.83 m)² ≈ 22.
+9.4-93|C|L2|A licence holder must not use the licence privileges if their physical or mental condition makes them unfit.
+9.4-94|B|L2|CAP 715 recommends exercise at least 3 times a week, raising the heart rate for at least 20 minutes.
+9.4-95|C|L2|With age the musculoskeletal system stiffens, muscles weaken and injuries heal more slowly.
+9.4-96|B|L1|AWN 47: vision must be acceptable, with correction (glasses or lenses) if needed.
+9.4-97|C|L2|Untreated high blood pressure greatly raises the risk of stroke.
+9.5-1|C|L1|Hearing protection must be provided when noise reaches about 85 dB (CAP 715 Ch.2).
+9.5-2|A|L1|Environmental stresses include noise, fumes, heat and vibration; they add up and affect people differently.
+9.5-3|B|L1|Excess noise is a stressor that lowers resistance to other stresses.
+9.5-4|A|L2|Intense noise is tiring and can lead to fatigue.
+9.5-5|A|L1|UK vehicles are right-hand drive, so the driver's open window exposes the right ear to engine noise.
+9.5-6|D|L2|Workplace noise is annoying, tiring, hurts concentration and can damage hearing.
+9.5-7|C|L2|Noise is annoying, interferes with verbal communication and can mask warnings.
+9.5-8|B|L2|Noise and heat cause loss of attention and distraction.
+9.5-9|B|L1|Noise reduces concentration and quality of work.
+9.5-10|B|L1|CAP 715: the maximum allowable noise dose is any combination of noise level and time exceeding a 90 dB time-weighted average.
+9.5-11|C|L2|Unhealthy work environments include cramped workplaces, extreme temperature, excessive noise and poor lighting.
+9.5-12|B|L1|CAP 715: ear protection is recommended up to about 200-300 m from an aircraft with engines running.
+9.5-13|B|L1|Noise affects some people's standard of work more than others.
+9.5-14|B|L2|General hangar lighting comes from fixed units giving even light with limited shadow; task lighting is portable.
+9.5-15|C|L1|At about 55°F (13°C) hand dexterity can drop by around 50%.
+9.5-16|B|L2|Task lighting is portable so that each individual task can be well lit.
+9.5-17|B|L1|Very bright light causes glare, which hides defects.
+9.5-18|C|L2|A light in the line of sight causes direct glare.
+9.5-19|A|L1|Bright lights can cause glare, which hides defects.
+9.5-20|C|L2|Vibration in maintenance comes mainly from rotating and percussive tools and from ancillary equipment such as generators.
+9.5-21|B|L2|Vibration of about 50-150 Hz is most troublesome for the hands and can cause vibration-induced white finger.
+9.5-22|A|L2|Vibration of 0.5-20 Hz is most problematic because the body absorbs most of that energy.
+9.5-23|D|L2|Vibration blurs vision, interferes with manual control and causes fatigue.
+9.5-24|B|L2|VWF is vibration-induced white finger.
+9.5-25|A|L1|White finger is a circulation disorder caused by prolonged vibrating (e.g. pneumatic) tool use.
+9.5-26|A|L1|Cold stress depends on temperature, wind speed (wind chill) and wetness.
+9.5-27|C|L2|Heat and noise do not remove attention completely; they disturb it and spread it out.
+9.5-28|D|L2|An ergonomic audit of the workplace looks at workbenches and chairs, fixtures, and tools and equipment.
+9.5-29|B|L2|Ice on the wings spoils the airflow, which can cause an aerodynamic stall and loss of control.
+9.5-30|A|L2|Fumes cannot dissipate in fuel tanks, so breathing apparatus may be needed.
+9.5-31|C|L2|A well-lit, comfortable hangar is the best maintenance environment.
+9.6-1|A|L2|In inspection a Type 1 error is a false alarm (good item called faulty); a Type 2 error is a missed defect.
+9.6-2|A|L2|A Type 1 inspection error is a false alarm: a good item is called faulty.
+9.6-3|C|L2|Visual inspection demands sustained concentration.
+9.6-4|C|L2|Visual inspection uses the eyes, alone or with aids, to examine and evaluate the condition of a system or component.
+9.6-5|A|L2|Good visual inspection needs suitable temperature, good lighting and good access.
+9.6-6|B|L2|Good eyesight is of prime importance for visual inspection.
+9.6-7|D|L2|Job cards cover checks, inspections, repairs, replacements and overhauls.
+9.6-8|A|L2|Parallax error happens when reading scales on precision instruments from an angle.
+9.6-9|A|L1|Keep moving the eyes across the area so a small crack does not fall into the blind spot.
+9.6-10|A|L2|Automation removes many small errors but can create the opportunity for fewer, larger errors.
+9.6-11|C|L2|Guidance material on complex systems breaks the system down both conceptually and physically.
+9.6-12|C|L2|Modern aircraft have greatly increased data exchange between the crew and the aircraft systems.
+9.6-13|B|L2|Assigning some crew tasks to machinery is flight deck automation.
+9.6-14|A|L2|Familiar checklists can trigger automatic responses, so items get ticked without real checking.
+9.6-15|B|L2|Effective visual scanning uses small, frequent eye movements (fixations) over the area.
+9.6-16|D|L2|Resources include personnel, equipment and spares, documentation and guidance, and facilities such as hangar space and lighting.
+9.6-17|B|L2|Allocating functions wrongly between human and machine jeopardises safety and system effectiveness.
+9.6-18|B|L1|Checklists should be followed item by item, in order, so no step is missed.
+9.6-19|D|L2|Maintenance often means working in small spaces, cramped conditions and at height.
+9.6-20|D|L2|Comfort and security at work include knee pads, stable staging and ventilation in enclosed spaces.
+9.6-21|C|L2|Modern equipment should be both error tolerant and user friendly.
+9.6-22|B|L2|The musculoskeletal system: muscles provide the motive force for movement.
+9.6-23|D|L2|Repetitive tasks can be tedious and boring and lower arousal.
+9.6-24|C|L2|The main danger of repetitive tasks is complacency.
+9.6-25|C|L2|The recommended maximum lift for task design is about 23 kg (about 50 lb) under ideal conditions.
+9.7-1|B|L1|Shifts should be rostered with an overlap of about 20 to 30 minutes for a proper handover (CAP 716).
+9.7-2|A|L1|A handover should cover completed tasks, tasks in progress with status and problems, tasks still to do, and general company/technical information.
+9.7-3|C|L2|Ongoing tasks should be handed over in a designated area (CAP 716 App.M), so that information is passed in a controlled way.
+9.7-4|C|L2|The shift handover is the most commonly cited point of information loss in maintenance.
+9.7-5|A|L1|The best handover uses handover logs plus a briefing by the shift supervisor.
+9.7-6|B|L1|Reliable handover between teams needs both change-over logs and verbal communication.
+9.7-7|C|L1|A good handover is both written and verbal.
+9.7-8|C|L2|A good shift handover is both written and verbal.
+9.7-9|D|L2|A task spanning shifts needs an effective handover procedure and properly completed written documents.
+9.7-10|D|L2|Communication can be verbal (spoken), written (textual) or non-verbal.
+9.7-11|C|L2|Effective communication uses both written and verbal forms.
+9.7-12|D|L2|For a message to be understood, the receiver must use the same channel, understand the language and make sense of the meaning.
+9.7-13|D|L2|Information about specific tasks should be detailed on job cards or task sheets.
+9.7-14|A|L2|Phatic communication is social talk that does not seek or offer information.
+9.7-15|A|L2|Written communication is the most important in maintenance (manuals, task cards, logs).
+9.7-16|D|L2|What is transmitted in communication may be a message, a signal or a meaning.
+9.7-17|A|L1|Asynchronous communication is not in real time, e.g. manuals, memos, ACs and ADs.
+9.7-18|D|L2|Speak or write clearly, listen or read carefully and seek clarification when needed.
+9.7-19|D|L2|Effective communication needs proper transmission, proper reception and feedback.
+9.7-20|D|L2|Passing information on is part of safety culture; the sender checks understanding and the receiver gives feedback.
+9.7-21|D|L2|Modern technology (e.g. electronic documentation) improves the transfer of information in manuals, work sheets and work cards.
+9.7-22|D|L2|Engineers keep up to date through update courses, briefing material, memos and bulletins, and manual amendments.
+9.7-23|D|L2|Gestures and expressions such as a smile, hand movement or body/face expression are non-verbal signs.
+9.7-24|B|L2|Good communication is vital in aircraft maintenance.
+9.7-25|C|L2|Read-back (the receiver repeating the message) confirms it was understood correctly.
+9.7-26|C|L2|Non-verbal communication includes facial expressions and body language.
+9.7-27|D|L2|Non-verbal communication includes facial expressions, body language and hand and arm movements.
+9.7-28|A|L1|Communication fails when the receiver assumes the meaning instead of checking it.
+9.7-29|A|L2|Speech sound is described by intensity, frequency, harmonic composition and time.
+9.8-1|D|L2|Reason's model: accidents rarely come from one error; active failures (human actions) combine with latent failures already in the system.
+9.8-2|C|L2|Both are active failures: unsafe acts by people at the sharp end with an immediate effect.
+9.8-3|C|L2|Accident prevention needs both organisational (latent) and individual (active) errors to be reduced.
+9.8-4|C|L2|Active failures are made by people in direct contact with the system (the 'sharp end').
+9.8-5|B|L2|Latent failures lie dormant in the system long before an accident.
+9.8-6|D|L2|In Reason's model each slice is a defence, each hole a weakness, and a slice without a hole stops the error.
+9.8-7|B|L1|Error chain: an accident results from linked events, and breaking any link prevents it.
+9.8-8|C|L2|Breaking any link in the error chain prevents the accident.
+9.8-9|C|L2|A latent failure is an error already made that has not yet caused an accident.
+9.8-10|C|L2|Active failures are unsafe acts by front-line people with an immediate effect; both cases are active failures.
+9.8-11|A|L2|Breaking rules to meet an operational deadline in poor conditions is a situational violation.
+9.8-12|A|L2|Accidentally kicking a spanner is a slip in a well-practised action: a skill-based error.
+9.8-13|C|L2|Selecting a part from the IPC is rule-based behaviour, so fitting the wrong seal on a routine change is a rule-based error.
+9.8-14|B|L2|A wrongly set torque wrench gives the same error every time: a constant error.
+9.8-15|A|L2|Complacency leads to lack of alertness and over-confidence.
+9.8-16|D|L2|A duplicate (independent) inspection is an error-capturing step that catches slips, lapses and other errors before flight.
+9.8-17|C|L2|Carrying out a practised drill (a known procedure for a familiar situation) is rule-based behaviour.
+9.8-18|A|L2|After an accident, maintenance looks at what went wrong through error analysis (e.g. MEDA).
+9.8-19|C|L1|Mistakes occur at the planning stage: the plan itself is wrong.
+9.8-20|B|L1|Forgetting a step such as refitting a cowling is a memory failure, a lapse.
+9.8-21|B|L2|Investigations should cover the decisions, actions and behaviour of everyone involved, not only front-line staff.
+9.8-22|A|L2|Lapses (forgetting a step) are typically caused by distraction or interruption.
+9.8-23|B|L2|Missing out a step is a memory failure, a lapse.
+9.8-24|B|L2|A slip is an action not carried out as intended or planned.
+9.8-25|A|L2|Reversion means slipping back to old habits or outdated procedures.
+9.8-26|C|L2|Skill-based behaviour runs on motor programmes, almost without conscious thought.
+9.8-27|A|L2|Success breeds complacency, and complacency breeds failure.
+9.8-28|C|L2|A mistake is unintentional; a violation is deliberate.
+9.8-29|A|L2|Following a practised drill for a familiar situation is rule-based behaviour.
+9.8-30|B|L2|Violations are deliberate "illegal" actions, unlike slips, lapses and mistakes.
+9.8-31|A|L2|Slips happen at the execution stage.
+9.8-32|B|L1|Constant errors follow a predictable pattern, so they are easier to correct than variable errors.
+9.8-33|A|L1|Using a personal method instead of the approved procedure is a routine (regular) violation.
+9.8-34|B|L1|Most violations are made with good intentions, from a genuine wish to get the job done.
+9.8-35|A|L1|A violation is a deliberate departure from rules or procedures.
+9.8-36|C|L2|An error is unintended; a violation is a deliberate departure from rules.
+9.8-37|C|L2|Leaving out a required step or part is an error of omission.
+9.8-38|A|L1|Deliberately departing from approved procedures is a violation, even under pressure.
+9.8-39|C|L1|A violation is an intentional departure from the rules.
+9.8-40|C|L2|Violations done for thrills or to show off are optimising violations.
+9.8-41|B|L2|A violation is deliberate; an error is not.
+9.8-42|B|L2|Situational violations come from conditions at the time: time pressure, workload, unworkable procedures, poor tools or conditions.
+9.8-43|A|L2|Exceptional violations are typified by particular tasks or circumstances that make violation inevitable.
+9.8-44|C|L1|Over-confident young men are the most likely to deviate from procedure.
+9.8-45|B|L2|Investigation reports often attribute the organisational part of accident causes to inadequate safety oversight.
+9.8-46|B|L2|Pressure (to get the job done at all costs) is one of the Dirty Dozen.
+9.8-47|B|L2|A Maintenance Error Management System investigates all incidents and accidents involving maintenance error, not just MORs.
+9.8-48|D|L2|Error management strategies are error reduction, error capturing and error tolerance.
+9.8-49|A|L1|Confirmation bias is seeing evidence that supports your belief and overlooking evidence against it.
+9.8-50|B|L2|Error capturing finds errors after the task but before flight, e.g. a post-task inspection.
+9.8-51|C|L2|Error capturing includes post-task inspection, verification steps within a task and post-task functional/operational tests.
+9.8-52|A|L2|Error tolerance is the ability of a system to remain functional after a maintenance error.
+9.8-53|B|L2|When unsure of a task, always consult the approved maintenance data rather than memory or other people.
+9.8-54|A|L2|MESH (Managing Engineering Safety Health) is a proactive tool that measures local and organisational factors in maintenance.
+9.8-55|C|L2|Learning only happens if findings from audits or investigations are fed back into implemented and reviewed recommendations (closing the loop).
+9.8-56|A|L2|Error management starts from accepting that actions are often constrained by factors beyond the person's immediate control.
+9.8-57|A|L2|Even incidents that are not investigated in depth give useful insight for accident prevention.
+9.8-58|A|L2|Personal notebooks are not approved data and may be out of date, so they should not be used.
+9.8-59|B|L2|LOSA is the Line Operations Safety Audit.
+9.8-60|D|L1|Design, communication and improper procedures all contribute to maintenance-related accidents.
+9.8-61|A|L2|MEDA looks for the contributing factors and root cause of maintenance error, not individual blame.
+9.8-62|A|L2|MEDA is Boeing's Maintenance Error Decision Aid.
+9.8-63|B|L2|MEDA is Boeing's Maintenance Error Decision Aid.
+9.8-64|C|L2|Error management rests on two facts: actions are constrained by factors beyond the person's control, and errors have multiple causes.
+9.8-65|B|L2|NOSS is the Normal Operations Safety Survey.
+9.8-66|B|L2|NTSB is the US National Transportation Safety Board.
+9.8-67|D|L2|In the BAC 1-11 windscreen accident, poor store lighting, not wearing spectacles and circadian effects all contributed to the wrong bolts being chosen.
+9.8-68|B|L2|MEDA is the structured process for investigating events caused by technician or inspector performance.
+9.8-69|B|L2|Error control means minimising errors and reducing the consequences of remaining errors through cross-monitoring and cooperation.
+9.8-70|A|L2|The 1995 B737-400 double oil loss (borescope covers not refitted) was a typical human factors error.
+9.8-71|C|L1|The 1995 B737-400 oil loss on both engines was caused by human error: borescope covers were left unfitted.
+9.8-72|C|L2|Safety only improves if management responds to safety information with corrective action that is both timely and effective.
+9.8-73|B|L1|In the 1995 B737-400 incident, the HP rotor drive covers on both engines were not refitted after a borescope inspection.
+9.8-74|D|L2|The Dirty Dozen include lack of assertiveness, lack of knowledge and stress, but not lack of punctuality.
+9.8-75|A|L2|The Dirty Dozen include fatigue and lack of awareness, but not window of circadian low.
+9.9-1|C|L2|Leather aprons protect against heat and hot sparks, e.g. in welding.
+9.9-2|B|L2|Rubber gauntlets protect the hands when handling acids or alkalis.
+9.9-3|B|L2|Sheet metal has sharp edges; wear proper protective gloves.
+9.9-4|C|L2|After oils and greases, wash hands with an approved cleaning gel; solvents and abrasives damage the skin.
+9.9-5|A|L1|Before starting any machine, make sure you know how to stop it.
+9.9-6|D|L2|Anthropogenic (man-made) hazards result from human action or inaction.
+9.9-7|C|L2|Fuselage break-in areas are marked by coloured corner marks joined by a broken line defining the area.
+9.9-8|A|L2|The duty of care for health and safety at work rests with both employers and employees.
+9.9-9|C|L2|Work at height risks falls, e.g. a ladder slipping and the worker falling.
+9.9-10|C|L2|Skin contact with fuel, hydraulic fluid or solvents can cause redness (erythema) and dermatitis.
+9.9-11|B|L2|FOD stands for foreign object damage.
+9.9-12|A|L2|Risk management involves hazard (risk) assessment followed by hazard reduction.
+9.9-13|A|L2|Oil or grease in contact with high-pressure oxygen can ignite spontaneously.
+9.9-14|C|L2|Workplace hazards arise from both unsafe human conditions (acts) and unsafe environmental conditions.
+9.9-15|C|L2|A lost tool is a FOD hazard; report it at once to the supervisor so the aircraft is not released until it is found.
+9.9-16|C|L2|Risk can never be removed entirely and not all risks are acceptable, but risk management decisions follow a logical pattern.
+9.9-17|D|L2|Maintenance emergencies can include sprains, fractures, cuts, chemical burns and injuries from falls.
+9.9-18|A|L2|Risk management reduces risks to a tolerable level and keeps monitoring them; risks can rarely be removed entirely.
+9.9-19|C|L2|In an emergency: assess the situation, make the area safe, then summon assistance.
+9.9-20|C|L2|Composites, tank sealants and bonding chemicals are toxic hazards, and X-rays are also hazardous.
+9.9-21|D|L2|Access platforms cause accidents if unstable, badly positioned or not maintained and checked.
+9.9-22|A|L1|Hypothermia is dangerously low body temperature, so the casualty must be warmed.
+9.9-23|A|L2|Risk assessment means identifying where equipment or procedures might fail.
+9.9-24|C|L2|In an emergency, first protect yourself and others.
+9.9-25|C|L2|A person outside an enclosed space keeps in communication with the worker for safety.
+9.9-26|C|L1|A person outside an enclosed space keeps in constant communication for safety reasons.
+9.9-27|B|L2|You may refuse work when the situation is inherently dangerous.
