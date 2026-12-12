@@ -145,7 +145,7 @@ const store = {
   get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
   set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 };
-let t = 0, i = 0, picks = [];
+let t = 0, i = 0, picks = [], startedAt = 0;
 
 function screen(id){ document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
 
@@ -160,7 +160,7 @@ $('grid').addEventListener('click', e => { const b = e.target.closest('.tbtn'); 
 
 function start(k, review){
   t = k; i = 0;
-  if (!review) picks = new Array(TESTS[t].length).fill(null);
+  if (!review){ picks = new Array(TESTS[t].length).fill(null); startedAt = Date.now(); }
   $('dots').innerHTML = TESTS[t].map((_, n) => '<button data-n="' + n + '" aria-label="Question ' + (n + 1) + '"></button>').join('');
   screen('quiz'); draw();
   try { history.replaceState(null, '', '#test' + (t + 1)); } catch(e){}
@@ -218,6 +218,11 @@ function finish(){
   const r = right(), n = TESTS[t].length, a = answered();
   const best = store.get('m10dec-best-' + t);
   if (a === n && (best == null || r > best)) store.set('m10dec-best-' + t, r);
+  // Save the finished test to the signed-in user's activity (quiz_attempts), like the topic pages do.
+  if (a) fetch('/api/activity/quiz', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ quiz: 'dgca-m10-dec-special', quizTitle: 'Module 10 Dec Session Special', path: location.pathname,
+      chapter: String(t + 1), chapterName: 'Test ' + (t + 1), score: r, total: n, answered: a,
+      durationS: Math.min(86400, Math.round((Date.now() - startedAt) / 1000)) }) }).catch(() => {});
   $('rtitle').textContent = 'Test ' + (t + 1) + ' result';
   $('rscore').textContent = r + ' / ' + n;
   $('rpc').textContent = Math.round(100 * r / n) + ' %' + (r / n >= 0.75 ? ' · Pass (75 % needed)' : ' · Below 75 % pass mark');
