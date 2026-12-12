@@ -76,11 +76,11 @@
   .passion-footer a { color:#6dc5ff; text-decoration:none; }
   .passion-footer a:hover { text-decoration:underline; }
   .passion-footer .sep { color:rgba(255,255,255,.25); }
-  main { width:min(100%,900px); margin:0 auto; }
+  main { width:min(100%,1040px); margin:0 auto; }
   h1 {
-    margin:0 0 28px;
+    margin:0 0 24px;
     color:#fff;
-    font-size:clamp(1.7rem,5vw,2.4rem);
+    font-size:clamp(1.5rem,4vw,2.1rem);
     text-align:center;
   }
   .module-list {
@@ -128,23 +128,23 @@
     .passion-footer { gap:3px 7px; padding:10px 12px; }
   }
 
-  .lead { margin:-14px 0 30px; color:var(--muted); text-align:center; font-size:1.05rem; }
-  .hub { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:18px; padding:0; margin:0; list-style:none; }
-  .hub-card { position:relative; display:flex; flex-direction:column; gap:10px; height:100%; min-height:170px; padding:24px 24px 22px;
-    border:1px solid rgba(77,166,255,.25); border-radius:16px; background:linear-gradient(160deg,#0e3350,#0a2436);
+  .lead { margin:-16px 0 22px; color:var(--muted); text-align:center; font-size:1rem; }
+  .hub { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; padding:0; margin:0; list-style:none; }
+  @media (max-width:900px) { .hub { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { .hub { grid-template-columns:1fr; } }
+  .hub-card { position:relative; display:flex; flex-direction:column; gap:8px; height:100%; padding:16px 18px 14px;
+    border:1px solid rgba(77,166,255,.25); border-radius:14px; background:linear-gradient(160deg,#0e3350,#0a2436);
     color:var(--text); text-decoration:none; transition:border-color .2s ease, transform .2s ease; }
   a.hub-card:hover { transform:translateY(-3px); border-color:var(--gold); }
   a.hub-card:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
-  .hub-icon { font-size:2.2rem; line-height:1; }
-  .hub-title { margin:0; color:#fff; font-family:'Rajdhani',Arial,sans-serif; font-size:1.55rem; font-weight:700; letter-spacing:.3px; }
-  .hub-text { margin:0; color:var(--muted); font-size:.98rem; line-height:1.5; }
-  .hub-meta { margin-top:auto; color:var(--accent); font-size:.9rem; font-weight:700; }
+  .hub-head { display:flex; align-items:center; gap:10px; padding-right:4px; }
+  .hub-icon { flex:none; font-size:1.6rem; line-height:1; }
+  .hub-title { margin:0; color:#fff; font-family:'Rajdhani',Arial,sans-serif; font-size:1.3rem; font-weight:700; letter-spacing:.3px; line-height:1.15; }
+  .hub-text { margin:0; color:var(--muted); font-size:.9rem; line-height:1.45; }
+  .hub-meta { margin-top:auto; color:var(--accent); font-size:.86rem; font-weight:700; }
   .hub-card.soon { opacity:.6; cursor:default; border-style:dashed; }
-  .badge { position:absolute; top:16px; right:16px; padding:3px 10px; border-radius:999px; background:rgba(240,180,41,.15);
-    color:var(--gold); font-size:.75rem; font-weight:700; letter-spacing:.5px; text-transform:uppercase; }
-  .more { margin:30px 0 0; text-align:center; color:var(--muted); font-size:.95rem; }
-  .more a { color:var(--accent); font-weight:600; text-decoration:none; }
-  .more a:hover { text-decoration:underline; }
+  .badge { align-self:flex-start; margin-top:auto; padding:2px 9px; border-radius:999px; background:rgba(240,180,41,.15);
+    color:var(--gold); font-size:.7rem; font-weight:700; letter-spacing:.5px; text-transform:uppercase; }
   .crumb { margin:0 0 10px; font-size:.92rem; }
   .crumb a { color:var(--accent); text-decoration:none; }
   .crumb a:hover { text-decoration:underline; }
@@ -166,37 +166,36 @@
   <p class="lead">DGCA exam practice, practical simulators and training material for AME students.</p>
   <ul class="hub">
     <li><a class="hub-card" href="dgca-questions.html">
-      <span class="hub-icon" aria-hidden="true">📚</span>
-      <h2 class="hub-title">DGCA Questions</h2>
-      <p class="hub-text">Old DGCA exam questions sorted module-wise and topic-wise, with answers and explanations, plus mock tests.</p>
+      <div class="hub-head"><span class="hub-icon" aria-hidden="true">📚</span><h2 class="hub-title">DGCA Questions</h2></div>
+      <p class="hub-text">Old DGCA exam questions sorted module-wise and topic-wise, with answers, explanations and mock tests.</p>
       <span class="hub-meta">9 modules · 81 topics →</span>
     </a></li>
     <li><a class="hub-card" href="dgca-keywords.html">
-      <span class="hub-icon" aria-hidden="true">🔑</span>
-      <h2 class="hub-title">DGCA Question Keywords</h2>
-      <p class="hub-text">The same DGCA questions grouped by keyword (all FADEC questions together, all EEC questions together …), one line each with the answer in bold.</p>
+      <div class="hub-head"><span class="hub-icon" aria-hidden="true">🔑</span><h2 class="hub-title">DGCA Question Keywords</h2></div>
+      <p class="hub-text">Questions grouped by keyword (all FADEC together, all EEC together …), one line each with the answer in bold.</p>
       <span class="hub-meta">Modules 10 and 14 ready · more coming →</span>
     </a></li>
-    <li><div class="hub-card soon" aria-disabled="true">
-      <span class="badge">Coming soon</span>
-      <span class="hub-icon" aria-hidden="true">🎙️</span>
-      <h2 class="hub-title">RTR</h2>
-      <p class="hub-text">Radio Telephony (Restricted) exam preparation: phraseology, regulations and practice questions.</p>
-    </div></li>
-    <li><div class="hub-card soon" aria-disabled="true">
-      <span class="badge">Coming soon</span>
-      <span class="hub-icon" aria-hidden="true">✈️</span>
-      <h2 class="hub-title">Type Training</h2>
-      <p class="hub-text">Aircraft type training notes and practice material.</p>
-    </div></li>
     <li><a class="hub-card" href="practical-simulators.html">
-      <span class="hub-icon" aria-hidden="true">🛠️</span>
-      <h2 class="hub-title">Simulators</h2>
+      <div class="hub-head"><span class="hub-icon" aria-hidden="true">🛠️</span><h2 class="hub-title">Simulators</h2></div>
       <p class="hub-text">Interactive practical benches and task cards: DMM, CRO, generators, motors, transformers, inverters and more.</p>
       <span class="hub-meta">30 simulators →</span>
     </a></li>
+    <li><a class="hub-card" href="aircraft-maintenance-engineering.html">
+      <div class="hub-head"><span class="hub-icon" aria-hidden="true">📖</span><h2 class="hub-title">Module Notes</h2></div>
+      <p class="hub-text">Notes, keywords, numericals and practice material for every CAR-66 module.</p>
+      <span class="hub-meta">All 17 modules →</span>
+    </a></li>
+    <li><div class="hub-card soon" aria-disabled="true">
+      <div class="hub-head"><span class="hub-icon" aria-hidden="true">🎙️</span><h2 class="hub-title">RTR</h2></div>
+      <p class="hub-text">Radio Telephony (Restricted): phraseology, regulations and practice questions.</p>
+      <span class="badge">Coming soon</span>
+    </div></li>
+    <li><div class="hub-card soon" aria-disabled="true">
+      <div class="hub-head"><span class="hub-icon" aria-hidden="true">✈️</span><h2 class="hub-title">Type Training</h2></div>
+      <p class="hub-text">Aircraft type training notes and practice material.</p>
+      <span class="badge">Coming soon</span>
+    </div></li>
   </ul>
-  <p class="more">Looking for notes by module? <a href="aircraft-maintenance-engineering.html">Browse all 17 modules</a></p>
 </main>
 <footer class="passion-footer">
   <span>© 2026 <a href="index.html">AME2047</a></span>
