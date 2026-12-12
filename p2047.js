@@ -337,6 +337,7 @@
               if (r.status === 200) {
                 state.user = r.data.user;
                 close();
+                recordView();
                 announce();
                 return loadCounts().then(function () { render(); if (afterLogin) afterLogin(); });
               }
@@ -556,6 +557,13 @@
     return true;
   }
 
+  // Record this page visit now (used right after signing in, when the first request ran signed out).
+  function recordView() {
+    if (accountPage) return;
+    try { sessionStorage.setItem('p2047v:' + path, String(Date.now())); } catch (e) {}
+    api('/api/me?path=' + encodeURIComponent(path) + '&view=1&t=' + encodeURIComponent((document.title || '').slice(0, 150))).catch(function () {});
+  }
+
   function init() {
     build();
     if (!accountPage) buildComments();
@@ -566,6 +574,8 @@
     api(q).then(function (r) {
       var d = r.data || {};
       state.user = d.user || null;
+      // Signed out: nothing was recorded, so do not block recording this page once they sign in.
+      if (!state.user) { try { sessionStorage.removeItem('p2047v:' + path); } catch (e) {} }
       state.clientId = d.clientId || null;
       state.count = d.count || 0;
       state.voted = !!d.voted;
