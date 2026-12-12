@@ -20,7 +20,10 @@ window.AME = {
     6: [{ name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m6-questions.html' }],
     8: [{ name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m8-questions.html' }],
     9: [{ name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m9-questions.html' }],
-    10: [{ name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m10-questions.html' }],
+    10: [
+      { name: 'Practice Exam: 1,200+ Questions', icon: '📝', href: 'aircraft-dgca-m10-practice-exam.html?set=bank' },
+      { name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m10-questions.html' }
+    ],
     14: [{ name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m14-questions.html' }],
     17: [{ name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m17-questions.html' }]
   },
