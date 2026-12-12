@@ -182,8 +182,7 @@ def esc(s):
 
 def crumbs(*parts):
     links = [
-        '<a href="https://passion2047.org">Home</a>',
-        '<a href="https://passion2047.org/civil-aviation">Civil Aviation</a>',
+        '<a href="index.html">Home</a>',
         '<a href="aircraft-maintenance-engineering.html">Aircraft Maintenance Engineering</a>',
         f'<a href="{MODULE_URL}">Module 5</a>',
     ]
