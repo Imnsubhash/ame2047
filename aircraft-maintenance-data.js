@@ -14,7 +14,10 @@ window.AME = {
   },
   // Extra sections shown only on the listed module's page, after the shared topics.
   extras: {
-    3: [{ name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m3-questions.html' }],
+    3: [
+      { name: 'Mock Test: 7 Tests', icon: '⭐', href: 'ModuleMock.html' },
+      { name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m3-questions.html' }
+    ],
     4: [{ name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m4-questions.html' }],
     5: [{ name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m5-questions.html' }],
     6: [{ name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m6-questions.html' }],
