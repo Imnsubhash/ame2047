@@ -21,6 +21,7 @@ window.AME = {
     8: [{ name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m8-questions.html' }],
     9: [{ name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m9-questions.html' }],
     10: [
+      { name: 'For Dec Session Special', icon: '⭐', href: 'aircraft-dgca-m10-dec-session-special.html' },
       { name: 'Practice Exam: 1,200+ Questions', icon: '📝', href: 'aircraft-dgca-m10-practice-exam.html?set=bank' },
       { name: 'DGCA Questions Topic-wise', icon: '📚', href: 'aircraft-dgca-m10-questions.html' }
     ],
