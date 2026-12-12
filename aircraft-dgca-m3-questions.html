@@ -35,6 +35,8 @@
   .tricolour { width:120px; height:3px; margin:20px auto 0; border-radius:2px; background:linear-gradient(90deg,var(--accent-saffron) 33%,var(--white) 33% 66%,var(--accent-green) 66%); }
 
   .wrap { max-width:980px; margin:36px auto 0; padding:0 24px; display:flex; flex-direction:column; gap:22px; }
+  #total:not([hidden]) { display:flex; flex-direction:column; gap:22px; }
+  #total { scroll-margin-top:70px; }
   .card { background:var(--panel); border:1px solid rgba(77,166,255,.18); border-radius:18px; padding:28px 28px 24px; position:relative; overflow:hidden; }
   .card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg,var(--accent-saffron),var(--white),var(--accent-green)); }
   .card-head { margin-bottom:16px; display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
@@ -103,8 +105,16 @@
   <div class="tricolour"></div>
 </section>
 <main class="wrap">
+  <article class="card" id="syllabus">
+    <div class="card-head"><h2>Choose your syllabus</h2></div>
+    <ul class="sub-list">
+      <li><a class="sub-link" href="ModuleMock.html"><span class="sub-no">HALF SYLLABUS</span><span class="sub-name">Mock Test: 7 Tests</span><span class="sub-meta">Semester III · Sub-modules 3.12 to 3.18 · 50 questions per test, answers shown instantly</span></a></li>
+      <li><a class="sub-link" href="#total" id="totalLink"><span class="sub-no">TOTAL SYLLABUS</span><span class="sub-name">All 18 Sub-modules</span><span class="sub-meta">1079 old DGCA questions, sub-module by sub-module, with answers and explanations</span></a></li>
+    </ul>
+  </article>
+  <div id="total" hidden>
   <article class="card">
-    <div class="card-head"><h2>Choose a sub-module</h2><span class="count">1079 questions</span></div>
+    <div class="card-head"><h2>Total Syllabus: choose a sub-module</h2><span class="count">1079 questions</span></div>
     <ul class="sub-list">
       <li><a class="sub-link" href="aircraft-dgca-m3-01-electron-theory.html"><span class="sub-no">SUB-MODULE 3.1</span><span class="sub-name">Electron Theory</span><span class="sub-meta">46 questions · Atomic structure, Electron shells &amp; valence, Molecules, elements &amp; compounds, Ions &amp; free electrons, Conductors, insulators &amp; semiconductors</span></a></li>
       <li><a class="sub-link" href="aircraft-dgca-m3-02-static-electricity-and-conduction.html"><span class="sub-no">SUB-MODULE 3.2</span><span class="sub-name">Static Electricity and Conduction</span><span class="sub-meta">12 questions · Static charges &amp; Coulomb&#x27;s law, Conduction in solids, liquids, gases &amp; vacuum</span></a></li>
@@ -132,7 +142,23 @@
     <ul class="note" style="margin:8px 0 0 20px"><li>Module-3 QB.pdf (Module 3 Electrical Fundamentals sample questions)</li><li>M3_Complete_Questions_Final-1.pdf, Book 1</li><li>M3_Complete_Questions_Final-1.pdf, Book 2</li><li>M3_Complete_Questions_Final-1.pdf, Book 3</li><li>MOD 3 MCQ_Filters_Master.docx</li></ul>
     <p class="note" style="margin-top:10px">Each sub-module opens as a practice quiz: pick an answer to see the correct one and an explanation. Questions that need a diagram missing from the source papers are left out.</p>
   </article>
+  </div>
 </main>
+<noscript><style>#total{display:block !important}</style></noscript>
+<script>
+  // Total Syllabus: show the sub-module list when chosen (or when the page is opened with #total).
+  (function () {
+    var total = document.getElementById('total');
+    function sync() {
+      if (location.hash === '#total') {
+        total.hidden = false;
+        total.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    window.addEventListener('hashchange', sync);
+    sync();
+  })();
+</script>
 
 <footer class="passion-footer">
   <span>© 2026 <a href="index.html">AME2047</a></span>
